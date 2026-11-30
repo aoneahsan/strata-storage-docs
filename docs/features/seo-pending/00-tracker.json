@@ -1,0 +1,45 @@
+{
+  "$schema": "seo-pending-tracker",
+  "description": "Resumable tracker of pending SEO/AEO work for this repo, filled from the daily Google Search Console, Bing Webmaster Tools and Yandex Webmaster audit. The first sub-task with status 'pending' or 'in_progress' is the next thing to work on.",
+  "module": "seo-pending",
+  "repo": "aoneahsan/strata-storage-docs",
+  "createdAt": "2026-11-30",
+  "lastUpdated": "2026-11-30",
+  "priority": "urgent",
+  "sourceIssues": [
+    "aoneahsan/strata-storage-docs#1"
+  ],
+  "masterTracker": "aoneahsan/projects-finalization-record#1",
+  "userDecisions": {
+    "scope": "Production pages only. Owner wants every end-user page crawlable, in the sitemap and indexed, with JSON-LD and llms.txt kept current.",
+    "aiCrawlers": "Keep GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Bingbot allowed in robots.txt."
+  },
+  "knownRisks": [
+    "Some items may already be fixed by a deploy after the report date: check the live page first, and if it is fixed just mark the sub-task complete with the evidence."
+  ],
+  "phases": [
+    {
+      "id": "phase01",
+      "title": "stratastorage-docs.aoneahsan.com (aoneahsan/strata-storage-docs#1)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase01.1",
+          "title": "1. Feeds / llms.txt / sitemap / .md mirrors in \"crawled - not indexed\" (5): expected for feeds. For .md mirrors that duplicate an HTML page, send X-Robots-Tag: noindex.",
+          "status": "pending",
+          "note": "Source: aoneahsan/strata-storage-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase01.2",
+          "title": "2. 18 other content pages not indexed (full list below). For each: make sure it says something no sister site says, link to it from at least 2 related pages with descriptive anchor text, and keep its lastmod honest.",
+          "status": "pending",
+          "note": "<details><summary>Discovered - currently not indexed (2)</summary> Source: aoneahsan/strata-storage-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        }
+      ]
+    }
+  ],
+  "runHistory": [],
+  "resumeInstructions": "1) git pull. 2) Find the first pending sub-task here. 3) Check the live URL; fix it if still broken. 4) Run the project's typecheck/lint/build, deploy, and re-check the live HTML (view-source, not the rendered DOM). 5) Mark the sub-task complete with a one-line note of what changed, tick the matching checkbox in the source issue and comment there with the evidence. 6) When every sub-task is complete, close the source issue(s). One commit per session."
+}
