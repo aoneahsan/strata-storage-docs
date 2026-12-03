@@ -1,6 +1,6 @@
 # Strata Storage docs guide
 
-**Last Updated:** 2026-10-31
+**Last Updated:** 2026-12-03
 
 | Context | Value |
 |---|---|
@@ -13,7 +13,7 @@
 
 **Context verified:** 2026-10-31. **Next routine review:** 2026-11-30.
 
-<!-- fleet:node-26-13-1 v1 --> Node 26.13.1 LTS (.nvmrc), packages latest — 2026-11-16
+<!-- fleet:node-26-14-0 v1 --> Node 26.14.0 LTS (.nvmrc), package currency checked — 2026-12-03
 
 This public Docusaurus 3 repository, `aoneahsan/strata-storage-docs` on `main`, documents the independent library in `../strata-storage/`. The private marketing site is `../strata-storage-website/`; the private legacy combined checkout is read-only. Content must reflect the library's current public API. Docs defects belong in this repository's `docs/REPORTED-ISSUES.md` queue; library defects belong in the package's queue. Never commit secrets to this public repository.
 

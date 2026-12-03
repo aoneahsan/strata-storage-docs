@@ -1,9 +1,48 @@
+---
+title: Strata Storage changelog
+description: Versioned package changes, including the Capacitor 9 and native platform requirements in Strata Storage 4.
+tags: [releases, capacitor]
+---
+
 # Changelog
 
 All notable changes to Strata Storage will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [4.0.1] - 2026-12-03
+
+### Changed
+
+- Development dependencies and the demo app were updated to current supported releases, including Android Gradle Plugin 9.5.3, Gradle 9.9.3, Google Services 4.6.0 and AndroidX WebKit 1.18.0.
+- Android library lint now fails on errors. The demo release build shrinks resources so the AGP lint report completes without the earlier warning.
+
+The storage API, data formats, Capacitor 9 peer range and zero-runtime-dependency contract are unchanged.
+
+## [4.0.0] - 2026-12-01
+
+### Changed
+
+- The native plugin targets Capacitor 9, Android API 26 or newer, and iOS 16 or newer. Capacitor 8 apps can continue using the 3.x release line.
+- Android supplies R8 consumer rules to host apps. The plugin build uses Android Gradle Plugin 9.4.1 and compiles against API 37.
+- Development dependencies were updated to current supported stable releases. TypeScript remains on 6.0.3 while the lint parser does not support TypeScript 7.
+
+## [3.1.7] - 2026-11-20
+
+### Documentation
+
+- The README lists the npm package, website, docs and every published platform. No code change.
+
+## [3.1.6] - 2026-11-17
+
+### Changed
+
+- `Strata` loads the encryption, compression and sync managers when those features are enabled during `initialize()`. Apps that leave them off avoid carrying that code in the initial bundle. The public API and runtime behaviour are unchanged.
+
+## [3.1.5] - 2026-11-16
+
+Maintenance release: no API or runtime change. The README's Node requirement and development toolchain were refreshed.
 
 ## [3.1.4] - 2026-10-31
 

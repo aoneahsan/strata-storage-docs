@@ -310,8 +310,9 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
   blogPath: string,
   categoryRoots: Readonly<Record<string, string>> = {}
 ): Item[] {
+  const pathnameOf = (url: string): string => new URL(url).pathname.replace(/\/+$/, '') || '/';
   const dated = items.flatMap((item) =>
-    item.lastmod ? [{ path: new URL(item.url).pathname, lastmod: item.lastmod }] : []
+    item.lastmod ? [{ path: pathnameOf(item.url), lastmod: item.lastmod }] : []
   );
   const newest = (inside: (pathname: string) => boolean): string | undefined =>
     dated
@@ -321,7 +322,7 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
 
   return items.map((item) => {
     if (item.lastmod) return item;
-    const pathname = new URL(item.url).pathname;
+    const pathname = pathnameOf(item.url);
     let lastmod: string | undefined;
     if (pathname === '/sitemap') lastmod = newest(() => true);
     else if (pathname === '/feed' || pathname === blogPath || isPost(pathname)) lastmod = newest(isPost);
@@ -350,7 +351,7 @@ export default function sitePages({ blogPath }: SitePagesOptions): PluginModule 
       name: 'site-pages',
 
       async allContentLoaded({ allContent, actions }) {
-        const data = collect(allContent, `${base}${blogPath}`);
+        const data = collect(allContent, `${base}${blogPath}/`);
         hasPosts = data.posts.length > 0;
         const site = generatedModule(context.generatedFilesDir, await actions.createData('site-pages.json', JSON.stringify(data)));
         actions.addRoute({

@@ -55,7 +55,8 @@ function cardOf(page: SitePage): Card {
  * @returns the icon's name
  */
 function categoryIcon(key: string): GroupIconName {
-  return key === '/category/api-reference' || key === '/api' ? 'api' : 'docs';
+  const pathname = key.replace(/\/$/, '');
+  return pathname === '/category/api-reference' || pathname === '/api' ? 'api' : 'docs';
 }
 
 /**
@@ -116,11 +117,11 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
   const files: readonly MachineFile[] = [
     { path: '/sitemap.xml', ...words.sitemapXml },
     { path: '/feed.xml', ...words.feedXml },
-    { path: `${site.blog.permalink}/rss.xml`, ...words.rss },
-    { path: `${site.blog.permalink}/atom.xml`, ...words.atom },
+    { path: `${site.blog.permalink.replace(/\/$/, '')}/rss.xml`, ...words.rss },
+    { path: `${site.blog.permalink.replace(/\/$/, '')}/atom.xml`, ...words.atom },
     { path: '/llms.txt', ...words.llms },
   ];
-  const feedPage: SitePage = { permalink: '/feed', title: feed.title, description: feed.metaDescription, tags: [] };
+  const feedPage: SitePage = { permalink: '/feed/', title: feed.title, description: feed.metaDescription, tags: [] };
   const groups: readonly Group[] = [
     ...site.groups.map(
       (group): Group => ({

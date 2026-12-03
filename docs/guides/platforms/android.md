@@ -15,7 +15,7 @@ yarn add strata-storage
 yarn cap sync android
 ```
 
-The package's Android build declares SDK 36 defaults, a minimum SDK of 23, and `androidx.security:security-crypto:1.1.0`. The host app's Android project can override SDK versions; inspect its merged configuration before release.
+Strata Storage 4.x targets Capacitor 9. Its Android library compiles against API 37 and requires API 26 or newer. It declares `androidx.security:security-crypto:1.1.0` and supplies consumer R8 rules. The host app chooses its target SDK; inspect the merged configuration before release. Capacitor 8 apps use Strata Storage 3.x.
 
 ## Native Setup
 

@@ -51,7 +51,7 @@ const config: Config = {
   onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'throw',
 
-  trailingSlash: false,
+  trailingSlash: true,
 
   i18n: {
     defaultLocale: 'en',
@@ -123,7 +123,7 @@ const config: Config = {
           changefreq: null,
           priority: null,
           filename: 'sitemap.xml',
-          ignorePatterns: ['/tags/**', '/blog/tags/**', '/blog/archive', '/blog/authors/**', '/search'],
+          ignorePatterns: ['**/tags/**', '**/blog/archive/**', '**/blog/authors/**', '**/search', '**/search/**'],
           // A page git cannot date (the release list, a category index, /sitemap, /feed) takes the newest date it lists.
           createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) =>
             withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH, CATEGORY_ROOTS),

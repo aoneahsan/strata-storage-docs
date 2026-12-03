@@ -1,3 +1,9 @@
+---
+title: Troubleshooting Strata Storage
+description: Diagnose installation, native adapter, persistence and TypeScript errors with the current package API.
+tags: [troubleshooting, capacitor]
+---
+
 # Troubleshooting
 
 Common issues and solutions when using Strata Storage.
@@ -286,22 +292,7 @@ await storage.set('key', 'value', { storage: 'sqlite' });
 
 **Problem**: EncryptedSharedPreferences throws error.
 
-**Solution**: Requires Android 6.0+ (API 23):
-
-```typescript
-import { Capacitor } from '@capacitor/core';
-
-if (Capacitor.getPlatform() === 'android') {
-  // Check Android version
-  const version = await Capacitor.getAndroidVersion();
-  if (version >= 23) {
-    await storage.set('key', 'value', { storage: 'secure' });
-  } else {
-    // Fallback for older Android
-    await storage.set('key', 'value', { encrypt: true });
-  }
-}
-```
+**Solution**: Strata Storage 4.x requires Android API 26 or newer. Check the installed app's Android version and merged `minSdk`, then inspect the native exception from the secure adapter. Do not retry sensitive data through an unencrypted adapter. Capacitor 8 apps remain on Strata Storage 3.x until the native shell is upgraded.
 
 #### SQLite Database Locked
 

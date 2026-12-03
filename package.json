@@ -1,6 +1,6 @@
 {
   "name": "strata-storage-docs",
-  "version": "2.8.4",
+  "version": "2.8.5",
   "private": true,
   "description": "Documentation site for Strata Storage (Docusaurus 3).",
   "scripts": {
@@ -26,14 +26,14 @@
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "strata-storage": "3.1.4"
+    "strata-storage": "4.0.1"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/plugin-content-blog": "3.10.2",
     "@docusaurus/types": "3.10.2",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "~7.0.2"
   },
@@ -50,7 +50,7 @@
     ]
   },
   "engines": {
-    "node": ">=26.13.1"
+    "node": ">=26.14.0"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }

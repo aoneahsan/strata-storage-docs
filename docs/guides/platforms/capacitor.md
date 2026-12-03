@@ -8,6 +8,8 @@ tags: [capacitor, ios, android]
 
 Strata Storage ships web adapters in its main entry point. Native `preferences`, `sqlite`, `secure` and `filesystem` adapters are opt-in through `strata-storage/capacitor`.
 
+Strata Storage 4.x targets Capacitor 9. Capacitor 8 apps use the 3.x package line until their native shell moves to Capacitor 9. The 4.x native plugin requires Android API 26 or newer and iOS 16 or newer.
+
 ## Installation
 
 ```bash

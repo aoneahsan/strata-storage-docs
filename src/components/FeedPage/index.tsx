@@ -154,7 +154,7 @@ export default function FeedPage({ site }: FeedPageProps): ReactNode {
           <p>{words.rssBody}</p>
           <CopyFeedLink url={feedUrl} words={words} />
           <p className={styles.atom}>
-            <Link to={`pathname://${site.blog.permalink}/atom.xml`} target="_self" className={styles.atomLink}>
+            <Link to={`pathname://${site.blog.permalink.replace(/\/$/, '')}/atom.xml`} target="_self" className={styles.atomLink}>
               {words.atomLabel}
             </Link>{' '}
             <span className={styles.hint}>{words.atomHint}</span>

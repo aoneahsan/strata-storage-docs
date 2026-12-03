@@ -1,3 +1,9 @@
+---
+title: Native storage device verification
+description: Verify Strata Storage's Capacitor adapters on an installed iOS or Android app, including persistence after restart.
+tags: [capacitor, ios, android, testing]
+---
+
 # Device Verification Guide — Native Storage (v2.6.0)
 
 > **Audience:** The package author (or a contributor who has Xcode and Android Studio available).
@@ -5,6 +11,8 @@
 > **Purpose:** The quality gates (typecheck + build + lint) cover the JS/TS layer but cannot reach the native bridge. Every change to the iOS Swift or Android Java code must be verified by hand on a simulator or real device. This guide gives you the exact steps and the expected results so nothing is skipped.
 >
 > **v2.6.0 scope:** SQLite multi-store isolation, value round-trip shape, `size(true)` response, the new Filesystem backend, and `androidx.security 1.1.0` on Android.
+
+For the current 4.x release, use a Capacitor 9 host with Android API 26 or newer, compile SDK 37, or iOS 16 or newer. The storage operations in this matrix still apply; the native setup below uses the current platform floors.
 
 ---
 
@@ -193,7 +201,7 @@ async function testPreferences() {
 
 **Native backing:** iOS Keychain (`SecItemAdd`/`SecItemCopyMatching`); Android `EncryptedSharedPreferences` backed by `androidx.security:security-crypto 1.1.0`. The encryption is managed entirely by the OS — no application-level key is required.
 
-**Android note:** `androidx.security 1.1.0` (stable) is a hard requirement for v2.6.0. Open `android/app/build.gradle` and confirm `implementation "androidx.security:security-crypto:1.1.0"` (not an alpha tag). If Gradle sync fails after this change, run **File > Sync Project with Gradle Files** from Android Studio; the most common fix is bumping `compileSdkVersion` to 34.
+**Android note:** Strata Storage 4.x uses `androidx.security:security-crypto:1.1.0` and compiles against API 37. If Gradle sync fails, check the host app's Capacitor 9 toolchain and compile SDK before retrying **File > Sync Project with Gradle Files** in Android Studio.
 
 ```typescript
 async function testSecure() {
@@ -588,17 +596,16 @@ The JavaScript layer receives `undefined` from all native calls when the `CAP_PL
 
 ### Android: `isAvailable()` returns `false` for `secure`
 
-`EncryptedSharedPreferences` requires API level 23 (Android 6.0). Confirm `android/app/build.gradle` has `minSdkVersion 23` or higher. If the test runs on an older emulator image, upgrade the AVD to API 23+.
+Strata Storage 4.x requires API 26 or newer. Confirm the host app's merged minimum SDK and use an API 26+ emulator image.
 
-`androidx.security:security-crypto 1.1.0` (stable) may require bumping `compileSdkVersion` to 34. If Gradle sync fails with a `minCompileSdk(34)` error, update:
+If the host app still compiles below API 37, update its Android configuration and sync again:
 
 ```groovy
 // android/app/build.gradle
 android {
-    compileSdkVersion 34
+    compileSdkVersion 37
     defaultConfig {
-        minSdkVersion 23
-        targetSdkVersion 34
+        minSdkVersion 26
     }
 }
 ```
