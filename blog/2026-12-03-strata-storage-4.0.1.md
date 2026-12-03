@@ -3,6 +3,7 @@ slug: strata-storage-4-0-1
 title: Strata Storage 4.0.1
 description: Strata Storage 4.0.1 refreshes the development and Android demo toolchains for Capacitor 9 apps while keeping the storage API and data formats unchanged.
 date: 2026-12-03
+authors: [strataTeam]
 tags: [release]
 ---
 
