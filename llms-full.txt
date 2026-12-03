@@ -10912,7 +10912,7 @@ URL: https://stratastorage-docs.aoneahsan.com/examples/react-native
 
 # React Native support
 
-Strata Storage 3.1.4 does not register React Native storage adapters. The native adapters exported from `strata-storage/capacitor` use Capacitor plugins and require a Capacitor runtime. A React Native app cannot use them by selecting `secure`, `sqlite` or `preferences` in `defaultStorages`.
+Strata Storage does not register React Native storage adapters. The native adapters exported from `strata-storage/capacitor` use Capacitor plugins and require a Capacitor runtime. A React Native app cannot use them by selecting `secure`, `sqlite` or `preferences` in `defaultStorages`.
 
 For a web or Capacitor app, use the [Capacitor example](./capacitor-app.md) and [platform guide](../guides/platforms/capacitor.md). For React Native, use a storage library with adapters built for that runtime. No React Native integration or biometric option is claimed by this package.
 
@@ -13130,7 +13130,7 @@ yarn add strata-storage
 yarn cap sync android
 ```
 
-The package's Android build declares SDK 36 defaults, a minimum SDK of 23, and `androidx.security:security-crypto:1.1.0`. The host app's Android project can override SDK versions; inspect its merged configuration before release.
+Strata Storage 4.x targets Capacitor 9. Its Android library compiles against API 37 and requires API 26 or newer. It declares `androidx.security:security-crypto:1.1.0` and supplies consumer R8 rules. The host app chooses its target SDK; inspect the merged configuration before release. Capacitor 8 apps use Strata Storage 3.x.
 
 ## Native Setup
 
@@ -13180,6 +13180,8 @@ URL: https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor
 # Capacitor Platform Guide
 
 Strata Storage ships web adapters in its main entry point. Native `preferences`, `sqlite`, `secure` and `filesystem` adapters are opt-in through `strata-storage/capacitor`.
+
+Strata Storage 4.x targets Capacitor 9. Capacitor 8 apps use the 3.x package line until their native shell moves to Capacitor 9. The 4.x native plugin requires Android API 26 or newer and iOS 16 or newer.
 
 ## Installation
 
@@ -13244,7 +13246,7 @@ Use the [device verification guide](./device-verification.md) on both iOS and An
 
 
 ================================================================================
-# Device Verification Guide — Native Storage (v2.6.0)
+# Native storage device verification
 URL: https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification
 ================================================================================
 
@@ -13255,6 +13257,8 @@ URL: https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verificati
 > **Purpose:** The quality gates (typecheck + build + lint) cover the JS/TS layer but cannot reach the native bridge. Every change to the iOS Swift or Android Java code must be verified by hand on a simulator or real device. This guide gives you the exact steps and the expected results so nothing is skipped.
 >
 > **v2.6.0 scope:** SQLite multi-store isolation, value round-trip shape, `size(true)` response, the new Filesystem backend, and `androidx.security 1.1.0` on Android.
+
+For the current 4.x release, use a Capacitor 9 host with Android API 26 or newer, compile SDK 37, or iOS 16 or newer. The storage operations in this matrix still apply; the native setup below uses the current platform floors.
 
 ---
 
@@ -13443,7 +13447,7 @@ async function testPreferences() {
 
 **Native backing:** iOS Keychain (`SecItemAdd`/`SecItemCopyMatching`); Android `EncryptedSharedPreferences` backed by `androidx.security:security-crypto 1.1.0`. The encryption is managed entirely by the OS — no application-level key is required.
 
-**Android note:** `androidx.security 1.1.0` (stable) is a hard requirement for v2.6.0. Open `android/app/build.gradle` and confirm `implementation "androidx.security:security-crypto:1.1.0"` (not an alpha tag). If Gradle sync fails after this change, run **File > Sync Project with Gradle Files** from Android Studio; the most common fix is bumping `compileSdkVersion` to 34.
+**Android note:** Strata Storage 4.x uses `androidx.security:security-crypto:1.1.0` and compiles against API 37. If Gradle sync fails, check the host app's Capacitor 9 toolchain and compile SDK before retrying **File > Sync Project with Gradle Files** in Android Studio.
 
 ```typescript
 async function testSecure() {
@@ -13838,17 +13842,16 @@ The JavaScript layer receives `undefined` from all native calls when the `CAP_PL
 
 ### Android: `isAvailable()` returns `false` for `secure`
 
-`EncryptedSharedPreferences` requires API level 23 (Android 6.0). Confirm `android/app/build.gradle` has `minSdkVersion 23` or higher. If the test runs on an older emulator image, upgrade the AVD to API 23+.
+Strata Storage 4.x requires API 26 or newer. Confirm the host app's merged minimum SDK and use an API 26+ emulator image.
 
-`androidx.security:security-crypto 1.1.0` (stable) may require bumping `compileSdkVersion` to 34. If Gradle sync fails with a `minCompileSdk(34)` error, update:
+If the host app still compiles below API 37, update its Android configuration and sync again:
 
 ```groovy
 // android/app/build.gradle
 android {
-    compileSdkVersion 34
+    compileSdkVersion 37
     defaultConfig {
-        minSdkVersion 23
-        targetSdkVersion 34
+        minSdkVersion 26
     }
 }
 ```
@@ -14032,6 +14035,8 @@ URL: https://stratastorage-docs.aoneahsan.com/guides/platforms/ios
 
 Strata Storage's Capacitor plugin provides `preferences` (UserDefaults), `secure` (Keychain), `sqlite` and `filesystem` adapters on iOS.
 
+Strata Storage 4.x targets Capacitor 9 and iOS 16 or newer. Capacitor 8 apps use Strata Storage 3.x until their native shell is upgraded.
+
 ## Installation
 
 ```bash
@@ -14164,13 +14169,13 @@ For an application outbox, see the [offline support example](../../examples/offl
 
 
 ================================================================================
-# Installation
+# Install Strata Storage
 URL: https://stratastorage-docs.aoneahsan.com/installation
 ================================================================================
 
 # Installation
 
-Strata Storage 3.1.4 requires Node 24.13 or later in the toolchain and ships as ESM. The core package has no runtime dependencies. Framework, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements.
+Strata Storage 4.0.1 requires Node 24.13 or later in the toolchain and ships as ESM. The core package has no runtime dependencies. Framework, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements. Its native plugin targets Capacitor 9; Capacitor 8 apps use the 3.x line.
 
 ## Add the package
 
@@ -14419,7 +14424,7 @@ Open the [API reference](/api/core/strata) for method and option contracts, or t
 
 
 ================================================================================
-# Changelog
+# Strata Storage changelog
 URL: https://stratastorage-docs.aoneahsan.com/reference/changelog
 ================================================================================
 
@@ -14429,6 +14434,39 @@ All notable changes to Strata Storage will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [4.0.1] - 2026-12-03
+
+### Changed
+
+- Development dependencies and the demo app were updated to current supported releases, including Android Gradle Plugin 9.5.3, Gradle 9.9.3, Google Services 4.6.0 and AndroidX WebKit 1.18.0.
+- Android library lint now fails on errors. The demo release build shrinks resources so the AGP lint report completes without the earlier warning.
+
+The storage API, data formats, Capacitor 9 peer range and zero-runtime-dependency contract are unchanged.
+
+## [4.0.0] - 2026-12-01
+
+### Changed
+
+- The native plugin targets Capacitor 9, Android API 26 or newer, and iOS 16 or newer. Capacitor 8 apps can continue using the 3.x release line.
+- Android supplies R8 consumer rules to host apps. The plugin build uses Android Gradle Plugin 9.4.1 and compiles against API 37.
+- Development dependencies were updated to current supported stable releases. TypeScript remains on 6.0.3 while the lint parser does not support TypeScript 7.
+
+## [3.1.7] - 2026-11-20
+
+### Documentation
+
+- The README lists the npm package, website, docs and every published platform. No code change.
+
+## [3.1.6] - 2026-11-17
+
+### Changed
+
+- `Strata` loads the encryption, compression and sync managers when those features are enabled during `initialize()`. Apps that leave them off avoid carrying that code in the initial bundle. The public API and runtime behaviour are unchanged.
+
+## [3.1.5] - 2026-11-16
+
+Maintenance release: no API or runtime change. The README's Node requirement and development toolchain were refreshed.
 
 ## [3.1.4] - 2026-10-31
 
@@ -14981,7 +15019,7 @@ Install the package, run the [Quick Start](../quick-start.md), then choose an [a
 
 
 ================================================================================
-# Troubleshooting
+# Troubleshooting Strata Storage
 URL: https://stratastorage-docs.aoneahsan.com/reference/troubleshooting
 ================================================================================
 
@@ -15273,22 +15311,7 @@ await storage.set('key', 'value', { storage: 'sqlite' });
 
 **Problem**: EncryptedSharedPreferences throws error.
 
-**Solution**: Requires Android 6.0+ (API 23):
-
-```typescript
-import { Capacitor } from '@capacitor/core';
-
-if (Capacitor.getPlatform() === 'android') {
-  // Check Android version
-  const version = await Capacitor.getAndroidVersion();
-  if (version >= 23) {
-    await storage.set('key', 'value', { storage: 'secure' });
-  } else {
-    // Fallback for older Android
-    await storage.set('key', 'value', { encrypt: true });
-  }
-}
-```
+**Solution**: Strata Storage 4.x requires Android API 26 or newer. Check the installed app's Android version and merged `minSdk`, then inspect the native exception from the secure adapter. Do not retry sensitive data through an unencrypted adapter. Capacitor 8 apps remain on Strata Storage 3.x until the native shell is upgraded.
 
 #### SQLite Database Locked
 
