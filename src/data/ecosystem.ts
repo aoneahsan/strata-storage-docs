@@ -31,7 +31,7 @@ export const LINES: Record<string, string> = {
   netcage: 'Cut one Android app off the network.',
   pregnancypal: 'Week-by-week pregnancy tracking and logs.',
   rentparty: 'A pausable property-trading game for groups.',
-  smsapp: 'Bulk texts from your own Android phone.',
+  smsapp: 'SMS jobs sent through your own SIM, released from a web dashboard.',
   tilawah: 'Tajweed lessons and live recitation sessions.',
   waylock: 'Android stop ordering that opens Google Maps.',
 };

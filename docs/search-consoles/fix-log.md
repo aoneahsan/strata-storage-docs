@@ -4,6 +4,16 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 `references/templates.md`. This folder is excluded from the site and from `/llms-full.txt`
 (`INTERNAL_DIRS` in `docusaurus.config.ts:28`).
 
+## More from Zaions: lines from this site's own angle · 2026-12-18
+
+Status: live-verified 2026-12-18 (gh-pages, below).
+
+| Box | What was wrong (evidence) | Root fix | Check | Live proof |
+|---|---|---|---|---|
+| projects-finalization-record#2 (B), ecosystem law: each host describes each product from its own angle | A cross-host audit of the "More from Zaions" lines (11 hosts, 263 lines) found 171 near-paraphrase pairs: five marketing sites summarised the same roster facts in nearly the same words | `src/data/ecosystem.ts`: the SMS App line rewritten | every line compared with every other host's line for the same product (sequence ratio under 0.7, different first four words); 0 pairs left across the 11 hosts | live page matches the build; IndexNow sent |
+
+Owner wording behind it: *"instead of repeating one same text … we write it from scratch in a different angle"* (rules-detail/ecosystem-showcase.md).
+
 ## strata-storage-docs#1: not-indexed pages, AI files, docs home · 2026-12-18 · commit `e4567fd` · GitHub Pages `gh-pages` `44424cb`
 
 Status: **partly done; shipped parts live-verified, google-pending**
