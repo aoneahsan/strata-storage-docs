@@ -3,7 +3,7 @@ title: White-label updates and renewals
 sidebar_label: Updates and renewals
 sidebar_position: 4
 description: What counts as an update for a white-label Strata Storage package, what happens when the included period ends, and how renewal works.
-tags: [white-label, licensing, updates]
+topics: [white-label, licensing, updates]
 last_update:
   date: 2026-11-14
 ---

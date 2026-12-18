@@ -3,7 +3,7 @@ title: White-label Strata Storage under your npm scope
 sidebar_label: Overview
 sidebar_position: 1
 description: What a Strata Storage white-label licence is, what stays MIT, and who it suits. Prices live on the marketing site's pricing page.
-tags: [white-label, licensing]
+topics: [white-label, licensing]
 last_update:
   date: 2026-11-14
 ---

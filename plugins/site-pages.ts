@@ -92,14 +92,16 @@ const RSS_POLL_MS = 25;
  * A doc as its card shows it.
  *
  * @param doc - the docs plugin's metadata for one page
- * @returns the page's permalink, title, description and tag labels
+ * @returns the page's permalink, title, description and topic labels
  */
 function docPage(doc: DocMetadata): SitePage {
   return {
     permalink: doc.permalink,
     title: doc.title,
     description: doc.description,
-    tags: doc.tags.map((tag) => tag.label),
+    // Front matter `topics` (renamed from `tags` on 2026-12-18): chips and search words on /sitemap, with no
+    // generated /tags/* pages behind them (SA-P32).
+    tags: Array.isArray(doc.frontMatter.topics) ? doc.frontMatter.topics.map(String) : [],
   };
 }
 

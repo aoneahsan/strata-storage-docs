@@ -2,7 +2,7 @@
 title: Moving from @aparajita/capacitor-secure-storage to Strata Storage
 sidebar_label: From @aparajita/capacitor-secure-storage
 description: Replace SecureStorage calls with Strata Storage's secure adapter and copy JSON values across, and when iCloud Keychain sync means you should stay.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

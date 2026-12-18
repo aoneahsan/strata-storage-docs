@@ -1,0 +1,51 @@
+# Search console fix log: stratastorage-docs.aoneahsan.com
+
+Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-search-issue-remediation`,
+`references/templates.md`. This folder is excluded from the site and from `/llms-full.txt`
+(`INTERNAL_DIRS` in `docusaurus.config.ts:28`).
+
+## strata-storage-docs#1: not-indexed pages, AI files, docs home · 2026-12-18 · commit pending (main session)
+
+Status: partly done. Built, deploy pending (main session). Not live-verified yet.
+
+The diagnosis: the docs home had 488 visible words and no Start here, Popular guides or FAQ. Eighteen pages that
+were not indexed got almost all their links from the sidebar, and `examples/advanced/encryption` had no body link
+at all. 35 generated `/tags/*` pages plus `/blog/tags` and `/blog/authors` repeated the same boilerplate. The site
+JSON-LD named a "Strata Storage Team" organization, not the owner and Zaions. `llms.txt` named version 2.8.2
+(the package is 4.0.1) and claimed AES-CBC and cross-device sync, which the README does not support.
+
+| Box | SA | What was wrong (evidence) | Root fix (file:line) | Contract test | Live proof |
+|---|---|---|---|---|---|
+| 1. feeds, llms.txt, sitemap "crawled, not indexed" | P33 | expected for feed and text files; the build has no `.md` mirrors | `static/llms.txt` rewritten (4.0.1, slashed URLs, honest feature list, "Who builds this"); `static/robots.txt` names every search and AI bot plus both sitemaps | `plugins/seo-contract.ts` (llms version equals installed package, Who builds this, robots groups) | pending deploy |
+| 2. 18 pages not indexed | P32 | 0 to 1 body links for most | `docs/intro.mdx:21` Start here, `docs/intro.mdx:59` Popular guides (13 body links covering 13 of the 18 pages; the other 5 already had 1 to 5 body links); front-matter descriptions on 8 pages that had none | home: 8 to 12 guide links | pending deploy |
+| Docs home standard | P32 | 488 words | `docs/intro.mdx` (intro, Start here, Popular guides, FAQ, `last_update` 2026-12-18); `src/components/DocsHomeFaq/index.tsx` with `src/data/docs-home.ts` (visible questions and FAQPage from one list) | home 500+ words, sections, FAQPage, last updated, links to website, npm, install | pending deploy |
+| Entity graph | P30 | "Strata Storage Team" organization | `docusaurus.config.ts:184` one `@graph`: Person `https://aoneahsan.com/#person`, Zaions, WebSite, SoftwareApplication (offer price 0), SoftwareSourceCode; values from `src/data/owner-profile.json` | every page | pending deploy |
+| Tag and author pages | P32 | 38 boilerplate pages | front matter `tags` → `topics` (`plugins/site-pages.ts:102` keeps them as /sitemap chips); empty `docs/tags.yml` and `blog/tags.yml`; blog author inlined, `blog/authors.yml` removed; redirects in `plugins/seo-removed-paths.json` through `@docusaurus/plugin-client-redirects` 3.10.2 (`docusaurus.config.ts:152`) | no tag or author page built; every retired path redirects | pending deploy |
+| "More from Zaions" and footer | P32 | 1 sibling host per page | `src/theme/Footer/index.tsx` wraps the footer with `src/components/MoreFromZaions`; roster `src/data/ecosystem-roster.json` (commit 155f8cf); footer links the website home, pricing, `/ecosystem`, About the developer; sidebar links the website and npm (`sidebars.ts`) | 8+ sibling hosts per page | pending deploy |
+| Link law | link law 2026-11-25 | semver.org and keepachangelog.com were followed | `plugins/compare-link-policy.ts` now covers every doc and post; `baseUrlIssueBanner: false` (`docusaurus.config.ts:56`) drops the docusaurus.io link from every page | every third-party anchor carries `nofollow` | pending deploy |
+
+Overruled by owner law: box 1 asked for `X-Robots-Tag: noindex` on `.md` mirrors. The build has no `.md`
+mirrors, and GitHub Pages cannot send headers, so there was nothing to apply. Feeds and `llms.txt` reported as
+"crawled, not indexed" are expected (SA-P33) and stay as they are.
+
+### Pending
+
+| Box | Why not done | Who | Next action |
+|---|---|---|---|
+| Content enrichment of the 18 pages | needs an owner-confirmed batch plan (which pages, how deep) | owner | confirm the batch plan in the agent report |
+| Deploy and live proof | sub-agents may not deploy | main session | `yarn build`, then the gh-pages fast-forward worktree push; run the retest below |
+| Render at 1440 and 390 | sub-agents may not start servers | main session | load `/`, `/examples/performance/` and `/tags/web/` from `build/` |
+| IndexNow | only after live proof | main session | submit the changed URLs |
+| Google "indexed" | Google's decision | daily audit | retest in Search Console |
+
+### Retest
+
+```
+curl -s https://stratastorage-docs.aoneahsan.com/ | grep -c '"FAQPage"'                    # 1
+curl -s https://stratastorage-docs.aoneahsan.com/ | grep -c 'aoneahsan.com/#person'         # 1 or more
+curl -s https://stratastorage-docs.aoneahsan.com/tags/web/ | grep -c 'http-equiv'           # 1 (redirect page)
+curl -s https://stratastorage-docs.aoneahsan.com/llms.txt | grep 'Version:'                 # Version: 4.0.1
+curl -s https://stratastorage-docs.aoneahsan.com/robots.txt | grep -c 'User-agent: ClaudeBot'  # 1
+curl -s https://stratastorage-docs.aoneahsan.com/examples/advanced/encryption/ | grep -c 'more-from-zaions'  # 1
+curl -s https://stratastorage-docs.aoneahsan.com/sitemap.xml | grep -c '/tags/'             # 0
+```

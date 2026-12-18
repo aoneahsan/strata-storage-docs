@@ -3,7 +3,6 @@ slug: strata-storage-3-1-4
 title: Strata Storage 3.1.4
 description: "The optional Firebase adapter names are now in StorageType; runtime behaviour is unchanged."
 date: 2026-10-31T23:42:51+05:00
-tags: [release]
 ---
 
 Version 3.1.4 fixes the TypeScript names for the optional Firebase adapters. After registering the Firestore or Realtime Database adapter, you can select `{ storage: 'firestore' }` or `{ storage: 'realtime' }` without a type cast.

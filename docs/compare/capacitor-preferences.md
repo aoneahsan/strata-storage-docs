@@ -2,7 +2,7 @@
 title: Moving from @capacitor/preferences to Strata Storage
 sidebar_label: From @capacitor/preferences
 description: Replace Capacitor Preferences calls with Strata Storage's preferences adapter, stop stringifying values, and copy existing keys on the device.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

@@ -1,3 +1,7 @@
+---
+description: "Reference for Strata Storage's MigrationManager: the Migration interface, adapter setup, running migrations up and down, and version tracking."
+---
+
 # Migration API
 
 Data migration and versioning utilities for evolving your storage schema.

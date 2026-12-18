@@ -2,7 +2,7 @@
 title: Moving from @ionic/storage to Strata Storage
 sidebar_label: From @ionic/storage
 description: Swap Ionic Storage's create, get and set for Strata Storage calls, copy existing keys, and replace the extra SQLite and encryption pieces.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

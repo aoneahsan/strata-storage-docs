@@ -1,0 +1,53 @@
+{
+  "$comment": "Retired generated pages (SA-P32, 2026-12-18): docs tag pages and the blog tag/author pages. Each keeps a client redirect; plugins/seo-contract.ts fails the build if one is missing.",
+  "redirects": [
+    {
+      "to": "/",
+      "from": [
+        "/tags/",
+        "/tags/web/",
+        "/tags/session/",
+        "/tags/releases/",
+        "/tags/compare/",
+        "/tags/ionic/",
+        "/tags/adapters/",
+        "/tags/ttl/",
+        "/tags/analytics/",
+        "/tags/faq/",
+        "/tags/capacitor/",
+        "/tags/forms/",
+        "/tags/angular/",
+        "/tags/troubleshooting/",
+        "/tags/ios/",
+        "/tags/testing/",
+        "/tags/query/",
+        "/tags/errors/",
+        "/tags/expiry/",
+        "/tags/advanced/",
+        "/tags/cache/",
+        "/tags/licensing/",
+        "/tags/vue/",
+        "/tags/sync/",
+        "/tags/white-label/",
+        "/tags/setup/",
+        "/tags/cart/",
+        "/tags/android/",
+        "/tags/migration/",
+        "/tags/examples/",
+        "/tags/react-native/",
+        "/tags/performance/",
+        "/tags/updates/",
+        "/tags/installation/",
+        "/tags/verification/"
+      ]
+    },
+    {
+      "to": "/blog/",
+      "from": [
+        "/blog/tags/",
+        "/blog/tags/release/",
+        "/blog/authors/"
+      ]
+    }
+  ]
+}

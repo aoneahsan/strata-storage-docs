@@ -1,3 +1,7 @@
+---
+description: "Run Strata Storage's experimental MigrationManager against an adapter: rollback, batched moves, conditional steps and moving data between adapters."
+---
+
 # Migration Examples
 
 Examples of implementing data migrations in Strata Storage.

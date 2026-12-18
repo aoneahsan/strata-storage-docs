@@ -1,7 +1,7 @@
 ---
 title: Expire local values
 description: Use Strata Storage TTL, absolute expiry and expiry inspection without treating client expiry as server authentication.
-tags: [examples, ttl]
+topics: [examples, ttl]
 ---
 
 # Expire local values

@@ -3,7 +3,6 @@ slug: strata-storage-3-1-0
 title: Strata Storage 3.1.0
 description: "importRawSync adopts one foreign localStorage or sessionStorage entry; sessionStorage keys are prefixed again (ISSUE-13)."
 date: 2026-09-24
-tags: [release]
 ---
 
 importRawSync adopts one foreign localStorage or sessionStorage entry; sessionStorage keys are prefixed again (ISSUE-13).

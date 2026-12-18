@@ -1,7 +1,7 @@
 ---
 title: Cross-tab sync
 description: Enable Strata Storage change notifications across browser tabs and handle remote updates.
-tags: [sync, web]
+topics: [sync, web]
 ---
 
 # Cross-Tab Sync Guide

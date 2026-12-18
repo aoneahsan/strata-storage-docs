@@ -1,3 +1,7 @@
+---
+description: "Choose among the adapters registered in one Strata Storage instance: a fallback chain, a per-call adapter and routing values by type."
+---
+
 # Multi-Storage Examples
 
 A Strata instance can select from its registered adapters. The default list chooses the first available adapter at initialization; a later write error is not automatically retried elsewhere.

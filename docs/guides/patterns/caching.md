@@ -1,7 +1,7 @@
 ---
 title: Caching patterns
 description: Cache serializable values with Strata Storage, a TTL, and explicit invalidation.
-tags: [cache, ttl, web]
+topics: [cache, ttl, web]
 ---
 
 # Caching Patterns with Strata Storage

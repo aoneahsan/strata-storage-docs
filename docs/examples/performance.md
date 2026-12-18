@@ -1,7 +1,7 @@
 ---
 title: Measure storage work
 description: Measure Strata Storage reads, writes and local query costs without invented benchmarks or unsupported indexes.
-tags: [examples, performance]
+topics: [examples, performance]
 ---
 
 # Measure storage work

@@ -1,3 +1,7 @@
+---
+description: "Turn on Strata Storage's AES-GCM encryption per instance, encrypt only the keys that need it, and keep the password with the calling app."
+---
+
 # Advanced Encryption Examples
 
 Strata's encryption manager runs only when the instance has `encryption.enabled: true`. `encrypt: true` on an instance without that configuration does not turn encryption on. These examples use the async API and a password supplied by the calling application.

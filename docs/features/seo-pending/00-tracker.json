@@ -4,7 +4,7 @@
   "module": "seo-pending",
   "repo": "aoneahsan/strata-storage-docs",
   "createdAt": "2026-11-30",
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-18",
   "priority": "urgent",
   "sourceIssues": [
     "aoneahsan/strata-storage-docs#1"
@@ -21,25 +21,62 @@
     {
       "id": "phase01",
       "title": "stratastorage-docs.aoneahsan.com (aoneahsan/strata-storage-docs#1)",
-      "status": "pending",
+      "status": "in_progress",
       "subTasks": [
         {
           "id": "phase01.1",
           "title": "1. Feeds / llms.txt / sitemap / .md mirrors in \"crawled - not indexed\" (5): expected for feeds. For .md mirrors that duplicate an HTML page, send X-Robots-Tag: noindex.",
-          "status": "pending",
-          "note": "Source: aoneahsan/strata-storage-docs#1, reported 2026-11-27.",
+          "status": "built-deploy-pending",
+          "note": "llms.txt and robots.txt rewritten; no .md mirrors exist and GitHub Pages cannot send X-Robots-Tag; feeds in 'crawled, not indexed' are expected (SA-P33). Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md.",
           "awaitingUser": false
         },
         {
           "id": "phase01.2",
           "title": "2. 18 other content pages not indexed (full list below). For each: make sure it says something no sister site says, link to it from at least 2 related pages with descriptive anchor text, and keep its lastmod honest.",
-          "status": "pending",
-          "note": "<details><summary>Discovered - currently not indexed (2)</summary> Source: aoneahsan/strata-storage-docs#1, reported 2026-11-27.",
+          "status": "partly",
+          "note": "Docs home now links 13 of the 18 pages in its body; 8 got descriptions; tag pages retired. Content enrichment of the 18 pages awaits an owner-confirmed batch plan. Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md.",
           "awaitingUser": false
+        }
+      ]
+    },
+    {
+      "id": "phase-2026-12-18-homes",
+      "title": "Docs home standard, entity graph, More from Zaions, tags retired (projects-finalization-record#2)",
+      "status": "in_progress",
+      "subTasks": [
+        {
+          "id": "phase-2026-12-18-homes.1",
+          "title": "Docs home: intro, Start here, Popular guides, FAQ with FAQPage, last updated",
+          "status": "built-deploy-pending",
+          "note": "Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md."
+        },
+        {
+          "id": "phase-2026-12-18-homes.2",
+          "title": "Publisher @graph: Person, Zaions, SoftwareApplication (price 0), SoftwareSourceCode",
+          "status": "built-deploy-pending",
+          "note": "Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md."
+        },
+        {
+          "id": "phase-2026-12-18-homes.3",
+          "title": "More from Zaions band, footer and sidebar links to website, pricing, npm, ecosystem, developer",
+          "status": "built-deploy-pending",
+          "note": "Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md."
+        },
+        {
+          "id": "phase-2026-12-18-homes.4",
+          "title": "Retire tag and author pages with client redirects; link law on every page; plugins/seo-contract.ts in the build",
+          "status": "built-deploy-pending",
+          "note": "Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md."
         }
       ]
     }
   ],
-  "runHistory": [],
+  "runHistory": [
+    {
+      "date": "2026-12-18",
+      "phase": "phase-2026-12-18-homes",
+      "summary": "Contract plugins/seo-contract.ts: 731 problems on the old build, passes on the new one; a planted noindex fails it. Pending: commit, gh-pages deploy, live proof, IndexNow, the 18-page enrichment batch (owner)."
+    }
+  ],
   "resumeInstructions": "1) git pull. 2) Find the first pending sub-task here. 3) Check the live URL; fix it if still broken. 4) Run the project's typecheck/lint/build, deploy, and re-check the live HTML (view-source, not the rendered DOM). 5) Mark the sub-task complete with a one-line note of what changed, tick the matching checkbox in the source issue and comment there with the evidence. 6) When every sub-task is complete, close the source issue(s). One commit per session."
 }

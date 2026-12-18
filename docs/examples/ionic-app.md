@@ -1,7 +1,7 @@
 ---
 title: Ionic Capacitor example
 description: Prepare one Strata Storage instance for an Ionic app and register native adapters before the first operation.
-tags: [ionic, capacitor, angular]
+topics: [ionic, capacitor, angular]
 ---
 
 # Ionic App Example

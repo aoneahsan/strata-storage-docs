@@ -1,3 +1,7 @@
+---
+description: "Keep sign-in UI state in Strata Storage while the server owns the session cookie, the credentials and every authorization decision."
+---
+
 # User Authentication Example
 
 Strata Storage holds client-side key-value data. It does not authenticate a user, issue a session, or enforce server authorization. The host application must do those jobs. For a browser app, keep the session credential in a server-issued `HttpOnly` cookie; JavaScript and Strata's cookie adapter cannot create one.

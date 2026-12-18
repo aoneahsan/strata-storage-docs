@@ -1,7 +1,7 @@
 ---
 title: Strata Storage changelog
 description: Versioned package changes, including the Capacitor 9 and native platform requirements in Strata Storage 4.
-tags: [releases, capacitor]
+topics: [releases, capacitor]
 ---
 
 # Changelog

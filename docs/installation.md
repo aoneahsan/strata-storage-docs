@@ -2,7 +2,7 @@
 title: Install Strata Storage
 sidebar_position: 2
 description: Install Strata Storage and verify a browser or Capacitor adapter with the package's current entry points.
-tags: [installation, capacitor]
+topics: [installation, capacitor]
 ---
 
 # Installation

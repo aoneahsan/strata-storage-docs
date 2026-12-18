@@ -1,7 +1,7 @@
 ---
 title: Sync a local outbox
 description: Queue browser writes with Strata Storage and replay them to an idempotent server endpoint.
-tags: [examples, sync]
+topics: [examples, sync]
 ---
 
 # Sync a local outbox

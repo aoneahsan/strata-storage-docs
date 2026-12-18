@@ -1,5 +1,8 @@
-# Strata Storage documentation — crawler policy
-# Search + AI answer engines are explicitly welcome to index and cite this site.
+# Strata Storage documentation: crawler policy (owner decision 2026-10-27, allow all search and AI bots).
+# Every page here is public, so every group allows everything.
+
+User-agent: *
+Allow: /
 
 User-agent: Googlebot
 Allow: /
@@ -7,37 +10,50 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-User-agent: Applebot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 User-agent: CCBot
 Allow: /
 
-User-agent: *
+User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://stratastorage-docs.aoneahsan.com/sitemap.xml
+Sitemap: https://stratastorage.aoneahsan.com/sitemap.xml

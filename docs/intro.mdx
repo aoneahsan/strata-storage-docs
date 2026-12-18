@@ -1,0 +1,78 @@
+---
+slug: /
+sidebar_position: 1
+description: Strata Storage provides one key/value API for browser and Capacitor storage adapters, with explicit setup for native paths and optional features.
+keywords: [strata storage, capacitor storage, indexeddb, sqlite, encryption, cross-platform storage]
+last_update:
+  date: 2026-12-18
+
+---
+
+# Introduction
+
+**Get Strata Storage:** `npm install strata-storage` · [npm](https://www.npmjs.com/package/strata-storage) · [website](https://stratastorage.aoneahsan.com) · [all apps](/apps)
+
+Strata Storage gives browser and Capacitor apps one `set()` and `get()` shape across several storage adapters. The adapter still matters: browser, iOS and Android values live in different places, and a browser read cannot prove a native read.
+
+These pages document version 4.0.1 of the `strata-storage` npm package. The core is TypeScript with no runtime dependencies. In a browser it writes to memory, localStorage, sessionStorage, IndexedDB, cookies or the Cache API. Inside a Capacitor app it adds native adapters for Preferences, SQLite, the filesystem and secure storage, which is the iOS Keychain or Android EncryptedSharedPreferences. Encryption, compression, expiry (TTL), value queries and cross-tab change events are opt-in, and each has its own guide below.
+
+What it does not do matters as much. It is not a database server, it does not sync between devices, and it does not hold your users' sessions; the server keeps those. A value stays on the device and in the adapter that wrote it. The package is MIT-licensed and free. It is written by [Ahsan Mahmood](https://aoneahsan.com/) and published by Zaions, and the [Strata Storage website](https://stratastorage.aoneahsan.com/) has the overview, the comparisons and the supporter licence.
+
+## Start here
+
+1. [Install the package](./installation.md) with `npm install strata-storage` or your package manager.
+2. [Run the Quick Start](./quick-start.md): one write and one read in a browser.
+3. [Choose an adapter](./api/adapters/README.md) for where each value should live.
+4. For an iOS or Android app, [register the Capacitor adapters](./guides/platforms/capacitor.md) and follow [device verification](./guides/platforms/device-verification.md).
+5. Keep the [API reference](./api/core/strata.md) open while you build.
+
+## First browser round-trip
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage();
+await storage.set('draft', { title: 'First pass' }, { storage: 'indexedDB' });
+const draft = await storage.get<{ title: string }>('draft', {
+  storage: 'indexedDB',
+});
+```
+
+`defineStorage()` registers the standard browser adapters and initializes on first use. Memory, localStorage, sessionStorage, IndexedDB, cookies and a JSON-value Cache adapter are included. The URL adapter is registered separately for shareable UI state.
+
+## What changes by platform
+
+| Runtime | Available path | Verification boundary |
+|---|---|---|
+| Browser page | Standard web adapters through `defineStorage()` | Test the selected browser, quota and reload behaviour |
+| Capacitor iOS/Android | Register Preferences, Secure, SQLite or Filesystem adapters | Run write → read → restart → read on a device |
+| Node or server process | Memory and explicitly supported adapters | Do not assume a browser or native backend exists |
+
+The native Secure adapter uses iOS Keychain or Android EncryptedSharedPreferences. Strata does not expose a biometric requirement or guarantee hardware-backed keys through its public options. Native adapter read paths still require [device verification](./guides/platforms/device-verification.md).
+
+## Optional features
+
+- Encryption and compression need an instance configured for those transforms. An encrypted write also needs an encryption password. Follow the [encryption](./guides/features/encryption.md) and [compression](./guides/features/compression.md) guides before enabling them.
+- TTL can expire stored values. Query conditions match fields of the decoded value; wrapper metadata is not queryable. See [TTL](./guides/features/ttl.md) and the [query reference](./api/features/query.md).
+- Cross-tab notifications can help refresh browser views. They do not make multi-tab writes atomic. Optional Firebase integration requires its own project and setup; it is not automatic cross-device sync.
+
+## Popular guides
+
+- [Measure storage work](./examples/performance.md): time reads, writes and local queries in your own app.
+- [Local shopping cart](./examples/shopping-cart.md): a browser cart, with prices and checkout left to the server.
+- [Encryption examples](./examples/advanced/encryption.md): encrypt only the keys that need it.
+- [Offline support](./examples/offline-support.md): queue writes in IndexedDB and replay them with an idempotency key.
+- [Sign-in state](./examples/user-auth.md): what the browser may keep while the server owns the session.
+- [Several adapters in one instance](./examples/multi-storage.md): fallback chains and per-call adapters.
+- [Time-to-live](./guides/features/ttl.md): relative, absolute and sliding expiry.
+- [Queries](./guides/features/queries.md): filter decoded values by field.
+- [Migrations guide](./guides/features/migrations.md) and [migration examples](./examples/migrations.md): move data between schema versions.
+- [iOS platform guide](./guides/platforms/ios.md): the native adapters on iOS.
+- [The `Strata` class](./api/core/strata.md): every method and option.
+- [Troubleshooting](./reference/troubleshooting.md): install, native, persistence and TypeScript errors.
+
+## Questions people ask first
+
+import DocsHomeFaq from '@site/src/components/DocsHomeFaq';
+
+<DocsHomeFaq />

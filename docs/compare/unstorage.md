@@ -2,7 +2,7 @@
 title: Moving from unstorage to Strata Storage
 sidebar_label: From unstorage
 description: Swap unstorage's getItem and setItem for Strata Storage calls in client code, map drivers to adapters, and when server drivers mean you should stay.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

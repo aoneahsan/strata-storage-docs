@@ -1,7 +1,7 @@
 ---
 title: Native storage device verification
 description: Verify Strata Storage's Capacitor adapters on an installed iOS or Android app, including persistence after restart.
-tags: [capacitor, ios, android, testing]
+topics: [capacitor, ios, android, testing]
 ---
 
 # Device Verification Guide — Native Storage (v2.6.0)

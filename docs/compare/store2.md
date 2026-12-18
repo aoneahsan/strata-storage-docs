@@ -2,7 +2,7 @@
 title: Moving from store2 to Strata Storage
 sidebar_label: From store2
 description: Swap store2's store.get and store.set for Strata Storage's synchronous calls, map namespaces, and copy localStorage values without touching Strata's own keys.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

@@ -1,7 +1,7 @@
 ---
 title: Time-to-live guide
 description: Expire Strata Storage keys with a relative TTL, an absolute date, or sliding expiration.
-tags: [ttl, expiry]
+topics: [ttl, expiry]
 ---
 
 # Time-to-Live (TTL) Guide

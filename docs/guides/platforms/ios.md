@@ -1,7 +1,7 @@
 ---
 title: iOS platform guide
 description: Use Strata Storage's native Preferences, Secure, SQLite and Filesystem adapters in a Capacitor iOS app.
-tags: [ios, capacitor]
+topics: [ios, capacitor]
 ---
 
 # iOS Platform Guide

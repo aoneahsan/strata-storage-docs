@@ -1,3 +1,7 @@
+---
+description: "Filter stored values with Strata Storage's MongoDB-style conditions on bare field names: operators, query options and the limits of a local query."
+---
+
 # Query Guide
 
 Guide for using MongoDB-like queries to search and filter data in Strata Storage.

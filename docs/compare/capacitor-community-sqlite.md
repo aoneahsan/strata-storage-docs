@@ -2,7 +2,7 @@
 title: Moving from @capacitor-community/sqlite to Strata Storage
 sidebar_label: From @capacitor-community/sqlite
 description: When a Capacitor SQLite database is really a key-value table, how to copy it into Strata Storage's sqlite adapter, and when to keep SQL.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

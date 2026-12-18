@@ -1,7 +1,7 @@
 ---
 title: React Native support
 description: Strata Storage's native adapters require Capacitor and do not run as React Native storage adapters.
-tags: [react-native, capacitor]
+topics: [react-native, capacitor]
 ---
 
 # React Native support

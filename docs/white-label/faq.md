@@ -3,7 +3,7 @@ title: White-label licence questions
 sidebar_label: FAQ
 sidebar_position: 6
 description: Common questions about a white-label Strata Storage licence, from source code and npm ownership to the Capacitor plugin and custom work.
-tags: [white-label, licensing, faq]
+topics: [white-label, licensing, faq]
 last_update:
   date: 2026-11-14
 ---

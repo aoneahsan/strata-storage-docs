@@ -2,7 +2,7 @@
 title: Strata Storage migration guide
 sidebar_position: 9
 description: Move to the current web factory and opt-in Capacitor adapter registration.
-tags: [migration, capacitor, web]
+topics: [migration, capacitor, web]
 ---
 
 # Strata Storage Migration Guide

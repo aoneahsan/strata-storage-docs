@@ -2,7 +2,7 @@
 title: Moving to Strata Storage
 sidebar_label: Overview
 description: Step-by-step guides for moving to Strata Storage from localForage, Dexie.js, @capacitor/preferences and nine other storage libraries, with dated facts.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

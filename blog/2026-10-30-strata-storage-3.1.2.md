@@ -3,7 +3,6 @@ slug: strata-storage-3-1-2
 title: Strata Storage 3.1.2
 description: "No API change: the install script is gone, the CLI moved to bin/, and Android SDK fallbacks are 36."
 date: 2026-10-30
-tags: [release]
 ---
 
 No API change: the install script is gone, the CLI moved to bin/, and Android SDK fallbacks are 36.

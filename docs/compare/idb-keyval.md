@@ -2,7 +2,7 @@
 title: Moving from idb-keyval to Strata Storage
 sidebar_label: From idb-keyval
 description: Swap idb-keyval's get, set and del for Strata Storage calls and copy existing entries, with what you give up in bundle size.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

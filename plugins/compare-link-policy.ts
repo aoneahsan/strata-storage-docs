@@ -1,8 +1,17 @@
 /**
- * Rehype plugin for the comparison guides under `docs/compare/`. A link to another project exists so readers can
- * check us, so it opens separately and passes no ranking signal. Other docs pages are not touched.
+ * Rehype plugin for every docs page and blog post: the link law (owner, 2026-11-25). A link to our own products,
+ * sites and profiles stays followed; a link to anyone else opens separately and passes no ranking signal
+ * (`nofollow`). It started on the comparison guides under `docs/compare/` and now covers the whole site.
  */
-const OWNED_HOSTS = ['stratastorage-docs.aoneahsan.com', 'stratastorage.aoneahsan.com'];
+const OWNED_DOMAINS = ['aoneahsan.com', 'zaions.com', 'trizlink.com'];
+const OWNED_PREFIXES = [
+  'https://github.com/aoneahsan/',
+  'https://www.npmjs.com/package/strata-storage',
+  'https://www.npmjs.com/package/native-update',
+  'https://www.npmjs.com/package/capacitor-auth-manager',
+  'https://www.linkedin.com/in/aoneahsan',
+  'https://play.google.com/store/apps/details?id=com.aoneahsan.',
+];
 
 interface HastNode {
   type: string;
@@ -15,11 +24,13 @@ interface HastNode {
  * Whether a link leaves the project's own sites.
  *
  * @param href - the link's address
- * @returns true for an absolute http(s) link to any other host
+ * @returns true for an absolute http(s) link to a site that is not ours
  */
 function isThirdParty(href: unknown): boolean {
   if (typeof href !== 'string' || !/^https?:\/\//.test(href)) return false;
-  return !OWNED_HOSTS.includes(new URL(href).hostname);
+  const host = new URL(href).hostname;
+  if (OWNED_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`))) return false;
+  return !OWNED_PREFIXES.some((prefix) => href.startsWith(prefix));
 }
 
 /**
@@ -38,6 +49,6 @@ function applyPolicy(node: HastNode): void {
 /** @returns the transformer Docusaurus runs on each docs page */
 export default function compareLinkPolicy() {
   return (tree: HastNode, file: { path?: string }): void => {
-    if (file.path?.replaceAll('\\', '/').includes('/docs/compare/')) applyPolicy(tree);
+    if (file.path !== undefined) applyPolicy(tree);
   };
 }

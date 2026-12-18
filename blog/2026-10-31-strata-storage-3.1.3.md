@@ -3,7 +3,6 @@ slug: strata-storage-3-1-3
 title: Strata Storage 3.1.3
 description: "Documentation only: the README drops its CI badge, because releases are built and verified locally."
 date: 2026-10-31
-tags: [release]
 ---
 
 Documentation only: the README drops its CI badge, because releases are built and verified locally.

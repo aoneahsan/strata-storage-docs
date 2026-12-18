@@ -1,7 +1,7 @@
 ---
 title: Handle storage errors
 description: Handle failed Strata Storage writes and reads using the public error classes and explicit fallback behavior.
-tags: [examples, errors]
+topics: [examples, errors]
 ---
 
 # Handle storage errors

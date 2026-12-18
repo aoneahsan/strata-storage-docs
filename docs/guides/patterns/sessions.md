@@ -1,7 +1,7 @@
 ---
 title: Session state patterns
 description: Store temporary client-side session state with Strata Storage while keeping authentication on the server.
-tags: [session, ttl, web]
+topics: [session, ttl, web]
 ---
 
 # Session State Patterns

@@ -3,7 +3,6 @@ slug: strata-storage-3-0-1
 title: Strata Storage 3.0.1
 description: "Android: consuming apps on current AGP configure strata-storage again (ISSUE-12)."
 date: 2026-09-24
-tags: [release]
 ---
 
 Android: consuming apps on current AGP configure strata-storage again (ISSUE-12).

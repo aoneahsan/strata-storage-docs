@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting Strata Storage
 description: Diagnose installation, native adapter, persistence and TypeScript errors with the current package API.
-tags: [troubleshooting, capacitor]
+topics: [troubleshooting, capacitor]
 ---
 
 # Troubleshooting

@@ -1,7 +1,7 @@
 ---
 title: Query stored values
 description: Query decoded Strata Storage values with supported operators and result options.
-tags: [examples, query]
+topics: [examples, query]
 ---
 
 # Query stored values

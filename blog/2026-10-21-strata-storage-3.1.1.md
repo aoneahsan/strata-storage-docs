@@ -3,7 +3,6 @@ slug: strata-storage-3-1-1
 title: Strata Storage 3.1.1
 description: "Same-key raw imports keep the migrated value (ISSUE-14)."
 date: 2026-10-21
-tags: [release]
 ---
 
 Same-key raw imports keep the migrated value (ISSUE-14).

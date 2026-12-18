@@ -3,7 +3,6 @@ slug: strata-storage-3-0-0
 title: Strata Storage 3.0.0
 description: "The web adapters now prefix their keys with strata:, with automatic migration of existing data."
 date: 2026-09-01
-tags: [release]
 ---
 
 The web adapters now prefix their keys with strata:, with automatic migration of existing data.

@@ -1,3 +1,7 @@
+---
+description: "Queue writes in IndexedDB with Strata Storage while the network is down, then replay them to your server with an idempotency key."
+---
+
 # Offline support examples
 
 Strata can keep a local draft while the network is unavailable. Sending that draft to a server is an application protocol: the server must accept an idempotency key and return a successful HTTP status before the client removes its queued write.

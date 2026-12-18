@@ -2,7 +2,7 @@
 title: Moving from js-cookie to Strata Storage
 sidebar_label: From js-cookie
 description: Replace js-cookie reads and writes with Strata Storage's cookie adapter, map attributes, and why cookies a server reads should stay on js-cookie.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

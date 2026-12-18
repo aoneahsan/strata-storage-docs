@@ -1,0 +1,39 @@
+import roster from './ecosystem-roster.json';
+
+/**
+ * "More from Zaions" for the docs site: every other Zaions product, vendored from the central roster
+ * (`ecosystem-roster.json` names the source commit). The lines are written for someone reading storage docs,
+ * from roster facts only, and differ from the marketing site's lines for the same products.
+ */
+export interface EcosystemProduct { id: string; name: string; category: string; url: string; docsUrl: string | null }
+
+/** This product never shows itself. */
+const CURRENT = 'strata-storage';
+export const WEBSITE_ECOSYSTEM = 'https://stratastorage.aoneahsan.com/ecosystem';
+
+export const LINES: Record<string, string> = {
+  'native-update': 'Over-the-air web-bundle updates for Capacitor apps.',
+  'capacitor-auth-manager': 'Google sign-in for Capacitor, web to iOS, no Firebase.',
+  ztools: 'Browser tools for formatting, converting and encoding.',
+  trizlink: 'Short links, link-in-bio pages and QR codes.',
+  'linux-cleanup': 'Linux cache cleanup with a dry run first.',
+  windowsweep: 'Windows cleanup from npx, every path named first.',
+  macleanup: 'Mac cleanup in 28 sections you can preview.',
+  'video-controls-plus': 'Speed, loop and frame-step for any HTML5 video.',
+  clearhire: 'Resumes as real PDF and DOCX, plus career tools.',
+  labflow: 'Samples, orders and results for diagnostic labs.',
+  achat: 'Messaging by username or QR code, no phone number.',
+  lifewell: 'People, family tree and notes in one place.',
+  callvault: 'Android call recordings in a searchable library.',
+  eatthis: 'Food by nutrient, feeling or time of day.',
+  empora: 'WooCommerce modules in one WordPress plugin.',
+  habitforge: 'Habits as a rope that thickens with each check-in.',
+  netcage: 'Cut one Android app off the network.',
+  pregnancypal: 'Week-by-week pregnancy tracking and logs.',
+  rentparty: 'A pausable property-trading game for groups.',
+  smsapp: 'Bulk texts from your own Android phone.',
+  tilawah: 'Tajweed lessons and live recitation sessions.',
+  waylock: 'Android stop ordering that opens Google Maps.',
+};
+
+export const ECOSYSTEM: EcosystemProduct[] = (roster.products as EcosystemProduct[]).filter((product) => product.id !== CURRENT);

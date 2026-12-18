@@ -2,7 +2,7 @@
 title: Moving from localForage to Strata Storage
 sidebar_label: From localForage
 description: Swap localForage's getItem and setItem for Strata Storage calls, copy existing IndexedDB values across, and check them before clearing the old store.
-tags: [migration, compare]
+topics: [migration, compare]
 last_update:
   date: 2026-11-07
 ---

@@ -7,6 +7,8 @@ import sitePages, { withLastmod } from './plugins/site-pages';
 import releaseWorker from './plugins/release-worker';
 import compareLinkPolicy from './plugins/compare-link-policy';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
+import removedPaths from './plugins/seo-removed-paths.json';
+import owner from './src/data/owner-profile.json';
 
 /** The docs site's own address. `static/CNAME` holds the same host for GitHub Pages. */
 const SITE_URL = 'https://stratastorage-docs.aoneahsan.com';
@@ -22,6 +24,8 @@ const RELEASE_ENDPOINT = 'https://ttehmrpntwcligdzehue.supabase.co/functions/v1/
 
 /** Internal docs files that must never ship: excluded from the docs plugin and from `/llms-full.txt` alike. */
 const INTERNAL_FILES = ['MANUAL-TASKS.md', 'PACKAGES.md', 'REPORTED-ISSUES.md', 'RESOLVED-ISSUES.md'];
+/** Internal docs folders (search-console records, feature trackers): never pages, never in `/llms-full.txt`. */
+const INTERNAL_DIRS = ['search-consoles', 'features'];
 
 /** Each generated category index (an indexed URL, kept) → the docs folder it lists, for its sitemap lastmod. */
 const CATEGORY_ROOTS = {
@@ -48,6 +52,8 @@ const config: Config = {
 
   // The build is the link checker: a broken link, anchor or route fails it.
   onBrokenLinks: 'throw',
+  // The "did not load properly" banner carries a followed docusaurus.io link inside every page's HTML.
+  baseUrlIssueBanner: false,
   onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'throw',
 
@@ -82,6 +88,9 @@ const config: Config = {
           // The site speaks as the Strata Storage team, so no person's name is shown on a page.
           showLastUpdateAuthor: false,
           rehypePlugins: [compareLinkPolicy],
+          // Topics replace tags (SA-P32): no tag front matter and an empty tags file keep /tags/* from being generated.
+          tags: 'tags.yml',
+          onInlineTags: 'throw',
           // `exclude` REPLACES the plugin defaults, so the defaults are restated here.
           exclude: [
             '**/_*.{js,jsx,ts,tsx,md,mdx}',
@@ -89,10 +98,12 @@ const config: Config = {
             '**/*.test.{js,jsx,ts,tsx}',
             '**/__tests__/**',
             ...INTERNAL_FILES,
+            ...INTERNAL_DIRS.map((dir) => `${dir}/**`),
           ],
         },
         blog: {
           path: 'blog',
+          rehypePlugins: [compareLinkPolicy],
           routeBasePath: 'blog',
           blogTitle: 'Strata Storage release notes',
           blogDescription: 'Every Strata Storage release, newest first: what changed and what to do about it.',
@@ -101,7 +112,9 @@ const config: Config = {
           // A post's last update comes from git: shown under the post, and its sitemap lastmod. No name is shown.
           showLastUpdateTime: true,
           showLastUpdateAuthor: false,
-          onInlineAuthors: 'throw',
+          // One team byline, written inline in each post: no authors.yml, so no /blog/authors page (SA-P32).
+          onInlineAuthors: 'ignore',
+          tags: 'tags.yml',
           onInlineTags: 'throw',
           onUntruncatedBlogPosts: 'throw',
           feedOptions: {
@@ -133,7 +146,11 @@ const config: Config = {
   ],
 
   // `/sitemap` and `/feed` for people, `/feed.xml` beside `/sitemap.xml` for machines, `/llms-full.txt` for LLMs.
-  plugins: [sitePages({ blogPath: BLOG_PATH }), llmsFull({ skipFiles: INTERNAL_FILES }), releaseWorker({ version: DOCS_VERSION })],
+  plugins: [
+    sitePages({ blogPath: BLOG_PATH }), llmsFull({ skipFiles: [...INTERNAL_FILES, ...INTERNAL_DIRS] }), releaseWorker({ version: DOCS_VERSION }),
+    // Retired tag and author pages keep working links (SA-P31/P32); plugins/seo-contract.ts checks every one.
+    ['@docusaurus/plugin-client-redirects', { redirects: removedPaths.redirects }],
+  ],
 
   themes: [
     [
@@ -162,41 +179,67 @@ const config: Config = {
       attributes: { type: 'application/ld+json' },
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
+        // One entity graph on every page, the same Person and Zaions nodes the website and every other product
+        // carry (values from src/data/owner-profile.json, vendored from the central owner profile).
         '@graph': [
+          {
+            '@type': 'Person',
+            '@id': 'https://aoneahsan.com/#person',
+            name: owner.person.name,
+            alternateName: owner.person.alternateName,
+            url: owner.person.url,
+            jobTitle: owner.person.jobTitle,
+            sameAs: owner.person.sameAs,
+            worksFor: { '@id': 'https://zaions.com/#organization' },
+          },
+          {
+            '@type': 'Organization',
+            '@id': 'https://zaions.com/#organization',
+            name: owner.organization.name,
+            alternateName: owner.organization.alternateName,
+            url: owner.organization.url,
+            logo: owner.organization.logo,
+            sameAs: owner.organization.sameAs,
+            founder: { '@id': 'https://aoneahsan.com/#person' },
+          },
           {
             '@type': 'WebSite',
             '@id': `${SITE_URL}/#website`,
             url: `${SITE_URL}/`,
             name: 'Strata Storage Documentation',
             description:
-              'Documentation for Strata Storage, a zero-dependency universal storage library with one unified API across web, Android, and iOS.',
-            publisher: { '@id': `${SITE_URL}/#organization` },
+              'Documentation for Strata Storage, client-side key-value storage with one set() and get() API across browser storage and Capacitor adapters on iOS and Android.',
+            publisher: { '@id': 'https://zaions.com/#organization' },
+            creator: { '@id': 'https://aoneahsan.com/#person' },
             inLanguage: 'en',
           },
           {
-            '@type': 'Organization',
-            '@id': `${SITE_URL}/#organization`,
-            name: 'Strata Storage Team',
-            url: MARKETING_URL,
-            email: 'aoneahsan@gmail.com',
-            sameAs: [GITHUB_URL, NPM_URL],
-            contactPoint: {
-              '@type': 'ContactPoint',
-              email: 'aoneahsan@gmail.com',
-              contactType: 'developer support',
-            },
+            '@type': 'SoftwareApplication',
+            '@id': `${MARKETING_URL}/#software`,
+            name: 'Strata Storage',
+            url: `${MARKETING_URL}/`,
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Web browsers, iOS and Android (through Capacitor)',
+            downloadUrl: NPM_URL,
+            license: 'https://opensource.org/license/mit',
+            isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: NPM_URL, description: 'MIT-licensed npm package, free for everyone.' },
+            author: { '@id': 'https://aoneahsan.com/#person' },
+            publisher: { '@id': 'https://zaions.com/#organization' },
           },
           {
             '@type': 'SoftwareSourceCode',
             '@id': `${SITE_URL}/#software`,
             name: 'Strata Storage',
             description:
-              'Zero-dependency universal storage plugin providing a unified API for all storage operations across web, Android, and iOS — localStorage, IndexedDB, cookies, Cache API, SQLite, Preferences, and Keychain/Keystore, plus encryption, compression, TTL, querying, and cross-tab sync.',
+              'Zero-dependency storage library and Capacitor plugin with one API across localStorage, sessionStorage, IndexedDB, cookies, Cache Storage, the URL, SQLite, Preferences and Keychain/EncryptedSharedPreferences, with opt-in AES-GCM encryption, compression, TTL, queries and cross-tab sync.',
             codeRepository: GITHUB_URL,
             programmingLanguage: ['TypeScript', 'Swift', 'Java'],
             runtimePlatform: ['Web', 'Android', 'iOS', 'Capacitor'],
             license: 'https://opensource.org/license/mit',
-            author: { '@id': `${SITE_URL}/#organization` },
+            author: { '@id': 'https://aoneahsan.com/#person' },
+            publisher: { '@id': 'https://zaions.com/#organization' },
+            targetProduct: { '@id': `${MARKETING_URL}/#software` },
             url: NPM_URL,
             sameAs: [GITHUB_URL, NPM_URL],
             keywords:
@@ -213,8 +256,9 @@ const config: Config = {
       {
         name: 'keywords',
         content:
-          'strata storage, universal storage, capacitor storage, indexeddb, sqlite, keychain, encryption, ttl, cross-platform storage, zero dependency storage',
+          `strata storage, capacitor storage, indexeddb, sqlite, keychain, cross-platform storage, ${owner.keywords}`,
       },
+      { name: 'author', content: 'Ahsan Mahmood (aoneahsan)' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { property: 'og:type', content: 'website' },
     ],
@@ -275,7 +319,8 @@ const config: Config = {
         {
           title: 'Support',
           items: [
-            { label: 'Website', href: MARKETING_URL },
+            { label: 'Strata Storage website', href: `${MARKETING_URL}/` },
+            { label: 'Is it free? Supporter licence', href: `${MARKETING_URL}/pricing` },
             { label: 'Contact / Support', href: `${MARKETING_URL}/contact` },
             { label: 'Email', href: 'mailto:aoneahsan@gmail.com' },
             { label: 'GitHub issues', href: `${GITHUB_URL}/issues` },
@@ -296,10 +341,15 @@ const config: Config = {
         },
         {
           title: 'More',
-          items: [{ label: 'npm', href: NPM_URL }, { label: 'GitHub', href: GITHUB_URL }],
+          items: [
+            { label: 'npm', href: NPM_URL },
+            { label: 'GitHub', href: GITHUB_URL },
+            { label: 'More from Zaions', href: `${MARKETING_URL}/ecosystem` },
+            { label: 'About the developer', href: 'https://aoneahsan.com/' },
+          ],
         },
       ],
-      copyright: `Made by the Strata Storage team · © ${new Date().getFullYear()} · Built with Docusaurus`,
+      copyright: `Strata Storage — developed with love by the Zaions team · © ${new Date().getFullYear()} · Built with Docusaurus`,
     },
     prism: {
       theme: themes.github,
