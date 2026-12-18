@@ -4,9 +4,11 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 `references/templates.md`. This folder is excluded from the site and from `/llms-full.txt`
 (`INTERNAL_DIRS` in `docusaurus.config.ts:28`).
 
-## strata-storage-docs#1: not-indexed pages, AI files, docs home · 2026-12-18 · commit pending (main session)
+## strata-storage-docs#1: not-indexed pages, AI files, docs home · 2026-12-18 · commit `e4567fd` · GitHub Pages `gh-pages` `44424cb`
 
-Status: partly done. Built, deploy pending (main session). Not live-verified yet.
+Status: **partly done; shipped parts live-verified, google-pending**
+
+Live proof 2026-12-18 (main session): `/`, `/llms.txt`, `/sitemap.xml`, `/examples/advanced/encryption/` are 200 and byte-identical to `build/`; `/tags/web/` is a redirect page to `/`. Rendered at 1440 and 390 (1,212 words, no overflow). IndexNow 200.
 
 The diagnosis: the docs home had 488 visible words and no Start here, Popular guides or FAQ. Eighteen pages that
 were not indexed got almost all their links from the sidebar, and `examples/advanced/encryption` had no body link
