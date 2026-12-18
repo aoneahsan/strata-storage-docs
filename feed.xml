@@ -23,7 +23,6 @@
 <p>Upgrade a Capacitor 9 app with:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">yarn</span><span class="token plain"> </span><span class="token function" style="color:#d73a49">add</span><span class="token plain"> strata-storage@4.0.1</span><br></div></code></pre></div></div>
 <p>Read the <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog" target="_blank" rel="noopener noreferrer" class="">full changelog</a> for the release record.</p>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Strata Storage 3.1.4]]></title>
@@ -37,7 +36,6 @@
 <p>Upgrade with:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">yarn</span><span class="token plain"> </span><span class="token function" style="color:#d73a49">add</span><span class="token plain"> strata-storage@3.1.4</span><br></div></code></pre></div></div>
 <p>Read the <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">full changelog</a> for the exact release record.</p>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Strata Storage 3.1.3]]></title>
@@ -54,7 +52,6 @@
 Limitations section says the gates run before every release.</li>
 </ul>
 <p>Full history: <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">the changelog</a>. Install: <code>yarn add strata-storage@3.1.3</code>.</p>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Strata Storage 3.1.2]]></title>
@@ -80,7 +77,6 @@ lint, build and a Vitest suite against the built <code>dist/</code> (the storage
 version row).</li>
 </ul>
 <p>Full history: <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">the changelog</a>. Install: <code>yarn add strata-storage@3.1.2</code>.</p>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Strata Storage 3.1.1]]></title>
@@ -95,7 +91,6 @@ version row).</li>
 <li class=""><strong>Same-key raw imports preserve the migrated value</strong> (ISSUE-14). When <code>keyPrefix: false</code> makes the named raw source and destination the same physical key, <code>importRawSync</code> now keeps the newly written Strata envelope instead of deleting it. Distinct-key imports still remove the source only after the destination write succeeds.</li>
 </ul>
 <p>Full history: <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">the changelog</a>. Install: <code>yarn add strata-storage@3.1.1</code>.</p>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Strata Storage 3.0.1]]></title>
@@ -114,7 +109,6 @@ app build failed even though the library sets <code>minifyEnabled false</code>. 
 <code>proguard-android-optimize.txt</code>, like every official Capacitor plugin. No JavaScript or API change.</li>
 </ul>
 <p>Full history: <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">the changelog</a>. Install: <code>yarn add strata-storage@3.0.1</code>.</p>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Strata Storage 3.1.0]]></title>
@@ -139,7 +133,6 @@ nothing is moved. Found while moving ZTools' 22 zustand stores onto strata.</li>
 default. It now uses <code>DEFAULT_WEB_KEY_PREFIX</code>; existing bare envelope keys migrate themselves on read.</li>
 </ul>
 <p>Full history: <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">the changelog</a>. Install: <code>yarn add strata-storage@3.1.0</code>.</p>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Strata Storage 3.0.0]]></title>
@@ -202,7 +195,6 @@ exits immediately. All three timers (adapter TTL, cross-adapter cleanup, auto-ba
 it is a no-op in browsers.</li>
 </ul>
 <p>Full history: <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">the changelog</a>. Install: <code>yarn add strata-storage@3.0.0</code>.</p>]]></content:encoded>
-            <category>Release</category>
         </item>
     </channel>
 </rss>

@@ -1,72 +1,82 @@
 # Strata Storage
 
-> Zero-dependency universal storage library and Capacitor plugin. One unified
-> async/sync API across web, Android, and iOS for localStorage, IndexedDB,
-> cookies, Cache API, SQLite, Preferences, and Keychain/Keystore — with built-in
-> encryption (AES-GCM/CBC), compression, TTL expiration, a MongoDB-style query
-> engine, cross-tab sync, integrity checksums, and disaster recovery. Optional
-> React, Vue, and Angular bindings. MIT. Developed with love by the Strata
-> Storage Team (maintained by Ahsan Mahmood).
+> A storage library and Capacitor plugin with one async API over browser storage
+> (memory, localStorage, sessionStorage, IndexedDB, cookies, the Cache API, the URL)
+> and native adapters in Capacitor apps (Preferences, SQLite, Filesystem, and secure
+> storage through the iOS Keychain or Android EncryptedSharedPreferences). The core is
+> TypeScript with no runtime dependencies. MIT-licensed and free.
 
-Version: 2.8.2 (Node >= 24.13).
+Opt-in features: AES-GCM encryption through Web Crypto, compression, TTL expiry, field
+queries over stored values, cross-tab change events, integrity checksums and portable
+snapshots. What it does not do: it is not a database server, it does not sync between
+devices on its own (Firebase is an optional integration with its own setup), and it
+does not hold sessions or decide authorization; the server does.
+
+Version: 4.0.1 (Node >= 24.13).
 Install: `npm install strata-storage` (or `yarn add strata-storage`).
 Package: https://www.npmjs.com/package/strata-storage
-Docs: https://stratastorage-docs.aoneahsan.com
-Website: https://stratastorage.aoneahsan.com
-For AI agents: https://stratastorage-docs.aoneahsan.com/ai
+Docs: https://stratastorage-docs.aoneahsan.com/
+Website: https://stratastorage.aoneahsan.com/
+For AI agents: https://stratastorage-docs.aoneahsan.com/ai/
 Full text (one file for ingestion): https://stratastorage-docs.aoneahsan.com/llms-full.txt
-Developer: https://aoneahsan.com · Contact: aoneahsan@gmail.com
-
 
 ## Get Strata Storage
 
-- [All apps](https://stratastorage-docs.aoneahsan.com/apps): every released surface of Strata Storage.
+- [All surfaces](https://stratastorage-docs.aoneahsan.com/apps/): the npm package, the website and these docs.
 - [npm](https://www.npmjs.com/package/strata-storage)
-- [Website](https://stratastorage.aoneahsan.com)
+- [Website](https://stratastorage.aoneahsan.com/)
+- [Is it free?](https://stratastorage.aoneahsan.com/pricing): the package is free; the supporter licence is optional.
 
 ## Getting started
 
-- [Introduction](https://stratastorage-docs.aoneahsan.com/): what Strata Storage is and why it exists.
-- [Installation](https://stratastorage-docs.aoneahsan.com/installation): install for web, React, Vue, Angular, and Capacitor.
-- [Quick Start](https://stratastorage-docs.aoneahsan.com/quick-start): first get/set/remove in five minutes.
-- [Configuration](https://stratastorage-docs.aoneahsan.com/configuration): adapters, defaults, encryption, compression, TTL, namespacing.
+- [Introduction](https://stratastorage-docs.aoneahsan.com/): what it does, what it does not, start here, popular guides.
+- [Installation](https://stratastorage-docs.aoneahsan.com/installation/): web, React, Vue, Angular and Capacitor.
+- [Quick Start](https://stratastorage-docs.aoneahsan.com/quick-start/): a first write and read in a browser.
+- [Configuration](https://stratastorage-docs.aoneahsan.com/configuration/): adapters, defaults, encryption, compression, TTL, key prefixes.
 
 ## Guides
 
-- [Encryption](https://stratastorage-docs.aoneahsan.com/guides/features/encryption): AES-GCM/CBC at rest.
-- [Compression](https://stratastorage-docs.aoneahsan.com/guides/features/compression): transparent value compression.
-- [TTL](https://stratastorage-docs.aoneahsan.com/guides/features/ttl): expiring keys and sliding windows.
-- [Querying](https://stratastorage-docs.aoneahsan.com/guides/features/queries): MongoDB-style queries over stored values.
-- [Sync](https://stratastorage-docs.aoneahsan.com/guides/features/sync): cross-tab and cross-device synchronization.
-- [Migrations](https://stratastorage-docs.aoneahsan.com/guides/features/migrations): versioned data migrations.
-- [Capacitor](https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor): native iOS/Android setup.
-- [Firebase](https://stratastorage-docs.aoneahsan.com/guides/platforms/firebase): cross-device Firestore / Realtime DB sync (optional peer dep).
-
-## Adapters
-
-- Web: localStorage, sessionStorage, IndexedDB, Cookie, Cache API, Memory, URL.
-- Capacitor (native): Preferences, SQLite, Secure (Keychain/Keystore), Filesystem.
-- Remote (opt-in): Firebase Firestore and Realtime Database via `enableFirebaseSync`.
+- [Encryption](https://stratastorage-docs.aoneahsan.com/guides/features/encryption/): AES-GCM per instance, with a password the app supplies.
+- [Compression](https://stratastorage-docs.aoneahsan.com/guides/features/compression/): size-thresholded value compression.
+- [TTL](https://stratastorage-docs.aoneahsan.com/guides/features/ttl/): relative, absolute and sliding expiry.
+- [Queries](https://stratastorage-docs.aoneahsan.com/guides/features/queries/): conditions on fields of decoded values.
+- [Sync](https://stratastorage-docs.aoneahsan.com/guides/features/sync/): cross-tab change events in one browser.
+- [Migrations](https://stratastorage-docs.aoneahsan.com/guides/features/migrations/): the experimental MigrationManager.
+- [Capacitor](https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/): register the native iOS and Android adapters.
+- [Device verification](https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/): prove a native read on a device.
+- [Firebase](https://stratastorage-docs.aoneahsan.com/guides/platforms/firebase/): the optional Firestore and Realtime Database integration.
 
 ## API reference
 
-- [Overview](https://stratastorage-docs.aoneahsan.com/api)
-- [Core (Strata)](https://stratastorage-docs.aoneahsan.com/api/core/strata)
-- [Types](https://stratastorage-docs.aoneahsan.com/api/core/types)
-- [Errors](https://stratastorage-docs.aoneahsan.com/api/core/errors)
+- [Overview](https://stratastorage-docs.aoneahsan.com/api/)
+- [The Strata class](https://stratastorage-docs.aoneahsan.com/api/core/strata/)
+- [Types](https://stratastorage-docs.aoneahsan.com/api/core/types/)
+- [Errors](https://stratastorage-docs.aoneahsan.com/api/core/errors/)
+- [Recovery: checksums and snapshots](https://stratastorage-docs.aoneahsan.com/api/features/recovery/)
 
 ## Reference
 
-- [FAQ](https://stratastorage-docs.aoneahsan.com/reference/faq)
-- [Troubleshooting](https://stratastorage-docs.aoneahsan.com/reference/troubleshooting)
-- [Changelog](https://stratastorage-docs.aoneahsan.com/reference/changelog)
+- [FAQ](https://stratastorage-docs.aoneahsan.com/reference/faq/)
+- [Troubleshooting](https://stratastorage-docs.aoneahsan.com/reference/troubleshooting/)
+- [Changelog](https://stratastorage-docs.aoneahsan.com/reference/changelog/)
+- [Release notes blog](https://stratastorage-docs.aoneahsan.com/blog/)
 
-## White-label & licensing
+## White-label and licensing
 
-- [Overview](https://stratastorage-docs.aoneahsan.com/white-label/overview)
-- [What is delivered](https://stratastorage-docs.aoneahsan.com/white-label/what-is-delivered)
-- [Setup timeline](https://stratastorage-docs.aoneahsan.com/white-label/setup-timeline)
-- [Updates and renewals](https://stratastorage-docs.aoneahsan.com/white-label/updates-and-renewals)
-- [Verify a licence](https://stratastorage-docs.aoneahsan.com/white-label/verify-a-licence)
-- [FAQ](https://stratastorage-docs.aoneahsan.com/white-label/faq)
-- [Pricing (marketing site)](https://stratastorage.aoneahsan.com/white-label/pricing)
+- [Overview](https://stratastorage-docs.aoneahsan.com/white-label/overview/)
+- [What is delivered](https://stratastorage-docs.aoneahsan.com/white-label/what-is-delivered/)
+- [Setup timeline](https://stratastorage-docs.aoneahsan.com/white-label/setup-timeline/)
+- [Updates and renewals](https://stratastorage-docs.aoneahsan.com/white-label/updates-and-renewals/)
+- [Verify a licence](https://stratastorage-docs.aoneahsan.com/white-label/verify-a-licence/)
+- [FAQ](https://stratastorage-docs.aoneahsan.com/white-label/faq/)
+- [Pricing (website)](https://stratastorage.aoneahsan.com/white-label/pricing)
+
+## Who builds this
+
+Strata Storage is written by Ahsan Mahmood (aoneahsan), founder and developer of
+Zaions, which publishes it alongside his other apps and packages.
+
+- [Ahsan Mahmood](https://aoneahsan.com/)
+- [Zaions](https://zaions.com/)
+- [More from Zaions](https://stratastorage.aoneahsan.com/ecosystem): every other app and package from the same studio.
+- Contact: aoneahsan@gmail.com
