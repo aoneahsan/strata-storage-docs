@@ -126,7 +126,7 @@ const config: Config = {
             language: 'en-US',
           },
         },
-        pages: false,
+        pages: { path: 'src/pages' },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -344,8 +344,9 @@ const config: Config = {
           items: [
             { label: 'npm', href: NPM_URL },
             { label: 'GitHub', href: GITHUB_URL },
-            { label: 'More from Zaions', href: `${MARKETING_URL}/ecosystem` },
+            { label: 'More from Zaions', to: '/ecosystem/' },
             { label: 'About the developer', href: 'https://aoneahsan.com/' },
+            { label: 'The Strata Storage project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.stratastorage' },
           ],
         },
       ],

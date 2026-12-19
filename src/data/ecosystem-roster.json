@@ -1,161 +1,343 @@
 {
   "source": "projects-finalization-record/ecosystem/products.json",
-  "sourceCommit": "155f8cf",
-  "vendoredOn": "2026-12-18",
+  "sourceCommit": "18807c9",
+  "vendoredOn": "2026-12-19",
   "products": [
     {
-      "id": "achat",
-      "name": "AchatAI",
+      "id": "rentparty",
+      "name": "RentParty",
       "category": "web-app",
-      "url": "https://achat.aoneahsan.com",
-      "docsUrl": "https://achat-docs.aoneahsan.com"
-    },
-    {
-      "id": "callvault",
-      "name": "CallVault",
-      "category": "mobile-app",
-      "url": "https://callvault.aoneahsan.com",
-      "docsUrl": "https://callvault-docs.aoneahsan.com"
-    },
-    {
-      "id": "capacitor-auth-manager",
-      "name": "Capacitor Auth Manager",
-      "category": "package",
-      "url": "https://www.npmjs.com/package/capacitor-auth-manager",
-      "docsUrl": "https://capacitor-auth-manager-docs.aoneahsan.com"
-    },
-    {
-      "id": "clearhire",
-      "name": "ClearHire",
-      "category": "web-app",
-      "url": "https://clearhire.aoneahsan.com",
-      "docsUrl": "https://clearhire-docs.aoneahsan.com"
-    },
-    {
-      "id": "eatthis",
-      "name": "Eat This",
-      "category": "mobile-app",
-      "url": "https://eatthis.aoneahsan.com",
-      "docsUrl": "https://eatthis-docs.aoneahsan.com/"
-    },
-    {
-      "id": "empora",
-      "name": "Empora",
-      "category": "wordpress-plugin-saas",
-      "url": "https://empora.aoneahsan.com",
-      "docsUrl": "https://empora-docs.aoneahsan.com"
-    },
-    {
-      "id": "habitforge",
-      "name": "HabitForge",
-      "category": "web-app",
-      "url": "https://habitforge.aoneahsan.com",
-      "docsUrl": "https://habitforge-docs.aoneahsan.com"
-    },
-    {
-      "id": "labflow",
-      "name": "LabFlow",
-      "category": "web-app",
-      "url": "https://labflow.aoneahsan.com",
-      "docsUrl": "https://labflow-docs.aoneahsan.com"
+      "url": "https://rentparty.aoneahsan.com",
+      "docsUrl": "https://rentparty-docs.aoneahsan.com",
+      "facts": [
+        "Rent Party is a property-trading game that can be paused.",
+        "Players can pass one phone around, play against CPU characters or open an online room.",
+        "The game handles the bank and keeps deeds in place when play resumes."
+      ]
     },
     {
       "id": "lifewell",
       "name": "LifeWell",
       "category": "web-app",
       "url": "https://lifewell.aoneahsan.com",
-      "docsUrl": "https://lifewell-docs.aoneahsan.com"
-    },
-    {
-      "id": "linux-cleanup",
-      "name": "linux-cleanup",
-      "category": "desktop-app-cli",
-      "url": "https://linux-cleanup.aoneahsan.com",
-      "docsUrl": "https://linux-cleanup-docs.aoneahsan.com/"
-    },
-    {
-      "id": "macleanup",
-      "name": "macleanup",
-      "category": "desktop-app-cli",
-      "url": "https://github.com/aoneahsan/macleanup",
-      "docsUrl": null
+      "docsUrl": "https://lifewell-docs.aoneahsan.com",
+      "facts": [
+        "The people and moments of your life, in one place.",
+        "A page for each person who matters: what they told you and what they like",
+        "A family tree that grows across generations, and photos and notes kept with their people and days",
+        "The everyday, health, mind and life stages are there if you want them, on the web and Android"
+      ]
     },
     {
       "id": "native-update",
       "name": "Native Update",
       "category": "saas-package",
       "url": "https://nativeupdate.aoneahsan.com",
-      "docsUrl": "https://nativeupdate-docs.aoneahsan.com"
+      "docsUrl": "https://nativeupdate-docs.aoneahsan.com",
+      "facts": [
+        "Ship Capacitor app updates without the store wait.",
+        "Live over-the-air bundle updates",
+        "In-app store-update and review prompts",
+        "Updates come from the hosted service or from your own server that implements the documented HTTP contract.",
+        "A Flutter SDK updates images and config over the air on Android, and a React Native SDK updates the JavaScript bundle."
+      ]
     },
     {
-      "id": "netcage",
-      "name": "NetCage",
-      "category": "mobile-app",
-      "url": "https://netcage.aoneahsan.com",
-      "docsUrl": "https://netcage-docs.aoneahsan.com"
+      "id": "aoneahsan-portfolio",
+      "name": "Ahsan Mahmood",
+      "category": "portfolio",
+      "url": "https://aoneahsan.com",
+      "docsUrl": "https://docs.aoneahsan.com",
+      "visitName": "aoneahsan.com",
+      "facts": [
+        "The portfolio of Ahsan Mahmood, a full-stack developer in Lahore, Pakistan, who works with clients worldwide",
+        "29 products live on the web, Google Play and the Chrome, Firefox and Edge extension stores, each one designed, built and shipped by him",
+        "One React and TypeScript codebase becomes a web app, an Android app and a browser extension",
+        "Nine engineering services, each scoped on a call before it is quoted; small, well-defined features start at $800",
+        "Every engagement includes the repository with its full history, a README a second developer can start from and thirty days of bug fixes at no charge",
+        "25 packages on npm and more than eight years of shipping production software, since January 2018"
+      ]
     },
     {
-      "id": "pregnancypal",
-      "name": "PregnancyPal",
+      "id": "labflow",
+      "name": "LabFlow",
       "category": "web-app",
-      "url": "https://pregnancypal.aoneahsan.com",
-      "docsUrl": "https://pregnancypal-docs.aoneahsan.com"
-    },
-    {
-      "id": "rentparty",
-      "name": "RentParty",
-      "category": "web-app",
-      "url": "https://rentparty.aoneahsan.com",
-      "docsUrl": "https://rentparty-docs.aoneahsan.com"
-    },
-    {
-      "id": "smsapp",
-      "name": "SMS App",
-      "category": "mobile-app",
-      "url": "https://smsapp.aoneahsan.com",
-      "docsUrl": "https://smsapp-docs.aoneahsan.com"
-    },
-    {
-      "id": "tilawah",
-      "name": "Tilawah",
-      "category": "web-app",
-      "url": "https://tilawah.aoneahsan.com",
-      "docsUrl": null
-    },
-    {
-      "id": "trizlink",
-      "name": "Trizlink",
-      "category": "web-app",
-      "url": "https://trizlink.com",
-      "docsUrl": "https://docs.trizlink.com"
+      "url": "https://labflow.aoneahsan.com",
+      "docsUrl": "https://labflow-docs.aoneahsan.com",
+      "facts": [
+        "Run your diagnostic lab end to end.",
+        "Patients, orders, samples and results in one system",
+        "Validation workflow from draft to released",
+        "Billing, inventory and quality control built in"
+      ]
     },
     {
       "id": "video-controls-plus",
       "name": "Video Controls Plus",
       "category": "browser-extension",
       "url": "https://vcpeai.aoneahsan.com",
-      "docsUrl": "https://vcpeai-docs.aoneahsan.com"
-    },
-    {
-      "id": "waylock",
-      "name": "Waylock",
-      "category": "mobile-app",
-      "url": "https://waylock.aoneahsan.com",
-      "docsUrl": "https://waylock-docs.aoneahsan.com"
-    },
-    {
-      "id": "windowsweep",
-      "name": "windowsweep",
-      "category": "desktop-app-cli",
-      "url": "https://windowsweep.aoneahsan.com",
-      "docsUrl": null
+      "docsUrl": "https://vcpeai-docs.aoneahsan.com",
+      "facts": [
+        "Take complete control of any HTML5 video.",
+        "Speed 0.1×–16×, A–B loop and frame-step",
+        "Audio boost to 400%, filters and color correction",
+        "Screenshots, timestamped notes and 40+ shortcuts"
+      ]
     },
     {
       "id": "ztools",
       "name": "ZTools",
       "category": "web-app",
       "url": "https://ztools.zaions.com",
-      "docsUrl": "https://ztools-docs.zaions.com"
+      "docsUrl": "https://ztools-docs.zaions.com",
+      "facts": [
+        "Useful digital tools in one place.",
+        "Formatters, converters, encoders and generators in one place",
+        "Many tools run in your browser; others send your file or text to a server, and each tool says which",
+        "On the web, on Google Play and in the Chrome Web Store",
+        "A random picker that fairly picks one or more items from your list, in the browser"
+      ]
+    },
+    {
+      "id": "windowsweep",
+      "name": "windowsweep",
+      "category": "desktop-app-cli",
+      "url": "https://windowsweep.aoneahsan.com",
+      "docsUrl": null,
+      "facts": [
+        "Windows cleanup CLI: dry-run first, personal files chosen row by row, zero install via npx.",
+        "Names every path before it touches one",
+        "33 numbered sections, a dry run that removes nothing, and no network calls from the cleanup itself",
+        "Runs as npx windowsweep or as a Windows desktop app",
+        "Reclaims the disk space that quietly disappears on a Windows machine: package, build, browser and app caches, and Windows temp and update leftovers"
+      ]
+    },
+    {
+      "id": "achat",
+      "name": "AchatAI",
+      "category": "web-app",
+      "url": "https://achat.aoneahsan.com",
+      "docsUrl": "https://achat-docs.aoneahsan.com",
+      "facts": [
+        "AChat is a messaging app on the web and Android for chosen people.",
+        "People can find a user by username, invite link or QR code without a phone number.",
+        "Anonymous rooms can be opened without an account."
+      ]
+    },
+    {
+      "id": "clearhire",
+      "name": "ClearHire",
+      "category": "web-app",
+      "url": "https://clearhire.aoneahsan.com",
+      "docsUrl": "https://clearhire-docs.aoneahsan.com",
+      "facts": [
+        "Career tools, a resume builder, and employment history a named company can confirm, in one place.",
+        "ATS-friendly resume builder with structured profiles",
+        "50+ career tools — from bullet writing to ATS checks",
+        "A past employer can confirm the company, the job title and the dates, and the answer shows beside that line",
+        "A resume builder that exports real PDF and DOCX files",
+        "The career tools are free, the salary calculator among them",
+        "A private tracker for job applications",
+        "Nothing about your employment history appears anywhere until you publish a profile or a resume link"
+      ]
+    },
+    {
+      "id": "netcage",
+      "name": "NetCage",
+      "category": "mobile-app",
+      "url": "https://netcage.aoneahsan.com",
+      "docsUrl": "https://netcage-docs.aoneahsan.com",
+      "facts": [
+        "NetCage can refuse Wi-Fi and mobile connections for a selected Android app while the rest of the phone stays online.",
+        "A rule can target Wi-Fi, mobile data or both.",
+        "Profiles can group apps and apply rules on chosen days and times."
+      ]
+    },
+    {
+      "id": "habitforge",
+      "name": "HabitForge",
+      "category": "web-app",
+      "url": "https://habitforge.aoneahsan.com",
+      "docsUrl": "https://habitforge-docs.aoneahsan.com",
+      "facts": [
+        "Turns consistency into a rope you can see.",
+        "A rope that thickens with every check-in and frays where you stopped",
+        "Friends, challenges and a leaderboard you can leave",
+        "Web and Android, from one account"
+      ]
+    },
+    {
+      "id": "empora",
+      "name": "Empora",
+      "category": "wordpress-plugin-saas",
+      "url": "https://empora.aoneahsan.com",
+      "docsUrl": "https://empora-docs.aoneahsan.com",
+      "facts": [
+        "Empora puts WooCommerce store modules in one WordPress plugin.",
+        "A merchant chooses which modules to switch on.",
+        "Its web dashboard handles licences and optional store connections."
+      ]
+    },
+    {
+      "id": "trizlink",
+      "name": "Trizlink",
+      "category": "web-app",
+      "url": "https://trizlink.com",
+      "docsUrl": "https://docs.trizlink.com",
+      "facts": [
+        "Short links, link-in-bio and click analytics.",
+        "Short links with a slug you choose; change where one goes and the link stays the same",
+        "Link-in-bio pages, and drafts of social posts; publishing a post isn't switched on",
+        "A QR code on every link, and its own best-effort click count"
+      ]
+    },
+    {
+      "id": "callvault",
+      "name": "CallVault",
+      "category": "mobile-app",
+      "url": "https://callvault.aoneahsan.com",
+      "docsUrl": "https://callvault-docs.aoneahsan.com",
+      "facts": [
+        "CallVault records calls on Android through the audio source a phone makes available.",
+        "Its phone library supports playback, search, notes and export.",
+        "Recordings stay on the phone unless the user enables private cloud backup."
+      ]
+    },
+    {
+      "id": "pregnancypal",
+      "name": "PregnancyPal",
+      "category": "web-app",
+      "url": "https://pregnancypal.aoneahsan.com",
+      "docsUrl": "https://pregnancypal-docs.aoneahsan.com",
+      "facts": [
+        "A calm companion through every week.",
+        "Week-by-week tracking with nutrition and exercise",
+        "Log blood pressure, symptoms, kicks and visits",
+        "A one-page doctor-visit report and PDF record on the Plus and Family plans"
+      ]
+    },
+    {
+      "id": "tilawah",
+      "name": "Tilawah",
+      "category": "web-app",
+      "url": "https://tilawah.aoneahsan.com",
+      "docsUrl": null,
+      "facts": [
+        "Tilawah offers recorded Tajweed and Tafseer lessons.",
+        "Learners can track progress through self-paced lessons.",
+        "It offers live one-on-one recitation sessions booked in the learner’s timezone."
+      ]
+    },
+    {
+      "id": "macleanup",
+      "name": "macleanup",
+      "category": "desktop-app-cli",
+      "url": "https://github.com/aoneahsan/macleanup",
+      "docsUrl": null,
+      "facts": [
+        "A Mac cleanup in 28 numbered sections you can look at before you run one.",
+        "The same section catalogue, for macOS",
+        "Sections that delete files ask first by default; some move files to the Trash and some delete for good",
+        "A dry run shows what would go and deletes nothing"
+      ]
+    },
+    {
+      "id": "linux-cleanup",
+      "name": "linux-cleanup",
+      "category": "desktop-app-cli",
+      "url": "https://linux-cleanup.aoneahsan.com",
+      "docsUrl": "https://linux-cleanup-docs.aoneahsan.com/",
+      "facts": [
+        "See what stays before anything goes.",
+        "Preview the cache paths it can remove, inspect the limits and run a dry run before a real removal.",
+        "A desktop app for x86_64 Linux (AppImage and .deb) with a dry run before every real run and a receipt after it.",
+        "The MIT-licensed command line runs with npx; scan and dry run never delete."
+      ]
+    },
+    {
+      "id": "waylock",
+      "name": "Waylock",
+      "category": "mobile-app",
+      "url": "https://waylock.aoneahsan.com",
+      "docsUrl": "https://waylock-docs.aoneahsan.com",
+      "facts": [
+        "Waylock is an Android route planner that puts your stops in order and opens them in Google Maps. It is in internal testing, with no public install yet.",
+        "A planned control holds a chosen stop in place while the others are reordered around it.",
+        "After a wrong turn, the plan is for the chosen route to stay on the map beside the option to return to it or take a new one."
+      ]
+    },
+    {
+      "id": "capacitor-auth-manager",
+      "name": "Capacitor Auth Manager",
+      "category": "package",
+      "url": "https://www.npmjs.com/package/capacitor-auth-manager",
+      "docsUrl": "https://capacitor-auth-manager-docs.aoneahsan.com",
+      "facts": [
+        "Capacitor Auth Manager offers one Google sign-in call for web, Android and iOS.",
+        "It does not require Firebase as a dependency.",
+        "Google is the only enabled provider in version 4.x."
+      ]
+    },
+    {
+      "id": "eatthis",
+      "name": "Eat This",
+      "category": "mobile-app",
+      "url": "https://eatthis.aoneahsan.com",
+      "docsUrl": "https://eatthis-docs.aoneahsan.com/",
+      "facts": [
+        "Eat This lets a person look for food by nutrient, feeling or time of day.",
+        "It shows how much of a nutrient one serving gives.",
+        "It identifies a cheap pick and when a question belongs with a doctor."
+      ]
+    },
+    {
+      "id": "slackvault",
+      "name": "SlackVault",
+      "category": "web-app",
+      "url": "https://slackvault.aoneahsan.com",
+      "docsUrl": "https://slackvault-docs.aoneahsan.com",
+      "facts": [
+        "Copies the messages, threads and reactions a Slack plan still returns into a Firebase project the team owns",
+        "Syncs every 15 minutes while the browser is open, and picks up what it missed on the next run",
+        "Every Slack permission it asks for is read-only, so it cannot post, edit or delete anything",
+        "Exports a channel or the whole archive as JSON, CSV, HTML or Markdown, and imports an official Slack export",
+        "Costs $0 on one plan: no paid tier, no trial and no seat count"
+      ]
+    },
+    {
+      "id": "smsapp",
+      "name": "SMS App",
+      "category": "mobile-app",
+      "url": "https://smsapp.aoneahsan.com",
+      "docsUrl": "https://smsapp-docs.aoneahsan.com",
+      "facts": [
+        "Send one text to many ordinary Pakistani mobile numbers from your own Android phone.",
+        "Build a job from your contacts, a CSV file or typed numbers; nothing sends until you release it",
+        "The phone leaves gaps between messages, and you can pause, resume or cancel",
+        "An Android app with a web dashboard"
+      ]
     }
+  ],
+  "main": [
+    "rentparty",
+    "lifewell",
+    "native-update",
+    "aoneahsan-portfolio",
+    "labflow",
+    "video-controls-plus",
+    "ztools",
+    "windowsweep",
+    "achat",
+    "clearhire",
+    "netcage",
+    "habitforge",
+    "empora",
+    "trizlink",
+    "callvault",
+    "pregnancypal",
+    "tilawah",
+    "macleanup",
+    "linux-cleanup",
+    "waylock"
   ]
 }

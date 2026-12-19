@@ -5,13 +5,14 @@ import roster from './ecosystem-roster.json';
  * (`ecosystem-roster.json` names the source commit). The lines are written for someone reading storage docs,
  * from roster facts only, and differ from the marketing site's lines for the same products.
  */
-export interface EcosystemProduct { id: string; name: string; category: string; url: string; docsUrl: string | null }
+export interface EcosystemProduct { id: string; name: string; visitName?: string; category: string; url: string; docsUrl: string | null; facts: string[] }
 
 /** This product never shows itself. */
 const CURRENT = 'strata-storage';
-export const WEBSITE_ECOSYSTEM = 'https://stratastorage.aoneahsan.com/ecosystem';
 
 export const LINES: Record<string, string> = {
+  'aoneahsan-portfolio': 'The developer behind Strata Storage, with 25 packages on npm.',
+  slackvault: 'Slack messages copied into Firebase you own.',
   'native-update': 'Over-the-air web-bundle updates for Capacitor apps.',
   'capacitor-auth-manager': 'Google sign-in for Capacitor, web to iOS, no Firebase.',
   ztools: 'Browser tools for formatting, converting and encoding.',
@@ -37,3 +38,9 @@ export const LINES: Record<string, string> = {
 };
 
 export const ECOSYSTEM: EcosystemProduct[] = (roster.products as EcosystemProduct[]).filter((product) => product.id !== CURRENT);
+
+/** The main products in the band above the footer, in the owner's order (2026-12-19); `/ecosystem/` lists them all. */
+export const ECOSYSTEM_BAND: EcosystemProduct[] = ECOSYSTEM.filter((product) => roster.main.includes(product.id));
+export const ECOSYSTEM_CHECKED: string = roster.vendoredOn;
+/** The npm and developer products, shown first on `/ecosystem/` because this site's readers are developers. */
+export const DEVELOPER_IDS = ['native-update', 'capacitor-auth-manager', 'ztools', 'trizlink', 'windowsweep', 'macleanup', 'linux-cleanup'];

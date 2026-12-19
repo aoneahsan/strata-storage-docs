@@ -16,6 +16,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const PAGE_EXCEPTIONS = new Set(['404.html', 'search/index.html']);
+/** Strata Storage's page on the builder's portfolio, linked do-follow from the footer of every page. */
+const PROJECT_PAGE_URL = 'https://aoneahsan.com/projects/com.aoneahsan.stratastorage';
 const SIBLING_HOST = /^https:\/\/(?:[a-z0-9-]+\.)*(?:aoneahsan\.com|zaions\.com|trizlink\.com)\b/;
 /** Our own addresses outside those domains: followed, like the sibling sites (link law, 2026-11-25). */
 const OWNED_PREFIX = /^https:\/\/(?:github\.com\/aoneahsan\/|www\.npmjs\.com\/package\/(?:strata-storage|native-update|capacitor-auth-manager)|www\.linkedin\.com\/in\/aoneahsan|play\.google\.com\/store\/apps\/details\?id=com\.aoneahsan\.)/;
@@ -95,6 +97,10 @@ export function pageProblems(html: string, file: string, siteUrl: string): strin
     }
   }
   if (!html.includes('id="more-from-zaions"') && !html.includes('id=more-from-zaions')) problems.push('no "More from Zaions" band');
+  // Search-audit "raise indexing odds", part 3: every page links the aoneahsan.com project page, do-follow.
+  const projectLink = [...body.matchAll(/<a\s[^>]*>/g)].map(([anchor]) => anchor).find((anchor) => new RegExp(`href=["']?${PROJECT_PAGE_URL}["'\\s>]`).test(anchor));
+  if (!projectLink) problems.push('no link to the Strata Storage project page');
+  else if (/rel=["']?[^"'>]*(?:nofollow|ugc|sponsored)/.test(projectLink)) problems.push('the project page link is not followed');
   const hosts = siblingHosts(html, siteUrl).size;
   if (hosts < 8) problems.push(`links ${hosts} sibling sites (at least 8)`);
   return problems.map((problem) => `${file}: ${problem}`);
