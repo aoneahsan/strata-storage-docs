@@ -3600,27 +3600,29 @@ Check the moved values on [each device](../guides/platforms/device-verification.
 
 ## What the README and npm entry say
 
-Checked 7 Nov 2026 against the plugin's README and its npm entry. Where a row says "Not stated on the pages we checked", those pages didn't mention it either way. [Check @aparajita/capacitor-secure-storage yourself](https://github.com/aparajita/capacitor-secure-storage), or see the [side-by-side page](https://stratastorage.aoneahsan.com/compare/aparajita-capacitor-secure-storage).
+Checked 20 Dec 2026 against the plugin's README and its npm entry. Where a row says "Not stated on the pages we checked", those pages didn't mention it either way. [Check @aparajita/capacitor-secure-storage yourself](https://github.com/aparajita/capacitor-secure-storage), or see the [side-by-side page](https://stratastorage.aoneahsan.com/compare/aparajita-capacitor-secure-storage).
 
 | Store or capability | @aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|---|
-| localStorage | Partly. On the web data is stored unencrypted in localStorage for debugging only; the README says not to use it on the web in production ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 7 Nov 2026) | Yes |
+| localStorage | Partly. On the web data is stored unencrypted in localStorage for debugging only; the README says not to use it on the web in production ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 20 Dec 2026) | Yes |
 | IndexedDB | Not stated on the pages we checked | Yes |
 | sessionStorage | Not stated on the pages we checked | Yes |
 | Cookies | Not stated on the pages we checked | Yes |
 | URL parameters as a store | Not stated on the pages we checked | Yes |
-| iOS Keychain | Yes ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 7 Nov 2026) | Yes |
-| Android secure storage (Keystore-backed) | Yes ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 7 Nov 2026) | Yes |
+| iOS Keychain | Yes ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| Android secure storage (Keystore-backed) | Yes ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 20 Dec 2026) | Yes |
 | Native preferences (UserDefaults / SharedPreferences) | Not stated on the pages we checked | Yes |
-| Web and native stores behind one API | Partly. One API for the secure store only ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | No. Depends on @capacitor/app, @capacitor/ios, @capacitor/core, @capacitor/android and @capacitor/keyboard ([source](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest), 7 Nov 2026) | Yes |
+| Web and native stores behind one API | Partly. One API for the secure store only ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | No. Depends on @capacitor/app, @capacitor/ios, @capacitor/core, @capacitor/android and @capacitor/keyboard ([source](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest), 20 Dec 2026) | Yes |
 
 | Package fact | @aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 8.0.1 | 3.1.4 |
+| npm version | 8.0.1 | 4.0.1 |
 | Bundle size | 3,535 bytes gzipped, 8,954 minified, version 8.0.1, 7 Nov 2026. JavaScript side only; the native code is not counted by bundlephobia ([source](https://bundlephobia.com/api/size?package=@aparajita/capacitor-secure-storage)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 607,888, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@aparajita/capacitor-secure-storage)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 684,135, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@aparajita/capacitor-secure-storage)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -3674,18 +3676,20 @@ Read a moved key on [each device](../guides/platforms/device-verification.md) be
 
 ## The plugin's pages, briefly
 
-We checked the plugin's pages and npm entry on 7 Nov 2026. For the capabilities we compare, they state one thing: it depends on jeep-sqlite. The web stores, the URL, the Keychain, Android secure storage, native preferences and a shared web-and-native API aren't discussed, so the table shows only that row. Read them as unanswered, not as "no". [Check @capacitor-community/sqlite yourself](https://github.com/capacitor-community/sqlite), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-community-sqlite).
+We checked the plugin's pages and npm entry on 20 Dec 2026. For the capabilities we compare, they state one thing: it depends on jeep-sqlite. The web stores, the URL, the Keychain, Android secure storage, native preferences and a shared web-and-native API aren't discussed, so the table shows only that row. Read them as unanswered, not as "no". [Check @capacitor-community/sqlite yourself](https://github.com/capacitor-community/sqlite), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-community-sqlite).
 
 | Store or capability | @capacitor-community/sqlite | Strata Storage |
 |---|---|---|
-| No runtime dependencies | No. Depends on jeep-sqlite ([source](https://registry.npmjs.org/@capacitor-community/sqlite/latest), 7 Nov 2026) | Yes |
+| No runtime dependencies | No. Depends on jeep-sqlite ([source](https://registry.npmjs.org/@capacitor-community/sqlite/latest), 20 Dec 2026) | Yes |
 
 | Package fact | @capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@capacitor-community/sqlite/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 8.1.1 | 3.1.4 |
+| npm version | 9.0.0 | 4.0.1 |
 | Bundle size | 2,680 bytes gzipped, 13,852 minified, version 8.1.1, 7 Nov 2026. JavaScript side only; the native code is not counted by bundlephobia ([source](https://bundlephobia.com/api/size?package=@capacitor-community/sqlite)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 249,947, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@capacitor-community/sqlite)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 321,570, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@capacitor-community/sqlite)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -3745,21 +3749,23 @@ A browser run exercises `localStorage`, not the native path. Install a build hol
 
 ## What the Capacitor docs say
 
-Read on the Capacitor docs page and the npm registry, 7 Nov 2026. They don't cover IndexedDB, sessionStorage, cookies, the URL, the iOS Keychain or Android secure storage, so those rows are left out. [Check @capacitor/preferences yourself](https://capacitorjs.com/docs/apis/preferences) for yourself, or see the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-preferences).
+Read on the Capacitor docs page and the npm registry, 20 Dec 2026. They don't cover IndexedDB, sessionStorage, cookies, the URL, the iOS Keychain or Android secure storage, so those rows are left out. [Check @capacitor/preferences yourself](https://capacitorjs.com/docs/apis/preferences) for yourself, or see the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-preferences).
 
 | Store or capability | @capacitor/preferences | Strata Storage |
 |---|---|---|
-| localStorage | Partly. Used as the fallback when running as a PWA, not chosen directly ([source](https://capacitorjs.com/docs/apis/preferences), 7 Nov 2026) | Yes |
-| Native preferences (UserDefaults / SharedPreferences) | Yes ([source](https://capacitorjs.com/docs/apis/preferences), 7 Nov 2026) | Yes |
-| Web and native stores behind one API | Partly. One API over one store per platform, string values only; the page says it is not meant to be used as a local database ([source](https://capacitorjs.com/docs/apis/preferences), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes. @capacitor/core is a peer dependency ([source](https://registry.npmjs.org/@capacitor/preferences/latest), 7 Nov 2026) | Yes |
+| localStorage | Partly. Used as the fallback when running as a PWA, not chosen directly ([source](https://capacitorjs.com/docs/apis/preferences), 20 Dec 2026) | Yes |
+| Native preferences (UserDefaults / SharedPreferences) | Yes ([source](https://capacitorjs.com/docs/apis/preferences), 20 Dec 2026) | Yes |
+| Web and native stores behind one API | Partly. One API over one store per platform, string values only; the page says it is not meant to be used as a local database ([source](https://capacitorjs.com/docs/apis/preferences), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes. @capacitor/core is a peer dependency ([source](https://registry.npmjs.org/@capacitor/preferences/latest), 20 Dec 2026) | Yes |
 
 | Package fact | @capacitor/preferences | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@capacitor/preferences/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 8.0.1 | 3.1.4 |
+| npm version | 9.0.2 | 4.0.1 |
 | Bundle size | 264 bytes gzipped, 354 minified, version 8.0.1, 7 Nov 2026. JavaScript side only; the native code is not counted by bundlephobia ([source](https://bundlephobia.com/api/size?package=@capacitor/preferences)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 1,624,508, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@capacitor/preferences)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 1,871,036, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@capacitor/preferences)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -3812,27 +3818,29 @@ The `secure` adapter doesn't expose Keychain accessibility, a biometric requirem
 
 ## The plugin, per its README
 
-From the README and npm entry, 7 Nov 2026. Five rows read "Not stated on the pages we checked": the plugin's pages don't raise them, which tells you nothing about whether it could. [Check capacitor-secure-storage-plugin yourself](https://github.com/martinkasa/capacitor-secure-storage-plugin), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-secure-storage-plugin).
+From the README and npm entry, 20 Dec 2026. Five rows read "Not stated on the pages we checked": the plugin's pages don't raise them, which tells you nothing about whether it could. [Check capacitor-secure-storage-plugin yourself](https://github.com/martinkasa/capacitor-secure-storage-plugin), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-secure-storage-plugin).
 
 | Store or capability | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|
-| localStorage | Partly. On the web values go to localStorage base64-encoded; the README says the browser has no secure storage ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 7 Nov 2026) | Yes |
+| localStorage | Partly. On the web values go to localStorage base64-encoded; the README says the browser has no secure storage ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 20 Dec 2026) | Yes |
 | IndexedDB | Not stated on the pages we checked | Yes |
 | sessionStorage | Not stated on the pages we checked | Yes |
 | Cookies | Not stated on the pages we checked | Yes |
 | URL parameters as a store | Not stated on the pages we checked | Yes |
-| iOS Keychain | Yes ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 7 Nov 2026) | Yes |
-| Android secure storage (Keystore-backed) | Yes ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 7 Nov 2026) | Yes |
+| iOS Keychain | Yes ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 20 Dec 2026) | Yes |
+| Android secure storage (Keystore-backed) | Yes ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 20 Dec 2026) | Yes |
 | Native preferences (UserDefaults / SharedPreferences) | Not stated on the pages we checked | Yes |
-| Web and native stores behind one API | Partly. One API for the secure store only, string values ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes. @capacitor/core is a peer dependency ([source](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest), 7 Nov 2026) | Yes |
+| Web and native stores behind one API | Partly. One API for the secure store only, string values ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes. @capacitor/core is a peer dependency ([source](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest), 20 Dec 2026) | Yes |
 
 | Package fact | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 0.13.0 | 3.1.4 |
+| npm version | 0.15.0 | 4.0.1 |
 | Bundle size | 268 bytes gzipped, 378 minified, version 0.13.0, 7 Nov 2026. JavaScript side only; the native code is not counted by bundlephobia ([source](https://bundlephobia.com/api/size?package=capacitor-secure-storage-plugin)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 219,773, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/capacitor-secure-storage-plugin)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 336,075, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/capacitor-secure-storage-plugin)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -3902,19 +3910,21 @@ Results aren't sorted by an index, so sort them yourself. Time a query against a
 
 ## Dexie.js, from its own pages
 
-As of 7 Nov 2026, Dexie's README and npm entry confirm IndexedDB and no runtime dependencies. They don't mention localStorage, sessionStorage, cookies, the URL, the Keychain, Android secure storage, native preferences or a single API over web and native stores, so those rows aren't shown. A page staying quiet on something isn't the same as the library lacking it: [Check Dexie.js yourself](https://dexie.org), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/dexie).
+As of 20 Dec 2026, Dexie's README and npm entry confirm IndexedDB and no runtime dependencies. They don't mention localStorage, sessionStorage, cookies, the URL, the Keychain, Android secure storage, native preferences or a single API over web and native stores, so those rows aren't shown. A page staying quiet on something isn't the same as the library lacking it: [Check Dexie.js yourself](https://dexie.org), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/dexie).
 
 | Store or capability | Dexie.js | Strata Storage |
 |---|---|---|
-| IndexedDB | Yes ([source](https://github.com/dexie/Dexie.js/blob/master/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes ([source](https://registry.npmjs.org/dexie/latest), 7 Nov 2026) | Yes |
+| IndexedDB | Yes ([source](https://github.com/dexie/Dexie.js/blob/master/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes ([source](https://registry.npmjs.org/dexie/latest), 20 Dec 2026) | Yes |
 
 | Package fact | Dexie.js | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/dexie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 4.4.7 | 3.1.4 |
+| npm version | 4.4.7 | 4.0.1 |
 | Bundle size | 31,094 bytes gzipped, 97,946 minified, version 4.4.7, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=dexie)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 3,400,609, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/dexie)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 3,880,892, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/dexie)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -3968,19 +3978,21 @@ Delete the old database with idb-keyval's `clear()` in a later release, after yo
 
 ## idb-keyval, as its README puts it
 
-Checked 7 Nov 2026. idb-keyval's README covers IndexedDB and its npm entry lists no dependencies. Nothing there mentions localStorage, sessionStorage, cookies, the URL, any native store, or one API across web and native, so those eight rows are left out. [Check idb-keyval yourself](https://github.com/jakearchibald/idb-keyval) to confirm; the [side-by-side page](https://stratastorage.aoneahsan.com/compare/idb-keyval) has both libraries in full.
+Checked 20 Dec 2026. idb-keyval's README covers IndexedDB and its npm entry lists no dependencies. Nothing there mentions localStorage, sessionStorage, cookies, the URL, any native store, or one API across web and native, so those eight rows are left out. [Check idb-keyval yourself](https://github.com/jakearchibald/idb-keyval) to confirm; the [side-by-side page](https://stratastorage.aoneahsan.com/compare/idb-keyval) has both libraries in full.
 
 | Store or capability | idb-keyval | Strata Storage |
 |---|---|---|
-| IndexedDB | Yes ([source](https://github.com/jakearchibald/idb-keyval/blob/main/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes ([source](https://registry.npmjs.org/idb-keyval/latest), 7 Nov 2026) | Yes |
+| IndexedDB | Yes ([source](https://github.com/jakearchibald/idb-keyval/blob/main/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes ([source](https://registry.npmjs.org/idb-keyval/latest), 20 Dec 2026) | Yes |
 
 | Package fact | idb-keyval | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/idb-keyval/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 6.3.0 | 3.1.4 |
+| npm version | 6.3.0 | 4.0.1 |
 | Bundle size | 805 bytes gzipped, 2,132 minified, version 6.3.0, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=idb-keyval)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 15,406,746, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/idb-keyval)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 18,241,729, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/idb-keyval)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -4029,19 +4041,21 @@ Calling `openDB` with no version opens the database as it stands and runs no upg
 
 ## What idb documents
 
-We read idb's README and npm entry on 7 Nov 2026. They describe IndexedDB, with no runtime dependencies, and stop there. Other web stores, the URL, the native stores and a shared web-and-native API don't come up, so those rows are gone from this table. [Check idb yourself](https://github.com/jakearchibald/idb), or compare on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/idb).
+We read idb's README and npm entry on 20 Dec 2026. They describe IndexedDB, with no runtime dependencies, and stop there. Other web stores, the URL, the native stores and a shared web-and-native API don't come up, so those rows are gone from this table. [Check idb yourself](https://github.com/jakearchibald/idb), or compare on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/idb).
 
 | Store or capability | idb | Strata Storage |
 |---|---|---|
-| IndexedDB | Yes ([source](https://github.com/jakearchibald/idb/blob/main/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes ([source](https://registry.npmjs.org/idb/latest), 7 Nov 2026) | Yes |
+| IndexedDB | Yes ([source](https://github.com/jakearchibald/idb/blob/main/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes ([source](https://registry.npmjs.org/idb/latest), 20 Dec 2026) | Yes |
 
 | Package fact | idb | Strata Storage |
 |---|---|---|
 | Licence | ISC ([source](https://registry.npmjs.org/idb/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 8.0.4 | 3.1.4 |
+| npm version | 8.0.4 | 4.0.1 |
 | Bundle size | 1,493 bytes gzipped, 3,650 minified, version 8.0.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=idb)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 36,224,449, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/idb)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 41,858,448, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/idb)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -4057,18 +4071,18 @@ All of them follow the same order: install Strata beside the old library, copy o
 
 | Library | What it is | Last checked |
 |---|---|---|
-| [localForage](./localforage.md) | An async key-value store for browsers that writes to IndexedDB or WebSQL and falls back to localStorage, with a localStorage-shaped API. | 7 Nov 2026 |
-| [idb-keyval](./idb-keyval.md) | A very small promise-based key-value store on top of IndexedDB, with get, set, del and a few batch helpers. | 7 Nov 2026 |
-| [Dexie.js](./dexie.md) | A wrapper library for IndexedDB with a schema, queries and bulk operations, plus an optional paid sync service called Dexie Cloud. | 7 Nov 2026 |
-| [store2](./store2.md) | A small wrapper over localStorage and sessionStorage that adds JSON handling, namespaces and a page-lifetime area. | 7 Nov 2026 |
-| [@capacitor/preferences](./capacitor-preferences.md) | The official Capacitor plugin for a small string key-value store, backed by UserDefaults on iOS, SharedPreferences on Android and localStorage on the web. | 7 Nov 2026 |
-| [capacitor-secure-storage-plugin](./capacitor-secure-storage-plugin.md) | A community Capacitor plugin for storing string secrets in the iOS Keychain and Android Keystore-backed SharedPreferences. | 7 Nov 2026 |
-| [@aparajita/capacitor-secure-storage](./aparajita-capacitor-secure-storage.md) | A Capacitor 8 plugin for secure key-value storage of JSON data in the iOS Keychain (with optional iCloud Keychain sync) and AES-GCM encrypted SharedPreferences on Android. | 7 Nov 2026 |
-| [@capacitor-community/sqlite](./capacitor-community-sqlite.md) | A community Capacitor plugin for native and Electron SQLite databases, with SQLCipher encryption on native and a web layer through jeep-sqlite. | 7 Nov 2026 |
-| [@ionic/storage](./ionic-storage.md) | Ionic's key-value storage helper built on localForage: IndexedDB and localStorage out of the box, SQLite through an extra driver, encryption through Ionic Secure Storage. | 7 Nov 2026 |
-| [idb](./idb.md) | A small library that mirrors the IndexedDB API with promises and usability fixes, for modern browsers. | 7 Nov 2026 |
-| [unstorage](./unstorage.md) | A universal key-value layer from UnJS with mountable drivers for memory, filesystem, browser storage, Capacitor Preferences, databases and cloud object stores. | 7 Nov 2026 |
-| [js-cookie](./js-cookie.md) | A small client-side JavaScript API for reading, writing and deleting cookies with their attributes. | 7 Nov 2026 |
+| [localForage](./localforage.md) | An async key-value store for browsers that writes to IndexedDB or WebSQL and falls back to localStorage, with a localStorage-shaped API. | 20 Dec 2026 |
+| [idb-keyval](./idb-keyval.md) | A very small promise-based key-value store on top of IndexedDB, with get, set, del and a few batch helpers. | 20 Dec 2026 |
+| [Dexie.js](./dexie.md) | A wrapper library for IndexedDB with a schema, queries and bulk operations, plus an optional paid sync service called Dexie Cloud. | 20 Dec 2026 |
+| [store2](./store2.md) | A small wrapper over localStorage and sessionStorage that adds JSON handling, namespaces and a page-lifetime area. | 20 Dec 2026 |
+| [@capacitor/preferences](./capacitor-preferences.md) | The official Capacitor plugin for a small string key-value store, backed by UserDefaults on iOS, SharedPreferences on Android and localStorage on the web. | 20 Dec 2026 |
+| [capacitor-secure-storage-plugin](./capacitor-secure-storage-plugin.md) | A community Capacitor plugin for storing string secrets in the iOS Keychain and Android Keystore-backed SharedPreferences. | 20 Dec 2026 |
+| [@aparajita/capacitor-secure-storage](./aparajita-capacitor-secure-storage.md) | A Capacitor 8 plugin for secure key-value storage of JSON data in the iOS Keychain (with optional iCloud Keychain sync) and AES-GCM encrypted SharedPreferences on Android. | 20 Dec 2026 |
+| [@capacitor-community/sqlite](./capacitor-community-sqlite.md) | A community Capacitor plugin for native and Electron SQLite databases, with SQLCipher encryption on native and a web layer through jeep-sqlite. | 20 Dec 2026 |
+| [@ionic/storage](./ionic-storage.md) | Ionic's key-value storage helper built on localForage: IndexedDB and localStorage out of the box, SQLite through an extra driver, encryption through Ionic Secure Storage. | 20 Dec 2026 |
+| [idb](./idb.md) | A small library that mirrors the IndexedDB API with promises and usability fixes, for modern browsers. | 20 Dec 2026 |
+| [unstorage](./unstorage.md) | A universal key-value layer from UnJS with mountable drivers for memory, filesystem, browser storage, Capacitor Preferences, databases and cloud object stores. | 20 Dec 2026 |
+| [js-cookie](./js-cookie.md) | A small client-side JavaScript API for reading, writing and deleting cookies with their attributes. | 20 Dec 2026 |
 
 The facts in each guide come from that library's own pages and the npm registry, with a source and date beside each one. The [comparison pages](https://stratastorage.aoneahsan.com/compare) on the main site put the same facts side by side.
 
@@ -4123,21 +4137,23 @@ On a native build, register the adapters and pick `sqlite`, `preferences` or `se
 
 ## Read from @ionic/storage's README
 
-As read on 7 Nov 2026. The README and npm entry cover localStorage, IndexedDB, the driver-based API and the localforage dependency. They don't mention sessionStorage, cookies, the URL, the Keychain, Android secure storage or native preferences, so those rows are left out. [Check @ionic/storage yourself](https://github.com/ionic-team/ionic-storage), or compare them on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/ionic-storage).
+As read on 20 Dec 2026. The README and npm entry cover localStorage, IndexedDB, the driver-based API and the localforage dependency. They don't mention sessionStorage, cookies, the URL, the Keychain, Android secure storage or native preferences, so those rows are left out. [Check @ionic/storage yourself](https://github.com/ionic-team/ionic-storage), or compare them on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/ionic-storage).
 
 | Store or capability | @ionic/storage | Strata Storage |
 |---|---|---|
-| localStorage | Yes ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 7 Nov 2026) | Yes |
-| IndexedDB | Yes ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 7 Nov 2026) | Yes |
-| Web and native stores behind one API | Partly. One API with a driver order; native SQLite needs a separately installed Cordova driver or Ionic Secure Storage ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | No. Depends on localforage ([source](https://registry.npmjs.org/@ionic/storage/latest), 7 Nov 2026) | Yes |
+| localStorage | Yes ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| IndexedDB | Yes ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| Web and native stores behind one API | Partly. One API with a driver order; native SQLite needs a separately installed Cordova driver or Ionic Secure Storage ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | No. Depends on localforage ([source](https://registry.npmjs.org/@ionic/storage/latest), 20 Dec 2026) | Yes |
 
 | Package fact | @ionic/storage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 4.0.0 | 3.1.4 |
+| npm version | 4.0.0 | 4.0.1 |
 | Bundle size | 9,446 bytes gzipped, 31,037 minified, version 4.0.0, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=@ionic/storage)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 133,551, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 147,687, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -4190,19 +4206,21 @@ The adapter reports a 4 KB per-cookie limit, and the envelope takes some of it, 
 
 ## js-cookie on paper
 
-Checked 7 Nov 2026. js-cookie's README is about cookies and nothing else, so it says nothing on localStorage, IndexedDB, sessionStorage, the URL, native stores or one API across web and native. We've dropped those rows rather than fill them with "not stated". [Check js-cookie yourself](https://github.com/js-cookie/js-cookie), or see the two side by side on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/js-cookie).
+Checked 20 Dec 2026. js-cookie's README is about cookies and nothing else, so it says nothing on localStorage, IndexedDB, sessionStorage, the URL, native stores or one API across web and native. We've dropped those rows rather than fill them with "not stated". [Check js-cookie yourself](https://github.com/js-cookie/js-cookie), or see the two side by side on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/js-cookie).
 
 | Store or capability | js-cookie | Strata Storage |
 |---|---|---|
-| Cookies | Yes ([source](https://github.com/js-cookie/js-cookie/blob/main/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes ([source](https://registry.npmjs.org/js-cookie/latest), 7 Nov 2026) | Yes |
+| Cookies | Yes ([source](https://github.com/js-cookie/js-cookie/blob/main/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes ([source](https://registry.npmjs.org/js-cookie/latest), 20 Dec 2026) | Yes |
 
 | Package fact | js-cookie | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/js-cookie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 3.0.8 | 3.1.4 |
+| npm version | 3.0.8 | 4.0.1 |
 | Bundle size | 803 bytes gzipped, 1,574 minified, version 3.0.8, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=js-cookie)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 44,197,779, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/js-cookie)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 49,716,598, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/js-cookie)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -4256,21 +4274,23 @@ Adding native stores is a separate step: see [Capacitor setup](../migration.md#c
 
 ## What localForage's pages say
 
-Read on 7 Nov 2026, from localForage's README and its npm entry. Neither says anything about sessionStorage, cookies, the URL, the iOS Keychain, Android secure storage or native preferences, so those rows are left out; Strata has an adapter for each. That silence isn't proof the library can't do them. [Check localForage yourself](https://github.com/localForage/localForage) to confirm, or compare on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/localforage).
+Read on 20 Dec 2026, from localForage's README and its npm entry. Neither says anything about sessionStorage, cookies, the URL, the iOS Keychain, Android secure storage or native preferences, so those rows are left out; Strata has an adapter for each. That silence isn't proof the library can't do them. [Check localForage yourself](https://github.com/localForage/localForage) to confirm, or compare on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/localforage).
 
 | Store or capability | localForage | Strata Storage |
 |---|---|---|
-| localStorage | Yes ([source](https://github.com/localForage/localForage/blob/master/README.md), 7 Nov 2026) | Yes |
-| IndexedDB | Yes ([source](https://github.com/localForage/localForage/blob/master/README.md), 7 Nov 2026) | Yes |
-| Web and native stores behind one API | No. The README says it is designed to run in the browser; no native store is described ([source](https://github.com/localForage/localForage/blob/master/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | No. Depends on lie ([source](https://registry.npmjs.org/localforage/latest), 7 Nov 2026) | Yes |
+| localStorage | Yes ([source](https://github.com/localForage/localForage/blob/master/README.md), 20 Dec 2026) | Yes |
+| IndexedDB | Yes ([source](https://github.com/localForage/localForage/blob/master/README.md), 20 Dec 2026) | Yes |
+| Web and native stores behind one API | No. The README says it is designed to run in the browser; no native store is described ([source](https://github.com/localForage/localForage/blob/master/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | No. Depends on lie ([source](https://registry.npmjs.org/localforage/latest), 20 Dec 2026) | Yes |
 
 | Package fact | localForage | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/localforage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 1.10.0 | 3.1.4 |
+| npm version | 1.10.0 | 4.0.1 |
 | Bundle size | 8,680 bytes gzipped, 28,346 minified, version 1.10.0, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=localforage)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 11,046,386, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/localforage)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 10,749,037, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/localforage)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -4321,20 +4341,24 @@ If you'd rather move one raw value and drop the original in the same step, `stor
 
 ## store2's own description
 
-From store2's README and npm entry, read 7 Nov 2026: localStorage, sessionStorage, and no runtime dependencies. They don't mention IndexedDB, cookies, the URL, native stores or one API across web and native, so those rows are hidden here. Not mentioned isn't the same as missing. [Check store2 yourself](https://github.com/nbubna/store), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/store2).
+From store2's README and npm entry, read 20 Dec 2026: localStorage, sessionStorage, and no runtime dependencies. The README on its main branch now also describes a cookie area and an async IndexedDB area for the 3.0.0 release candidates; 2.14.4, the version `npm install store2` gives you, doesn't have them. They don't mention the URL, native stores or one API across web and native, so those rows are hidden here. Not mentioned isn't the same as missing. [Check store2 yourself](https://github.com/nbubna/store), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/store2).
 
 | Store or capability | store2 | Strata Storage |
 |---|---|---|
-| localStorage | Yes ([source](https://github.com/nbubna/store/blob/master/README.md), 7 Nov 2026) | Yes |
-| sessionStorage | Yes ([source](https://github.com/nbubna/store/blob/master/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes ([source](https://registry.npmjs.org/store2/latest), 7 Nov 2026) | Yes |
+| localStorage | Yes ([source](https://github.com/nbubna/store/blob/master/README.md), 20 Dec 2026) | Yes |
+| IndexedDB | Partly. `store2/indexeddb` is described for the 3.0.0 release candidates on the npm `next` tag, not for 2.14.4 ([source](https://github.com/nbubna/store/blob/master/README.md), 20 Dec 2026) | Yes |
+| sessionStorage | Yes ([source](https://github.com/nbubna/store/blob/master/README.md), 20 Dec 2026) | Yes |
+| Cookies | Partly. `store2/cookie` is described for the 3.0.0 release candidates on the npm `next` tag, not for 2.14.4 ([source](https://github.com/nbubna/store/blob/master/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes ([source](https://registry.npmjs.org/store2/latest), 20 Dec 2026) | Yes |
 
 | Package fact | store2 | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/store2/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 2.14.4 | 3.1.4 |
+| npm version | 2.14.4 | 4.0.1 |
 | Bundle size | 1,645 bytes gzipped, 4,503 minified, version 2.14.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=store2)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 2,773,240, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/store2)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 3,019,468, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/store2)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
@@ -4388,27 +4412,29 @@ Set a `base` on the old driver if you used one, or you'll list keys outside your
 
 ## unstorage's drivers, as documented
 
-We read the drivers list, the guide and the npm entry on 7 Nov 2026. Four rows aren't covered by those pages and say so; that's a gap in what's written, not a verdict. [Check unstorage yourself](https://unstorage.unjs.io), or see both on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/unstorage).
+We read the drivers list, the guide and the npm entry on 20 Dec 2026. Four rows aren't covered by those pages and say so; that's a gap in what's written, not a verdict. [Check unstorage yourself](https://unstorage.unjs.io), or see both on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/unstorage).
 
 | Store or capability | unstorage | Strata Storage |
 |---|---|---|
-| localStorage | Yes ([source](https://unstorage.unjs.io/drivers), 7 Nov 2026) | Yes |
-| IndexedDB | Yes. Through idb-keyval ([source](https://unstorage.unjs.io/drivers), 7 Nov 2026) | Yes |
-| sessionStorage | Yes ([source](https://unstorage.unjs.io/drivers), 7 Nov 2026) | Yes |
+| localStorage | Yes ([source](https://unstorage.unjs.io/drivers), 20 Dec 2026) | Yes |
+| IndexedDB | Yes. Through idb-keyval ([source](https://unstorage.unjs.io/drivers), 20 Dec 2026) | Yes |
+| sessionStorage | Yes ([source](https://unstorage.unjs.io/drivers), 20 Dec 2026) | Yes |
 | Cookies | Not stated on the pages we checked | Yes |
 | URL parameters as a store | Not stated on the pages we checked | Yes |
 | iOS Keychain | Not stated on the pages we checked | Yes |
 | Android secure storage (Keystore-backed) | Not stated on the pages we checked | Yes |
-| Native preferences (UserDefaults / SharedPreferences) | Yes. Requires installing @capacitor/preferences separately ([source](https://unstorage.unjs.io/drivers/capacitor-preferences), 7 Nov 2026) | Yes |
-| Web and native stores behind one API | Yes. Drivers are mounted on one storage instance; the native driver covers preferences only ([source](https://unstorage.unjs.io/guide), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes. No dependencies field; each driver's backend package is installed by you ([source](https://registry.npmjs.org/unstorage/latest), 7 Nov 2026) | Yes |
+| Native preferences (UserDefaults / SharedPreferences) | Yes. Requires installing @capacitor/preferences separately ([source](https://unstorage.unjs.io/drivers/capacitor-preferences), 20 Dec 2026) | Yes |
+| Web and native stores behind one API | Yes. Drivers are mounted on one storage instance; the native driver covers preferences only ([source](https://unstorage.unjs.io/guide), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes. No dependencies field; each driver's backend package is installed by you ([source](https://registry.npmjs.org/unstorage/latest), 20 Dec 2026) | Yes |
 
 | Package fact | unstorage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/unstorage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 2.0.0-beta.0. The registry's latest tag resolved to 2.0.0-beta.0 on 2026-11-07 | 3.1.4 |
+| npm version | 2.0.0-beta.0. The registry's latest tag resolved to 2.0.0-beta.0 on 2026-12-20 | 4.0.1 |
 | Bundle size | 5,453 bytes gzipped, 18,024 minified, version 2.0.0-beta.0, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=unstorage)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 25,875,178, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/unstorage)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 29,823,813, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/unstorage)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
 
 
 ================================================================================
