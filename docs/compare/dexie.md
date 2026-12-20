@@ -4,7 +4,7 @@ sidebar_label: From Dexie.js
 description: When a Dexie.js database can become key-value storage, how to copy its rows into Strata Storage, and when it should stay a database.
 topics: [migration, compare]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 # Moving from Dexie.js
@@ -69,16 +69,18 @@ Results aren't sorted by an index, so sort them yourself. Time a query against a
 
 ## Dexie.js, from its own pages
 
-As of 7 Nov 2026, Dexie's README and npm entry confirm IndexedDB and no runtime dependencies. They don't mention localStorage, sessionStorage, cookies, the URL, the Keychain, Android secure storage, native preferences or a single API over web and native stores, so those rows aren't shown. A page staying quiet on something isn't the same as the library lacking it: [Check Dexie.js yourself](https://dexie.org), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/dexie).
+As of 20 Dec 2026, Dexie's README and npm entry confirm IndexedDB and no runtime dependencies. They don't mention localStorage, sessionStorage, cookies, the URL, the Keychain, Android secure storage, native preferences or a single API over web and native stores, so those rows aren't shown. A page staying quiet on something isn't the same as the library lacking it: [Check Dexie.js yourself](https://dexie.org), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/dexie).
 
 | Store or capability | Dexie.js | Strata Storage |
 |---|---|---|
-| IndexedDB | Yes ([source](https://github.com/dexie/Dexie.js/blob/master/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes ([source](https://registry.npmjs.org/dexie/latest), 7 Nov 2026) | Yes |
+| IndexedDB | Yes ([source](https://github.com/dexie/Dexie.js/blob/master/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes ([source](https://registry.npmjs.org/dexie/latest), 20 Dec 2026) | Yes |
 
 | Package fact | Dexie.js | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/dexie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 4.4.7 | 3.1.4 |
+| npm version | 4.4.7 | 4.0.1 |
 | Bundle size | 31,094 bytes gzipped, 97,946 minified, version 4.4.7, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=dexie)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 3,400,609, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/dexie)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 3,880,892, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/dexie)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.

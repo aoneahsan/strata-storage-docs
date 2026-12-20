@@ -4,7 +4,7 @@ sidebar_label: From store2
 description: Swap store2's store.get and store.set for Strata Storage's synchronous calls, map namespaces, and copy localStorage values without touching Strata's own keys.
 topics: [migration, compare]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 # Moving from store2
@@ -50,17 +50,21 @@ If you'd rather move one raw value and drop the original in the same step, `stor
 
 ## store2's own description
 
-From store2's README and npm entry, read 7 Nov 2026: localStorage, sessionStorage, and no runtime dependencies. They don't mention IndexedDB, cookies, the URL, native stores or one API across web and native, so those rows are hidden here. Not mentioned isn't the same as missing. [Check store2 yourself](https://github.com/nbubna/store), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/store2).
+From store2's README and npm entry, read 20 Dec 2026: localStorage, sessionStorage, and no runtime dependencies. The README on its main branch now also describes a cookie area and an async IndexedDB area for the 3.0.0 release candidates; 2.14.4, the version `npm install store2` gives you, doesn't have them. They don't mention the URL, native stores or one API across web and native, so those rows are hidden here. Not mentioned isn't the same as missing. [Check store2 yourself](https://github.com/nbubna/store), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/store2).
 
 | Store or capability | store2 | Strata Storage |
 |---|---|---|
-| localStorage | Yes ([source](https://github.com/nbubna/store/blob/master/README.md), 7 Nov 2026) | Yes |
-| sessionStorage | Yes ([source](https://github.com/nbubna/store/blob/master/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes ([source](https://registry.npmjs.org/store2/latest), 7 Nov 2026) | Yes |
+| localStorage | Yes ([source](https://github.com/nbubna/store/blob/master/README.md), 20 Dec 2026) | Yes |
+| IndexedDB | Partly. `store2/indexeddb` is described for the 3.0.0 release candidates on the npm `next` tag, not for 2.14.4 ([source](https://github.com/nbubna/store/blob/master/README.md), 20 Dec 2026) | Yes |
+| sessionStorage | Yes ([source](https://github.com/nbubna/store/blob/master/README.md), 20 Dec 2026) | Yes |
+| Cookies | Partly. `store2/cookie` is described for the 3.0.0 release candidates on the npm `next` tag, not for 2.14.4 ([source](https://github.com/nbubna/store/blob/master/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes ([source](https://registry.npmjs.org/store2/latest), 20 Dec 2026) | Yes |
 
 | Package fact | store2 | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/store2/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 2.14.4 | 3.1.4 |
+| npm version | 2.14.4 | 4.0.1 |
 | Bundle size | 1,645 bytes gzipped, 4,503 minified, version 2.14.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=store2)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 2,773,240, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/store2)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 3,019,468, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/store2)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.

@@ -4,7 +4,7 @@ sidebar_label: From capacitor-secure-storage-plugin
 description: Replace SecureStoragePlugin calls with Strata Storage's secure adapter and copy secrets across on the device, with the limits of that adapter.
 topics: [migration, compare]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 # Moving from capacitor-secure-storage-plugin
@@ -52,24 +52,26 @@ The `secure` adapter doesn't expose Keychain accessibility, a biometric requirem
 
 ## The plugin, per its README
 
-From the README and npm entry, 7 Nov 2026. Five rows read "Not stated on the pages we checked": the plugin's pages don't raise them, which tells you nothing about whether it could. [Check capacitor-secure-storage-plugin yourself](https://github.com/martinkasa/capacitor-secure-storage-plugin), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-secure-storage-plugin).
+From the README and npm entry, 20 Dec 2026. Five rows read "Not stated on the pages we checked": the plugin's pages don't raise them, which tells you nothing about whether it could. [Check capacitor-secure-storage-plugin yourself](https://github.com/martinkasa/capacitor-secure-storage-plugin), or open the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-secure-storage-plugin).
 
 | Store or capability | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|
-| localStorage | Partly. On the web values go to localStorage base64-encoded; the README says the browser has no secure storage ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 7 Nov 2026) | Yes |
+| localStorage | Partly. On the web values go to localStorage base64-encoded; the README says the browser has no secure storage ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 20 Dec 2026) | Yes |
 | IndexedDB | Not stated on the pages we checked | Yes |
 | sessionStorage | Not stated on the pages we checked | Yes |
 | Cookies | Not stated on the pages we checked | Yes |
 | URL parameters as a store | Not stated on the pages we checked | Yes |
-| iOS Keychain | Yes ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 7 Nov 2026) | Yes |
-| Android secure storage (Keystore-backed) | Yes ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 7 Nov 2026) | Yes |
+| iOS Keychain | Yes ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 20 Dec 2026) | Yes |
+| Android secure storage (Keystore-backed) | Yes ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 20 Dec 2026) | Yes |
 | Native preferences (UserDefaults / SharedPreferences) | Not stated on the pages we checked | Yes |
-| Web and native stores behind one API | Partly. One API for the secure store only, string values ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes. @capacitor/core is a peer dependency ([source](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest), 7 Nov 2026) | Yes |
+| Web and native stores behind one API | Partly. One API for the secure store only, string values ([source](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes. @capacitor/core is a peer dependency ([source](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest), 20 Dec 2026) | Yes |
 
 | Package fact | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 0.13.0 | 3.1.4 |
+| npm version | 0.15.0 | 4.0.1 |
 | Bundle size | 268 bytes gzipped, 378 minified, version 0.13.0, 7 Nov 2026. JavaScript side only; the native code is not counted by bundlephobia ([source](https://bundlephobia.com/api/size?package=capacitor-secure-storage-plugin)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 219,773, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/capacitor-secure-storage-plugin)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 336,075, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/capacitor-secure-storage-plugin)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.

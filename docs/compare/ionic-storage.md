@@ -4,7 +4,7 @@ sidebar_label: From @ionic/storage
 description: Swap Ionic Storage's create, get and set for Strata Storage calls, copy existing keys, and replace the extra SQLite and encryption pieces.
 topics: [migration, compare]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 # Moving from @ionic/storage
@@ -52,18 +52,20 @@ On a native build, register the adapters and pick `sqlite`, `preferences` or `se
 
 ## Read from @ionic/storage's README
 
-As read on 7 Nov 2026. The README and npm entry cover localStorage, IndexedDB, the driver-based API and the localforage dependency. They don't mention sessionStorage, cookies, the URL, the Keychain, Android secure storage or native preferences, so those rows are left out. [Check @ionic/storage yourself](https://github.com/ionic-team/ionic-storage), or compare them on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/ionic-storage).
+As read on 20 Dec 2026. The README and npm entry cover localStorage, IndexedDB, the driver-based API and the localforage dependency. They don't mention sessionStorage, cookies, the URL, the Keychain, Android secure storage or native preferences, so those rows are left out. [Check @ionic/storage yourself](https://github.com/ionic-team/ionic-storage), or compare them on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/ionic-storage).
 
 | Store or capability | @ionic/storage | Strata Storage |
 |---|---|---|
-| localStorage | Yes ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 7 Nov 2026) | Yes |
-| IndexedDB | Yes ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 7 Nov 2026) | Yes |
-| Web and native stores behind one API | Partly. One API with a driver order; native SQLite needs a separately installed Cordova driver or Ionic Secure Storage ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | No. Depends on localforage ([source](https://registry.npmjs.org/@ionic/storage/latest), 7 Nov 2026) | Yes |
+| localStorage | Yes ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| IndexedDB | Yes ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| Web and native stores behind one API | Partly. One API with a driver order; native SQLite needs a separately installed Cordova driver or Ionic Secure Storage ([source](https://github.com/ionic-team/ionic-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | No. Depends on localforage ([source](https://registry.npmjs.org/@ionic/storage/latest), 20 Dec 2026) | Yes |
 
 | Package fact | @ionic/storage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 4.0.0 | 3.1.4 |
+| npm version | 4.0.0 | 4.0.1 |
 | Bundle size | 9,446 bytes gzipped, 31,037 minified, version 4.0.0, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=@ionic/storage)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 133,551, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 147,687, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.

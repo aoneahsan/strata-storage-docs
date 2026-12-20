@@ -4,7 +4,7 @@ sidebar_label: From js-cookie
 description: Replace js-cookie reads and writes with Strata Storage's cookie adapter, map attributes, and why cookies a server reads should stay on js-cookie.
 topics: [migration, compare]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
 ---
 
 # Moving from js-cookie
@@ -52,16 +52,18 @@ The adapter reports a 4 KB per-cookie limit, and the envelope takes some of it, 
 
 ## js-cookie on paper
 
-Checked 7 Nov 2026. js-cookie's README is about cookies and nothing else, so it says nothing on localStorage, IndexedDB, sessionStorage, the URL, native stores or one API across web and native. We've dropped those rows rather than fill them with "not stated". [Check js-cookie yourself](https://github.com/js-cookie/js-cookie), or see the two side by side on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/js-cookie).
+Checked 20 Dec 2026. js-cookie's README is about cookies and nothing else, so it says nothing on localStorage, IndexedDB, sessionStorage, the URL, native stores or one API across web and native. We've dropped those rows rather than fill them with "not stated". [Check js-cookie yourself](https://github.com/js-cookie/js-cookie), or see the two side by side on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/js-cookie).
 
 | Store or capability | js-cookie | Strata Storage |
 |---|---|---|
-| Cookies | Yes ([source](https://github.com/js-cookie/js-cookie/blob/main/README.md), 7 Nov 2026) | Yes |
-| No runtime dependencies | Yes ([source](https://registry.npmjs.org/js-cookie/latest), 7 Nov 2026) | Yes |
+| Cookies | Yes ([source](https://github.com/js-cookie/js-cookie/blob/main/README.md), 20 Dec 2026) | Yes |
+| No runtime dependencies | Yes ([source](https://registry.npmjs.org/js-cookie/latest), 20 Dec 2026) | Yes |
 
 | Package fact | js-cookie | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/js-cookie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 3.0.8 | 3.1.4 |
+| npm version | 3.0.8 | 4.0.1 |
 | Bundle size | 803 bytes gzipped, 1,574 minified, version 3.0.8, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=js-cookie)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 44,197,779, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/js-cookie)) | 486, 31 Oct 2026 to 6 Nov 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| Weekly downloads | 49,716,598, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/js-cookie)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+
+Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.

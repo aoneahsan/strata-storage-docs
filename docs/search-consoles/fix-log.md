@@ -4,6 +4,12 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 `references/templates.md`. This folder is excluded from the site and from `/llms-full.txt`
 (`INTERNAL_DIRS` in `docusaurus.config.ts:28`).
 
+## 2026-12-20 — Moving guides: rival facts read again
+
+All 12 guides under `/compare` and their index were read again against each library's registry entry, README and docs page, and now say 20 Dec 2026. Changed: three version rows (@capacitor/preferences 9.0.2, capacitor-secure-storage-plugin 0.15.0, @capacitor-community/sqlite 9.0.0), every weekly download count, our own version (4.0.1), and store2, whose README now describes cookie and IndexedDB areas for its 3.0.0 release candidates. Bundlephobia would not answer, so each bundle size row keeps 7 Nov 2026 and a line under the table says so.
+
+`yarn typecheck` passes. Live proof: pending deploy. Retest: open `/compare/store2` and expect an IndexedDB row that reads "Partly".
+
 ## 2026-12-19 — "More from Zaions" in the owner's order
 
 The vendored roster follows the owner's order of 2026-12-19 (`projects-finalization-record` commit `18807c9`). The band before the footer shows every product with a `mainOrder`, lowest number first, without this host's own product. `/ecosystem` shows every product, main ones first, then the rest by id. aoneahsan.com (button "Visit aoneahsan.com") and SlackVault joined the list, each with a line written for this site.

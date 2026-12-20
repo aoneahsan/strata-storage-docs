@@ -5,7 +5,7 @@
   "products": [
     {
       "id": "rentparty",
-      "name": "RentParty",
+      "name": "Rent Party",
       "category": "web-app",
       "url": "https://rentparty.aoneahsan.com",
       "docsUrl": "https://rentparty-docs.aoneahsan.com",
@@ -232,8 +232,8 @@
       "id": "macleanup",
       "name": "macleanup",
       "category": "desktop-app-cli",
-      "url": "https://github.com/aoneahsan/macleanup",
-      "docsUrl": null,
+      "url": "https://macleanup.aoneahsan.com",
+      "docsUrl": "https://macleanup-docs.aoneahsan.com",
       "facts": [
         "A Mac cleanup in 28 numbered sections you can look at before you run one.",
         "The same section catalogue, for macOS",
