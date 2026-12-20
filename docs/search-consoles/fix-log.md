@@ -6,9 +6,11 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 
 ## 2026-12-20 — Moving guides: rival facts read again
 
+Status: live since 2026-12-20, commit `a6453a7`, gh-pages `dcdb42ef`. Seen at 1440 and 390; live pages match the build; IndexNow 200.
+
 All 12 guides under `/compare` and their index were read again against each library's registry entry, README and docs page, and now say 20 Dec 2026. Changed: three version rows (@capacitor/preferences 9.0.2, capacitor-secure-storage-plugin 0.15.0, @capacitor-community/sqlite 9.0.0), every weekly download count, our own version (4.0.1), and store2, whose README now describes cookie and IndexedDB areas for its 3.0.0 release candidates. Bundlephobia would not answer, so each bundle size row keeps 7 Nov 2026 and a line under the table says so.
 
-`yarn typecheck` passes. Live proof: pending deploy. Retest: open `/compare/store2` and expect an IndexedDB row that reads "Partly".
+`yarn typecheck` passes. Live proof: live 2026-12-20. Retest: open `/compare/store2` and expect an IndexedDB row that reads "Partly".
 
 ## 2026-12-19 — "More from Zaions" in the owner's order
 
@@ -24,7 +26,7 @@ The build's contract counts the band's followed product links, so a short or mis
 
 **Contract.** `plugins/seo-contract.ts:20`, `:100-103` (chained after the build) requires the link on every page and refuses nofollow/ugc/sponsored on it. Removing it from `build/index.html` fails ("index.html: no link to the Strata Storage project page", exit 1); restored, "seo-contract: the build passes".
 
-**Live proof.** pending deploy (gh-pages).
+**Live proof.** live 2026-12-20 (gh-pages).
 
 ## More from Zaions: lines from this site's own angle · 2026-12-18
 
@@ -50,13 +52,13 @@ JSON-LD named a "Strata Storage Team" organization, not the owner and Zaions. `l
 
 | Box | SA | What was wrong (evidence) | Root fix (file:line) | Contract test | Live proof |
 |---|---|---|---|---|---|
-| 1. feeds, llms.txt, sitemap "crawled, not indexed" | P33 | expected for feed and text files; the build has no `.md` mirrors | `static/llms.txt` rewritten (4.0.1, slashed URLs, honest feature list, "Who builds this"); `static/robots.txt` names every search and AI bot plus both sitemaps | `plugins/seo-contract.ts` (llms version equals installed package, Who builds this, robots groups) | pending deploy |
-| 2. 18 pages not indexed | P32 | 0 to 1 body links for most | `docs/intro.mdx:21` Start here, `docs/intro.mdx:59` Popular guides (13 body links covering 13 of the 18 pages; the other 5 already had 1 to 5 body links); front-matter descriptions on 8 pages that had none | home: 8 to 12 guide links | pending deploy |
-| Docs home standard | P32 | 488 words | `docs/intro.mdx` (intro, Start here, Popular guides, FAQ, `last_update` 2026-12-18); `src/components/DocsHomeFaq/index.tsx` with `src/data/docs-home.ts` (visible questions and FAQPage from one list) | home 500+ words, sections, FAQPage, last updated, links to website, npm, install | pending deploy |
-| Entity graph | P30 | "Strata Storage Team" organization | `docusaurus.config.ts:184` one `@graph`: Person `https://aoneahsan.com/#person`, Zaions, WebSite, SoftwareApplication (offer price 0), SoftwareSourceCode; values from `src/data/owner-profile.json` | every page | pending deploy |
-| Tag and author pages | P32 | 38 boilerplate pages | front matter `tags` → `topics` (`plugins/site-pages.ts:102` keeps them as /sitemap chips); empty `docs/tags.yml` and `blog/tags.yml`; blog author inlined, `blog/authors.yml` removed; redirects in `plugins/seo-removed-paths.json` through `@docusaurus/plugin-client-redirects` 3.10.2 (`docusaurus.config.ts:152`) | no tag or author page built; every retired path redirects | pending deploy |
-| "More from Zaions" and footer | P32 | 1 sibling host per page | `src/theme/Footer/index.tsx` wraps the footer with `src/components/MoreFromZaions`; roster `src/data/ecosystem-roster.json` (commit 155f8cf); footer links the website home, pricing, `/ecosystem`, About the developer; sidebar links the website and npm (`sidebars.ts`) | 8+ sibling hosts per page | pending deploy |
-| Link law | link law 2026-11-25 | semver.org and keepachangelog.com were followed | `plugins/compare-link-policy.ts` now covers every doc and post; `baseUrlIssueBanner: false` (`docusaurus.config.ts:56`) drops the docusaurus.io link from every page | every third-party anchor carries `nofollow` | pending deploy |
+| 1. feeds, llms.txt, sitemap "crawled, not indexed" | P33 | expected for feed and text files; the build has no `.md` mirrors | `static/llms.txt` rewritten (4.0.1, slashed URLs, honest feature list, "Who builds this"); `static/robots.txt` names every search and AI bot plus both sitemaps | `plugins/seo-contract.ts` (llms version equals installed package, Who builds this, robots groups) | live 2026-12-20 |
+| 2. 18 pages not indexed | P32 | 0 to 1 body links for most | `docs/intro.mdx:21` Start here, `docs/intro.mdx:59` Popular guides (13 body links covering 13 of the 18 pages; the other 5 already had 1 to 5 body links); front-matter descriptions on 8 pages that had none | home: 8 to 12 guide links | live 2026-12-20 |
+| Docs home standard | P32 | 488 words | `docs/intro.mdx` (intro, Start here, Popular guides, FAQ, `last_update` 2026-12-18); `src/components/DocsHomeFaq/index.tsx` with `src/data/docs-home.ts` (visible questions and FAQPage from one list) | home 500+ words, sections, FAQPage, last updated, links to website, npm, install | live 2026-12-20 |
+| Entity graph | P30 | "Strata Storage Team" organization | `docusaurus.config.ts:184` one `@graph`: Person `https://aoneahsan.com/#person`, Zaions, WebSite, SoftwareApplication (offer price 0), SoftwareSourceCode; values from `src/data/owner-profile.json` | every page | live 2026-12-20 |
+| Tag and author pages | P32 | 38 boilerplate pages | front matter `tags` → `topics` (`plugins/site-pages.ts:102` keeps them as /sitemap chips); empty `docs/tags.yml` and `blog/tags.yml`; blog author inlined, `blog/authors.yml` removed; redirects in `plugins/seo-removed-paths.json` through `@docusaurus/plugin-client-redirects` 3.10.2 (`docusaurus.config.ts:152`) | no tag or author page built; every retired path redirects | live 2026-12-20 |
+| "More from Zaions" and footer | P32 | 1 sibling host per page | `src/theme/Footer/index.tsx` wraps the footer with `src/components/MoreFromZaions`; roster `src/data/ecosystem-roster.json` (commit 155f8cf); footer links the website home, pricing, `/ecosystem`, About the developer; sidebar links the website and npm (`sidebars.ts`) | 8+ sibling hosts per page | live 2026-12-20 |
+| Link law | link law 2026-11-25 | semver.org and keepachangelog.com were followed | `plugins/compare-link-policy.ts` now covers every doc and post; `baseUrlIssueBanner: false` (`docusaurus.config.ts:56`) drops the docusaurus.io link from every page | every third-party anchor carries `nofollow` | live 2026-12-20 |
 
 Overruled by owner law: box 1 asked for `X-Robots-Tag: noindex` on `.md` mirrors. The build has no `.md`
 mirrors, and GitHub Pages cannot send headers, so there was nothing to apply. Feeds and `llms.txt` reported as
