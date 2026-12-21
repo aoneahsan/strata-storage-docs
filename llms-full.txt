@@ -12412,6 +12412,88 @@ Changes only your team needs, such as a new adapter or an extra framework bindin
 
 ---
 
+# Built by Ahsan Mahmood
+
+Source: https://stratastorage-docs.aoneahsan.com/about-developer/
+
+About the developer Ahsan Mahmood (aoneahsan) writes and maintains Strata Storage at Zaions, and these docs with it. He set out to make one package that handles every place a web or mobile app keeps a value. Visit Ahsan's portfolio zaions.com
+
+## The brief
+
+In his words, Strata Storage is about storage on the web or in a mobile app: localStorage , IndexedDB, session storage, cookies, URL parameters, Android and iOS secure storage, the Keychain and preferences, all through one simple library. It is one of his three package products, beside Native Update and Capacitor Auth Manager.
+
+## Release record
+
+Dates come from the npm registry, the changelog and the git history. A step we can't date isn't listed.
+- 1.0.0 31 Jul 2025
+
+### First publish
+
+strata-storage reaches npm, and five more minor versions follow the same day.
+- 2.0.0 3 Aug 2025
+
+### Nothing at runtime
+
+The 2.x line starts with a core that has no runtime dependencies. It still has none.
+- 2.5.0 26 May 2026
+
+### defineStorage() and the sync API
+
+One instance you can import anywhere without a Provider, plus getSync() and setSync().
+- 2.8.0 27 Jun 2026
+
+### Public on GitHub, under MIT
+
+The source goes public and the licence moves from Apache-2.0 to MIT.
+- docs 25 Jul 2026
+
+### This site
+
+The documentation leaves the package repository and becomes this Docusaurus site.
+- 3.0.0 1 Sept 2026
+
+### The strata: prefix
+
+Web keys are written under strata:, and pre-3.0 keys migrate on their first read.
+- website 2 Nov 2026
+
+### The website, rebuilt
+
+stratastorage.aoneahsan.com goes live on Cloudflare Pages in its rebuilt form.
+- 4.0.0 1 Dec 2026
+
+### Capacitor 9
+
+The native plugin needs Capacitor 9, Android API 26 or newer and iOS 16 or newer.
+- 4.0.1 3 Dec 2026
+
+### Toolchain upkeep
+
+Newer Android build tools; the API and data formats are unchanged. The current release when this page was written.
+
+## How it is built
+
+- A TypeScript core with no runtime dependencies; React, Vue, Angular, Capacitor and Firebase are optional peers. See Installation .
+- 11 adapters behind one API, seven in the browser and four through Capacitor: the adapter reference lists them.
+- Native code in Swift and Java. A browser can't prove a native read, so follow device verification .
+- Encryption, compression and expiry are opt-in; start with encryption .
+- Free under MIT. An optional supporter licence pays for development and changes nothing about package access.
+
+## More from Ahsan and Zaions
+
+- Products from Zaions Native Update, Capacitor Auth Manager and his apps.
+- aoneahsan.com/projects His project list.
+- Strata Storage on aoneahsan.com The portfolio entry for this package.
+- zaions.com Where his apps and packages are published.
+- github.com/aoneahsan The package source and his other public code.
+- LinkedIn His professional profile.
+
+## Contact
+
+Package bugs and questions go to a GitHub issue ; the contact page also covers private security reports. Page written 21 December 2026.
+
+---
+
 # For AI Agents & LLMs
 
 Source: https://stratastorage-docs.aoneahsan.com/ai/
@@ -12561,7 +12643,7 @@ Full signatures: Core API .
 - Changelog
 
 Edit this page
-Last updated on Jul 25, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -12810,7 +12892,7 @@ const capabilities = storage.getCapabilities(storage?);
 - Learn about Advanced Features
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -12880,7 +12962,7 @@ storage.getCapabilities(name) reports an adapter's declared capabilities after i
 
 For custom adapter implementation and registration, follow the custom adapters guide . For optional Firebase adapters, follow the Firebase guide and select them explicitly after setup.
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -13157,7 +13239,7 @@ Capacitor runtime.
 - Device Verification Guide
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -13209,7 +13291,7 @@ For larger records, use the SQLite adapter or Filesystem adapter . Use the Secur
 
 Native read, write, persistence, and availability still require iOS and Android device checks. See the device verification guide .
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -13258,7 +13340,7 @@ Treat the stored values as credentials: keep keys scoped to the application, use
 - Encryption guide
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -13344,7 +13426,7 @@ The adapter exposes a best-effort sequential batch internally; capabilities.tran
 
 The native backend, isolation, expiry and size paths are tracked in device verification . No simulator or physical-device result is claimed by this page.
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -13405,7 +13487,7 @@ await storage.remove(key, { storage: 'cache' });
 - TTL guide
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -13474,7 +13556,7 @@ Cookies written by JavaScript cannot be HttpOnly , so do not store session secre
 - Configuration
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -13551,7 +13633,7 @@ IndexedDB quotas and persistent-storage decisions are browser controlled. Applic
 - Query guide
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -14130,7 +14212,7 @@ console.log('LocalStorage usage:', size.byStorage?.localStorage);
 - Cross-Tab Sync Guide
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -14217,7 +14299,7 @@ Memory reads and writes are synchronous at the adapter level, and Strata also ex
 - Use a persistent adapter when the value must survive a reload.
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -14829,7 +14911,7 @@ return false;
 - Memory Adapter - Non-persistent alternative
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -14994,7 +15076,7 @@ Documented honestly so you choose the right backend:
 - Cookie Adapter — small server-readable storage
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -15602,7 +15684,7 @@ return 'An unexpected error occurred.';
 - See API Reference
 
 Edit this page
-Last updated on Jul 25, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -16560,7 +16642,7 @@ if (error instanceof QuotaExceededError) {
 - Read about Error Handling
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -17133,7 +17215,7 @@ See Error Classes for error type definitions.
 - Read the API Reference
 
 Edit this page
-Last updated on Jul 25, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -17534,7 +17616,7 @@ await storage.set('data', largeData, { compress: false });
 - Storage Adapters
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -17815,7 +17897,7 @@ console.error('Encryption error:', error.message);
 - Error Types
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -18372,7 +18454,7 @@ await a.remove(newKey);
 - TTL API
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -18749,7 +18831,7 @@ type QueryResult = Array ;
 - Migration API
 
 Edit this page
-Last updated on Jul 25, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -18928,7 +19010,7 @@ Enable these per dataset, not globally, unless the whole store is recovery-criti
 - Encryption — for tamper resistance (checksums are not cryptographic)
 
 Edit this page
-Last updated on Jul 25, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -19725,7 +19807,7 @@ updateTheme(change.newValue);
 - Encryption API
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -20120,7 +20202,7 @@ encrypt: true
 - Queries - Query stored data
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -21997,7 +22079,7 @@ encryptionPassword: password,
 - Read about Caching Patterns
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -22341,7 +22423,7 @@ const draft = await storage.get ('draft');
 
 For complete applications, see the example apps in the repository.
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -22498,7 +22580,7 @@ Do not store a card number or a server authentication secret merely because a lo
 - Basic encryption examples
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -22626,7 +22708,7 @@ await storage.clear({ storage: 'indexedDB', prefix: 'event:' });
 
 query() matches name and path because both fields are in the stored value. The result is this browser's local records only. If your app sends events to other providers too, consent withdrawal must cover those paths as well.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -22716,7 +22798,7 @@ subscribe() returns an unsubscribe function. A component that registers a callba
 
 query() scans decoded local values. Keep the namespace dedicated to drafts, or add a value field to distinguish records. For large datasets, let your server query and aggregate the records.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -23011,7 +23093,7 @@ await storage.set('cross_platform', 'Works everywhere!');
 - Advanced Features
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -23752,7 +23834,7 @@ crudExample();
 - Explore Storage Adapters
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -23814,7 +23896,7 @@ A query() result contains { key, value } , not TTL metadata. It cannot report ho
 
 If you need to cache HTTP Response objects in a service worker, use the browser Cache API directly. Strata's Cache adapter currently requires window and does not run in service-worker scope.
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -23915,7 +23997,7 @@ Use the device verification guide to test restart persistence and each adapter. 
 - Native adapter reference
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -24020,7 +24102,7 @@ Rewriting all existing keys changes their stored representation and expiry metad
 - Configuration
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -24179,7 +24261,7 @@ Namespaces isolate logical keys. They do not create separate IndexedDB object st
 - Web Platform Guide
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -24269,7 +24351,7 @@ The hint does not log a tab in or out. Only the server's response determines ses
 
 See the sync reference for the configuration surface.
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -24373,7 +24455,7 @@ Each operation has its own storage key, so replay doesn't replace a whole queue 
 
 query() matches decoded value fields, not physical key names or value.* paths. Use keys(/^outbox:/, { storage: 'indexedDB' }) to find the outbox, and keep account tokens in your server-owned session rather than this client store.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -24552,7 +24634,7 @@ Keep the password available for a later read, and remove the draft when the user
 - Encryption API
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -24658,7 +24740,7 @@ An encrypted read needs the same user-supplied password used for the write. Conf
 
 There is no StrataConfig.onError callback and no NotFoundError for a missing key. Attach error reporting in your own catch block, and avoid logging the value or password.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -24813,7 +24895,7 @@ console.warn('Install the optional `firebase` dependency to enable cloud sync.')
 - Encryption guide
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -24909,7 +24991,7 @@ Call scheduleDraftSave() after a field changes and stopDraftAutoSave() when the 
 
 localStorage quota and availability vary by browser. Test restore after reload and after a failed write. Form submission is confirmed by your server, and a file upload needs its own server-issued upload ID and retry protocol; a stored progress percentage cannot resume bytes by itself.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -25209,7 +25291,7 @@ this.todos$ = this.storage.watch('todos', []);
 - Vue Examples
 
 Edit this page
-Last updated on Jul 25, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -25898,7 +25980,7 @@ expect(result.current[0]).toBe('updated');
 - Basic Usage
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -26171,7 +26253,7 @@ await remove(); // clear the saved draft
 - Angular Examples
 
 Edit this page
-Last updated on Jul 25, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -26237,7 +26319,7 @@ return this.storage.get (key);
 
 A screen can call await storageService.set('draft', draft) and read it with await storageService.get<Draft>('draft') . Test the web path in a browser and the native path in an iOS or Android build. See the Capacitor guide and device verification guide .
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -26644,7 +26726,7 @@ throw error;
 - Configuration
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -26767,7 +26849,7 @@ Do not route a browser value to a native adapter that has not been registered, o
 - Configuration guide
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -26889,7 +26971,7 @@ return response;
 
 Choose cacheable routes deliberately. A cached response can be stale, and this example has no eviction policy. For Strata data, use an adapter appropriate to the browser page and test the read path after reload.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -26983,7 +27065,7 @@ Replace the sample articleText with your application's value. Compare a represen
 
 storage.query() scans selected adapter keys and decodes each value before matching. Strata doesn't expose IndexedDB indexes or SQL indexes through its key/value API. Use a server-side query for large or shared datasets; keep local queries bounded and measure them on the target device.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -27055,7 +27137,7 @@ sort , skip and limit shape the returned array after matching. select projects v
 
 query() scans selected adapter keys and decodes their values. The indexedDB and sqlite adapters don't expose database indexes through StrataConfig . For large or shared datasets, query and aggregate on your server; this client-side API is for bounded local data.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -27638,7 +27720,7 @@ email: ''
 - React Integration
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -27650,7 +27732,7 @@ Strata Storage does not register React Native storage adapters. The native adapt
 
 For a web or Capacitor app, use the Capacitor example and platform guide . For React Native, use a storage library with adapters built for that runtime. No React Native integration or biometric option is claimed by this package.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -27720,7 +27802,7 @@ A cart update is a read followed by a write, not an atomic transaction. Two tabs
 
 query() matches fields inside stored values. It cannot filter physical keys or wrapper fields such as key and value.timestamp . If you collect cart events, record the event name and timestamp in each value, then aggregate reports on the server after consent.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -27826,7 +27908,7 @@ getTTL() returns null for a key without expiry or one that is absent. getExpirin
 
 See the TTL guide for configuration and adapter behavior.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -27941,7 +28023,7 @@ If the application uses Capacitor native storage for a local credential, registe
 - Encryption guide
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -28055,7 +28137,7 @@ Call useStoredValue('draft-title', '') from a component's setup() and replace th
 
 A subscription alone does not enable cross-tab sync; the instance above configures sync.enabled . The localStorage adapter emits local and remote changes. If you select another adapter, use the public StorageType type for its name and verify whether that adapter observes changes. The indexedDB adapter currently reports observable: false , so this subscription pattern must not be copied onto it unchanged.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -28198,7 +28280,7 @@ ttl: 300_000,
 - Session state patterns
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -28240,7 +28322,7 @@ The published StorageType is a fixed union of built-in adapter names. A new arbi
 
 Register the adapter on a fresh Strata , run set → get → remove → get , then check keys , clear , TTL and close . Run availability and persistence checks on the target platform. The adapter reference lists the built-in names.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -28623,7 +28705,7 @@ await storage.remove('compressed_key');
 - Storage Adapters
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -28952,7 +29034,7 @@ encryptionPassword: password
 - Secure Storage Adapter
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -29499,7 +29581,7 @@ updated: Date.now(),
 - Configuration Guide
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -30113,7 +30195,7 @@ return results;
 - Storage Adapters
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -30194,7 +30276,7 @@ sync accepts enabled , storages , interval and conflictResolution ( 'latest' , '
 - Web platform guide
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -30275,7 +30357,7 @@ StrataConfig.ttl accepts defaultTTL , cleanupInterval , autoCleanup , batchSize 
 - Caching patterns
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -30364,7 +30446,7 @@ The package is client-side key-value storage. It does not provide a shared serve
 - Cache adapter
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -30429,7 +30511,7 @@ A Capacitor app can select secure for a sensitive local value after calling regi
 - Sync guide
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -30492,7 +30574,7 @@ Run the native device matrix after syncing the package. Check read/write, persis
 - Secure adapter
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -30579,7 +30661,7 @@ Use the device verification guide on both iOS and Android. A browser test exerci
 - Web guide
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -31368,7 +31450,7 @@ Clean derived data — in Xcode go to Product > Clean Build Folder (⇧⌘K), de
 
 Last updated: 2026-05-27 — covers strata-storage v2.6.0 native changes.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -31538,7 +31620,7 @@ patterns accordingly.
 - Encryption guide
 
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -31607,7 +31689,7 @@ Run the native device matrix on a simulator or device. Check values after force-
 - Secure adapter
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -31709,7 +31791,7 @@ navigator.storage.persist() is a browser permission request, not a guarantee tha
 
 For an application outbox, see the offline support example . The server must deduplicate replayed operations.
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -31793,7 +31875,7 @@ Do not put an encryption password in a browser .env file or compiled config: bui
 
 See troubleshooting for further error paths.
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -31860,7 +31942,7 @@ The web localStorage and sessionStorage adapters now write with the strata: phys
 - On iOS and Android, sync the native project and run the device verification guide . Browser tests cannot prove native persistence.
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -31946,7 +32028,7 @@ On iOS and Android, register the Capacitor adapters, run yarn cap sync , and ver
 
 Open the API reference for method and option contracts, or try the basic usage examples for another round-trip.
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -32612,7 +32694,7 @@ Found a bug or have a feature request? Please contact us .
 - Documentation
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -32680,7 +32762,7 @@ Follow the migration guide for Strata's key prefix and adapter changes. A migrat
 
 Install the package, run the Quick Start , then choose an adapter . Native apps should follow device verification .
 Edit this page
-Last updated on Oct 31, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -33362,7 +33444,7 @@ When creating an issue, please include:
 - Email : aoneahsan@gmail.com
 
 Edit this page
-Last updated on Dec 18, 2026
+Last updated on Dec 21, 2026
 
 ---
 
