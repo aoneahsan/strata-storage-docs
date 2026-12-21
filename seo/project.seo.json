@@ -29,6 +29,7 @@
     "features": "/features",
     "download": "/apps",
     "about": "/about",
+    "aboutDeveloper": "/about-developer",
     "ecosystem": "/ecosystem",
     "changelog": "/changelog",
     "compare": "/compare",

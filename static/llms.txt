@@ -77,6 +77,7 @@ Strata Storage is written by Ahsan Mahmood (aoneahsan), founder and developer of
 Zaions, which publishes it alongside his other apps and packages.
 
 - [Ahsan Mahmood](https://aoneahsan.com/)
+- [About the developer](https://stratastorage-docs.aoneahsan.com/about-developer/): his brief for Strata Storage and every dated release.
 - [Zaions](https://zaions.com/)
 - [More from Zaions](https://stratastorage.aoneahsan.com/ecosystem): every other app and package from the same studio.
 - Contact: aoneahsan@gmail.com

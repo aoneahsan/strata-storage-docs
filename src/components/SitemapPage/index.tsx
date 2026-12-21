@@ -132,6 +132,15 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
       })
     ),
     { key: 'posts', label: words.groupPosts, icon: 'posts', cards: [site.blog, feedPage, ...site.posts].map(cardOf) },
+    {
+      key: 'about',
+      label: words.groupAbout,
+      icon: 'docs',
+      cards: [
+        { permalink: '/about-developer/', ...words.aboutDeveloper, tags: [] },
+        { permalink: '/ecosystem/', ...words.ecosystem, tags: [] },
+      ].map(cardOf),
+    },
   ];
 
   const asked = text.trim();

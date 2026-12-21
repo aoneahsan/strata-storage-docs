@@ -59,6 +59,15 @@ export function sitemapWords() {
     }),
     groupDocs: translate({ id: 'docs.sitemap.group.docs', message: 'Docs' }),
     groupPosts: translate({ id: 'docs.sitemap.group.posts', message: 'Release notes' }),
+    groupAbout: translate({ id: 'docs.sitemap.group.about', message: 'Who makes it' }),
+    aboutDeveloper: {
+      title: translate({ id: 'docs.sitemap.about.title', message: 'About the developer' }),
+      description: translate({ id: 'docs.sitemap.about.description', message: 'Ahsan Mahmood, his brief for Strata Storage and every dated release.' }),
+    },
+    ecosystem: {
+      title: translate({ id: 'docs.sitemap.ecosystem.title', message: 'Products from Zaions' }),
+      description: translate({ id: 'docs.sitemap.ecosystem.description', message: 'The other apps and packages Ahsan Mahmood builds.' }),
+    },
     emptyTitle: translate({ id: 'docs.sitemap.empty.title', message: 'No pages match “{query}”' }),
     emptyBody: translate({
       id: 'docs.sitemap.empty.body',

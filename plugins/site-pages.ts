@@ -16,6 +16,7 @@ import type { BlogContent } from '@docusaurus/plugin-content-blog';
 import type { LoadedContent as DocsContent } from '@docusaurus/plugin-content-docs';
 import type { AllContent, LoadContext, Plugin, PluginModule } from '@docusaurus/types';
 import ecosystemRoster from '../src/data/ecosystem-roster.json';
+import { ABOUT_DEVELOPER_UPDATED } from '../src/data/about-developer';
 
 /**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
@@ -327,6 +328,8 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
     const pathname = pathnameOf(item.url);
     // The roster's own day: the page file does not change when a product joins the list.
     if (pathname === '/ecosystem') return { ...item, lastmod: ecosystemRoster.vendoredOn };
+    // A page file git dates by its last commit; its words carry their own written date instead.
+    if (pathname === '/about-developer') return { ...item, lastmod: ABOUT_DEVELOPER_UPDATED };
     if (item.lastmod) return item;
     let lastmod: string | undefined;
     if (pathname === '/sitemap') lastmod = newest(() => true);
