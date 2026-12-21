@@ -85,3 +85,10 @@ curl -s https://stratastorage-docs.aoneahsan.com/robots.txt | grep -c 'User-agen
 curl -s https://stratastorage-docs.aoneahsan.com/examples/advanced/encryption/ | grep -c 'more-from-zaions'  # 1
 curl -s https://stratastorage-docs.aoneahsan.com/sitemap.xml | grep -c '/tags/'             # 0
 ```
+
+### 2026-12-21 · seo-submit · docs
+
+- IndexNow: 115 addresses, 200
+- Google sitemap: sc-domain:aoneahsan.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
