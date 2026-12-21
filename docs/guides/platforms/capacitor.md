@@ -1,7 +1,7 @@
 ---
 title: Capacitor platform guide
-description: Register Strata Storage's native adapters in a Capacitor app and use the same key-value API on web, iOS and Android.
 topics: [capacitor, ios, android]
+description: "Use Strata Storage in a Capacitor app: register the native preferences, sqlite, secure and filesystem adapters from strata-storage/capacitor, then test them."
 ---
 
 # Capacitor Platform Guide

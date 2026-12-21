@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage cross-tab sync API: enable it, subscribe to one key or a pattern, and read the change events other tabs of the same origin send to yours."
+---
+
 # Synchronization API
 
 Real-time cross-tab synchronization for browser-based applications.

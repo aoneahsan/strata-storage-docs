@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage sessionStorage adapter keeps values for one browser tab until it closes: setup, options, tab isolation and how session values get cleaned up."
+---
+
 # SessionStorage Adapter
 
 Session-scoped browser storage using the sessionStorage API.

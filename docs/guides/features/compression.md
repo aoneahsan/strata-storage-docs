@@ -1,3 +1,7 @@
+---
+description: "A guide to Strata Storage compression: the quick start, configuration, automatic and manual compression, detecting compressed values, and when to compress."
+---
+
 # Compression Guide
 
 Guide for using compression features in Strata Storage to optimize storage space.

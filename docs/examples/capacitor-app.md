@@ -1,3 +1,7 @@
+---
+description: "A Strata Storage instance for a Capacitor app: register the native adapters, pick a store per platform, keep app state and test it on an iOS or Android phone."
+---
+
 # Capacitor App Examples
 
 A Capacitor app can use the same `set()` and `get()` calls on web, iOS and Android after it registers the native adapters. A browser build exercises the web adapters; native persistence needs device testing.

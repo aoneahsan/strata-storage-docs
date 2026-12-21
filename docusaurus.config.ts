@@ -106,7 +106,7 @@ const config: Config = {
           rehypePlugins: [compareLinkPolicy],
           routeBasePath: 'blog',
           blogTitle: 'Strata Storage release notes',
-          blogDescription: 'Every Strata Storage release, newest first: what changed and what to do about it.',
+          blogDescription: 'Every Strata Storage release note, newest first: what changed in each version, which fixes it carries, and any migration steps to take before you update.',
           blogSidebarTitle: 'Recent releases',
           showReadingTime: false,
           // A post's last update comes from git: shown under the post, and its sitemap lastmod. No name is shown.
@@ -272,6 +272,9 @@ const config: Config = {
         alt: 'Strata Storage logo',
         src: 'img/logo.svg',
         srcDark: 'img/logo-dark.svg',
+        // The mark is square and Infima draws it 2rem tall; stating the size lets the browser reserve the box.
+        width: 32,
+        height: 32,
       },
       items: [
         {

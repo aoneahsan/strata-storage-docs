@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Quick Start
-description: Install Strata Storage and write, read and remove your first value using the built-in web adapters.
+title: "Quick Start: write and read a value"
+sidebar_label: "Quick Start"
+description: "Install Strata Storage, then write, read and remove your first value with the built-in web adapters, configure one instance for your app, then pick a guide."
 ---
 
 # Quick Start

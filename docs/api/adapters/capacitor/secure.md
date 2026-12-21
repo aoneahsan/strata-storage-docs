@@ -1,3 +1,7 @@
+---
+description: "Keep sensitive values in the iOS Keychain or Android EncryptedSharedPreferences with Strata Storage's secure adapter: setup, configuration and its limits."
+---
+
 # Secure Storage Adapter
 
 Store sensitive values through Strata Storage's native secure adapter in a Capacitor app.

@@ -1,3 +1,7 @@
+---
+description: "Encrypt Strata Storage values with Web Crypto: enable encryption on the instance, supply the password per call or per instance, and encrypt only what needs it."
+---
+
 # Encryption Examples
 
 Strata uses Web Crypto for encrypted values. Create an instance with encryption enabled, then provide a password at the operation or instance level. A plain `defineStorage()` instance does not initialize the encryption manager, even if a later `set()` passes `encrypt: true`.

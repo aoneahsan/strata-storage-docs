@@ -1,3 +1,7 @@
+---
+description: "Strata Storage with Firebase: a cross-device profile in Firestore, a shared counter in the Realtime Database, encryption before upload and a guarded enable."
+---
+
 # Firebase Sync Examples
 
 Copy-pasteable examples for syncing Strata Storage through **Firebase** (Cloud

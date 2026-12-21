@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting Strata Storage
-description: Diagnose installation, native adapter, persistence and TypeScript errors with the current package API.
 topics: [troubleshooting, capacitor]
+description: "Fix Strata Storage problems: installation and peer warnings, runtime errors, browser, iOS and Android issues, slow calls, lost data and TypeScript errors."
 ---
 
 # Troubleshooting

@@ -1,5 +1,5 @@
 ---
-description: "Choose among the adapters registered in one Strata Storage instance: a fallback chain, a per-call adapter and routing values by type."
+description: "Use several adapters in one Strata Storage instance: a fallback chain, per-call adapters and platform routing, and why a failed write isn't retried elsewhere."
 ---
 
 # Multi-Storage Examples

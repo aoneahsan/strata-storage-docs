@@ -1,3 +1,7 @@
+---
+description: "Sync Strata Storage across devices and users with Cloud Firestore or the Realtime Database: install, quick starts, FirebaseSyncConfig, behaviour and caveats."
+---
+
 # Firebase Sync Guide
 
 Sync Strata Storage across devices and users with **Firebase** — either **Cloud

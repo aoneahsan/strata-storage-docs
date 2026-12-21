@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage SQLite adapter keeps key-value records in a native database on iOS and Android. It exposes no raw SQL; this page covers setup and limits."
+---
+
 # SQLite adapter
 
 The optional Capacitor SQLite adapter stores Strata key/value records in a native SQLite database on iOS and Android. Strata's public API remains key/value based: it does not expose raw SQL, indexes or atomic SQL transactions through `storage`.

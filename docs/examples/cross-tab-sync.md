@@ -1,3 +1,7 @@
+---
+description: "Keep a theme view current across browser tabs with Strata Storage change events. A notification doesn't make writes atomic or sync a sign-in session."
+---
+
 # Cross-tab change examples
 
 Strata can notify another browser tab about a change to a supported shared adapter. A notification helps a view refresh; it does not make two concurrent writes atomic or synchronize an authenticated session.

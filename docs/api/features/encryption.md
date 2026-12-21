@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage encryption API: EncryptionManager, EncryptionConfig and EncryptedData, plus encrypt(), decrypt() and generatePassword() with their options."
+---
+
 # Encryption API Reference
 
 API documentation for the encryption feature in Strata Storage.

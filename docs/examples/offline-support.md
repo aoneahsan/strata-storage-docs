@@ -1,5 +1,5 @@
 ---
-description: "Queue writes in IndexedDB with Strata Storage while the network is down, then replay them to your server with an idempotency key."
+description: "Queue writes to IndexedDB with Strata Storage while the network is down, then replay them with an idempotency key so the server applies each write exactly once."
 ---
 
 # Offline support examples

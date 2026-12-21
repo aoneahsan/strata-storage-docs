@@ -1,10 +1,10 @@
 ---
 title: Moving from idb to Strata Storage
 sidebar_label: From idb
-description: When to replace idb's promise-wrapped IndexedDB with Strata Storage's key-value calls, how to copy an object store, and what stops working.
 topics: [migration, compare]
 last_update:
   date: 2026-12-20
+description: "When to replace idb's promise-wrapped IndexedDB with Strata Storage key-value calls: store and key become one string, copying an object store and what you lose."
 ---
 
 # Moving from idb

@@ -1,3 +1,7 @@
+---
+description: "Strata Storage in web apps: a single-page app, a PWA, an offline-first app, a multi-page site, a shop and a dashboard, while the server keeps auth and payments."
+---
+
 # Web Application Examples
 
 These examples use Strata Storage for client-side key-value state. The server still owns authentication, payments and shared records.

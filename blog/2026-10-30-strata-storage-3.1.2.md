@@ -1,8 +1,8 @@
 ---
 slug: strata-storage-3-1-2
 title: Strata Storage 3.1.2
-description: "No API change: the install script is gone, the CLI moved to bin/, and Android SDK fallbacks are 36."
 date: 2026-10-30
+description: "Strata Storage 3.1.2 has no API change: the install script is gone, the CLI moved to bin/, and the Android SDK fallbacks are now 36. What it means for you."
 ---
 
 No API change: the install script is gone, the CLI moved to bin/, and Android SDK fallbacks are 36.
@@ -26,3 +26,5 @@ No JavaScript or API change: `dist/` is equivalent to 3.1.1's.
   version row).
 
 Full history: [the changelog](/reference/changelog). Install: `yarn add strata-storage@3.1.2`.
+
+The [installation page](/installation) has the current install steps for the package and the optional Capacitor adapters.

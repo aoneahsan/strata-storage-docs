@@ -1,7 +1,7 @@
 ---
 title: Local shopping cart
-description: Keep a small browser cart with Strata Storage while leaving prices and checkout to the server.
 topics: [examples, cart]
+description: "Keep a small browser cart in Strata Storage that survives a reload, while the server checks prices, stock, discounts and tax before checkout. With its limits."
 ---
 
 # Local shopping cart

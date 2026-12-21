@@ -1,3 +1,7 @@
+---
+description: "Store larger structured values in the browser's IndexedDB with Strata Storage's indexedDB adapter: setup, the key-value operations it supports and its limits."
+---
+
 # IndexedDB Adapter
 
 Store structured key-value data in the browser's IndexedDB database.

@@ -1,3 +1,7 @@
+---
+description: "Compare the Strata Storage adapters: where each keeps values, which platform can read them, and the capability limits to check before you pick one."
+---
+
 # Storage adapters
 
 Strata Storage presents the same key/value operations to different storage backends. The selected adapter determines where values live and which platform can read them.

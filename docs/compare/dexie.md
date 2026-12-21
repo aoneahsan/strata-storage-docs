@@ -1,10 +1,10 @@
 ---
 title: Moving from Dexie.js to Strata Storage
 sidebar_label: From Dexie.js
-description: When a Dexie.js database can become key-value storage, how to copy its rows into Strata Storage, and when it should stay a database.
 topics: [migration, compare]
 last_update:
   date: 2026-12-20
+description: "When a Dexie.js database can become Strata Storage key-value data: table calls mapped to keys, copying one table and reading it back, and when to stay on Dexie."
 ---
 
 # Moving from Dexie.js

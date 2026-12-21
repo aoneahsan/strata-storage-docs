@@ -1,3 +1,7 @@
+---
+description: "Strata Storage in the browser: start with a browser-ready instance, follow changes across tabs, work beside service workers, and handle quota and persistence."
+---
+
 # Web platform guide
 
 Strata Storage's browser adapters give one key/value API over several browser storage facilities. The adapter you choose still determines persistence, quota and availability.

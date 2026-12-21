@@ -1,7 +1,7 @@
 ---
 title: Custom adapter registration
-description: Register an adapter manually on a Strata instance and understand the current StorageType typing limit.
 topics: [adapters, advanced]
+description: "Write a custom Strata Storage adapter: register it on an instance before the first call, implement the StorageAdapter contract, and validate it before shipping."
 ---
 
 # Custom Storage Adapters Guide

@@ -1,7 +1,7 @@
 ---
 title: Measure storage work
-description: Measure Strata Storage reads, writes and local query costs without invented benchmarks or unsupported indexes.
 topics: [examples, performance]
+description: "Measure Strata Storage reads, writes and local query costs in your own app, with a bounded sample per adapter and device, not someone else's benchmark."
 ---
 
 # Measure storage work

@@ -3,8 +3,8 @@ slug: /ai
 sidebar_label: For AI Agents
 sidebar_position: 99
 title: For AI Agents & LLMs
-description: A single-page, machine-friendly map of strata-storage — entry points, every adapter and feature, framework bindings, and copy-paste integration recipes for AI coding agents.
 keywords: [AI, LLM, agent, integration, strata-storage, machine-readable, recipes]
+description: "A one-page map of strata-storage for AI coding agents: entry points, every adapter and opt-in feature, framework bindings, recipes and the most-used API calls."
 ---
 
 # For AI Agents & LLMs

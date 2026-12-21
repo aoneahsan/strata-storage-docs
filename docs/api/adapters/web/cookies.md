@@ -1,3 +1,7 @@
+---
+description: "Store small, non-sensitive values in browser cookies with Strata Storage's cookies adapter, and why cookies suit little data: they travel with every request."
+---
+
 # Cookie Adapter
 
 Store small, non-sensitive values in browser cookies.

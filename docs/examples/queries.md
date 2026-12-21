@@ -1,7 +1,7 @@
 ---
 title: Query stored values
-description: Query decoded Strata Storage values with supported operators and result options.
 topics: [examples, query]
+description: "Query decoded Strata Storage values with the supported operators and result options in a browser round-trip, and the limits: no key, wrapper or index queries."
 ---
 
 # Query stored values

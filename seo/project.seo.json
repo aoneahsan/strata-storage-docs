@@ -1,0 +1,149 @@
+{
+  "id": "strata-storage",
+  "name": "Strata Storage",
+  "alternateNames": [
+    "strata-storage",
+    "Strata Storage Docs"
+  ],
+  "kind": "product",
+  "tagline": "One storage API for web, iOS and Android",
+  "definition": "Strata Storage is a free, MIT-licensed npm package and Capacitor plugin that gives web, iOS and Android apps one set() and get() API over browser storage, SQLite, the iOS Keychain and Android EncryptedSharedPreferences.",
+  "description": "Strata Storage gives web and Capacitor apps one set() and get() API over browser storage, SQLite and the Keychain. Free, MIT-licensed, no runtime dependencies.",
+  "primaryKeyword": "capacitor storage",
+  "secondaryKeywords": [
+    "cross-platform storage api",
+    "capacitor secure storage",
+    "indexeddb wrapper",
+    "localstorage alternative",
+    "typescript storage library"
+  ],
+  "audience": "Web and Capacitor developers who keep values on the device and want one API across the browser, iOS and Android.",
+  "category": "DeveloperApplication",
+  "platforms": [
+    "Web browsers",
+    "iOS through Capacitor 9",
+    "Android through Capacitor 9"
+  ],
+  "pages": {
+    "pricing": "/pricing",
+    "features": "/features",
+    "download": "/apps",
+    "about": "/about",
+    "ecosystem": "/ecosystem",
+    "changelog": "/changelog",
+    "compare": "/compare",
+    "faq": "/#faq",
+    "privacy": "/privacy",
+    "terms": "/terms",
+    "contact": "/contact"
+  },
+  "pricing": [
+    {
+      "name": "MIT package",
+      "price": 0,
+      "currency": "USD",
+      "unit": null,
+      "includes": "the whole npm package: every adapter, feature and framework binding, with no account and no usage limit"
+    }
+  ],
+  "releaseDate": "2025-07-31",
+  "version": "4.0.1",
+  "themeColor": "#f5f8fc",
+  "author": {
+    "name": "Ahsan Mahmood",
+    "url": "https://aoneahsan.com",
+    "sameAs": [
+      "https://github.com/aoneahsan",
+      "https://www.linkedin.com/in/aoneahsan",
+      "https://zaions.com"
+    ]
+  },
+  "publisher": {
+    "name": "Zaions",
+    "url": "https://zaions.com",
+    "logo": "https://zaions.com/assets/logos/zaions-mark.png"
+  },
+  "images": {
+    "logo": "/icons/icon-512.png",
+    "og": "/og/strata-storage-og.png",
+    "screenshots": [
+      "https://stratastorage.aoneahsan.com/screenshots/strata-storage-home-1440.webp"
+    ]
+  },
+  "alternatives": [
+    {
+      "name": "localForage",
+      "comparePath": "/compare/localforage",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "@capacitor/preferences",
+      "comparePath": "/compare/capacitor-preferences",
+      "factsCheckedOn": "2026-12-20"
+    },
+    {
+      "name": "@ionic/storage",
+      "comparePath": "/compare/ionic-storage",
+      "factsCheckedOn": "2026-12-20"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Price",
+      "value": "Free: the npm package is MIT-licensed; an optional supporter licence changes nothing in it",
+      "source": "/pricing",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "label": "Adapters",
+      "value": "11: seven for the browser, four native through Capacitor",
+      "source": "https://www.npmjs.com/package/strata-storage",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "label": "Runtime dependencies",
+      "value": "none",
+      "source": "https://github.com/aoneahsan/strata-storage/blob/main/package.json",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "label": "Node",
+      "value": "24.13 or later, ESM only",
+      "source": "https://github.com/aoneahsan/strata-storage/blob/main/package.json",
+      "checkedOn": "2026-12-21"
+    }
+  ],
+  "related": [],
+  "retired": [],
+  "privatePaths": [
+    "/admin",
+    "/dashboard",
+    "/feedback",
+    "/login",
+    "/signup",
+    "/support/complete",
+    "/white-label/thank-you",
+    "/unauthorized",
+    "/forbidden",
+    "/error"
+  ],
+  "locales": [
+    "en"
+  ],
+  "socials": [],
+  "sites": {
+    "product": {
+      "origin": "https://stratastorage.aoneahsan.com",
+      "indexNowKey": "813e676f49dcb9abe940193dc71026c8",
+      "touchIcon": "/apple-touch-icon.png"
+    },
+    "docs": {
+      "origin": "https://stratastorage-docs.aoneahsan.com",
+      "indexNowKey": "75967ed6d8cc554711358513ed09a16a",
+      "touchIcon": "/img/logo-512.png",
+      "touchIconSize": "512x512",
+      "ecosystem": "/ecosystem/"
+    }
+  },
+  "lastReviewed": "2026-12-21"
+}

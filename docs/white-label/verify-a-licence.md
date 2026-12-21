@@ -2,10 +2,10 @@
 title: Verify a white-label Strata Storage licence
 sidebar_label: Verify a licence
 sidebar_position: 5
-description: Check a white-label Strata Storage licence by its key or by the docs domain that serves its licence file.
 topics: [white-label, licensing, verification]
 last_update:
   date: 2026-11-14
+description: "Check a white-label Strata Storage licence by its key or by the docs domain that serves it, or on a licensed docs site. Our licensing service runs each check."
 ---
 
 # Verify a licence

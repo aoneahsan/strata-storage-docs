@@ -1,3 +1,7 @@
+---
+description: "Basic Strata Storage examples: store and read values, remove them, check a key exists, pick an adapter per call, set an expiry and work with objects and arrays."
+---
+
 # Basic Usage Examples
 
 Simple examples to get started with Strata Storage.

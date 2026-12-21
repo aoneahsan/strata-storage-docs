@@ -1,3 +1,8 @@
+---
+title: "Query API: operators and options"
+sidebar_label: "Query API"
+description: "The Strata Storage query() API: the supported operators, query options, examples on value fields and logical composition, and why keys aren't filtered here."
+---
 # Query API
 
 Advanced querying and filtering capabilities for stored data.

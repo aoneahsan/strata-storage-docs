@@ -1,7 +1,7 @@
 ---
 title: Queue consented analytics events
-description: Keep a bounded local analytics outbox with Strata Storage and send it to your own validated endpoint.
 topics: [examples, analytics]
+description: "Hold a small analytics event outbox in Strata Storage until your endpoint accepts it: record an event, replay the outbox, then query and clear local records."
 ---
 
 # Queue consented analytics events

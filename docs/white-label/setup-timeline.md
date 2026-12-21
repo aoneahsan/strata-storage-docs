@@ -1,5 +1,5 @@
 ---
-title: Setting up a white-label Strata Storage package
+title: "Setting up a white-label package"
 sidebar_label: Setup timeline
 sidebar_position: 3
 description: The order a white-label Strata Storage package is set up in, from the licence email to the first published build and the docs on your domain.

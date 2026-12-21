@@ -10,10 +10,11 @@ import { translate } from '@docusaurus/Translate';
 export function sitemapWords() {
   return {
     title: translate({ id: 'docs.sitemap.title', message: 'Sitemap' }),
+    metaTitle: translate({ id: 'docs.sitemap.meta.title', message: 'Sitemap of every docs page' }),
     metaDescription: translate({
       id: 'docs.sitemap.meta.description',
       message:
-        'Every page of the Strata Storage docs in one place, grouped and searchable: setup, the API, guides, examples, reference and release notes.',
+        'Every page of the Strata Storage docs in one place, grouped and searchable: setup, the API, guides, examples, comparisons, reference and release notes.',
     }),
     intro: translate({
       id: 'docs.sitemap.intro',

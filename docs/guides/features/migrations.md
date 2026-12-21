@@ -1,5 +1,5 @@
 ---
-description: "How Strata Storage's experimental MigrationManager moves an adapter's data between schema versions, and how to write and test each migration."
+description: "A guide to Strata Storage data migrations: the quick start, the API, writing a migration with rollback, and strategies for schema updates and format changes."
 ---
 
 # Migrations Guide

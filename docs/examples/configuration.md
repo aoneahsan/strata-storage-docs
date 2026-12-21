@@ -1,3 +1,7 @@
+---
+description: "Strata Storage configuration examples: a basic and a full defineStorage() call, settings per environment and platform, feature flags and several instances."
+---
+
 # Configuration Examples
 
 Use `defineStorage()` for a web-ready instance. It registers the standard web adapters and initializes on the first operation.

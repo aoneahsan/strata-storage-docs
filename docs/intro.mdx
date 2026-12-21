@@ -1,14 +1,18 @@
 ---
 slug: /
 sidebar_position: 1
-description: Strata Storage provides one key/value API for browser and Capacitor storage adapters, with explicit setup for native paths and optional features.
+sidebar_label: Introduction
+title: Strata Storage docs for web and Capacitor
+description: Set up Strata Storage, run a first browser round-trip, add the Capacitor adapters, learn the concepts every guide uses and find the fix for a common error.
 keywords: [strata storage, capacitor storage, indexeddb, sqlite, encryption, cross-platform storage]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-21
 
 ---
 
 # Introduction
+
+Strata Storage is a free, MIT-licensed npm package and Capacitor plugin that gives web, iOS and Android apps one set() and get() API over browser storage, SQLite, the iOS Keychain and Android EncryptedSharedPreferences.
 
 **Get Strata Storage:** `npm install strata-storage` · [npm](https://www.npmjs.com/package/strata-storage) · [website](https://stratastorage.aoneahsan.com) · [all apps](/apps)
 
@@ -40,6 +44,124 @@ const draft = await storage.get<{ title: string }>('draft', {
 
 `defineStorage()` registers the standard browser adapters and initializes on first use. Memory, localStorage, sessionStorage, IndexedDB, cookies and a JSON-value Cache adapter are included. The URL adapter is registered separately for shareable UI state.
 
+## Set up a project, step by step
+
+The five steps below take you from an empty project to a value you've read back on every platform you ship. Each step links the page that covers it in full, so treat this as the route and those pages as the detail.
+
+### Check your toolchain first
+
+Strata Storage 4.x is published as ES modules only, with no CommonJS build, and it expects Node 24.13 or later in your toolchain. TypeScript reads its sub-path exports (`strata-storage/react`, `strata-storage/capacitor` and the rest) only when `moduleResolution` is `bundler` or `nodenext`. If your `tsconfig.json` still says `node`, change that before you install, or the first framework import will fail with a missing-module error that has nothing to do with the package itself.
+
+The core has no runtime dependencies. React, Vue, Angular, Capacitor and Firebase are optional peers: you install one only when you import the matching sub-path. A plain browser app needs nothing beyond the package.
+
+### Install the package
+
+```bash
+npm install strata-storage
+```
+
+Yarn and pnpm work the same way. The [installation page](./installation.md) lists the framework bindings and the Capacitor step, and it shows a short browser write you can run to confirm the install before you write any real code.
+
+### Decide where each value should live
+
+This is the decision that matters most, and it's yours to make per value, not once per app. A theme choice is small and read on every page load, so `localStorage` suits it. A draft document or an offline queue can grow, so `indexedDB` gives it room. A token you'd rather keep out of plain browser storage on a phone belongs in `secure`, which is the iOS Keychain or Android EncryptedSharedPreferences. State that should survive a shared link belongs in the `url` adapter.
+
+You can name the adapter on every call with `{ storage: 'indexedDB' }`, or set an instance-wide preference order and let Strata pick the first one that's available. The [adapter overview](./api/adapters/README.md) compares all eleven, with what each keeps and what it can't do.
+
+### Create one instance and share it
+
+```typescript
+// storage.ts
+import { defineStorage } from 'strata-storage';
+
+export const storage = defineStorage({
+  defaultStorages: ['indexedDB', 'localStorage', 'memory'],
+});
+```
+
+Make one instance per app and import it wherever you read or write. `defineStorage()` registers the standard browser adapters and initialises on first use, so there's no setup call to await at start-up. The package also exports a ready-made `storage` singleton with the default order (`localStorage`, `indexedDB`, `sessionStorage`, then `memory`); use your own instance as soon as you need a different order, encryption or any other option. [Configuration](./configuration.md) lists every option.
+
+### Add the native adapters in a Capacitor app
+
+Skip this step for a website. In a Capacitor 9 app (iOS 16 or newer, Android API 26 or newer), register the native adapters on the same instance and copy the plugin into the native projects:
+
+```typescript
+import { registerCapacitorAdapters } from 'strata-storage/capacitor';
+import { storage } from './storage';
+
+await registerCapacitorAdapters(storage);
+await storage.set('onboarding', { done: true }, { storage: 'secure' });
+```
+
+```bash
+npx cap sync
+```
+
+Forget `npx cap sync` and the native adapters do nothing on the device while the browser build keeps working, which makes the mistake easy to miss. The [Capacitor guide](./guides/platforms/capacitor.md) covers registration, and the [iOS](./guides/platforms/ios.md) and [Android](./guides/platforms/android.md) pages cover what each platform stores where.
+
+### Prove it on a device
+
+A browser test exercises browser storage and nothing else. It can't tell you whether the Keychain, EncryptedSharedPreferences, SQLite or the native filesystem returned your value. On each platform you ship, write a value, read it back, fully restart the app and read it again. The [device verification guide](./guides/platforms/device-verification.md) gives that sequence as a checklist you can repeat before each release.
+
+## Your first task: settings that survive a reload
+
+Here's a small, complete job that touches the parts of the API you'll use most: saving a settings object, reading it with a fallback, keeping a draft that expires, listening for changes from another tab and finding records by a field. Every call is part of the package's current API.
+
+### Save and read a typed value
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+type Settings = { theme: 'light' | 'dark'; fontSize: number };
+
+export const storage = defineStorage({ sync: { enabled: true } });
+
+await storage.set<Settings>('settings', { theme: 'dark', fontSize: 16 });
+
+const settings = (await storage.get<Settings>('settings')) ?? { theme: 'light', fontSize: 14 };
+```
+
+`get()` returns `null` for a key that doesn't exist, so the fallback sits right next to the read. The type parameter describes your data to TypeScript; it doesn't check what's actually stored. If a value can arrive from an older version of your app, validate it after the read.
+
+### Keep a draft for one hour
+
+```typescript
+await storage.set('draft', { body: 'Half-written note' }, { ttl: 60 * 60 * 1000 });
+
+const remaining = await storage.getTTL('draft'); // milliseconds left, or null
+await storage.extendTTL('draft', 30 * 60 * 1000); // give it 30 more minutes
+```
+
+`ttl` is a duration in milliseconds. Once it passes, a read returns `null` even before the periodic sweep removes the record. Add `sliding: true` when every read should restart the clock, as for a "remember me while I'm active" value. The [TTL guide](./guides/features/ttl.md) covers absolute dates with `expireAt` too.
+
+### Refresh other tabs when settings change
+
+```typescript
+const stop = storage.subscribe((change) => {
+  if (change.key === 'settings') applySettings(change.newValue);
+}, { storage: 'localStorage' });
+
+// later, when the view unmounts
+stop();
+```
+
+With `sync: { enabled: true }` on the instance, a write in one tab reaches listeners in the other tabs of the same origin. Name the adapter when you subscribe: `indexedDB`, `cookies` and `cache` can't emit change events. This tells a view to refresh; it doesn't make two tabs' writes atomic, and it never reaches another device. Here `applySettings` stands for your own function. The [sync guide](./guides/features/sync.md) has the details.
+
+### Find records by a field
+
+```typescript
+await storage.set('note:1', { type: 'note', pinned: true, title: 'Groceries' }, { storage: 'indexedDB' });
+await storage.set('note:2', { type: 'note', pinned: false, title: 'Ideas' }, { storage: 'indexedDB' });
+
+const pinned = await storage.query<{ title: string }>(
+  { type: 'note', pinned: true },
+  { storage: 'indexedDB' },
+);
+// [{ key: 'note:1', value: { type: 'note', pinned: true, title: 'Groceries' } }]
+```
+
+A query matches fields of the value you stored, using bare field names, with dot notation for nested fields. It doesn't look at the record wrapper, so store a field such as `type` on the value when you need to select records of one kind. There's no index behind a query: it reads the records and filters them, which is fine for a few hundred local items and wrong for a large dataset. The [queries guide](./guides/features/queries.md) lists every operator.
+
 ## What changes by platform
 
 | Runtime | Available path | Verification boundary |
@@ -55,6 +177,84 @@ The native Secure adapter uses iOS Keychain or Android EncryptedSharedPreference
 - Encryption and compression need an instance configured for those transforms. An encrypted write also needs an encryption password. Follow the [encryption](./guides/features/encryption.md) and [compression](./guides/features/compression.md) guides before enabling them.
 - TTL can expire stored values. Query conditions match fields of the decoded value; wrapper metadata is not queryable. See [TTL](./guides/features/ttl.md) and the [query reference](./api/features/query.md).
 - Cross-tab notifications can help refresh browser views. They do not make multi-tab writes atomic. Optional Firebase integration requires its own project and setup; it is not automatic cross-device sync.
+
+## Concepts you'll meet in every guide
+
+The guides assume a handful of ideas. Once they're clear, the API reference reads quickly.
+
+### The instance
+
+An instance is the object you call `set()` and `get()` on. It holds the registered adapters, the preference order and the options, such as encryption or cross-tab sync. Most apps need one. A second instance makes sense only when two parts of the app need different options, for example one with encryption for a few sensitive keys and one without for everything else.
+
+### Adapters, registration and preference order
+
+An adapter is the code that talks to one real store. Registering an adapter makes it available to the instance; `defaultStorages` only sets the order Strata tries when a call doesn't name a store. Those two lists differ, and the difference matters: `keys()`, `clear()`, `size()` and `subscribe()` without a `storage` option cover every registered adapter, not just the first in the order. Read [storage selection](./configuration.md#storage-selection) before you call a broad `clear()`. To leave an adapter out entirely, set it to `false` under `adapters`.
+
+### The stored record
+
+Strata doesn't write your value bare. It writes a small record around it that carries the value plus what the package needs to manage it, such as an expiry time, tags or a checksum. That's why an adapter can tell its own keys from keys another script wrote on the same origin: a key whose stored value isn't one of these records is skipped quietly rather than parsed and reported as an error. It's also why a query can't filter on wrapper fields such as the expiry time.
+
+### The key prefix
+
+Since 3.0, `localStorage` and `sessionStorage` keys are written under the `strata:` prefix, so a key you call `theme` is stored as `strata:theme`. Keys written by 2.x move to the prefixed name when they're read, not in one bulk sweep. If another script must read the raw key, such as a theme script that runs before the page paints, set `keyPrefix` to `false`. The [migration page](./migration.md) explains the upgrade.
+
+### Async and sync calls
+
+Every operation has an async form, and that's the one to use by default. The sync forms (`setSync()`, `getSync()`, `hasSync()`, `removeSync()`, `keysSync()`, `clearSync()`) exist for a first render or an event handler that can't wait, and they work only on stores that are synchronous underneath: memory, localStorage, sessionStorage, cookies and url. They can't encrypt or compress, so a sync read of an encrypted value throws instead of returning something wrong.
+
+### Transforms: encryption and compression
+
+Encryption is AES-GCM through Web Crypto, with the key derived from a password by PBKDF2. Compression is a small LZ codec bundled in the package and applies only above a byte threshold (1,024 bytes by default), because a short string often grows when compressed. Both are off until you turn them on, both run on async calls only, and you can apply them per call with `{ encrypt: true }` or `{ compress: true }`. The password must come from your app at run time. A password bundled into browser JavaScript protects nothing, because anyone can read the bundle. See the [encryption guide](./guides/features/encryption.md) and the [compression guide](./guides/features/compression.md).
+
+### Expiry
+
+A value can carry a relative `ttl`, an absolute `expireAt` or sliding expiry. An expired value reads as `null` straight away; a sweep, every 60 seconds by default, removes expired records from storage. `persist()` removes the expiry from a key, and `getExpiring()` lists keys that will expire within a time window you give it.
+
+### Change events
+
+`subscribe()` calls your function with the key, the new value and the old value when something changes. Within one tab it works on the stores that can report changes. Across tabs it needs `sync: { enabled: true }`, which uses BroadcastChannel and storage events. Neither form reaches another device. Optional Firebase sync, from `strata-storage/firebase`, mirrors values to your own Firebase project, and you bring that project and its security rules.
+
+### Recovery
+
+Four opt-in options guard values that must not quietly go bad. `integrity` stores a checksum with each value and raises an `IntegrityError` when a read doesn't match. `durableWrites` reads each write back and retries on a mismatch. `mirror` copies writes to backup stores and repairs the primary from them on read. `snapshot()`, `restore()`, `export()` and `import()` move data out and back in. The [recovery reference](./api/features/recovery.md) covers each one.
+
+## Glossary
+
+- **Adapter**: the code that reads and writes one real store, such as `indexedDB` or `secure`. There are eleven: seven for the browser and four native ones.
+- **Instance**: the object returned by `defineStorage()`, holding adapters and options. One per app is the usual number.
+- **`defaultStorages`**: the preference order for calls that don't name a store. It doesn't limit which adapters are registered.
+- **Registered adapter**: an adapter the instance can use. Broad calls such as `clear()` with no options cover all of them.
+- **Native adapter**: `preferences`, `secure`, `sqlite` or `filesystem`, available only inside a Capacitor app after `registerCapacitorAdapters()` and `npx cap sync`.
+- **Secure storage**: the `secure` adapter, which is the iOS Keychain or Android EncryptedSharedPreferences. Strata doesn't add a biometric prompt or promise hardware-backed keys.
+- **Key prefix**: `strata:`, put in front of `localStorage` and `sessionStorage` keys since 3.0.
+- **Stored record**: the wrapper Strata writes around your value, carrying expiry, tags and checksums.
+- **TTL**: time to live, a duration in milliseconds after which a value reads as `null`.
+- **Sliding expiry**: TTL that restarts on every read.
+- **Tag**: a label attached with `{ tags: [...] }`, used by `query()` and by `clear({ tags })`.
+- **Query condition**: an object such as `{ age: { $gte: 18 } }` matched against fields of the stored value.
+- **Cross-tab sync**: change events delivered to other tabs of the same origin. It isn't cross-device sync.
+- **Sync call**: a non-async method such as `getSync()`, usable only on memory, localStorage, sessionStorage, cookies and url.
+- **Integrity check**: a checksum stored with a value and compared on read.
+
+## Troubleshooting map
+
+Find the line that matches what you're seeing, then open the linked page. The [troubleshooting reference](./reference/troubleshooting.md) has the full list.
+
+| What you see | Likely cause | Where to read |
+|---|---|---|
+| Native adapters do nothing on the device, but the browser build works | The plugin never reached the native projects | Run `npx cap sync`, then the [Capacitor guide](./guides/platforms/capacitor.md) |
+| `Cannot find module 'strata-storage/react'` | `moduleResolution` is `node` | [Installation](./installation.md) |
+| `Storage not initialized` | A hand-built `Strata` instance with no adapters | [Troubleshooting](./reference/troubleshooting.md#storage-not-initialized) |
+| `No available storage adapters` in Node or server rendering | Browser stores don't exist there | Add `'memory'` to `defaultStorages`, see [Configuration](./configuration.md) |
+| A `StorageError` tells you to use the async API | A sync call reached an async-only store | [Concepts: async and sync calls](#async-and-sync-calls) |
+| `getSync()` throws on a value you saved earlier | It was written encrypted or compressed | Read it with `await storage.get()` |
+| `QuotaExceededError` | The browser store is full | [Troubleshooting](./reference/troubleshooting.md#quotaexceedederror) |
+| `EncryptionError` on read | A different password from the one used to write | [Encryption guide](./guides/features/encryption.md) |
+| `IntegrityError` on read | The value no longer matches its checksum | [Recovery reference](./api/features/recovery.md) |
+| Values vanish in a private window | Private browsing clears storage when it closes | [Troubleshooting](./reference/troubleshooting.md#privateincognito-mode) |
+| An expired value still sits in storage | The sweep hasn't run yet; reads already return `null` | [TTL guide](./guides/features/ttl.md) |
+| A query returns nothing | The condition uses a `value.` prefix or a wrapper field | [Queries guide](./guides/features/queries.md) |
+| Old 2.x keys look missing after an upgrade | They move to the `strata:` prefix when read | [Migration](./migration.md) |
 
 ## Popular guides
 

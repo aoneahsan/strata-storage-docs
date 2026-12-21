@@ -1,5 +1,5 @@
 ---
-description: "Run Strata Storage's experimental MigrationManager against an adapter: rollback, batched moves, conditional steps and moving data between adapters."
+description: "Strata Storage migration examples: a basic migration, one with rollback, batched and conditional runs, moving data between adapters and changing value formats."
 ---
 
 # Migration Examples

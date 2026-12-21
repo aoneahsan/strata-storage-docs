@@ -1,3 +1,7 @@
+---
+description: "Opt-in Strata Storage recovery for data you can't afford to lose quietly: integrity checksums, durable writes, mirroring with read-repair and snapshot backups."
+---
+
 # Recovery & Integrity
 
 ## Overview

@@ -1,3 +1,7 @@
+---
+description: "Strata Storage questions answered: supported runtimes, whether to call initialize(), which values fit and how much, encryption defaults, devices and migration."
+---
+
 # Frequently asked questions
 
 ## What does Strata Storage provide?

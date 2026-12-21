@@ -1,3 +1,7 @@
+---
+description: "Strata Storage compression examples: turn the bundled LZ codec on for the instance, compress automatically above a threshold or per call, and see what you save."
+---
+
 # Compression Examples
 
 Strata's bundled LZ codec runs when the instance has `compression.enabled: true`. A `compress: true` option on an unconfigured instance does not initialize the compressor.

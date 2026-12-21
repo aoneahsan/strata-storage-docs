@@ -138,7 +138,7 @@ export default function FeedPage({ site }: FeedPageProps): ReactNode {
   const feedUrl = useBaseUrl(FEED_FILE, { absolute: true });
 
   return (
-    <Layout title={words.title} description={words.metaDescription}>
+    <Layout title={words.metaTitle} description={words.metaDescription}>
       <main className={`container ${styles.page}`}>
         <header className={styles.header}>
           <h1 id="feed-title" className={styles.title}>

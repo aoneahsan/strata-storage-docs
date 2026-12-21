@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage compression API: the bundled LZ codec, global and per-call compression, CompressionConfig and its threshold, and the methods that apply it."
+---
+
 # Compression API
 
 Automatic data compression to reduce storage size and optimize performance.

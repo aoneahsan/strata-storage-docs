@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage memory adapter keeps values in a JavaScript Map that empties on reload. Use it for previews, tests and server code; set a limit if needed."
+---
+
 # Memory adapter
 
 The memory adapter keeps values in a JavaScript `Map`. Its values disappear when the page or process is reloaded. Use it for data you can regenerate, short-lived previews and tests.

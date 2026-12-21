@@ -1,8 +1,8 @@
 ---
 slug: strata-storage-3-1-0
 title: Strata Storage 3.1.0
-description: "importRawSync adopts one foreign localStorage or sessionStorage entry; sessionStorage keys are prefixed again (ISSUE-13)."
 date: 2026-09-24
+description: "Strata Storage 3.1.0 adds importRawSync, which adopts one foreign localStorage or sessionStorage entry into Strata's own format, plus the fixes in that release."
 ---
 
 importRawSync adopts one foreign localStorage or sessionStorage entry; sessionStorage keys are prefixed again (ISSUE-13).
@@ -24,3 +24,5 @@ importRawSync adopts one foreign localStorage or sessionStorage entry; sessionSt
   default. It now uses `DEFAULT_WEB_KEY_PREFIX`; existing bare envelope keys migrate themselves on read.
 
 Full history: [the changelog](/reference/changelog). Install: `yarn add strata-storage@3.1.0`.
+
+The [`importRawSync()` reference](/api/core/strata#importrawsync) has the signature, the return value and the cases where it returns `null`.

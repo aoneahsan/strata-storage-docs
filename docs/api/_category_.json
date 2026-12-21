@@ -1,1 +1,9 @@
-{ "label": "API Reference", "position": 6, "link": { "type": "generated-index", "description": "Reference for the Strata core, adapters, and feature modules." } }
+{
+  "label": "API Reference",
+  "position": 6,
+  "link": {
+    "type": "generated-index",
+    "description": "The Strata Storage API reference by module: the Strata class, types and errors, the seven web and four Capacitor adapters, and each opt-in feature's options.",
+    "title": "API reference: core, adapters and features"
+  }
+}

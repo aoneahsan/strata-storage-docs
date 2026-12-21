@@ -1,3 +1,7 @@
+---
+description: "A guide to Strata Storage encryption: the quick start, configuration, custom passwords, handling decryption failures, and managing the password safely."
+---
+
 # Encryption Guide
 
 Complete guide for using encryption features in Strata Storage.

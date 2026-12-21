@@ -1,3 +1,7 @@
+---
+description: "Use Strata Storage in Angular: provider-free setup, the classic module, service injection, pipes, reactive forms and the observable integration."
+---
+
 # Angular Framework Examples
 
 Using Strata Storage with Angular applications.

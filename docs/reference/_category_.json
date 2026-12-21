@@ -1,1 +1,9 @@
-{ "label": "Reference", "position": 7, "link": { "type": "generated-index", "description": "Changelog, FAQ, and troubleshooting." } }
+{
+  "label": "Reference",
+  "position": 7,
+  "link": {
+    "type": "generated-index",
+    "description": "Strata Storage reference pages: the changelog of every release, answers to the questions people ask first, and a troubleshooting list sorted by symptom.",
+    "title": "Changelog, FAQ and troubleshooting"
+  }
+}

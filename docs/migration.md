@@ -1,8 +1,8 @@
 ---
 title: Strata Storage migration guide
 sidebar_position: 9
-description: Move to the current web factory and opt-in Capacitor adapter registration.
 topics: [migration, capacitor, web]
+description: "Upgrade to the current Strata Storage setup: defineStorage() on the web, opt-in Capacitor adapter registration, what happens to existing keys, and how to check."
 ---
 
 # Strata Storage Migration Guide

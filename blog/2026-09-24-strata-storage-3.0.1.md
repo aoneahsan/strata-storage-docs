@@ -1,8 +1,8 @@
 ---
 slug: strata-storage-3-0-1
 title: Strata Storage 3.0.1
-description: "Android: consuming apps on current AGP configure strata-storage again (ISSUE-12)."
 date: 2026-09-24
+description: "Strata Storage 3.0.1 fixes the Android build: apps on a current Android Gradle Plugin can configure strata-storage again (ISSUE-12). No API or data change."
 ---
 
 Android: consuming apps on current AGP configure strata-storage again (ISSUE-12).
@@ -18,3 +18,5 @@ Android: consuming apps on current AGP configure strata-storage again (ISSUE-12)
   `proguard-android-optimize.txt`, like every official Capacitor plugin. No JavaScript or API change.
 
 Full history: [the changelog](/reference/changelog). Install: `yarn add strata-storage@3.0.1`.
+
+Setting up the native adapters on Android? The [Android guide](/guides/platforms/android) covers the Capacitor plugin and which store each adapter uses.

@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage filesystem adapter keeps values as native files on iOS and Android through Capacitor: setup, capabilities and the adapter's method reference."
+---
+
 # Filesystem Adapter
 
 Native file-system storage for iOS and Android via Capacitor.

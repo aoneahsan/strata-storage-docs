@@ -1,3 +1,7 @@
+---
+description: "Create, read, update and delete with Strata Storage: store simple values, objects and arrays with options, read them back, update in place and remove them."
+---
+
 # Basic CRUD Operations
 
 Learn how to perform Create, Read, Update, and Delete operations with Strata Storage.

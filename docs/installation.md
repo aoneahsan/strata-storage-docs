@@ -1,8 +1,8 @@
 ---
 title: Install Strata Storage
 sidebar_position: 2
-description: Install Strata Storage and verify a browser or Capacitor adapter with the package's current entry points.
 topics: [installation, capacitor]
+description: "Install Strata Storage 4.0.1 with Node 24.13 or later, verify a browser write, then add a framework binding, the Capacitor adapters or Firebase when needed."
 ---
 
 # Installation

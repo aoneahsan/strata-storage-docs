@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage TypeScript types: Platform, StorageType, StrataConfig and the encryption, compression, sync and TTL configuration shapes, field by field."
+---
+
 # Type Definitions
 
 Complete TypeScript type definitions for Strata Storage.

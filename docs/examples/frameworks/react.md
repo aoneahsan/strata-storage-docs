@@ -1,3 +1,7 @@
+---
+description: "Use Strata Storage in React: provider-free hooks from createStrataHooks(), the classic provider, useStorage for lists and objects and encrypted hook values."
+---
+
 # React Framework Examples
 
 Examples of using Strata Storage with React applications.

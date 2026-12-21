@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage API reference: the Strata class, type definitions and error classes, every web and Capacitor adapter, and the opt-in feature modules."
+---
+
 # API Reference
 
 Complete API documentation for Strata Storage.

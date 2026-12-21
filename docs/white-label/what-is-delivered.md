@@ -1,5 +1,5 @@
 ---
-title: What a white-label Strata Storage licence delivers
+title: "What a white-label licence delivers"
 sidebar_label: What is delivered
 sidebar_position: 2
 description: The rebranded npm package, its Capacitor plugin and framework entry points, the docs site on your domain, and the licence file anyone can check.

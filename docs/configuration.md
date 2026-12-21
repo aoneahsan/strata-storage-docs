@@ -1,6 +1,6 @@
 ---
 sidebar_position: 8
-description: Configure Strata Storage adapters, default storage type, encryption, compression, TTL, and namespacing.
+description: "Configure Strata Storage: platform, storage order, per-adapter options for IndexedDB, web storage, cookies and SQLite, plus encryption, compression and TTL."
 ---
 
 # Configuration

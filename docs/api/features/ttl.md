@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage TTL API: give a stored value a relative or absolute expiry or a sliding one, set instance defaults, and run or turn off the cleanup sweep."
+---
+
 # TTL (Time-To-Live) Management
 
 ## Overview

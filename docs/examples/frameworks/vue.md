@@ -1,3 +1,7 @@
+---
+description: "Use Strata Storage in Vue 3: provider-free composables, the classic plugin, two-way binding with useStorage, reactive object state and reactive queries."
+---
+
 # Vue Framework Examples
 
 Using Strata Storage with Vue 3 applications.

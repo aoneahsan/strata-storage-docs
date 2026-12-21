@@ -1,7 +1,7 @@
 ---
 title: Vue storage composable
-description: Keep a small Vue value in browser storage and clean up the Strata Storage subscription on unmount.
 topics: [examples, vue]
+description: "A Vue composable over one Strata Storage instance: keep a small value in localStorage, sync it across tabs, restore it on mount and unsubscribe when unmounted."
 ---
 
 # Vue storage composable

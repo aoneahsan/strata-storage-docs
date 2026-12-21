@@ -1,5 +1,5 @@
 ---
-description: "Turn on Strata Storage's AES-GCM encryption per instance, encrypt only the keys that need it, and keep the password with the calling app."
+description: "Strata Storage encryption examples: enable AES-GCM on the instance, encrypt only the keys that need it, manage passwords at run time and good practice."
 ---
 
 # Advanced Encryption Examples

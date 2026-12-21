@@ -1,3 +1,7 @@
+---
+description: "Each Strata Storage error class, from StrataError and StorageError to quota, encryption and integrity errors: the hierarchy, common causes and how to catch it."
+---
+
 # Error Classes
 
 Strata Storage provides custom error classes for better error handling and debugging.

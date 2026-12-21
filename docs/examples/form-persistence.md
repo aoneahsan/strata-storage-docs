@@ -1,7 +1,7 @@
 ---
 title: Persist a form draft
-description: Save, restore and discard a small form draft with Strata Storage without promising an upload or submission.
 topics: [examples, forms]
+description: "Save, restore and discard a small form draft with Strata Storage, schedule the save, and keep passwords and payment details out of browser draft storage."
 ---
 
 # Persist a form draft

@@ -1,5 +1,5 @@
 ---
-title: Moving from capacitor-secure-storage-plugin to Strata Storage
+title: "From capacitor-secure-storage-plugin"
 sidebar_label: From capacitor-secure-storage-plugin
 description: Replace SecureStoragePlugin calls with Strata Storage's secure adapter and copy secrets across on the device, with the limits of that adapter.
 topics: [migration, compare]

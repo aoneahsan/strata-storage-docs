@@ -1,7 +1,7 @@
 ---
 title: Session state patterns
-description: Store temporary client-side session state with Strata Storage while keeping authentication on the server.
 topics: [session, ttl, web]
+description: "Keep client-side session state with Strata Storage, per tab or across reloads, clean it on sign-out, and leave authentication and authorization to your server."
 ---
 
 # Session State Patterns

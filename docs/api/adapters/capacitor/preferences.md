@@ -1,3 +1,7 @@
+---
+description: "Keep small app settings in native preferences with Strata Storage: UserDefaults on iOS, SharedPreferences on Android. Setup, configuration and device checks."
+---
+
 # Preferences Adapter
 
 Store small app settings in native iOS and Android preferences through Capacitor.

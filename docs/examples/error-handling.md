@@ -1,7 +1,7 @@
 ---
 title: Handle storage errors
-description: Handle failed Strata Storage writes and reads using the public error classes and explicit fallback behavior.
 topics: [examples, errors]
+description: "Handle Strata Storage failures: catch a failed write, try persistent adapters in order, and recover from encryption errors with the public error classes."
 ---
 
 # Handle storage errors

@@ -1,7 +1,7 @@
 ---
 title: Sync a local outbox
-description: Queue browser writes with Strata Storage and replay them to an idempotent server endpoint.
 topics: [examples, sync]
+description: "Queue browser writes in Strata Storage and replay them to an idempotent server endpoint, with the recovery boundaries your backend must own: auth and conflicts."
 ---
 
 # Sync a local outbox

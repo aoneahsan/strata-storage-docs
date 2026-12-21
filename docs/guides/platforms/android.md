@@ -1,7 +1,7 @@
 ---
 title: Android platform guide
-description: Use Strata Storage's native Preferences, Secure, SQLite and Filesystem adapters in a Capacitor Android app.
 topics: [android, capacitor]
+description: "Strata Storage on Android: install and set up the Capacitor plugin, choose between preferences, secure, sqlite and filesystem, and verify reads on a device."
 ---
 
 # Android Platform Guide

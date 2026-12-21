@@ -1,3 +1,7 @@
+---
+description: "Keep JSON values in the browser's Cache Storage with Strata Storage's cache adapter: setup, availability, cache names, and how it differs from caching requests."
+---
+
 # Cache Adapter
 
 Store Strata key-value data in the browser Cache API.

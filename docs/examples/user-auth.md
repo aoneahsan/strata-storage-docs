@@ -1,5 +1,5 @@
 ---
-description: "Keep sign-in UI state in Strata Storage while the server owns the session cookie, the credentials and every authorization decision."
+description: "Keep sign-in UI state in Strata Storage while the server owns the session credential and authorization: the basic flow, session state and good practice."
 ---
 
 # User Authentication Example

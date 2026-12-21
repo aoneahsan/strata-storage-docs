@@ -11,9 +11,10 @@ import { translate } from '@docusaurus/Translate';
 export function feedWords() {
   return {
     title: translate({ id: 'docs.feed.title', message: 'Feed' }),
+    metaTitle: translate({ id: 'docs.feed.meta.title', message: 'Release notes feed (RSS and Atom)' }),
     metaDescription: translate({
       id: 'docs.feed.meta.description',
-      message: 'Strata Storage release notes, newest first, with RSS and Atom links for your feed-reader app.',
+      message: 'Every Strata Storage release note, newest first, with what changed in each version and RSS and Atom links so new releases reach your feed reader.',
     }),
     intro: translate({ id: 'docs.feed.intro', message: 'Every Strata Storage release note, newest first.' }),
     rssHeading: translate({ id: 'docs.feed.rss.heading', message: 'Follow by RSS' }),

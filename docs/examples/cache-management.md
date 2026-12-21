@@ -1,3 +1,7 @@
+---
+description: "Cache JSON data with Strata Storage and let TTL drop stale entries: a read-through cache, invalidating a family of keys, and measuring whether the cache helps."
+---
+
 # Cache management examples
 
 A cache is useful only when a miss can be recovered. These examples cache JSON data in a browser adapter and let TTL remove stale entries. Strata's Cache adapter stores JSON-serializable key/value data; it is not the browser's `Request`/`Response` cache.

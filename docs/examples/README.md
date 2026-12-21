@@ -1,3 +1,7 @@
+---
+description: "Strata Storage examples grouped by need: basic calls, features such as encryption and TTL, web and native platforms, framework bindings and real-world patterns."
+---
+
 # Strata Storage Examples
 
 This directory contains practical examples demonstrating how to use Strata Storage in various scenarios.

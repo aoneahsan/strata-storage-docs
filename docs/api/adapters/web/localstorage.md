@@ -1,3 +1,7 @@
+---
+description: "The Strata Storage localStorage adapter: persistent browser storage under the strata: key prefix, shared storage areas, cross-tab change events and its options."
+---
+
 # LocalStorage Adapter
 
 Persistent browser storage using the localStorage API.

@@ -1,5 +1,5 @@
 ---
-description: "Reference for Strata Storage's MigrationManager: the Migration interface, adapter setup, running migrations up and down, and version tracking."
+description: "The Strata Storage migration API: the Migration interface and MigrationManager class for versioned data changes, with rollback and real-world examples."
 ---
 
 # Migration API

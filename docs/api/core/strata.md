@@ -1,3 +1,7 @@
+---
+description: "The Strata class reference: defineStorage(), the default storage singleton and new Strata(), then every method with its parameters, return values and limits."
+---
+
 # Strata Class API
 
 The main class for interacting with Strata Storage.
@@ -242,7 +246,7 @@ storage.keysSync();      // string[] across memory/localStorage/sessionStorage/c
 storage.clearSync();
 ```
 
-#### Constraints
+### Constraints
 
 - Targeting an async-only adapter (`indexedDB`, `cache`, `sqlite`, `filesystem`, `secure`, `preferences`) throws a `StorageError` — use the async API instead.
 - `setSync` with `{ encrypt: true }` or `{ compress: true }` throws: encryption and compression are inherently asynchronous. Use `await storage.set(...)`.

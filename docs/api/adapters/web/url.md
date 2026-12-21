@@ -1,3 +1,8 @@
+---
+title: "URL adapter for shareable UI state"
+sidebar_label: "URL Adapter"
+description: "Keep shareable UI state in the page URL with Strata Storage's url adapter: query or hash mode, reacting to navigation, its options and when to choose it."
+---
 # URL Adapter
 
 Persists state in the page URL — shareable, bookmarkable, reload-surviving UI state.

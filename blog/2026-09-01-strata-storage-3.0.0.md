@@ -1,8 +1,8 @@
 ---
 slug: strata-storage-3-0-0
 title: Strata Storage 3.0.0
-description: "The web adapters now prefix their keys with strata:, with automatic migration of existing data."
 date: 2026-09-01
+description: "Strata Storage 3.0.0 puts the strata: prefix on localStorage and sessionStorage keys and moves existing 2.x keys on read, with the migration steps to follow."
 ---
 
 The web adapters now prefix their keys with strata:, with automatic migration of existing data.
@@ -68,3 +68,5 @@ they were already colliding before this release.
   it is a no-op in browsers.
 
 Full history: [the changelog](/reference/changelog). Install: `yarn add strata-storage@3.0.0`.
+
+Before you update, read [the key prefix and the 3.0.0 migration](/configuration#key-prefix): it explains when an old key moves and how to keep a raw key with `keyPrefix: false`.

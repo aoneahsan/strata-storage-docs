@@ -1,1 +1,9 @@
-{ "label": "Guides", "position": 4, "link": { "type": "generated-index", "description": "Task-oriented guides for Strata Storage features, platforms, and patterns." } }
+{
+  "label": "Guides",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Task-first Strata Storage guides: each opt-in feature, the web, Capacitor, iOS, Android and Firebase platforms, and patterns for caching and session state.",
+    "title": "Guides by feature, platform and pattern"
+  }
+}

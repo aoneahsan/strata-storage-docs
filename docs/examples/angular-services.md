@@ -1,7 +1,7 @@
 ---
 title: Angular storage service
-description: Wrap the supported Strata Storage API in an Angular service for local drafts and subscriptions.
 topics: [examples, angular]
+description: "Wrap one Strata Storage instance in an Angular service that keeps small drafts in localStorage, with subscriptions, change events and their limits."
 ---
 
 # Angular storage service

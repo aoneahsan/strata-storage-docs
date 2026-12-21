@@ -1,3 +1,7 @@
+---
+description: "React hook examples for Strata Storage: useStrata and useStorage, persistent form state, a cart that syncs across tabs, sign-in UI state and an offline queue."
+---
+
 # React Hooks Examples
 
 Examples of using Strata Storage with React hooks integration.

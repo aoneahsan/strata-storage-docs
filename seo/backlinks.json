@@ -1,0 +1,69 @@
+{
+  "project": "strata-storage-docs",
+  "note": "Pages outside stratastorage-docs.aoneahsan.com that link to it. `live` means the link was read in the page's HTML on `checked`. Nothing here is bought or exchanged.",
+  "links": [
+    {
+      "source": "https://aoneahsan.com",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://aoneahsan.com/projects/com.aoneahsan.stratastorage",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://zaions.com",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://zaions.com/products",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://github.com/aoneahsan/strata-storage",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "nofollow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://labflow.aoneahsan.com/ecosystem",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://nativeupdate.aoneahsan.com/ecosystem",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://fileshub.zaions.com/ecosystem",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://stratastorage.aoneahsan.com/",
+      "target": "https://stratastorage-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    }
+  ]
+}
