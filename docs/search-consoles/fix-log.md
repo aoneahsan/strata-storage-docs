@@ -92,3 +92,10 @@ curl -s https://stratastorage-docs.aoneahsan.com/sitemap.xml | grep -c '/tags/' 
 - Google sitemap: sc-domain:aoneahsan.com, 204
 - Bing API: not sent, no key (IndexNow covers Bing)
 - Yandex API: not sent, no token (IndexNow covers Yandex)
+
+### 2026-12-21 · seo-submit · docs
+
+- IndexNow: 116 addresses, 200
+- Google sitemap: sc-domain:aoneahsan.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
