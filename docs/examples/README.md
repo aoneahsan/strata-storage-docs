@@ -61,4 +61,4 @@ await storage.set('draft', 'First pass');
 const draft = await storage.get<string>('draft');
 ```
 
-For complete applications, see the [example apps](https://stratastorage-docs.aoneahsan.com/examples) in the repository.
+For a complete application, see the [demo app](https://github.com/aoneahsan/strata-storage/tree/main/example-apps/demo-app) in the repository.
