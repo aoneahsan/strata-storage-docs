@@ -22,6 +22,6 @@ Upgrade a Capacitor 9 app with:
 yarn add strata-storage@4.0.1
 ```
 
-Read the [full changelog](https://stratastorage-docs.aoneahsan.com/reference/changelog) for the release record.
+Read the [full changelog](https://stratastorage-docs.aoneahsan.com/reference/changelog/) for the release record.
 
-For the Capacitor 9 setup itself, follow the [Capacitor guide](https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor) and then [device verification](https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification).
+For the Capacitor 9 setup itself, follow the [Capacitor guide](https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/) and then [device verification](https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/).
