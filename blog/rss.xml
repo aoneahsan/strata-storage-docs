@@ -21,8 +21,8 @@
 <p>Android library builds now fail on lint errors. The demo release shrinks resources so its lint report completes. Runtime dependencies remain zero. The Capacitor 9 peer range is unchanged. If your app uses Capacitor 8, stay on the 3.x release line.</p>
 <p>Upgrade a Capacitor 9 app with:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">yarn</span><span class="token plain"> </span><span class="token function" style="color:#d73a49">add</span><span class="token plain"> strata-storage@4.0.1</span><br></div></code></pre></div></div>
-<p>Read the <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog" target="_blank" rel="noopener noreferrer" class="">full changelog</a> for the release record.</p>
-<p>For the Capacitor 9 setup itself, follow the <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor" target="_blank" rel="noopener noreferrer" class="">Capacitor guide</a> and then <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification" target="_blank" rel="noopener noreferrer" class="">device verification</a>.</p>]]></content:encoded>
+<p>Read the <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">full changelog</a> for the release record.</p>
+<p>For the Capacitor 9 setup itself, follow the <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">Capacitor guide</a> and then <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">device verification</a>.</p>]]></content:encoded>
         </item>
         <item>
             <title><![CDATA[Strata Storage 3.1.4]]></title>
