@@ -6,7 +6,7 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 
 ## Lighter first load · 2026-12-23
 
-Status: pending deploy.
+Status: live, gh-pages 46906636 (main 9865e41); 16 files on the live site equal the build.
 
 SEO-34, blocking time on the home page. Most of the first layout went on waiting for the font of each text size on a very long page. The lower blocks now wait: they are laid out in turns, in idle moments after the page has loaded, and a press on a section link lays out the rest first, so it lands on its heading.
 
