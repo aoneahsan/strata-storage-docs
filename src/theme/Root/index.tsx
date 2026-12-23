@@ -129,8 +129,6 @@ function DocsReleaseGate() {
       else resumed();
     }
     void checkRelease();
-    const releaseTimer = window.setInterval(() => void checkRelease(), 15 * 60_000);
-    const workerTimer = window.setInterval(() => void checkWorker(true), 30 * 60_000);
     document.addEventListener('visibilitychange', hidden);
     window.addEventListener('focus', resumed);
     if ('serviceWorker' in navigator) {
@@ -144,8 +142,6 @@ function DocsReleaseGate() {
     }
     return () => {
       active = false;
-      window.clearInterval(releaseTimer);
-      window.clearInterval(workerTimer);
       document.removeEventListener('visibilitychange', hidden);
       window.removeEventListener('focus', resumed);
       navigator.serviceWorker?.removeEventListener('controllerchange', controllerChanged);

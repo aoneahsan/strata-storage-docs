@@ -1,0 +1,9 @@
+/* The wrapper takes the block's place in the page, so it also takes its margin: a rule for the last thing in a card or a
+   note then reaches it. */
+.block {
+  margin-bottom: var(--ifm-leading);
+}
+
+.block > :global(.theme-code-block) {
+  margin-bottom: 0;
+}

@@ -6,6 +6,12 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 
 ## Lighter first load · 2026-12-23
 
+Status: pending deploy.
+
+SEO-34, the blocking time. Code samples stay as served while a page starts; their buttons come alive one by one after the first touch, key or wheel turn, or after 8 seconds, and at once under the mouse (`src/theme/CodeBlock/`). Two timers that kept checking the page chrome are gone (`src/theme/Root/index.tsx`). Local mobile Lighthouse on the home page: blocking time 192-234 ms to 19-100 ms.
+
+## Lighter first load · 2026-12-23
+
 Status: live, gh-pages 4e9c8002 (main 2b12e61); 16 files on the live site equal the build.
 
 The light code colours in the code blocks now reach 4.5:1. The entry below said so already, but that release had missed them.
