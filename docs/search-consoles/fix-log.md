@@ -4,6 +4,12 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 `references/templates.md`. This folder is excluded from the site and from `/llms-full.txt`
 (`INTERNAL_DIRS` in `docusaurus.config.ts:28`).
 
+## Lighter first load · 2026-12-23
+
+Status: pending deploy.
+
+SEO-33 and SEO-34, the speed checks. The home page's start-up script goes from 645,636 to 545,792 bytes: React sits in its own file, the code highlighter loads with the first code block, and links on screen are fetched one at a time. Long pages lay out their lower blocks as they come near, and a section link lays out the whole page first so it lands on its heading. Text links are underlined and the light code colours reach 4.5:1.
+
 ## 2026-12-20 — Moving guides: rival facts read again
 
 Status: live since 2026-12-20, commit `a6453a7`, gh-pages `dcdb42ef`. Seen at 1440 and 390; live pages match the build; IndexNow 200.

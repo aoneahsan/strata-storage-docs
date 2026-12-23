@@ -9,6 +9,8 @@ import compareLinkPolicy from './plugins/compare-link-policy';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
 import removedPaths from './plugins/seo-removed-paths.json';
 import owner from './src/data/owner-profile.json';
+import noGlobalHighlighter from './plugins/no-global-highlighter';
+import reactApart from './plugins/react-apart';
 
 /** The docs site's own address. `static/CNAME` holds the same host for GitHub Pages. */
 const SITE_URL = 'https://stratastorage-docs.aoneahsan.com';
@@ -146,7 +148,10 @@ const config: Config = {
   ],
 
   // `/sitemap` and `/feed` for people, `/feed.xml` beside `/sitemap.xml` for machines, `/llms-full.txt` for LLMs.
+  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
   plugins: [
+    reactApart,
+    noGlobalHighlighter,
     sitePages({ blogPath: BLOG_PATH }), llmsFull({ skipFiles: [...INTERNAL_FILES, ...INTERNAL_DIRS] }), releaseWorker({ version: DOCS_VERSION }),
     // Retired tag and author pages keep working links (SA-P31/P32); plugins/seo-contract.ts checks every one.
     ['@docusaurus/plugin-client-redirects', { redirects: removedPaths.redirects }],
