@@ -6,7 +6,7 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 
 ## Lighter first load · 2026-12-23
 
-Status: pending deploy.
+Status: live, gh-pages 4e9c8002 (main 2b12e61); 16 files on the live site equal the build.
 
 The light code colours in the code blocks now reach 4.5:1. The entry below said so already, but that release had missed them.
 
