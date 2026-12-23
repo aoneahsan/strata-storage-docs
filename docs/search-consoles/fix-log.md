@@ -6,6 +6,12 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 
 ## Lighter first load · 2026-12-23
 
+Status: pending deploy.
+
+SEO-34, blocking time on the home page. Most of the first layout went on waiting for the font of each text size on a very long page. The lower blocks now wait: they are laid out in turns, in idle moments after the page has loaded, and a press on a section link lays out the rest first, so it lands on its heading.
+
+## Lighter first load · 2026-12-23
+
 Status: live, gh-pages e0cb1585 (main e92234a); 16 files on the live site equal the build.
 
 SEO-34, the blocking time. Code samples stay as served while a page starts; their buttons come alive one by one after the first touch, key or wheel turn, or after 8 seconds, and at once under the mouse (`src/theme/CodeBlock/`). Two timers that kept checking the page chrome are gone (`src/theme/Root/index.tsx`). Local mobile Lighthouse on the home page: blocking time 192-234 ms to 19-100 ms.

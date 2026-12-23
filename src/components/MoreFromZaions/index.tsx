@@ -9,7 +9,7 @@ import styles from './styles.module.css';
  */
 export default function MoreFromZaions(): React.ReactElement {
   return (
-    <section className={styles.band} aria-labelledby="more-from-zaions">
+    <section data-later className={styles.band} aria-labelledby="more-from-zaions">
       <div className="container">
         <h2 id="more-from-zaions" className={styles.title}>More from Zaions</h2>
         <p className={styles.intro}>Other apps and packages by Ahsan Mahmood, published by Zaions.</p>
