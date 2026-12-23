@@ -22423,7 +22423,7 @@ const draft = await storage.get ('draft');
 
 For a complete application, see the demo app in the repository.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 22, 2026
 
 ---
 
