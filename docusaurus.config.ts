@@ -1,4 +1,5 @@
 import { themes } from 'prism-react-renderer';
+import { lightCode } from './plugins/light-code';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { readFileSync } from 'node:fs';
@@ -362,7 +363,7 @@ const config: Config = {
       copyright: `Strata Storage — developed with love by the Zaions team · © ${new Date().getFullYear()} Strata Storage · Built with Docusaurus`,
     },
     prism: {
-      theme: themes.github,
+      theme: lightCode,
       darkTheme: themes.dracula,
       additionalLanguages: ['swift', 'kotlin', 'java', 'bash', 'json'],
     },
