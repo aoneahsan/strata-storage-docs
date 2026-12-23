@@ -6,7 +6,7 @@ Newest entry first. One section per issue. Template: skill `aoneahsan-cccs-searc
 
 ## Lighter first load · 2026-12-23
 
-Status: pending deploy.
+Status: live, gh-pages 3dd8eee6 (main dc052f5); 16 files on the live site equal the build.
 
 SEO-33 and SEO-34, the speed checks. The home page's start-up script goes from 645,636 to 545,792 bytes: React sits in its own file, the code highlighter loads with the first code block, and links on screen are fetched one at a time. Long pages lay out their lower blocks as they come near, and a section link lays out the whole page first so it lands on its heading. Text links are underlined and the light code colours reach 4.5:1.
 
