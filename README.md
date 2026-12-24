@@ -47,7 +47,7 @@ English is the source. `src/i18n/locales.ts` lists the ten languages, and `RELEA
 ```bash
 yarn i18n:check ar            # what the Arabic translation still lacks
 yarn i18n:check ar --accept   # record it as matching today's English
-DOCS_LANGUAGE=ar yarn docusaurus build   # build a language before its release
+DOCS_LANGUAGE=ar,ur yarn build   # build languages before their release
 ```
 
 An English page that changes after its translation was accepted stops the build until the translation follows.

@@ -82,10 +82,12 @@ const config: Config = {
 
   i18n: {
     defaultLocale: SOURCE_LOCALE,
-    // A language in progress is built on its own: `DOCS_LANGUAGE=ar yarn docusaurus build --locale ar`.
-    locales: [...new Set([...RELEASED_LOCALES, ...(process.env.DOCS_LANGUAGE ? [process.env.DOCS_LANGUAGE] : [])])],
+    // `DOCS_LANGUAGE=ar,ur yarn build` adds languages that are not released yet.
+    locales: [...new Set([...RELEASED_LOCALES, ...(process.env.DOCS_LANGUAGE?.split(',') ?? [])])],
+    // `baseUrl` is spelled out because each language is built alone (`plugins/build-languages.ts`), where Docusaurus would
+    // otherwise put every one of them at `/`.
     localeConfigs: Object.fromEntries(LOCALES.map(({ code, name, dir }) =>
-      [code, { label: name, direction: dir, htmlLang: code === SOURCE_LOCALE ? 'en-US' : code }])),
+      [code, { label: name, direction: dir, htmlLang: code === SOURCE_LOCALE ? 'en-US' : code, baseUrl: code === SOURCE_LOCALE ? '/' : `/${code}/` }])),
   },
 
   markdown: {

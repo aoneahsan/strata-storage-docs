@@ -6,7 +6,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "yarn i18n:check && NODE_OPTIONS=--no-experimental-webstorage docusaurus build && node plugins/after-build.ts && node seo/finish.mjs build docs && yarn seo:contract",
+    "build": "yarn i18n:check && node plugins/build-languages.ts && node plugins/after-build.ts && node seo/finish.mjs build docs && yarn seo:contract",
     "swizzle": "docusaurus swizzle",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
