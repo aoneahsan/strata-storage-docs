@@ -1,0 +1,307 @@
+{
+  "ecosystem.title": {
+    "message": "Zaions 的更多产品"
+  },
+  "ecosystem.intro": {
+    "message": "Ahsan Mahmood 的其他应用和包，由 Zaions 发布。"
+  },
+  "ecosystem.all": {
+    "message": "查看全部 {count} 款产品"
+  },
+  "ecosystem.visit": {
+    "message": "访问 {name}"
+  },
+  "ecosystem.newTab": {
+    "message": "在新标签页中打开"
+  },
+  "ecosystem.details": {
+    "message": "详情"
+  },
+  "ecosystem.detailsAbout": {
+    "message": "关于 {name}"
+  },
+  "ecosystem.carousel": {
+    "message": "轮播"
+  },
+  "ecosystem.slide": {
+    "message": "幻灯片"
+  },
+  "ecosystem.products": {
+    "message": "产品"
+  },
+  "ecosystem.previous": {
+    "message": "上一款产品"
+  },
+  "ecosystem.next": {
+    "message": "下一款产品"
+  },
+  "ecosystem.play": {
+    "message": "播放"
+  },
+  "ecosystem.pause": {
+    "message": "暂停"
+  },
+  "ecosystem.position": {
+    "message": "{at} / {total}"
+  },
+  "ecosystem.view": {
+    "message": "视图"
+  },
+  "ecosystem.view.grid": {
+    "message": "卡片"
+  },
+  "ecosystem.view.list": {
+    "message": "列表"
+  },
+  "ecosystem.view.table": {
+    "message": "表格"
+  },
+  "ecosystem.column.product": {
+    "message": "产品"
+  },
+  "ecosystem.column.does": {
+    "message": "它做什么"
+  },
+  "ecosystem.column.runsOn": {
+    "message": "运行平台"
+  },
+  "ecosystem.column.links": {
+    "message": "链接"
+  },
+  "ecosystem.runsOn": {
+    "message": "运行平台：{platforms}"
+  },
+  "ecosystem.start": {
+    "message": "怎样开始"
+  },
+  "ecosystem.know": {
+    "message": "值得先知道"
+  },
+  "ecosystem.docs": {
+    "message": "阅读它的文档"
+  },
+  "ecosystem.allProducts": {
+    "message": "全部产品"
+  },
+  "ecosystem.nextProduct": {
+    "message": "下一款：{name}"
+  },
+  "ecosystem.platform.web": {
+    "message": "网页"
+  },
+  "ecosystem.platform.extension": {
+    "message": "浏览器扩展"
+  },
+  "ecosystem.platform.desktop": {
+    "message": "桌面"
+  },
+  "docs.feed.item.published": {
+    "message": "发布于 {published_date}"
+  },
+  "docs.feed.title": {
+    "message": "订阅源"
+  },
+  "docs.feed.meta.title": {
+    "message": "版本说明订阅源（RSS 和 Atom）"
+  },
+  "docs.feed.meta.description": {
+    "message": "Strata Storage 的每一篇版本说明，最新的在前，写明每个版本改了什么，并提供 RSS 和 Atom 链接，让新版本直接出现在你的阅读器里。"
+  },
+  "docs.feed.intro": {
+    "message": "Strata Storage 的每一篇版本说明，最新的在前。"
+  },
+  "docs.feed.rss.heading": {
+    "message": "用 RSS 关注"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS 是一份新文章的简单列表，阅读器应用会替你检查。把下面的链接复制进去，新文章就会自己出现。"
+  },
+  "docs.feed.rss.link_label": {
+    "message": "RSS 链接"
+  },
+  "docs.feed.copy": {
+    "message": "复制链接"
+  },
+  "docs.feed.copied": {
+    "message": "已复制"
+  },
+  "docs.feed.copy_failed": {
+    "message": "无法复制。请选中链接自行复制。"
+  },
+  "docs.feed.atom.label": {
+    "message": "Atom 订阅源"
+  },
+  "docs.feed.atom.hint": {
+    "message": "同样的文章，Atom 格式。"
+  },
+  "docs.feed.item.read": {
+    "message": "阅读全文"
+  },
+  "docs.feed.empty.title": {
+    "message": "还没有文章"
+  },
+  "docs.feed.empty.body": {
+    "message": "第一篇发布后，会出现在这里和你的阅读器里。"
+  },
+  "docs.language.current": {
+    "message": "语言：{language}"
+  },
+  "docs.language.label": {
+    "message": "语言"
+  },
+  "docs.licence.title": {
+    "message": "此许可证无效。"
+  },
+  "docs.licence.body": {
+    "message": "这份文档属于一个白标版本，它的许可证不涵盖本网站。包本身照常工作。"
+  },
+  "docs.licence.action": {
+    "message": "检查许可证"
+  },
+  "docs.sitemap.title": {
+    "message": "网站地图"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "全部文档页面的网站地图"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Strata Storage 文档的所有页面都在这里，分组并可搜索：安装设置、API、指南、示例、对比、参考和版本说明。"
+  },
+  "docs.sitemap.intro": {
+    "message": "Strata Storage 文档的所有页面，分组并可搜索。"
+  },
+  "docs.sitemap.files.label": {
+    "message": "文件"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "同一份列表，搜索引擎读取的格式。"
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "新的版本说明，供你的阅读器应用使用。"
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "RSS 订阅源"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "内容与 feed.xml 相同，地址在版本说明之下。"
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Atom 订阅源"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "同样的文章，Atom 格式。"
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "文档的纯文本摘要，附每个页面的链接。"
+  },
+  "docs.sitemap.search.label": {
+    "message": "搜索页面"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "试试“sqlite”或“encryption”"
+  },
+  "docs.sitemap.search.count": {
+    "message": "{count} 个页面"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "{count} 个页面与“{query}”匹配"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "文档"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "版本说明"
+  },
+  "docs.sitemap.group.about": {
+    "message": "谁在做"
+  },
+  "docs.sitemap.about.title": {
+    "message": "关于开发者"
+  },
+  "docs.sitemap.about.description": {
+    "message": "Ahsan Mahmood、他为 Strata Storage 定下的目标，以及每个有日期的版本。"
+  },
+  "docs.sitemap.ecosystem.title": {
+    "message": "Zaions 的产品"
+  },
+  "docs.sitemap.ecosystem.description": {
+    "message": "Ahsan Mahmood 做的其他应用和包。"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "没有与“{query}”匹配的页面"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "换个短一点的词，或清除搜索以查看所有页面。"
+  },
+  "docs.sitemap.empty.action": {
+    "message": "清除搜索"
+  },
+  "docs.legalNotice.body": {
+    "message": "使用 Strata Storage 文档即表示你同意我们的{privacy}和{terms}。我们统计页面浏览量，以了解哪些指南有用。"
+  },
+  "docs.legalNotice.privacy": {
+    "message": "隐私政策"
+  },
+  "docs.legalNotice.terms": {
+    "message": "服务条款"
+  },
+  "docs.legalNotice.okay": {
+    "message": "好的"
+  },
+  "docs.release.version": {
+    "message": "所需版本"
+  },
+  "docs.release.block": {
+    "message": "需要立即更新。"
+  },
+  "docs.release.notice": {
+    "message": "下次启动时需要更新。"
+  },
+  "docs.release.action": {
+    "message": "更新"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "没有结果"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "查看“{context}”以外的所有结果"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "查看“{context}”内的所有结果"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "查看所有结果"
+  },
+  "theme.SearchBar.label": {
+    "message": "搜索",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "“{query}”的搜索结果",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "搜索文档",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "全部范围"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "找到 {count} 篇文档",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "没有找到文档",
+    "description": "The paragraph for empty search result"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "version.label": {
+    "message": "当前版本",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Guides": {
+    "message": "指南",
+    "description": "The label for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guides.link.generated-index.title": {
+    "message": "按功能、平台和模式分类的指南",
+    "description": "The generated-index page title for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guides.link.generated-index.description": {
+    "message": "以任务为先的 Strata Storage 指南：每个可选功能，网页、Capacitor、iOS、Android 和 Firebase 平台，以及缓存和会话状态的模式。",
+    "description": "The generated-index page description for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.guides-features": {
+    "message": "功能",
+    "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Platforms": {
+    "message": "平台",
+    "description": "The label for category 'Platforms' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Patterns": {
+    "message": "模式",
+    "description": "The label for category 'Patterns' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Advanced": {
+    "message": "进阶",
+    "description": "The label for category 'Advanced' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples": {
+    "message": "示例",
+    "description": "The label for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples.link.generated-index.title": {
+    "message": "常见存储任务的代码示例",
+    "description": "The generated-index page title for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples.link.generated-index.description": {
+    "message": "可以直接复制的 Strata Storage 示例：增删改查，React、Vue 和 Angular 绑定，加密、TTL、跨标签页同步、离线队列、购物车、表单和 Capacitor 应用。",
+    "description": "The generated-index page description for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.advanced": {
+    "message": "进阶",
+    "description": "The label for category 'advanced' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.basic": {
+    "message": "基础",
+    "description": "The label for category 'basic' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.frameworks": {
+    "message": "框架",
+    "description": "The label for category 'frameworks' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference": {
+    "message": "API 参考",
+    "description": "The label for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference.link.generated-index.title": {
+    "message": "API 参考：核心、适配器和功能",
+    "description": "The generated-index page title for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference.link.generated-index.description": {
+    "message": "按模块整理的 Strata Storage API 参考：Strata 类、类型和错误，七个网页适配器和四个 Capacitor 适配器，以及每个可选功能的选项。",
+    "description": "The generated-index page description for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Core": {
+    "message": "核心",
+    "description": "The label for category 'Core' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Adapters": {
+    "message": "适配器",
+    "description": "The label for category 'Adapters' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.capacitor": {
+    "message": "capacitor",
+    "description": "The label for category 'capacitor' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.web": {
+    "message": "网页",
+    "description": "The label for category 'web' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.api-features": {
+    "message": "功能",
+    "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Moving to Strata Storage": {
+    "message": "迁移到 Strata Storage",
+    "description": "The label for category 'Moving to Strata Storage' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.White-label & licensing": {
+    "message": "白标与许可",
+    "description": "The label for category 'White-label & licensing' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference": {
+    "message": "参考",
+    "description": "The label for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference.link.generated-index.title": {
+    "message": "更新日志、常见问题和故障排查",
+    "description": "The generated-index page title for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference.link.generated-index.description": {
+    "message": "Strata Storage 的参考页面：每个版本的更新日志、大家最先问的问题的解答，以及按症状排列的故障排查清单。",
+    "description": "The generated-index page description for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.link.Strata Storage website": {
+    "message": "Strata Storage 网站",
+    "description": "The label for link 'Strata Storage website' in sidebar 'tutorialSidebar', linking to 'https://stratastorage.aoneahsan.com/'"
+  },
+  "sidebar.tutorialSidebar.link.strata-storage on npm": {
+    "message": "npm 上的 strata-storage",
+    "description": "The label for link 'strata-storage on npm' in sidebar 'tutorialSidebar', linking to 'https://www.npmjs.com/package/strata-storage'"
+  }
+}

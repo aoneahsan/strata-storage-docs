@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Strata Storage 版本说明",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Strata Storage 的每一篇版本说明，最新的在前：每个版本改了什么、带来哪些修复，以及更新之前需要做的迁移步骤。",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "最近的版本",
+    "description": "The label for the left sidebar"
+  }
+}

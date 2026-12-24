@@ -1,0 +1,353 @@
+{
+  "products": {
+    "rentparty": {
+      "line": "一款可以随时暂停的多人房产交易游戏。",
+      "title": "Rent Party：能存档的房产游戏",
+      "description": "怎样在浏览器里、在一部手机上或在线房间中开一局 Rent Party，以及当晚提前散场时，游戏会替你保存哪些内容。",
+      "lead": "桌游之夜结束时，游戏往往还没结束。Rent Party 会保存整张桌子的局面，下周同一批玩家可以接着玩。",
+      "start": "打开网站就能开始，第一局之前不需要注册。同一个房间里的人可以共用一部手机。朋友在别的城市，就建一个在线房间，把房间码念给他们。要是谁都没空，电脑会替其他座位出手。",
+      "know": "这是一款交易游戏，所以会有拍卖、盖房和抵押。账由游戏来算，银行也由它来当。"
+    },
+    "lifewell": {
+      "line": "人物、家谱和笔记，都在一个地方。",
+      "title": "LifeWell：按人整理的笔记",
+      "description": "LifeWell 会记录你身边人的哪些信息，哪些板块可以一直关着，以及想把笔记拿出来时该怎么做。",
+      "lead": "大多数笔记应用按日期或文件夹归档。LifeWell 按人归档。",
+      "start": "添加一个你在乎的人，写下对方告诉过你的一件事。有照片就附上。亲戚陆续加进来，家谱也就慢慢补全了。",
+      "know": "它也能存放日常、健康、心理和人生阶段的记录，不过只有你要求时才会显示。你保存的一切都可以导出，网站和 Android 应用都行。"
+    },
+    "native-update": {
+      "line": "为 Capacitor 应用提供网页包的无线更新。",
+      "title": "Native Update：Capacitor 应用的另一半",
+      "description": "在 Strata Storage 之外，Native Update 能给 Capacitor 应用带来什么：带签名的无线更新包、分阶段发布、回滚，以及商店更新和评价提示。",
+      "lead": "Strata Storage 照看 Capacitor 应用里的数据。Native Update 照看代码：它会替换用户已安装应用里的网页包。",
+      "start": "先加上插件，再决定更新包从哪里来。用托管服务最快。如果更新包必须留在你自己的机器上，HTTP 约定有完整文档，你可以自己写服务器。",
+      "know": "更新包都带签名，发布可以先推给一定比例的用户，有问题的版本可以撤回。它还能显示商店更新和评价提示。React Native 和 Flutter 有各自的 SDK；Flutter 版在 Android 上能更新图片和配置，但不包括 Dart 代码。"
+    },
+    "aoneahsan-portfolio": {
+      "line": "Strata Storage 背后的开发者，在 npm 上有 25 个包。",
+      "title": "Ahsan Mahmood：这份文档背后的人",
+      "description": "Strata Storage 和这份文档都出自 Ahsan Mahmood。这里介绍他为客户做什么、一个小功能要多少钱，以及项目结束时你会拿到什么。",
+      "lead": "文档读到这里，你读的一直是 Ahsan 的作品。他也为客户开发软件。",
+      "start": "打开 aoneahsan.com，选一项最贴近你问题的服务，预约一次通话。他会先和你一起理清工作范围，再报价。范围明确的小功能 $800 起。",
+      "know": "他在 npm 上有 25 个包，另有 29 款产品在网页、应用商店和扩展商店上线。项目交付时附带代码仓库、一份能让别的开发者接手的 README，以及三十天的免费修复期。"
+    },
+    "labflow": {
+      "line": "诊断实验室的样本、医嘱单和结果。",
+      "title": "LabFlow：诊断实验室敢为之负责的记录",
+      "description": "LabFlow 怎样把一份样本从开单带到结果发布，哪些步骤需要第二个人，以及实验室分享报告时医生会看到什么。",
+      "lead": "化验结果是有人会据此行动的记录，所以 LabFlow 对修改结果管得很严。",
+      "start": "登记患者，开单，录入样本。结果从草稿开始，经过审核才会发布。库存、账单和质量控制也在同一个系统里。",
+      "know": "一个人不能独自发布结果。危急值还必须先写下上报经过。更正会在旧版本旁边生成新版本。分享链接只显示一份定格的报告，到期失效，也可以收回。"
+    },
+    "video-controls-plus": {
+      "line": "为任何 HTML5 视频加上变速、循环和逐帧播放。",
+      "title": "Video Controls Plus：用键盘控制网页视频",
+      "description": "Video Controls Plus 在 Chrome、Firefox 和 Edge 中给 HTML5 视频加了什么：0.1 到 16 倍速、循环、更大的音量、截图和带时间的笔记。",
+      "lead": "多数网站的播放器只给你播放、暂停和音量滑块。其余的由这款扩展补上。",
+      "start": "在 Chrome、Firefox 或 Edge 中安装，打开一个有视频的页面。先试试倍速，再标两个点，重放你没看清的那一段。四十多个快捷键覆盖了各项功能，手不必离开键盘。",
+      "know": "它适用于 HTML5 视频。除了变速和循环，还能逐帧移动、截图、校正颜色，并把音量推到原来的四倍。每条笔记都记得自己的时间点。"
+    },
+    "ztools": {
+      "line": "在浏览器里格式化、转换和编码的工具。",
+      "title": "ZTools：写代码前后的那些小事",
+      "description": "ZTools 有 500 多个格式化、转换、编码和生成工具。这里说明怎样分辨哪些在你的浏览器里运行，以及可以打开它的三个地方。",
+      "lead": "想看清一个已存的值，往往得格式化一段 JSON 或解码一个字符串。ZTools 有做这件事的页面，类似的小活还有几百种。",
+      "start": "搜索要做的事，粘贴文本，复制结果。可以用网站、Google Play 上的 Android 应用，或 Chrome Web Store 里的扩展。",
+      "know": "粘贴任何私密内容之前，先看工具上的标注。很多工具只在浏览器里运行；需要服务器的，页面上会写明。"
+    },
+    "windowsweep": {
+      "line": "用 npx 清理 Windows，每个路径都先列出来。",
+      "title": "windowsweep：在终端里清理 Windows 磁盘",
+      "description": "用 npx 或桌面应用运行 windowsweep，先做一次演练，再看看这款 Windows 清理工具无论如何都不肯删除哪些文件夹。",
+      "lead": "node_modules、构建产物和旧的更新文件，加起来能把 Windows 硬盘塞满。windowsweep 能把这些空间找出来。",
+      "start": "输入 npx windowsweep，不需要先安装任何东西。选择演练模式。它会依次走过带编号的各个部分，打印出它会删除的内容，结束时你的磁盘毫无变化。",
+      "know": "不管你怎么要求，它都不碰文档、凭据和浏览器配置。它从不替你判断某个文件太大或太旧，这些由你逐行选择。清理过程不发起任何网络请求。喜欢用鼠标的话，还有桌面应用。"
+    },
+    "achat": {
+      "line": "用用户名或二维码聊天，不需要手机号。",
+      "title": "AChat：不交出号码也能聊天",
+      "description": "别人怎样通过用户名、邀请链接或二维码在 AChat 上找到你，什么时候可以不注册账户，以及网页版和 Android 版都包含什么。",
+      "lead": "交出手机号，等于告诉别人的不只是怎么给你发消息。AChat 不需要手机号。",
+      "start": "选一个用户名分享出去，或者发一条邀请链接，或者让对方扫你的二维码。想完全不注册就试试，可以开一个匿名房间。",
+      "know": "一对一聊天、群组和社区都在同一个应用里，网页和 Android 都能用。断线时，收到的消息会替你留着。"
+    },
+    "clearhire": {
+      "line": "真正的 PDF 和 DOCX 简历，还有求职工具。",
+      "title": "ClearHire：有前雇主作证的简历",
+      "description": "在 ClearHire 上写简历，导出为 PDF 或 DOCX，请前雇主确认一段工作经历，并了解在你发布之前哪些内容一直保密。",
+      "lead": "谁都能在简历里写上一个职位。在 ClearHire 上，公司可以为它作证。",
+      "start": "把工作经历按字段填一次，就能导出真正的 PDF 或 DOCX 简历。然后请雇主确认其中一条。对方的答复包括公司、职位和日期，会显示在那段工作旁边。",
+      "know": "从写要点到查薪资，五十多个求职工具都可以免费使用。还有一个只有你能看到的申请进度表。在你发布个人主页或简历链接之前，没有人能看到你的经历。"
+    },
+    "netcage": {
+      "line": "让一款 Android 应用断开网络。",
+      "title": "NetCage：在没有网络时测试 Android 应用",
+      "description": "用 NetCage 禁止一款 Android 应用使用 Wi-Fi、移动数据或两者，手机其余部分照常联网，例如用来测试应用离线时怎样存数据。",
+      "lead": "飞行模式会切断整部手机，连你正通过 Wi-Fi 使用的调试器也不例外。NetCage 只切断一款应用。",
+      "start": "选择应用，禁止它使用 Wi-Fi、移动数据或两者。然后打开它，看看还有什么能用。需要定期这样做，就把应用放进一个配置方案，设好日期和时段。",
+      "know": "它只根据地址和端口来判断。它看不到你的流量内容，也不会去看，它也不是广告拦截器。"
+    },
+    "habitforge": {
+      "line": "把习惯变成一根越打卡越粗的绳子。",
+      "title": "HabitForge：能原谅你一天的习惯追踪应用",
+      "description": "HabitForge 把习惯画成一根绳子，每次打卡都会变粗，中断处会起毛。这里说明怎样开始，以及应用里哪些社交部分可以不用。",
+      "lead": "在连续天数里，九十个好日子加一个坏日子等于零。HabitForge 不这么算。",
+      "start": "给习惯起个名字，今天就打卡。绳子有了第一股，明天的再绕上去。在网站和 Android 上用同一个账户登录。",
+      "know": "漏掉一天，绳子只在那里起毛，其余部分依然结实。你可以邀请朋友参加挑战。也有排行榜，不想看可以不加入。"
+    },
+    "empora": {
+      "line": "装在一个 WordPress 插件里的 WooCommerce 模块。",
+      "title": "Empora：想用才打开的 WooCommerce 功能",
+      "description": "Empora 给 WooCommerce 商店加了什么，哪些模块没有许可证也能一直免费使用，以及网页管理台是用来做什么的。",
+      "lead": "WooCommerce 商店的插件往往越装越多，一个功能一个。Empora 是一个插件，各项功能是其中的模块。",
+      "start": "在 WordPress 里安装，打开你需要的模块，比如筛选。其他模块先关着，等有理由再开。",
+      "know": "心愿单、筛选和商品对比都属于免费模块，即使你从不购买许可证，它们也会一直可用。许可证在单独的网页管理台处理，你选择连接的商店也在那里管理。"
+    },
+    "trizlink": {
+      "line": "短链接、个人链接页和二维码。",
+      "title": "Trizlink：可以改指向的短链接",
+      "description": "在 Trizlink 上用自己喜欢的结尾做一条短链接，以后不用重印二维码就能改目标地址，并了解点击数能信几分。",
+      "lead": "链接一旦印上海报就改不了了。用 Trizlink，你仍然可以改它通向哪里。",
+      "start": "粘贴一个长地址，选好想要的结尾。打印二维码或分享链接。页面搬家时改一下目标地址，印好的二维码照样能用。",
+      "know": "点击数会尽量统计准确，Trizlink 自己也说明了这一点，所以别拿它来向人收费。你可以把链接汇集到个人页，也可以在那里起草社交帖子，但它不会替你发布。网页和 Android 上都免费。"
+    },
+    "callvault": {
+      "line": "把 Android 通话录音放进可搜索的库。",
+      "title": "CallVault：留在手机上的通话录音",
+      "description": "在 Android 上安装 CallVault 之前：手机能不能录音由什么决定，录音存在哪里，以及怎样检查你下载的文件。",
+      "lead": "一部 Android 手机能不能录通话，由制造商说了算。CallVault 只使用手机允许的方式。",
+      "start": "安装后打一通简短的测试电话，再听一遍，就知道你的机型支持什么。之后你自己的通话会积成一个库，可以搜索、播放和加注。",
+      "know": "录音存在手机上。除非你自己打开私人备份，否则什么都不会复制到云端。请用每个版本附带的校验和核对下载的文件。"
+    },
+    "pregnancypal": {
+      "line": "逐周记录孕期。",
+      "title": "PregnancyPal：从孕前到产后的一份记录",
+      "description": "PregnancyPal 每周记录什么，伴侣能看到什么，哪些报告需要付费方案，以及它的建议为什么永远不能代替你自己的医生。",
+      "lead": "两次产检之间，有好几周的小事要记。PregnancyPal 给它们一个地方，从孕前一直到产后。",
+      "start": "打开本周，记下发生的事：一个症状、一次血压读数、一次就诊、几次胎动。想到要问医生的问题，也写在那里。",
+      "know": "伴侣能看到什么，由你决定。就诊报告和 PDF 记录属于 Plus 和 Family 方案。应用会给出建议。需要医疗意见，请问你的医生。"
+    },
+    "tilawah": {
+      "line": "Tajweed 课程和实时诵读课。",
+      "title": "Tilawah：Tajweed 课程，还有老师听你诵读",
+      "description": "在 Tilawah 上按自己的节奏跟录播课学习 Tajweed 和 Tafseer，或者预约老师听你诵读，时间按你的时区显示。",
+      "lead": "录播课能教诵读规则。要知道自己有没有用对，就需要老师。Tilawah 两样都有。",
+      "start": "选一门 Tajweed 或 Tafseer 课程就能开始，下次回来进度还在。准备好让人听了，就预约一对一课程。",
+      "know": "老师和学生常常相隔很远，所以每个时间都按学习者自己的时区显示。年纪较小的学习者，由家长管理资料。"
+    },
+    "macleanup": {
+      "line": "分 28 个部分清理 Mac，每个都能先看。",
+      "title": "macleanup：先读这一部分，再清理 Mac",
+      "description": "有 28 个编号部分的 Mac 清理工具：怎样做演练，哪些删除无法撤销，以及命令行的 MIT 许可证涵盖什么。",
+      "lead": "清理工具往往先要你信任它。用 macleanup，你可以先读清楚一个部分会删什么，再做决定。",
+      "start": "从 28 个部分里挑一个读一读。做一次演练，看看它会从你的 Mac 上拿走哪些文件。然后再真正运行。",
+      "know": "并非所有内容都会进废纸篓。有些部分会永久删除，而会删除的部分都会先询问，除非你改了设置。它是 windowsweep 在 macOS 上的亲戚，共用同一份目录。命令行采用 MIT 许可证，没有任何保留。"
+    },
+    "linux-cleanup": {
+      "line": "清理 Linux 缓存，先演练再动手。",
+      "title": "linux-cleanup：每清一个缓存都有一张收据",
+      "description": "用 linux-cleanup 预览 Linux 缓存清理：扫描会做什么，AppImage、.deb 和 npx 版本有什么不同，以及应用什么时候会写收据。",
+      "lead": "想问问是什么占了空间，不该冒任何风险。在 linux-cleanup 里，提问就是扫描，而扫描不能删除。",
+      "start": "在 x86_64 桌面上，用 AppImage 或 .deb。在服务器上，或者你就是更喜欢命令行，用 npx 命令。扫描，看看缓存路径，再做演练。",
+      "know": "在桌面应用里，每次真正清理之前都会先演练，完成后给你一张收据。路径只留在你的机器上。命令行采用 MIT 许可证。"
+    },
+    "waylock": {
+      "line": "在 Android 上排好停靠点，再打开 Google Maps。",
+      "title": "Waylock：还在测试中的路线规划应用",
+      "description": "Waylock 会在 Android 上排好一天的停靠点，并在 Google Maps 中打开路线。这里说明内部测试中哪些能用、哪些还在计划，以及现在可以读什么。",
+      "lead": "Waylock 目前还没有公开下载。有这个页面，是为了让你知道接下来会有什么。",
+      "start": "今天还不能安装。你可以读它的指南，那些是公开的。",
+      "know": "在内部测试中，Android 应用会收下一天的停靠点，排好顺序，并在 Google Maps 中打开路线。有两件事还只是计划：固定某个停靠点而移动其他的，以及走错路后重新给出原来的路线。"
+    },
+    "capacitor-auth-manager": {
+      "line": "Capacitor 的 Google 登录，从网页到 iOS，不用 Firebase。",
+      "title": "Capacitor Auth Manager：存储旁边的登录",
+      "description": "用 Capacitor Auth Manager 给 Capacitor 应用加上 Google 登录，支持网页、Android 和 iOS，不依赖 Firebase，并了解 4.x 没有包含什么。",
+      "lead": "要替用户保存东西的应用，通常得知道这位用户是谁。登录这件事由 Capacitor Auth Manager 来做。",
+      "start": "安装这个包，调用它的 Google 登录。同一个调用只写一次，浏览器、Android 和 iOS 都能用。",
+      "know": "4.x 版只开启了 Google，没有其他登录方式。它不依赖 Firebase。登录返回的内容请放进 secure 适配器，不要放进 localStorage；适配器页面说明了两者的区别。"
+    },
+    "eatthis": {
+      "line": "按营养素、感受或时段找食物。",
+      "title": "Eat This：按营养素、心情或时间找吃的",
+      "description": "Eat This Android 应用里找食物的三种方式，一份食物会显示什么，怎样标出便宜的选择，以及什么时候会让你去看医生。",
+      "lead": "Eat This 是一本有三种索引的食物手册：营养素、感受和时段。",
+      "start": "打开 Android 应用，选合适的索引。缺某种营养素？按营养素查。累了，或者熬夜了？按感受或按时间查。",
+      "know": "每种食物都会显示一份能提供多少该营养素，以及哪个选择便宜。它只谈食物。如果你的问题属于医疗方面，应用会让你去问医生。"
+    },
+    "slackvault": {
+      "line": "把 Slack 消息复制到你自己的 Firebase。",
+      "title": "SlackVault：归你团队所有的 Slack 副本",
+      "description": "SlackVault 怎样把 Slack 消息复制到你自己的 Firebase 项目，多久同步一次，能写出哪些导出格式，以及它做不到什么。",
+      "lead": "Slack 方案允许你查看的内容，可能会随时间变少。SlackVault 会在属于你团队的 Firebase 项目里保留一份副本。",
+      "start": "创建 Firebase 项目，把扩展连接到 Slack，让浏览器开着。它每十五分钟同步一次，中断之后会补上漏掉的内容。也可以导入 Slack 的官方导出文件。",
+      "know": "它只能复制 Slack 仍会返回的内容，所以要尽早开始。它对 Slack 只有只读权限。你可以导出一个频道或全部频道，格式有 JSON、CSV、HTML 和 Markdown。只有一种方案，免费，也不按席位计数。"
+    },
+    "smsapp": {
+      "line": "用你自己的 SIM 卡发短信任务，在网页管理台上放行。",
+      "title": "SMS App：用自己的 SIM 卡批量发短信",
+      "description": "用 SMS App 把一条短信发给多个巴基斯坦手机号：任务怎样创建和放行，以及手机开始发送之后怎样暂停或停止。",
+      "lead": "SMS App 分成两半。你在网页管理台上写任务，由你自己的 Android 手机来发送。",
+      "start": "安装 Android 应用，打开管理台。写好短信，从通讯录、CSV 文件添加号码，或者手动输入，检查名单，然后放行任务。",
+      "know": "只有放行的任务才会发送。手机会把短信隔开发出，途中可以暂停、继续或取消。它适用于巴基斯坦的普通手机号码。"
+    }
+  },
+  "platforms": {
+    "npm": {
+      "name": "npm",
+      "title": "npm install strata-storage",
+      "text": "一个键值 API，覆盖浏览器和 Capacitor 的各种存储适配器。把它加进你的网页或 Capacitor 应用。",
+      "cta": "在 npm 上查看"
+    },
+    "web": {
+      "name": "Strata Storage 网站",
+      "title": "网站",
+      "text": "它能做什么，自带哪些适配器，以及怎样支持这个项目。",
+      "cta": "打开网站"
+    },
+    "docs": {
+      "name": "文档",
+      "title": "这份文档",
+      "text": "安装说明、API 参考、每一个适配器，还有一页写给 AI 代理。",
+      "cta": "阅读文档"
+    }
+  },
+  "apps": {
+    "here": "你正在读的就是",
+    "listName": "Strata Storage 发布在哪里"
+  },
+  "faq": {
+    "free": {
+      "question": "Strata Storage 免费吗？",
+      "answer": "免费。npm 包采用 MIT 许可证，任何项目都可以免费使用，包括商业项目。网站上有一份可选的支持者许可证，给愿意资助这项工作的人；包里没有任何东西需要它。",
+      "link": "支持者许可证是什么。"
+    },
+    "runtimes": {
+      "question": "它支持哪些运行环境？",
+      "answer": "浏览器有 memory、localStorage、sessionStorage、IndexedDB、cookies，以及一个基于 Cache 的 JSON 适配器。Capacitor 的 iOS 和 Android 应用可以注册 Preferences、Secure、SQLite 和 Filesystem 适配器。React Native 不是受支持的原生运行环境，Node 或 SSR 代码不能假定浏览器全局对象存在。",
+      "link": "对比各个适配器。"
+    },
+    "encryption": {
+      "question": "数据默认加密吗？",
+      "answer": "不加密。加密要在实例上配置，并且需要你的应用在写入时提供密码。绝不要把固定密码打包进浏览器 JavaScript。原生 Secure 适配器使用 iOS Keychain 或 Android Keystore 加密。",
+      "link": "阅读加密指南。"
+    },
+    "devices": {
+      "question": "在一台设备上写入的值会出现在另一台上吗？",
+      "answer": "不会。每个适配器都把值存在写入它的那台设备上。跨标签页同步可以把变化告诉浏览器的另一个标签页，但它不是跨设备同步，也不裁决同时发生的写入。",
+      "link": "跨标签页同步的工作方式。"
+    },
+    "values": {
+      "question": "我可以存哪些值？",
+      "answer": "可以用 JSON 序列化的值：字符串、数字、布尔值、数组、普通对象和 null。不支持函数、symbol、undefined 和循环引用，Date 读回来会变成字符串。",
+      "link": "全部常见问题。"
+    }
+  },
+  "journey": {
+    "1.0.0": {
+      "title": "首次发布",
+      "body": "strata-storage 登上 npm，当天又接着发布了五个次版本。"
+    },
+    "2.0.0": {
+      "title": "运行时零依赖",
+      "body": "2.x 系列从一个没有运行时依赖的核心开始，至今仍然没有。"
+    },
+    "2.5.0": {
+      "title": "defineStorage() 和同步 API",
+      "body": "一个实例，任何地方都能导入，不需要 Provider，另外还有 getSync() 和 setSync()。"
+    },
+    "2.8.0": {
+      "title": "在 GitHub 上公开，采用 MIT",
+      "body": "源代码公开，许可证从 Apache-2.0 改为 MIT。"
+    },
+    "docs": {
+      "title": "这个网站",
+      "body": "文档离开包的仓库，成为这个 Docusaurus 网站。"
+    },
+    "3.0.0": {
+      "title": "strata: 前缀",
+      "body": "网页端的键写在 strata: 之下，3.0 之前的键在第一次读取时迁移。"
+    },
+    "website": {
+      "title": "重建后的网站",
+      "body": "stratastorage.aoneahsan.com 以重建后的样子在 Cloudflare Pages 上线。"
+    },
+    "4.0.0": {
+      "title": "Capacitor 9",
+      "body": "原生插件需要 Capacitor 9、Android API 26 或更高版本，以及 iOS 16 或更高版本。"
+    },
+    "4.0.1": {
+      "title": "工具链维护",
+      "body": "更新了 Android 构建工具；API 和数据格式不变。"
+    },
+    "5.0.0": {
+      "title": "读取失败会抛出错误",
+      "body": "读取失败现在会抛出错误，以前则返回 null。Android 的密钥保存在 Android Keystore 中。"
+    }
+  },
+  "elsewhere": {
+    "ecosystem": {
+      "label": "Zaions 的产品",
+      "line": "Native Update、Capacitor Auth Manager 和他的应用。"
+    },
+    "projects": {
+      "label": "aoneahsan.com/projects",
+      "line": "他的项目列表。"
+    },
+    "project": {
+      "label": "aoneahsan.com 上的 Strata Storage",
+      "line": "这个包在作品集里的条目。"
+    },
+    "zaions": {
+      "label": "zaions.com",
+      "line": "他的应用和包在这里发布。"
+    },
+    "github": {
+      "label": "github.com/aoneahsan",
+      "line": "这个包的源代码和他的其他公开代码。"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "line": "他的职业主页。"
+    }
+  },
+  "ecosystem": {
+    "title": "Zaions 的产品",
+    "description": "除了 Strata Storage，Ahsan Mahmood 还做了哪些产品：Capacitor 包、开发者工具和应用，每个都写明在哪里运行、怎样开始。",
+    "lead": "Ahsan Mahmood 写了 Strata Storage，还有另外 {count} 个产品。Native Update 和 Capacitor Auth Manager 可以和它一起装进 Capacitor 应用；其余的是各自独立的工具和应用。",
+    "checked": "核对日期：{date}。"
+  },
+  "about": {
+    "title": "关于开发者：Ahsan Mahmood",
+    "description": "Strata Storage 由谁编写：Zaions 的 Ahsan Mahmood，他为它定下的“只用一个库”的目标，以及从 2025 年 7 月的 1.0.0 到 5.0.0 的每个有日期的版本。",
+    "docs": "Strata Storage 文档",
+    "kicker": "关于开发者",
+    "heading": "由 Ahsan Mahmood 打造",
+    "lead": "Ahsan Mahmood（aoneahsan）在 Zaions 编写并维护 Strata Storage 和这份文档。他想做一个包，照顾到网页或移动应用存放值的每一个地方。",
+    "portfolio": "访问 Ahsan 的作品集",
+    "briefTitle": "目标",
+    "brief": "用他的话说，Strata Storage 做的是网页或移动应用里的存储：<code>localStorage</code>、IndexedDB、会话存储、cookies、URL 参数、Android 和 iOS 的安全存储、Keychain 和偏好设置，全都通过一个简单的库。它是他的三款包产品之一，另外两款是 Native Update 和 Capacitor Auth Manager。",
+    "recordTitle": "发布记录",
+    "record": "日期来自 npm 注册表、更新日志和 git 历史。无法确定日期的步骤没有列出。",
+    "builtTitle": "它是怎样构建的",
+    "built": {
+      "core": "TypeScript 核心，没有运行时依赖；React、Vue、Angular、Capacitor 和 Firebase 是可选的 peer 依赖。见<link>安装</link>。",
+      "adapters": "一个 API 背后有 11 个适配器，浏览器七个，Capacitor 四个：<link>适配器参考</link>列出了全部。",
+      "native": "原生代码用 Swift 和 Java 编写。浏览器无法证明原生读取，请按<link>真机验证</link>来做。",
+      "features": "加密、压缩和过期时间都需要主动开启；从<link>加密</link>开始。",
+      "licence": "采用 MIT，免费。可选的<link>支持者许可证</link>用来资助开发，不影响任何人使用这个包。"
+    },
+    "moreTitle": "Ahsan 和 Zaions 的更多作品",
+    "contactTitle": "联系方式",
+    "contact": "包的缺陷和问题请提交 <issue>GitHub issue</issue>；<page>联系页面</page>也说明了怎样私下报告安全问题。",
+    "written": "页面撰写日期：{date}。"
+  },
+  "graph": {
+    "website": "Strata Storage 文档",
+    "websiteDescription": "Strata Storage 的文档：客户端键值存储，用一套 set() 和 get() API 覆盖浏览器存储，以及 iOS 和 Android 上的 Capacitor 适配器。",
+    "offer": "采用 MIT 许可证的 npm 包，对所有人免费。",
+    "source": "零依赖的存储库和 Capacitor 插件，用一个 API 覆盖 localStorage、sessionStorage、IndexedDB、cookies、Cache Storage、URL、SQLite、Preferences、iOS Keychain 和 Android Keystore 加密，并可开启 AES-GCM 加密、压缩、TTL、查询和跨标签页同步。",
+    "platforms": "网页浏览器、iOS 和 Android（通过 Capacitor）"
+  }
+}

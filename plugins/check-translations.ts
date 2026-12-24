@@ -5,7 +5,7 @@
  * - Labels (`code.json`, menus, categories, blog options) and `words.json`: every text is there, keeps its placeholders,
  *   tags and numbers, and isn't still English.
  * - Pages: every page is there with the same front matter keys, headings, code blocks, tables and links, and has every
- *   number the English has. A number may be added, because some languages write "eleven" as 11.
+ *   number the English has.
  * - `sources.json` remembers which English each page was translated from, so an English change shows up here until the
  *   translation follows. `yarn i18n:check ar --accept` writes it, and gives each heading the English heading's id, so
  *   links to a section work in every language.
@@ -43,6 +43,16 @@ const NUMBER = /\d+(?:\.\d+)*/g;
 const numbers = (text: string): string =>
   sorted(text.replace(/(?<=\d)[,.\u00a0\u202f](?=\d{3}(?!\d))/g, '').replace(/(\d),(\d)/g, '$1.$2'), NUMBER);
 
+/** The English numbers a translation leaves out or changes. It may add some: July is 7月 in Chinese, and eleven can be 11. */
+function lostNumbers(english: string, theirs: string): string[] {
+  const left = theirs.split(' ');
+  return english.split(' ').filter((number) => {
+    const index = left.indexOf(number);
+    if (index >= 0) left.splice(index, 1);
+    return number !== '' && index < 0;
+  });
+}
+
 function checkText(where: string, english: string, theirs: unknown): void {
   if (typeof theirs !== 'string' || theirs.trim() === '') return void problems.push(`${where}: missing`);
   if (theirs === english && !isSame(english)) problems.push(`${where}: still English, "${english.slice(0, 60)}"`);
@@ -52,7 +62,8 @@ function checkText(where: string, english: string, theirs: unknown): void {
     const [a, b] = english.includes('|') ? [unique(english), unique(theirs)] : [sorted(english, pattern), sorted(theirs, pattern)];
     if (a !== b) problems.push(`${where}: ${name} differ (${a || 'none'} → ${b || 'none'})`);
   }
-  if (!english.includes('|') && numbers(english) !== numbers(theirs)) problems.push(`${where}: numbers differ (${numbers(english)} → ${numbers(theirs)})`);
+  const lost = english.includes('|') ? [] : lostNumbers(numbers(english), numbers(theirs));
+  if (lost.length > 0) problems.push(`${where}: numbers missing (${lost.join(', ')})`);
 }
 
 function checkTree(where: string, english: unknown, theirs: unknown): void {
@@ -114,17 +125,8 @@ function readPage(source: string): Page {
 const READ = new Set(['title', 'description', 'sidebar_label', 'pagination_label']);
 
 /** The numbers a reader sees: titles, descriptions and text, without code, link targets, tags and heading ids. */
-const pageNumbers = (page: Page): string[] =>
-  numbers([...[...READ].map((key) => page.front.get(key) ?? ''), ...page.prose].join('\n').replace(/`[^`\n]*`|\]\([^)]*\)|<[^>]+>|https?:\S+/g, ' ')).split(' ').filter(Boolean);
-
-function lostNumbers(english: Page, theirs: Page): string[] {
-  const left = pageNumbers(theirs);
-  return pageNumbers(english).filter((number) => {
-    const index = left.indexOf(number);
-    if (index >= 0) left.splice(index, 1);
-    return index < 0;
-  });
-}
+const pageNumbers = (page: Page): string =>
+  numbers([...[...READ].map((key) => page.front.get(key) ?? ''), ...page.prose].join('\n').replace(/`[^`\n]*`|\]\([^)]*\)|<[^>]+>|https?:\S+/g, ' '));
 
 function firstDifference(a: string, b: string): string {
   const [mine, other] = [a.split('\n'), b.split('\n')];
@@ -146,7 +148,7 @@ function checkPage(name: string, english: Page, theirs: Page): void {
   if (english.links !== theirs.links) problems.push(`${name}: links differ (${firstDifference(english.links, theirs.links)})`);
   const untouched = english.prose.filter((line) => theirs.prose.includes(line) && !isSame(line) && (line.replace(/`[^`]*`|\]\([^)]*\)|<[^>]+>|https?:\S+/g, ' ').match(/\p{L}{3,}/gu) ?? []).length > 5);
   if (untouched.length > 0) problems.push(`${name}: ${untouched.length} line(s) still English, "${untouched[0].slice(0, 70)}"`);
-  const lost = lostNumbers(english, theirs);
+  const lost = lostNumbers(pageNumbers(english), pageNumbers(theirs));
   if (lost.length > 0) problems.push(`${name}: numbers missing (${lost.slice(0, 8).join(', ')})`);
   if (english.rows !== theirs.rows) problems.push(`${name}: tables differ`);
 }

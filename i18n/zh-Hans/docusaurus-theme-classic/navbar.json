@@ -1,0 +1,46 @@
+{
+  "title": {
+    "message": "Strata Storage",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Strata Storage 标志",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Documentation": {
+    "message": "文档",
+    "description": "Navbar item with label Documentation"
+  },
+  "item.label.Quick Start": {
+    "message": "快速入门",
+    "description": "Navbar item with label Quick Start"
+  },
+  "item.label.API": {
+    "message": "API",
+    "description": "Navbar item with label API"
+  },
+  "item.label.Releases": {
+    "message": "版本",
+    "description": "Navbar item with label Releases"
+  },
+  "item.label.For AI": {
+    "message": "写给 AI",
+    "description": "Navbar item with label For AI"
+  },
+  "item.label.Get Strata Storage": {
+    "message": "获取 Strata Storage",
+    "description": "Navbar item with label Get Strata Storage"
+  },
+  "item.label.npm": {
+    "message": "npm",
+    "description": "Navbar item with label npm"
+  },
+  "item.label.Strata Storage website": {
+    "message": "Strata Storage 网站",
+    "description": "Navbar item with label Strata Storage website"
+  },
+  "item.label.All apps": {
+    "message": "全部应用",
+    "description": "Navbar item with label All apps"
+  }
+}

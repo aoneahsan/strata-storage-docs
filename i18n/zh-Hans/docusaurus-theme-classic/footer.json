@@ -1,0 +1,122 @@
+{
+  "link.title.Get Strata Storage": {
+    "message": "获取 Strata Storage",
+    "description": "The title of the footer links column with title=Get Strata Storage in the footer"
+  },
+  "link.title.Docs": {
+    "message": "文档",
+    "description": "The title of the footer links column with title=Docs in the footer"
+  },
+  "link.title.Support": {
+    "message": "支持",
+    "description": "The title of the footer links column with title=Support in the footer"
+  },
+  "link.title.Site": {
+    "message": "网站",
+    "description": "The title of the footer links column with title=Site in the footer"
+  },
+  "link.title.More": {
+    "message": "更多",
+    "description": "The title of the footer links column with title=More in the footer"
+  },
+  "link.item.label.npm": {
+    "message": "npm",
+    "description": "The label of footer link with label=npm linking to https://www.npmjs.com/package/strata-storage"
+  },
+  "link.item.label.Strata Storage website": {
+    "message": "Strata Storage 网站",
+    "description": "The label of footer link with label=Strata Storage website linking to https://stratastorage.aoneahsan.com/"
+  },
+  "link.item.label.All apps": {
+    "message": "全部应用",
+    "description": "The label of footer link with label=All apps linking to /apps"
+  },
+  "link.item.label.Introduction": {
+    "message": "简介",
+    "description": "The label of footer link with label=Introduction linking to /"
+  },
+  "link.item.label.Installation": {
+    "message": "安装",
+    "description": "The label of footer link with label=Installation linking to /installation"
+  },
+  "link.item.label.Quick Start": {
+    "message": "快速入门",
+    "description": "The label of footer link with label=Quick Start linking to /quick-start"
+  },
+  "link.item.label.API Reference": {
+    "message": "API 参考",
+    "description": "The label of footer link with label=API Reference linking to /api"
+  },
+  "link.item.label.For AI Agents": {
+    "message": "写给 AI 代理",
+    "description": "The label of footer link with label=For AI Agents linking to /ai"
+  },
+  "link.item.label.White-label & licensing": {
+    "message": "白标与许可",
+    "description": "The label of footer link with label=White-label & licensing linking to /white-label/overview"
+  },
+  "link.item.label.Is it free? Supporter licence": {
+    "message": "它免费吗？支持者许可证",
+    "description": "The label of footer link with label=Is it free? Supporter licence linking to https://stratastorage.aoneahsan.com/pricing"
+  },
+  "link.item.label.Contact / Support": {
+    "message": "联系 / 支持",
+    "description": "The label of footer link with label=Contact / Support linking to https://stratastorage.aoneahsan.com/contact"
+  },
+  "link.item.label.Email": {
+    "message": "电子邮件",
+    "description": "The label of footer link with label=Email linking to mailto:aoneahsan@gmail.com"
+  },
+  "link.item.label.GitHub issues": {
+    "message": "GitHub Issues",
+    "description": "The label of footer link with label=GitHub issues linking to https://github.com/aoneahsan/strata-storage/issues"
+  },
+  "link.item.label.Release notes": {
+    "message": "版本说明",
+    "description": "The label of footer link with label=Release notes linking to /blog"
+  },
+  "link.item.label.Feed": {
+    "message": "订阅源",
+    "description": "The label of footer link with label=Feed linking to /feed"
+  },
+  "link.item.label.Sitemap": {
+    "message": "网站地图",
+    "description": "The label of footer link with label=Sitemap linking to /sitemap"
+  },
+  "link.item.label.feed.xml": {
+    "message": "feed.xml",
+    "description": "The label of footer link with label=feed.xml linking to pathname:///feed.xml"
+  },
+  "link.item.label.sitemap.xml": {
+    "message": "sitemap.xml",
+    "description": "The label of footer link with label=sitemap.xml linking to pathname:///sitemap.xml"
+  },
+  "link.item.label.llms.txt": {
+    "message": "llms.txt",
+    "description": "The label of footer link with label=llms.txt linking to pathname:///llms.txt"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/aoneahsan/strata-storage"
+  },
+  "link.item.label.More from Zaions": {
+    "message": "Zaions 的更多产品",
+    "description": "The label of footer link with label=More from Zaions linking to /ecosystem/"
+  },
+  "link.item.label.About the developer": {
+    "message": "关于开发者",
+    "description": "The label of footer link with label=About the developer linking to /about-developer/"
+  },
+  "link.item.label.Ahsan Mahmood": {
+    "message": "Ahsan Mahmood",
+    "description": "The label of footer link with label=Ahsan Mahmood linking to https://aoneahsan.com/"
+  },
+  "link.item.label.The Strata Storage project page": {
+    "message": "Strata Storage 项目页面",
+    "description": "The label of footer link with label=The Strata Storage project page linking to https://aoneahsan.com/projects/com.aoneahsan.stratastorage"
+  },
+  "copyright": {
+    "message": "Strata Storage——由 Zaions 团队用心开发 · © 2026 Strata Storage · 使用 Docusaurus 构建",
+    "description": "The footer copyright"
+  }
+}
