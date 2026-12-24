@@ -5,7 +5,7 @@
  */
 
 /** The day these words last changed: the printed date, `dateModified` and the sitemap lastmod. */
-export const ABOUT_DEVELOPER_UPDATED = '2026-12-21';
+export const ABOUT_DEVELOPER_UPDATED = '2026-12-24';
 
 export interface Milestone { date: string; tag: string; title: string; body: string; source: string }
 
@@ -18,7 +18,8 @@ export const JOURNEY: readonly Milestone[] = [
   { date: '2026-09-01', tag: '3.0.0', title: 'The strata: prefix', body: 'Web keys are written under strata:, and pre-3.0 keys migrate on their first read.', source: 'CHANGELOG [3.0.0] 2026-09-01; npm time 3.0.0' },
   { date: '2026-11-02', tag: 'website', title: 'The website, rebuilt', body: 'stratastorage.aoneahsan.com goes live on Cloudflare Pages in its rebuilt form.', source: 'root DECISIONS-LOG OD-038 2026-11-02; website df2ac80, 9178c37' },
   { date: '2026-12-01', tag: '4.0.0', title: 'Capacitor 9', body: 'The native plugin needs Capacitor 9, Android API 26 or newer and iOS 16 or newer.', source: 'CHANGELOG [4.0.0] 2026-12-01; npm time 4.0.0' },
-  { date: '2026-12-03', tag: '4.0.1', title: 'Toolchain upkeep', body: 'Newer Android build tools; the API and data formats are unchanged. The current release when this page was written.', source: 'CHANGELOG [4.0.1] 2026-12-03; npm time 4.0.1' },
+  { date: '2026-12-03', tag: '4.0.1', title: 'Toolchain upkeep', body: 'Newer Android build tools; the API and data formats are unchanged.', source: 'CHANGELOG [4.0.1] 2026-12-03; npm time 4.0.1' },
+  { date: '2026-12-24', tag: '5.0.0', title: 'A failed read throws', body: 'A read that fails now throws, where it used to answer null. Android keys live in the Android Keystore.', source: 'CHANGELOG [5.0.0] 2026-12-24; npm time 5.0.0' },
 ];
 
 /** His other pages. All ours, so every link is followed. */

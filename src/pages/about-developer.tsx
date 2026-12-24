@@ -10,7 +10,7 @@ const SITE = 'https://stratastorage-docs.aoneahsan.com';
 const URL = `${SITE}/about-developer/`;
 const PERSON = 'https://aoneahsan.com/#person';
 const TITLE = 'About the developer: Ahsan Mahmood';
-const DESCRIPTION = 'Who writes Strata Storage: Ahsan Mahmood at Zaions, the one-library brief he set for it, and every dated release from 1.0.0 in July 2025 to 4.0.1.';
+const DESCRIPTION = 'Who writes Strata Storage: Ahsan Mahmood at Zaions, the one-library brief he set for it, and every dated release from 1.0.0 in July 2025 to 5.0.0.';
 
 const day = (iso: string, month: 'short' | 'long'): string =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' });
