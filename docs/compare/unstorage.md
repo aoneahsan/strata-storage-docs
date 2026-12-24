@@ -9,7 +9,7 @@ last_update:
 
 # Moving from unstorage
 
-Stay on unstorage if the same code runs on servers or edge runtimes, or you mount Redis, S3 or Cloudflare KV. Strata has no server drivers and doesn't try to. Strata is for storage that lives entirely on the device, where you want the Keychain, Android encrypted preferences, SQLite, cookies or the URL.
+Stay on unstorage if the same code runs on servers or edge runtimes, or you mount Redis, S3 or Cloudflare KV. Strata has no server drivers and doesn't try to. Strata is for storage that lives entirely on the device, where you want the Keychain, Android Keystore encryption, SQLite, cookies or the URL.
 
 ## Mostly the same names
 
