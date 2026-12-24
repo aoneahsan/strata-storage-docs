@@ -1,0 +1,24 @@
+diff --git a/lunr.hi.js b/lunr.hi.js
+index 25050782f3f4014bd4795988da1c76bc55b43986..22e70e55ff832765a7d9bd1965e2eea55b48e457 100644
+--- a/lunr.hi.js
++++ b/lunr.hi.js
+@@ -104,17 +104,8 @@
+       }
+     })();
+ 
+-    var segmenter = lunr.wordcut;
+-    segmenter.init();
+-    lunr.hi.tokenizer = function(obj) {
+-      if (!arguments.length || obj == null || obj == undefined) return []
+-      if (Array.isArray(obj)) return obj.map(function(t) {
+-        return isLunr2 ? new lunr.Token(t.toLowerCase()) : t.toLowerCase()
+-      });
+-
+-      var str = obj.toString().toLowerCase().replace(/^\s+/, '');
+-      return segmenter.cut(str).split('|');
+-    }
++    // Hindi puts spaces between words, so lunr's own tokenizer splits it. The Thai word cutter used here before
++    // returned plain strings, which stopped lunr 2 with "token.update is not a function".
+ 
+     lunr.Pipeline.registerFunction(lunr.hi.stemmer, 'stemmer-hi');
+     lunr.Pipeline.registerFunction(lunr.hi.stopWordFilter, 'stopWordFilter-hi');

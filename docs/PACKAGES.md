@@ -47,3 +47,11 @@ files and serves none of them. Recheck on each Docusaurus release.
   print zero warnings. The flag removes the experimental global; the docs never use it at build time. Node 26.14.0 (`.nvmrc`) accepts it.
 - **Re-check when:** Docusaurus is upgraded, or Node's web storage leaves experimental status.
 - **Remove:** drop the prefix from `build`, run `yarn build`, and confirm no `ExperimentalWarning` line.
+
+## Workaround — Yarn patch on `lunr-languages` (Hindi search)
+
+- **Why:** `lunr-languages` 1.24.0 (through `@easyops-cn/docusaurus-search-local` 0.55.3) splits Hindi with a Thai word cutter that
+  returns plain strings. With `['en', 'hi']` the build stops with `token.update is not a function`. The patch in `.yarn/patches/` removes
+  that splitter, so lunr splits Hindi at its spaces. The version is also held in `resolutions`.
+- **Re-check when:** `lunr-languages` or the search plugin publishes a release.
+- **Remove:** drop the `resolutions` line and the patch file, run `DOCS_LANGUAGE=hi yarn build`, and search the Hindi docs for एन्क्रिप्शन.

@@ -60,5 +60,8 @@
   "engines": {
     "node": ">=26.14.0"
   },
-  "packageManager": "yarn@4.19.0"
+  "packageManager": "yarn@4.19.0",
+  "resolutions": {
+    "lunr-languages@npm:^1.4.0": "patch:lunr-languages@npm%3A1.24.0#~/.yarn/patches/lunr-languages-npm-1.24.0-1d0cf2df64.patch"
+  }
 }

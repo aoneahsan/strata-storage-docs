@@ -9044,10 +9044,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lunr-languages@npm:^1.4.0":
-  version: 1.23.0
-  resolution: "lunr-languages@npm:1.23.0"
-  checksum: 10c0/0defa379c6b9b465d6e76e572c5fd4742f1860540e80c06e40da1f65a1a73c8ef8a45d0e5c60a2a2f2b32aa4052dc57f957cd14c9b41e6c66eb41bba16797482
+"lunr-languages@npm:1.24.0":
+  version: 1.24.0
+  resolution: "lunr-languages@npm:1.24.0"
+  checksum: 10c0/11ab9d82a797ed5fab958602652c190dda2bc018956a80abf53a36b422b938dfcf4226b78cb6a7ad62a7888442ae407c2421b614e3b9000c7a73f198f71ec0d0
+  languageName: node
+  linkType: hard
+
+"lunr-languages@patch:lunr-languages@npm%3A1.24.0#~/.yarn/patches/lunr-languages-npm-1.24.0-1d0cf2df64.patch":
+  version: 1.24.0
+  resolution: "lunr-languages@patch:lunr-languages@npm%3A1.24.0#~/.yarn/patches/lunr-languages-npm-1.24.0-1d0cf2df64.patch::version=1.24.0&hash=2ccd63"
+  checksum: 10c0/47de7fa0bfe7fdf5d6a0814394569c22cc1e59224b00492c255237637e5591f24507070891fc59e3a739ee082b4d87ba727bc423b8efe7d8813499c641f9c30b
   languageName: node
   linkType: hard
 
