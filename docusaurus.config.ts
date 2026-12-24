@@ -38,6 +38,14 @@ const CATEGORY_ROOTS = {
   '/category/reference': '/reference',
 };
 
+// Page counting. The ID comes from a git-ignored `.env` (see `.env.example`); without one nothing is counted.
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // no .env: the site builds without page counting
+}
+const gaMeasurementId = process.env.GA_MEASUREMENT_ID?.trim() ?? '';
+
 const config: Config = {
   title: 'Strata Storage',
   tagline: 'Zero-dependency universal storage for web, Android, and iOS — one unified API',
@@ -46,7 +54,7 @@ const config: Config = {
   url: SITE_URL,
   baseUrl: '/',
   // A white-label docs build sets WHITE_LABEL_KEY; ours leaves it empty, so the licence check never runs here.
-  customFields: { docsVersion: DOCS_VERSION, releaseChannel: RELEASE_CHANNEL, releaseEndpoint: RELEASE_ENDPOINT, whiteLabelKey: process.env.WHITE_LABEL_KEY?.trim() ?? '' },
+  customFields: { pageCount: { id: gaMeasurementId }, docsVersion: DOCS_VERSION, releaseChannel: RELEASE_CHANNEL, releaseEndpoint: RELEASE_ENDPOINT, whiteLabelKey: process.env.WHITE_LABEL_KEY?.trim() ?? '' },
 
   organizationName: 'aoneahsan',
   projectName: 'strata-storage-docs',
@@ -149,7 +157,7 @@ const config: Config = {
   ],
 
   // `/sitemap` and `/feed` for people, `/feed.xml` beside `/sitemap.xml` for machines, `/llms-full.txt` for LLMs.
-  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/layOutInTurns.ts'],
+  clientModules: ['./src/clientModules/pageCount.ts', './src/clientModules/quietPrefetch.ts', './src/clientModules/layOutInTurns.ts'],
   plugins: [
     reactApart,
     noGlobalHighlighter,
