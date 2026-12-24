@@ -9,7 +9,7 @@
 | Guide bytes | 2,870 B |
 | Covered subtree | `strata-storage-docs/` (public docs repo) |
 | Method | Guide pair kept mirrored; pointers to records, no copied global law (complete-project run 1) |
-| Fleet record | /home/ahsan/Documents/01-code/docs/tracking/project-context-budget-tracker.json |
+| Fleet record | the private workspace repository, `docs/tracking/project-context-budget-tracker.json` |
 
 **Context verified:** 2026-10-31. **Next routine review:** 2026-11-30.
 
