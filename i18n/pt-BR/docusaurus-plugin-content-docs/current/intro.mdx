@@ -1,0 +1,278 @@
+---
+slug: /
+sidebar_position: 1
+sidebar_label: "Introdução"
+title: "Documentação do Strata Storage para web e Capacitor"
+description: "Configure o Strata Storage, grave e leia pela primeira vez no navegador, adicione os adaptadores Capacitor, conheça os conceitos e resolva erros comuns."
+keywords: [strata storage, capacitor storage, indexeddb, sqlite, encryption, cross-platform storage]
+last_update:
+  date: 2026-12-21
+
+---
+
+# Introdução
+
+O Strata Storage é um pacote npm gratuito, com licença MIT, e um plugin Capacitor que dá a apps web, iOS e Android uma só API set() e get() sobre o armazenamento do navegador, SQLite, o Keychain do iOS e a criptografia do Android Keystore.
+
+**Obter Strata Storage:** `npm install strata-storage` · [npm](https://www.npmjs.com/package/strata-storage) · [site](https://stratastorage.aoneahsan.com) · [todos os apps](/apps)
+
+O Strata Storage dá a apps de navegador e Capacitor a mesma forma de `set()` e `get()` em vários adaptadores de armazenamento. O adaptador continua importando: os valores do navegador, do iOS e do Android ficam em lugares diferentes, e uma leitura no navegador não prova uma leitura nativa.
+
+Estas páginas documentam a versão 5.0.0 do pacote npm `strata-storage`. O núcleo é em TypeScript, sem dependências de execução. Em um navegador, ele grava em memória, localStorage, sessionStorage, IndexedDB, cookies ou na Cache API. Dentro de um app Capacitor, acrescenta adaptadores nativos para Preferences, SQLite, o sistema de arquivos e o armazenamento seguro, que é o Keychain do iOS ou a criptografia do Android Keystore. Criptografia, compressão, expiração (TTL), consultas por valor e eventos de mudança entre abas são opcionais, e cada um tem um guia próprio abaixo.
+
+O que ele não faz importa tanto quanto isso. Não é um servidor de banco de dados, não sincroniza entre dispositivos e não guarda as sessões dos seus usuários; elas ficam com o servidor. Um valor permanece no dispositivo e no adaptador que o gravou. O pacote tem licença MIT e é gratuito. É escrito por [Ahsan Mahmood](https://aoneahsan.com/) e publicado pela Zaions, e o [site do Strata Storage](https://stratastorage.aoneahsan.com/) traz a apresentação, as comparações e a licença de apoiador.
+
+## Comece aqui {/* #start-here */}
+
+1. [Instale o pacote](./installation.md) com `npm install strata-storage` ou com o seu gerenciador de pacotes.
+2. [Siga o Início rápido](./quick-start.md): uma gravação e uma leitura em um navegador.
+3. [Escolha um adaptador](./api/adapters/README.md) para o lugar onde cada valor deve ficar.
+4. Em um app iOS ou Android, [registre os adaptadores Capacitor](./guides/platforms/capacitor.md) e siga a [verificação em dispositivo](./guides/platforms/device-verification.md).
+5. Deixe a [referência da API](./api/core/strata.md) aberta enquanto programa.
+
+## Primeira gravação e leitura no navegador {/* #first-browser-round-trip */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage();
+await storage.set('draft', { title: 'First pass' }, { storage: 'indexedDB' });
+const draft = await storage.get<{ title: string }>('draft', {
+  storage: 'indexedDB',
+});
+```
+
+`defineStorage()` registra os adaptadores padrão do navegador e se inicializa no primeiro uso. Estão incluídos memory, localStorage, sessionStorage, IndexedDB, cookies e um adaptador Cache para valores JSON. O adaptador URL é registrado à parte, para estado de interface compartilhável.
+
+## Configurar um projeto, passo a passo {/* #set-up-a-project-step-by-step */}
+
+Os cinco passos abaixo levam você de um projeto vazio a um valor lido de volta em cada plataforma que você publica. Cada um aponta para a página que o explica por inteiro; use isto como o caminho e aquelas páginas como o detalhe.
+
+### Confira primeiro as suas ferramentas {/* #check-your-toolchain-first */}
+
+O Strata Storage 5.x é publicado só como módulos ES, sem versão CommonJS, e espera Node 24.13 ou mais recente nas ferramentas de desenvolvimento. O TypeScript só lê as exportações por subcaminho (`strata-storage/react`, `strata-storage/capacitor` e as demais) quando `moduleResolution` é `bundler` ou `nodenext`. Se o seu `tsconfig.json` ainda diz `node`, mude isso antes de instalar; senão, a primeira importação de um framework falha com um erro de módulo ausente que não tem nada a ver com o pacote.
+
+O núcleo não tem dependências de execução. React, Vue, Angular, Capacitor e Firebase são dependências peer opcionais: você só instala uma quando importa o subcaminho correspondente. Um app de navegador simples não precisa de nada além do pacote.
+
+### Instale o pacote {/* #install-the-package */}
+
+```bash
+npm install strata-storage
+```
+
+Yarn e pnpm funcionam do mesmo jeito. A [página de instalação](./installation.md) lista as integrações com frameworks e a etapa do Capacitor, e mostra uma pequena gravação no navegador para confirmar a instalação antes de você escrever código de verdade.
+
+### Decida onde cada valor deve ficar {/* #decide-where-each-value-should-live */}
+
+Esta é a decisão que mais importa, e você a toma valor por valor, não uma vez por app. A escolha de um tema é pequena e lida a cada carregamento de página; `localStorage` serve bem. Um documento em rascunho ou uma fila off-line pode crescer, então `indexedDB` dá espaço. Um token que você prefere manter fora do armazenamento comum do navegador em um celular vai para `secure`, que é o Keychain do iOS ou a criptografia do Android Keystore. Um estado que deve sobreviver a um link compartilhado vai para o adaptador `url`.
+
+Você pode indicar o adaptador em cada chamada com `{ storage: 'indexedDB' }` ou definir uma ordem de preferência para toda a instância e deixar o Strata escolher o primeiro disponível. A [visão geral dos adaptadores](./api/adapters/README.md) compara os onze, com o que cada um guarda e o que não consegue fazer.
+
+### Crie uma instância e compartilhe {/* #create-one-instance-and-share-it */}
+
+```typescript
+// storage.ts
+import { defineStorage } from 'strata-storage';
+
+export const storage = defineStorage({
+  defaultStorages: ['indexedDB', 'localStorage', 'memory'],
+});
+```
+
+Crie uma instância por app e importe-a onde quer que leia ou grave. `defineStorage()` registra os adaptadores padrão do navegador e se inicializa no primeiro uso; não há chamada de configuração para esperar na inicialização. O pacote também exporta um singleton `storage` pronto, com a ordem padrão (`localStorage`, `indexedDB`, `sessionStorage` e depois `memory`); use a sua própria instância assim que precisar de outra ordem, de criptografia ou de qualquer outra opção. A [configuração](./configuration.md) lista todas elas.
+
+### Adicione os adaptadores nativos em um app Capacitor {/* #add-the-native-adapters-in-a-capacitor-app */}
+
+Pule este passo para um site. Em um app Capacitor 9 (iOS 16 ou mais recente, API 26 ou mais recente do Android), registre os adaptadores nativos na mesma instância e copie o plugin para os projetos nativos:
+
+```typescript
+import { registerCapacitorAdapters } from 'strata-storage/capacitor';
+import { storage } from './storage';
+
+await registerCapacitorAdapters(storage);
+await storage.set('onboarding', { done: true }, { storage: 'secure' });
+```
+
+```bash
+npx cap sync
+```
+
+Se você esquecer o `npx cap sync`, os adaptadores nativos não fazem nada no dispositivo enquanto a versão do navegador continua funcionando, e o erro passa despercebido. O [guia do Capacitor](./guides/platforms/capacitor.md) trata do registro, e as páginas do [iOS](./guides/platforms/ios.md) e do [Android](./guides/platforms/android.md) mostram o que cada plataforma armazena e onde.
+
+### Prove em um dispositivo {/* #prove-it-on-a-device */}
+
+Um teste no navegador exercita o armazenamento do navegador e mais nada. Ele não diz se o Keychain, a criptografia do Android Keystore, o SQLite ou o sistema de arquivos nativo devolveram o seu valor. Em cada plataforma que você publica, grave um valor, leia de volta, reinicie o app por completo e leia de novo. O [guia de verificação em dispositivo](./guides/platforms/device-verification.md) traz essa sequência como uma lista que você pode repetir antes de cada versão.
+
+## Sua primeira tarefa: ajustes que sobrevivem a um recarregamento {/* #your-first-task-settings-that-survive-a-reload */}
+
+Um trabalho pequeno e completo que passa pelas partes da API que você mais vai usar: salvar um objeto de ajustes, lê-lo com um valor de reserva, manter um rascunho que expira, ouvir mudanças de outra aba e encontrar registros por um campo. Todas as chamadas fazem parte da API atual do pacote.
+
+### Salvar e ler um valor com tipo {/* #save-and-read-a-typed-value */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+type Settings = { theme: 'light' | 'dark'; fontSize: number };
+
+export const storage = defineStorage({ sync: { enabled: true } });
+
+await storage.set<Settings>('settings', { theme: 'dark', fontSize: 16 });
+
+const settings = (await storage.get<Settings>('settings')) ?? { theme: 'light', fontSize: 14 };
+```
+
+`get()` retorna `null` para uma chave que não existe; por isso o valor de reserva fica bem ao lado da leitura. O parâmetro de tipo descreve os seus dados ao TypeScript; não confere o que está realmente armazenado. Se um valor pode vir de uma versão mais antiga do seu app, valide-o depois da leitura.
+
+### Manter um rascunho por uma hora {/* #keep-a-draft-for-one-hour */}
+
+```typescript
+await storage.set('draft', { body: 'Half-written note' }, { ttl: 60 * 60 * 1000 });
+
+const remaining = await storage.getTTL('draft'); // milliseconds left, or null
+await storage.extendTTL('draft', 30 * 60 * 1000); // give it 30 more minutes
+```
+
+`ttl` é uma duração em milissegundos. Depois dela, uma leitura retorna `null` mesmo antes de a varredura periódica remover o registro. Acrescente `sliding: true` quando cada leitura deve reiniciar a contagem, como em um valor "lembre-se de mim enquanto eu estiver ativo". O [guia de TTL](./guides/features/ttl.md) também trata de datas absolutas com `expireAt`.
+
+### Atualizar outras abas quando os ajustes mudam {/* #refresh-other-tabs-when-settings-change */}
+
+```typescript
+const stop = storage.subscribe((change) => {
+  if (change.key === 'settings') applySettings(change.newValue);
+}, { storage: 'localStorage' });
+
+// later, when the view unmounts
+stop();
+```
+
+Com `sync: { enabled: true }` na instância, uma gravação em uma aba chega a quem está ouvindo nas outras abas da mesma origem. Indique o adaptador ao assinar: `indexedDB`, `cookies` e `cache` não conseguem emitir eventos de mudança. Isso diz a uma tela que se atualize; não torna atômicas as gravações de duas abas e nunca chega a outro dispositivo. Aqui, `applySettings` representa uma função sua. O [guia de sincronização](./guides/features/sync.md) tem os detalhes.
+
+### Encontrar registros por um campo {/* #find-records-by-a-field */}
+
+```typescript
+await storage.set('note:1', { type: 'note', pinned: true, title: 'Groceries' }, { storage: 'indexedDB' });
+await storage.set('note:2', { type: 'note', pinned: false, title: 'Ideas' }, { storage: 'indexedDB' });
+
+const pinned = await storage.query<{ title: string }>(
+  { type: 'note', pinned: true },
+  { storage: 'indexedDB' },
+);
+// [{ key: 'note:1', value: { type: 'note', pinned: true, title: 'Groceries' } }]
+```
+
+Uma consulta compara campos do valor que você armazenou, com nomes simples e pontos para os campos aninhados. Ela não olha o envelope do registro; por isso guarde no valor um campo como `type` quando precisar escolher registros de um só tipo. Não há índice por trás de uma consulta: ela lê os registros e os filtra, o que serve para algumas centenas de itens locais e não para um grande volume de dados. O [guia de consultas](./guides/features/queries.md) lista todos os operadores.
+
+## O que muda por plataforma {/* #what-changes-by-platform */}
+
+| Ambiente | Caminho disponível | Limite da verificação |
+|---|---|---|
+| Página do navegador | Adaptadores web padrão por `defineStorage()` | Teste o navegador escolhido, a cota e o comportamento ao recarregar |
+| Capacitor iOS/Android | Registre os adaptadores Preferences, Secure, SQLite ou Filesystem | Faça gravar → ler → reiniciar → ler em um dispositivo |
+| Processo Node ou servidor | Memória e adaptadores explicitamente compatíveis | Não suponha que exista um armazenamento de navegador ou nativo |
+
+O adaptador nativo Secure usa o Keychain do iOS ou a criptografia do Android Keystore. O Strata não expõe uma exigência biométrica nem garante, pelas opções públicas, chaves protegidas por hardware. Os caminhos de leitura dos adaptadores nativos ainda precisam da [verificação em dispositivo](./guides/platforms/device-verification.md).
+
+## Recursos opcionais {/* #optional-features */}
+
+- Criptografia e compressão precisam de uma instância configurada para essas transformações. Uma gravação criptografada também precisa de uma senha. Siga os guias de [criptografia](./guides/features/encryption.md) e [compressão](./guides/features/compression.md) antes de ativá-las.
+- O TTL pode fazer valores armazenados expirarem. As condições de consulta comparam campos do valor decodificado; os metadados do envelope não podem ser consultados. Veja [TTL](./guides/features/ttl.md) e a [referência de consultas](./api/features/query.md).
+- Os avisos entre abas podem ajudar a atualizar telas no navegador. Não tornam atômicas as gravações de várias abas. A integração opcional com o Firebase exige um projeto e uma configuração próprios; não é uma sincronização automática entre dispositivos.
+
+## Conceitos que aparecem em todos os guias {/* #concepts-youll-meet-in-every-guide */}
+
+Os guias pressupõem algumas ideias. Com elas claras, a referência da API é rápida de ler.
+
+### A instância {/* #the-instance */}
+
+Uma instância é o objeto em que você chama `set()` e `get()`. Ela guarda os adaptadores registrados, a ordem de preferência e as opções, como criptografia ou sincronização entre abas. A maioria dos apps precisa de uma. Uma segunda só faz sentido quando duas partes do app precisam de opções diferentes: por exemplo, uma com criptografia para poucas chaves sensíveis e outra sem, para todo o resto.
+
+### Adaptadores, registro e ordem de preferência {/* #adapters-registration-and-preference-order */}
+
+Um adaptador é o código que conversa com um armazenamento real. Registrar um adaptador o torna disponível para a instância; `defaultStorages` só define a ordem que o Strata tenta quando uma chamada não indica um armazenamento. As duas listas são diferentes, e a diferença importa: `keys()`, `clear()`, `size()` e `subscribe()` sem a opção `storage` abrangem todos os adaptadores registrados, não só o primeiro da ordem. Leia sobre a [escolha do armazenamento](./configuration.md#storage-selection) antes de chamar um `clear()` amplo. Para deixar um adaptador totalmente de fora, defina-o como `false` em `adapters`.
+
+### O registro armazenado {/* #the-stored-record */}
+
+O Strata não grava o seu valor puro. Ele grava em volta um pequeno registro que leva o valor e o que o pacote precisa para administrá-lo, como a hora de expiração, tags ou uma soma de verificação. É por isso que um adaptador consegue distinguir as próprias chaves das que outro script gravou na mesma origem: uma chave cujo valor armazenado não é um desses registros é ignorada em silêncio, em vez de interpretada e informada como erro. É também por isso que uma consulta não filtra campos do envelope, como a hora de expiração.
+
+### O prefixo das chaves {/* #the-key-prefix */}
+
+Desde a 3.0, as chaves de `localStorage` e `sessionStorage` são gravadas sob o prefixo `strata:`; uma chave que você chama de `theme` é armazenada como `strata:theme`. As chaves gravadas pela 2.x passam para o nome com prefixo quando são lidas, não em uma varredura geral. Se outro script precisa ler a chave bruta, como um script de tema que roda antes de a página aparecer, defina `keyPrefix` como `false`. A [página de migração](./migration.md) explica a atualização.
+
+### Chamadas assíncronas e síncronas {/* #async-and-sync-calls */}
+
+Toda operação tem uma forma assíncrona, e é essa que você deve usar por padrão. As formas síncronas (`setSync()`, `getSync()`, `hasSync()`, `removeSync()`, `keysSync()`, `clearSync()`) existem para uma primeira renderização ou um tratador de evento que não pode esperar, e só funcionam em armazenamentos que já são síncronos: memory, localStorage, sessionStorage, cookies e url. Elas não criptografam nem comprimem; por isso, a leitura síncrona de um valor criptografado lança um erro em vez de devolver algo errado.
+
+### Transformações: criptografia e compressão {/* #transforms-encryption-and-compression */}
+
+A criptografia é AES-GCM por Web Crypto, com a chave derivada de uma senha por PBKDF2. A compressão é um pequeno codec LZ incluído no pacote e só se aplica acima de um limite em bytes (1.024 bytes por padrão), porque uma string curta costuma crescer quando é comprimida. As duas vêm desligadas até você ligá-las, as duas só rodam em chamadas assíncronas, e você pode aplicá-las por chamada com `{ encrypt: true }` ou `{ compress: true }`. A senha deve vir do seu app em tempo de execução. Uma senha embutida no JavaScript do navegador não protege nada, porque qualquer um pode ler o bundle. Veja o [guia de criptografia](./guides/features/encryption.md) e o [guia de compressão](./guides/features/compression.md).
+
+### Expiração {/* #expiry */}
+
+Um valor pode levar um `ttl` relativo, um `expireAt` absoluto ou uma expiração deslizante. Um valor expirado é lido como `null` na hora; uma varredura, a cada 60 segundos por padrão, remove os registros expirados do armazenamento. `persist()` retira a expiração de uma chave, e `getExpiring()` lista as chaves que vão expirar dentro da janela de tempo que você indicar.
+
+### Eventos de mudança {/* #change-events */}
+
+`subscribe()` chama a sua função com a chave, o valor novo e o anterior quando algo muda. Dentro de uma aba, funciona nos armazenamentos que conseguem informar mudanças. Entre abas, precisa de `sync: { enabled: true }`, que usa BroadcastChannel e eventos storage. Nenhuma das formas chega a outro dispositivo. A sincronização opcional com o Firebase, de `strata-storage/firebase`, copia os valores para o seu próprio projeto Firebase; você entra com o projeto e as regras de segurança dele.
+
+### Recuperação {/* #recovery */}
+
+Quatro opções, todas desligadas por padrão, protegem valores que não podem se corromper em silêncio. `integrity` guarda uma soma de verificação com cada valor e lança um `IntegrityError` quando uma leitura não corresponde. `durableWrites` lê de volta cada gravação e tenta de novo se houver diferença. `mirror` copia as gravações para armazenamentos de reserva e repara o principal a partir deles na leitura. `snapshot()`, `restore()`, `export()` e `import()` levam os dados para fora e trazem de volta. A [referência de recuperação](./api/features/recovery.md) trata de cada uma.
+
+## Glossário {/* #glossary */}
+
+- **Adaptador**: o código que lê e grava em um armazenamento real, como `indexedDB` ou `secure`. São onze: sete para o navegador e quatro nativos.
+- **Instância**: o objeto retornado por `defineStorage()`, com adaptadores e opções. O normal é uma por app.
+- **`defaultStorages`**: a ordem de preferência para chamadas que não indicam um armazenamento. Não limita quais adaptadores são registrados.
+- **Adaptador registrado**: um adaptador que a instância pode usar. Chamadas amplas, como `clear()` sem opções, abrangem todos.
+- **Adaptador nativo**: `preferences`, `secure`, `sqlite` ou `filesystem`, disponível só dentro de um app Capacitor depois de `registerCapacitorAdapters()` e `npx cap sync`.
+- **Armazenamento seguro**: o adaptador `secure`, que é o Keychain do iOS ou a criptografia do Android Keystore. O Strata não acrescenta um pedido biométrico nem promete chaves protegidas por hardware.
+- **Prefixo das chaves**: `strata:`, posto antes das chaves de `localStorage` e `sessionStorage` desde a 3.0.
+- **Registro armazenado**: o envelope que o Strata grava em volta do seu valor, com expiração, tags e somas de verificação.
+- **TTL**: tempo de vida, uma duração em milissegundos depois da qual um valor é lido como `null`.
+- **Expiração deslizante**: um TTL que recomeça a cada leitura.
+- **Tag**: um rótulo aplicado com `{ tags: [...] }`, para que `clear({ tags })` possa remover um grupo de valores. `query()` não lê as tags.
+- **Condição de consulta**: um objeto como `{ age: { $gte: 18 } }`, comparado com os campos do valor armazenado.
+- **Sincronização entre abas**: eventos de mudança entregues a outras abas da mesma origem. Não é uma sincronização entre dispositivos.
+- **Chamada síncrona**: um método não assíncrono como `getSync()`, utilizável só em memory, localStorage, sessionStorage, cookies e url.
+- **Verificação de integridade**: uma soma de verificação guardada com um valor e comparada na leitura.
+
+## Mapa de solução de problemas {/* #troubleshooting-map */}
+
+Encontre a linha que corresponde ao que você está vendo e abra a página indicada. A [referência de solução de problemas](./reference/troubleshooting.md) tem a lista completa.
+
+| O que você vê | Causa provável | Onde ler |
+|---|---|---|
+| Os adaptadores nativos não fazem nada no dispositivo, mas a versão do navegador funciona | O plugin não chegou aos projetos nativos | Rode `npx cap sync` e veja o [guia do Capacitor](./guides/platforms/capacitor.md) |
+| `Cannot find module 'strata-storage/react'` | `moduleResolution` é `node` | [Instalação](./installation.md) |
+| `Storage not initialized` | Uma instância `Strata` criada à mão, sem adaptadores | [Solução de problemas](./reference/troubleshooting.md#storage-not-initialized) |
+| `No available storage adapters` em Node ou na renderização no servidor | Lá não existem armazenamentos do navegador | Adicione `'memory'` a `defaultStorages`; veja [Configuração](./configuration.md) |
+| Um `StorageError` pede para usar a API assíncrona | Uma chamada síncrona chegou a um armazenamento só assíncrono | [Conceitos: chamadas assíncronas e síncronas](#async-and-sync-calls) |
+| `getSync()` lança um erro em um valor salvo antes | Ele foi gravado com criptografia ou compressão | Leia com `await storage.get()` |
+| `QuotaExceededError` | O armazenamento do navegador está cheio | [Solução de problemas](./reference/troubleshooting.md#quotaexceedederror) |
+| `EncryptionError` na leitura | Uma senha diferente da usada na gravação | [Guia de criptografia](./guides/features/encryption.md) |
+| `IntegrityError` na leitura | O valor já não corresponde à soma de verificação | [Referência de recuperação](./api/features/recovery.md) |
+| Os valores somem em uma janela privada | A navegação privada apaga o armazenamento ao fechar | [Solução de problemas](./reference/troubleshooting.md#privateincognito-mode) |
+| Um valor expirado continua no armazenamento | A varredura ainda não rodou; as leituras já retornam `null` | [Guia de TTL](./guides/features/ttl.md) |
+| Uma consulta não retorna nada | A condição usa um prefixo `value.` ou um campo do envelope | [Guia de consultas](./guides/features/queries.md) |
+| Chaves antigas da 2.x parecem faltar depois da atualização | Elas passam para o prefixo `strata:` quando são lidas | [Migração](./migration.md) |
+
+## Guias mais procurados {/* #popular-guides */}
+
+- [Medir o trabalho de armazenamento](./examples/performance.md): cronometre leituras, gravações e consultas locais no seu próprio app.
+- [Carrinho de compras local](./examples/shopping-cart.md): um carrinho no navegador, com preços e finalização da compra por conta do servidor.
+- [Exemplos de criptografia](./examples/advanced/encryption.md): criptografe só as chaves que precisam.
+- [Suporte off-line](./examples/offline-support.md): enfileire gravações no IndexedDB e reenvie-as com uma chave de idempotência.
+- [Estado da sessão](./examples/user-auth.md): o que o navegador pode guardar enquanto o servidor é dono da sessão.
+- [Vários adaptadores em uma instância](./examples/multi-storage.md): ordem de alternativas e adaptadores por chamada.
+- [Tempo de vida](./guides/features/ttl.md): expiração relativa, absoluta e deslizante.
+- [Consultas](./guides/features/queries.md): filtre valores decodificados por campo.
+- [Guia de migrações](./guides/features/migrations.md) e [exemplos de migração](./examples/migrations.md): leve os dados de uma versão de esquema a outra.
+- [Guia da plataforma iOS](./guides/platforms/ios.md): os adaptadores nativos no iOS.
+- [A classe `Strata`](./api/core/strata.md): todos os métodos e opções.
+- [Solução de problemas](./reference/troubleshooting.md): erros de instalação, nativos, de persistência e de TypeScript.
+
+## O que as pessoas perguntam primeiro {/* #questions-people-ask-first */}
+
+import DocsHomeFaq from '@site/src/components/DocsHomeFaq';
+
+<DocsHomeFaq />

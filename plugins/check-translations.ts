@@ -4,7 +4,8 @@
  *
  * - Labels (`code.json`, menus, categories, blog options) and `words.json`: every text is there, keeps its placeholders,
  *   tags and numbers, and isn't still English.
- * - Pages: every page is there with the same front matter keys, headings, code blocks, tables and links.
+ * - Pages: every page is there with the same front matter keys, headings, code blocks, tables and links, and has every
+ *   number the English has. A number may be added, because some languages write "eleven" as 11.
  * - `sources.json` remembers which English each page was translated from, so an English change shows up here until the
  *   translation follows. `yarn i18n:check ar --accept` writes it, and gives each heading the English heading's id, so
  *   links to a section work in every language.
@@ -112,6 +113,19 @@ function readPage(source: string): Page {
 /** Front matter a reader sees; every other field is copied as it is. */
 const READ = new Set(['title', 'description', 'sidebar_label', 'pagination_label']);
 
+/** The numbers a reader sees: titles, descriptions and text, without code, link targets, tags and heading ids. */
+const pageNumbers = (page: Page): string[] =>
+  numbers([...[...READ].map((key) => page.front.get(key) ?? ''), ...page.prose].join('\n').replace(/`[^`\n]*`|\]\([^)]*\)|<[^>]+>|https?:\S+/g, ' ')).split(' ').filter(Boolean);
+
+function lostNumbers(english: Page, theirs: Page): string[] {
+  const left = pageNumbers(theirs);
+  return pageNumbers(english).filter((number) => {
+    const index = left.indexOf(number);
+    if (index >= 0) left.splice(index, 1);
+    return index < 0;
+  });
+}
+
 function firstDifference(a: string, b: string): string {
   const [mine, other] = [a.split('\n'), b.split('\n')];
   const lost = mine.filter((item) => !other.includes(item));
@@ -132,6 +146,8 @@ function checkPage(name: string, english: Page, theirs: Page): void {
   if (english.links !== theirs.links) problems.push(`${name}: links differ (${firstDifference(english.links, theirs.links)})`);
   const untouched = english.prose.filter((line) => theirs.prose.includes(line) && !isSame(line) && (line.replace(/`[^`]*`|\]\([^)]*\)|<[^>]+>|https?:\S+/g, ' ').match(/\p{L}{3,}/gu) ?? []).length > 5);
   if (untouched.length > 0) problems.push(`${name}: ${untouched.length} line(s) still English, "${untouched[0].slice(0, 70)}"`);
+  const lost = lostNumbers(english, theirs);
+  if (lost.length > 0) problems.push(`${name}: numbers missing (${lost.slice(0, 8).join(', ')})`);
   if (english.rows !== theirs.rows) problems.push(`${name}: tables differ`);
 }
 
