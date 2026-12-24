@@ -14,7 +14,7 @@ The standard browser instance registers memory, localStorage, sessionStorage, In
 
 ## Do I call `initialize()`?
 
-`defineStorage()` and the exported `storage` singleton register standard web adapters and initialize on first use. A manual `new Strata()` instance needs adapter registration before initialization or operations.
+`defineStorage()` and the `storage` singleton in `strata-storage/default` register standard web adapters and initialize on first use. A manual `new Strata()` instance needs adapter registration before initialization or operations.
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -33,7 +33,7 @@ There is no single package-wide quota. Browser policy, browsing mode, data size 
 
 ## Is data encrypted by default?
 
-No. To encrypt a value, configure encryption on the instance and supply an encryption password in the write flow. A per-write `encrypt: true` flag on an instance without enabled encryption does not create an encryptor. Never bundle a fixed password in browser JavaScript. Native Secure storage uses iOS Keychain or Android EncryptedSharedPreferences after Capacitor registration; Strata does not expose a biometric requirement. See the [encryption guide](../guides/features/encryption.md).
+No. To encrypt a value, configure encryption on the instance and supply an encryption password in the write flow. A per-write `encrypt: true` flag on an instance without enabled encryption does not create an encryptor. Never bundle a fixed password in browser JavaScript. Native Secure storage uses iOS Keychain or Android Keystore encryption after Capacitor registration; Strata does not expose a biometric requirement. See the [encryption guide](../guides/features/encryption.md).
 
 ## Does one write appear on every device?
 

@@ -12,7 +12,7 @@ description: "Verify Strata Storage's native adapters on an installed iOS or And
 >
 > **v2.6.0 scope:** SQLite multi-store isolation, value round-trip shape, `size(true)` response, the new Filesystem backend, and `androidx.security 1.1.0` on Android.
 
-For the current 4.x release, use a Capacitor 9 host with Android API 26 or newer, compile SDK 37, or iOS 16 or newer. The storage operations in this matrix still apply; the native setup below uses the current platform floors.
+For the current 5.x release, use a Capacitor 9 host with Android API 26 or newer, compile SDK 37, or iOS 16 or newer. The storage operations in this matrix still apply; the native setup below uses the current platform floors.
 
 ---
 
@@ -22,7 +22,7 @@ For the current 4.x release, use a Capacitor 9 host with Android API 26 or newer
 2. [Host app setup](#2-host-app-setup)
 3. [Test matrix](#3-test-matrix)
    - [3.1 Preferences (UserDefaults / SharedPreferences)](#31-preferences-userdefaults--sharedpreferences)
-   - [3.2 Secure (Keychain / EncryptedSharedPreferences)](#32-secure-keychain--encryptedsharedpreferences)
+   - [3.2 Secure (Keychain / Android Keystore)](#32-secure-keychain--android-keystore)
    - [3.3 SQLite](#33-sqlite)
    - [3.4 Filesystem (new in v2.6.0)](#34-filesystem-new-in-v260)
    - [3.5 `isAvailable` per storage type](#35-isavailable-per-storage-type)
@@ -197,11 +197,11 @@ async function testPreferences() {
 
 ---
 
-### 3.2 Secure (Keychain / EncryptedSharedPreferences)
+### 3.2 Secure (Keychain / Android Keystore)
 
-**Native backing:** iOS Keychain (`SecItemAdd`/`SecItemCopyMatching`); Android `EncryptedSharedPreferences` backed by `androidx.security:security-crypto 1.1.0`. The encryption is managed entirely by the OS — no application-level key is required.
+**Native backing:** iOS Keychain (`SecItemAdd`/`SecItemCopyMatching`); Android AES-256-GCM with keys generated in the Android Keystore. Your app supplies no key.
 
-**Android note:** Strata Storage 4.x uses `androidx.security:security-crypto:1.1.0` and compiles against API 37. If Gradle sync fails, check the host app's Capacitor 9 toolchain and compile SDK before retrying **File > Sync Project with Gradle Files** in Android Studio.
+**Android note:** Strata Storage 5.x compiles against API 37. If Gradle sync fails, check the host app's Capacitor 9 toolchain and compile SDK before retrying **File > Sync Project with Gradle Files** in Android Studio.
 
 ```typescript
 async function testSecure() {
@@ -251,7 +251,7 @@ console.log('PASS secure persistence');
 | `get` after `set` | Returns the exact secret string |
 | `keys` | Contains `'secure_token'` |
 | `get` after `remove` | Returns `null` |
-| `get` after app restart | Returns the exact secret string (Keychain / EncryptedSharedPreferences survived the restart) |
+| `get` after app restart | Returns the exact secret string (Keychain / Android Keystore survived the restart) |
 
 ---
 
@@ -596,7 +596,7 @@ The JavaScript layer receives `undefined` from all native calls when the `CAP_PL
 
 ### Android: `isAvailable()` returns `false` for `secure`
 
-Strata Storage 4.x requires API 26 or newer. Confirm the host app's merged minimum SDK and use an API 26+ emulator image.
+Strata Storage 5.x requires API 26 or newer. Confirm the host app's merged minimum SDK and use an API 26+ emulator image.
 
 If the host app still compiles below API 37, update its Android configuration and sync again:
 

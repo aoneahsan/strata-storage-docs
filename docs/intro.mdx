@@ -12,13 +12,13 @@ last_update:
 
 # Introduction
 
-Strata Storage is a free, MIT-licensed npm package and Capacitor plugin that gives web, iOS and Android apps one set() and get() API over browser storage, SQLite, the iOS Keychain and Android EncryptedSharedPreferences.
+Strata Storage is a free, MIT-licensed npm package and Capacitor plugin that gives web, iOS and Android apps one set() and get() API over browser storage, SQLite, the iOS Keychain and Android Keystore encryption.
 
 **Get Strata Storage:** `npm install strata-storage` · [npm](https://www.npmjs.com/package/strata-storage) · [website](https://stratastorage.aoneahsan.com) · [all apps](/apps)
 
 Strata Storage gives browser and Capacitor apps one `set()` and `get()` shape across several storage adapters. The adapter still matters: browser, iOS and Android values live in different places, and a browser read cannot prove a native read.
 
-These pages document version 4.0.1 of the `strata-storage` npm package. The core is TypeScript with no runtime dependencies. In a browser it writes to memory, localStorage, sessionStorage, IndexedDB, cookies or the Cache API. Inside a Capacitor app it adds native adapters for Preferences, SQLite, the filesystem and secure storage, which is the iOS Keychain or Android EncryptedSharedPreferences. Encryption, compression, expiry (TTL), value queries and cross-tab change events are opt-in, and each has its own guide below.
+These pages document version 5.0.0 of the `strata-storage` npm package. The core is TypeScript with no runtime dependencies. In a browser it writes to memory, localStorage, sessionStorage, IndexedDB, cookies or the Cache API. Inside a Capacitor app it adds native adapters for Preferences, SQLite, the filesystem and secure storage, which is the iOS Keychain or Android Keystore encryption. Encryption, compression, expiry (TTL), value queries and cross-tab change events are opt-in, and each has its own guide below.
 
 What it does not do matters as much. It is not a database server, it does not sync between devices, and it does not hold your users' sessions; the server keeps those. A value stays on the device and in the adapter that wrote it. The package is MIT-licensed and free. It is written by [Ahsan Mahmood](https://aoneahsan.com/) and published by Zaions, and the [Strata Storage website](https://stratastorage.aoneahsan.com/) has the overview, the comparisons and the supporter licence.
 
@@ -50,7 +50,7 @@ The five steps below take you from an empty project to a value you've read back 
 
 ### Check your toolchain first
 
-Strata Storage 4.x is published as ES modules only, with no CommonJS build, and it expects Node 24.13 or later in your toolchain. TypeScript reads its sub-path exports (`strata-storage/react`, `strata-storage/capacitor` and the rest) only when `moduleResolution` is `bundler` or `nodenext`. If your `tsconfig.json` still says `node`, change that before you install, or the first framework import will fail with a missing-module error that has nothing to do with the package itself.
+Strata Storage 5.x is published as ES modules only, with no CommonJS build, and it expects Node 24.13 or later in your toolchain. TypeScript reads its sub-path exports (`strata-storage/react`, `strata-storage/capacitor` and the rest) only when `moduleResolution` is `bundler` or `nodenext`. If your `tsconfig.json` still says `node`, change that before you install, or the first framework import will fail with a missing-module error that has nothing to do with the package itself.
 
 The core has no runtime dependencies. React, Vue, Angular, Capacitor and Firebase are optional peers: you install one only when you import the matching sub-path. A plain browser app needs nothing beyond the package.
 
@@ -64,7 +64,7 @@ Yarn and pnpm work the same way. The [installation page](./installation.md) list
 
 ### Decide where each value should live
 
-This is the decision that matters most, and it's yours to make per value, not once per app. A theme choice is small and read on every page load, so `localStorage` suits it. A draft document or an offline queue can grow, so `indexedDB` gives it room. A token you'd rather keep out of plain browser storage on a phone belongs in `secure`, which is the iOS Keychain or Android EncryptedSharedPreferences. State that should survive a shared link belongs in the `url` adapter.
+This is the decision that matters most, and it's yours to make per value, not once per app. A theme choice is small and read on every page load, so `localStorage` suits it. A draft document or an offline queue can grow, so `indexedDB` gives it room. A token you'd rather keep out of plain browser storage on a phone belongs in `secure`, which is the iOS Keychain or Android Keystore encryption. State that should survive a shared link belongs in the `url` adapter.
 
 You can name the adapter on every call with `{ storage: 'indexedDB' }`, or set an instance-wide preference order and let Strata pick the first one that's available. The [adapter overview](./api/adapters/README.md) compares all eleven, with what each keeps and what it can't do.
 
@@ -101,7 +101,7 @@ Forget `npx cap sync` and the native adapters do nothing on the device while the
 
 ### Prove it on a device
 
-A browser test exercises browser storage and nothing else. It can't tell you whether the Keychain, EncryptedSharedPreferences, SQLite or the native filesystem returned your value. On each platform you ship, write a value, read it back, fully restart the app and read it again. The [device verification guide](./guides/platforms/device-verification.md) gives that sequence as a checklist you can repeat before each release.
+A browser test exercises browser storage and nothing else. It can't tell you whether the Keychain, Android Keystore encryption, SQLite or the native filesystem returned your value. On each platform you ship, write a value, read it back, fully restart the app and read it again. The [device verification guide](./guides/platforms/device-verification.md) gives that sequence as a checklist you can repeat before each release.
 
 ## Your first task: settings that survive a reload
 
@@ -170,7 +170,7 @@ A query matches fields of the value you stored, using bare field names, with dot
 | Capacitor iOS/Android | Register Preferences, Secure, SQLite or Filesystem adapters | Run write → read → restart → read on a device |
 | Node or server process | Memory and explicitly supported adapters | Do not assume a browser or native backend exists |
 
-The native Secure adapter uses iOS Keychain or Android EncryptedSharedPreferences. Strata does not expose a biometric requirement or guarantee hardware-backed keys through its public options. Native adapter read paths still require [device verification](./guides/platforms/device-verification.md).
+The native Secure adapter uses iOS Keychain or Android Keystore encryption. Strata does not expose a biometric requirement or guarantee hardware-backed keys through its public options. Native adapter read paths still require [device verification](./guides/platforms/device-verification.md).
 
 ## Optional features
 
@@ -225,7 +225,7 @@ Four opt-in options guard values that must not quietly go bad. `integrity` store
 - **`defaultStorages`**: the preference order for calls that don't name a store. It doesn't limit which adapters are registered.
 - **Registered adapter**: an adapter the instance can use. Broad calls such as `clear()` with no options cover all of them.
 - **Native adapter**: `preferences`, `secure`, `sqlite` or `filesystem`, available only inside a Capacitor app after `registerCapacitorAdapters()` and `npx cap sync`.
-- **Secure storage**: the `secure` adapter, which is the iOS Keychain or Android EncryptedSharedPreferences. Strata doesn't add a biometric prompt or promise hardware-backed keys.
+- **Secure storage**: the `secure` adapter, which is the iOS Keychain or Android Keystore encryption. Strata doesn't add a biometric prompt or promise hardware-backed keys.
 - **Key prefix**: `strata:`, put in front of `localStorage` and `sessionStorage` keys since 3.0.
 - **Stored record**: the wrapper Strata writes around your value, carrying expiry, tags and checksums.
 - **TTL**: time to live, a duration in milliseconds after which a value reads as `null`.

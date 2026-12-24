@@ -290,9 +290,11 @@ await storage.set('key', 'value', { storage: 'sqlite' });
 
 #### SharedPreferences Encryption Fails
 
-**Problem**: EncryptedSharedPreferences throws error.
+**Problem**: The `secure` adapter throws.
 
-**Solution**: Strata Storage 4.x requires Android API 26 or newer. Check the installed app's Android version and merged `minSdk`, then inspect the native exception from the secure adapter. Do not retry sensitive data through an unencrypted adapter. Capacitor 8 apps remain on Strata Storage 3.x until the native shell is upgraded.
+**Solution**: Strata Storage 5.x requires Android API 26 or newer. Check the installed app's Android version and merged `minSdk`, then inspect the native exception from the secure adapter. Do not retry sensitive data through an unencrypted adapter.
+
+A `StorageReadError` saying the data was encrypted with a key that is "not on this device" means the app's data was restored from a backup; Android never backs up the key. Call `await storage.clear({ storage: 'secure' })`, then have the person sign in again.
 
 #### SQLite Database Locked
 

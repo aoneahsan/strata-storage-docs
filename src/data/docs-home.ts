@@ -19,7 +19,7 @@ export const HOME_FAQ: readonly HomeQuestion[] = [
   },
   {
     question: 'Is data encrypted by default?',
-    answer: 'No. Encryption is configured on the instance and needs a password supplied by your app at write time. Never bundle a fixed password in browser JavaScript. The native Secure adapter uses the iOS Keychain or Android EncryptedSharedPreferences.',
+    answer: 'No. Encryption is configured on the instance and needs a password supplied by your app at write time. Never bundle a fixed password in browser JavaScript. The native Secure adapter uses the iOS Keychain or Android Keystore encryption.',
     href: '/guides/features/encryption/',
     link: 'Read the encryption guide',
   },

@@ -15,7 +15,7 @@ yarn add strata-storage
 yarn cap sync android
 ```
 
-Strata Storage 4.x targets Capacitor 9. Its Android library compiles against API 37 and requires API 26 or newer. It declares `androidx.security:security-crypto:1.1.0` and supplies consumer R8 rules. The host app chooses its target SDK; inspect the merged configuration before release. Capacitor 8 apps use Strata Storage 3.x.
+Strata Storage 5.x targets Capacitor 9. Its Android library compiles against API 37 and requires API 26 or newer. The `secure` adapter encrypts with AES-256-GCM and keys held in the Android Keystore; values written by 4.x move to the new file the first time each is read. The library supplies consumer R8 rules. The host app chooses its target SDK; inspect the merged configuration before release.
 
 ## Native Setup
 

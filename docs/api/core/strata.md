@@ -8,7 +8,7 @@ The main class for interacting with Strata Storage.
 
 ## Creating an instance
 
-There are three ways to get a working storage instance. Most apps should use `defineStorage()` or the default `storage` singleton — both register the standard web adapters and initialize lazily on first use, so you never have to call `initialize()` yourself.
+There are three ways to get a working storage instance. Most apps should use `defineStorage()` or the ready-made `storage` in `strata-storage/default` — both register the standard web adapters and initialize lazily on first use, so you never have to call `initialize()` yourself.
 
 ### `defineStorage(config?)` — recommended
 
@@ -25,12 +25,12 @@ Returns a ready-to-use `Strata` instance with memory, `localStorage`, `sessionSt
 ### Default `storage` singleton
 
 ```typescript
-import { storage } from 'strata-storage';
+import { storage } from 'strata-storage/default';
 
 await storage.set('key', 'value'); // works immediately
 ```
 
-Built from the same factory as `defineStorage()`. Importing the package performs no I/O — initialization happens on first use. `ensureInitialized()` is exported if you want to force readiness before a burst of calls (it is optional and idempotent).
+Built from the same factory as `defineStorage()`. Importing it performs no I/O — initialization happens on first use. `ensureInitialized()` is exported beside it if you want to force readiness before a burst of calls (it is optional and idempotent).
 
 ### `new Strata(config?)` — manual
 
@@ -723,7 +723,7 @@ Registers memory, `localStorage`, `sessionStorage`, IndexedDB, cookies, and Cach
 function ensureInitialized(): Promise<void>
 ```
 
-Forces initialization of the default `storage` singleton and awaits readiness. Optional (every operation auto-awaits readiness) and idempotent.
+Exported from `strata-storage/default`. Forces initialization of the default `storage` singleton and awaits readiness. Optional (every operation auto-awaits readiness) and idempotent.
 
 ## Events
 

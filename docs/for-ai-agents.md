@@ -36,7 +36,8 @@ integrity/recovery) are opt-in and compose across any backend.
 
 | Import | Provides |
 |--------|----------|
-| `strata-storage` | `Strata`, `defineStorage`, the default `storage`, all web adapters, `URLAdapter`, feature helpers. |
+| `strata-storage` | `Strata`, `defineStorage`, all web adapters, `URLAdapter`, feature helpers. |
+| `strata-storage/default` | The ready-made `storage` instance and `ensureInitialized`. |
 | `strata-storage/capacitor` | `PreferencesAdapter`, `SecureAdapter`, `SqliteAdapter`, `FilesystemAdapter`. |
 | `strata-storage/firebase` | `enableFirebaseSync`, `isFirebaseAvailable`. |
 | `strata-storage/react` | `createStrataHooks` (provider-free) + `<StrataProvider>`. |

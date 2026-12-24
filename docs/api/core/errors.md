@@ -12,6 +12,7 @@ Strata Storage provides custom error classes for better error handling and debug
 Error
 └── StrataError
     ├── StorageError
+    │   └── StorageReadError
     ├── NotFoundError
     ├── QuotaExceededError
     ├── AdapterNotAvailableError
@@ -26,7 +27,7 @@ Error
     └── SyncError
 ```
 
-Every error class extends `StrataError` **directly** — `StorageError` is a sibling,
+Every error class except `StorageReadError` extends `StrataError` **directly** — `StorageError` is a sibling,
 not a parent of `NotFoundError`/`QuotaExceededError`/etc. To catch any library
 error, use `instanceof StrataError`.
 
@@ -80,6 +81,18 @@ class StorageError extends StrataError {
 - Storage adapter failures
 - Invalid storage operations
 - General storage system errors
+
+### StorageReadError
+
+A value could not be read. `get()` rejects with it when the read fails; `null` means nothing is stored under that key.
+
+```typescript
+class StorageReadError extends StorageError {
+  readonly code: 'STORAGE_READ_FAILED';
+}
+```
+
+`details` holds the `key`, the `storage` name and the underlying `cause`.
 
 ### NotFoundError
 

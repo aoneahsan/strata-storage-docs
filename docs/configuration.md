@@ -115,7 +115,7 @@ Register native adapters before reading or writing to `sqlite` or `preferences` 
 **Mobile Options:**
 - `'preferences'` - Native preferences (UserDefaults/SharedPreferences)
 - `'sqlite'` - SQLite database
-- `'secure'` - Keychain (iOS) / EncryptedSharedPreferences (Android)
+- `'secure'` - Keychain (iOS) / Android Keystore encryption
 - `'filesystem'` - File system storage
 
 ### Adapter Configuration
@@ -262,6 +262,17 @@ available on the current platform:
 const storage = defineStorage({
   // Try persistent stores first, fall back to memory as a last resort
   defaultStorages: ['indexedDB', 'localStorage', 'memory']
+});
+```
+
+### `allowInsecureFallback`
+
+`boolean | 'web'`, default `false`. Whether an instance that lists `secure` may use an unencrypted store when the encrypted one is missing. With the default it throws. `'web'` permits the fallback in browsers only.
+
+```typescript
+defineStorage({
+  defaultStorages: ['secure', 'localStorage'],
+  allowInsecureFallback: 'web',
 });
 ```
 

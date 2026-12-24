@@ -18,7 +18,7 @@ Strata Storage presents the same key/value operations to different storage backe
 | [Cache](./web/cache.md) | Browser page | JSON-serializable key/value data backed by the Cache API | Included in the default web set |
 | [URL](./web/url.md) | Browser page | Small, shareable UI state in a query or hash | Register `URLAdapter` explicitly |
 | [Preferences](./capacitor/preferences.md) | Capacitor iOS/Android | Native app preferences | Register Capacitor adapters |
-| [Secure](./capacitor/secure.md) | Capacitor iOS/Android | Values through Keychain or EncryptedSharedPreferences | Register Capacitor adapters |
+| [Secure](./capacitor/secure.md) | Capacitor iOS/Android | Values through Keychain or Android Keystore encryption | Register Capacitor adapters |
 | [SQLite](./capacitor/sqlite.md) | Capacitor iOS/Android | Native SQLite-backed key/value data | Register Capacitor adapters |
 | [Filesystem](./capacitor/filesystem.md) | Capacitor iOS/Android | One JSON file per key | Register Capacitor adapters |
 

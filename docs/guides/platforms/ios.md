@@ -8,7 +8,7 @@ description: "Strata Storage on iOS: install and set up the Capacitor plugin, ch
 
 Strata Storage's Capacitor plugin provides `preferences` (UserDefaults), `secure` (Keychain), `sqlite` and `filesystem` adapters on iOS.
 
-Strata Storage 4.x targets Capacitor 9 and iOS 16 or newer. Capacitor 8 apps use Strata Storage 3.x until their native shell is upgraded.
+Strata Storage 5.x targets Capacitor 9 and iOS 16 or newer.
 
 ## Installation
 

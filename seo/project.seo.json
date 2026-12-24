@@ -7,7 +7,7 @@
   ],
   "kind": "product",
   "tagline": "One storage API for web, iOS and Android",
-  "definition": "Strata Storage is a free, MIT-licensed npm package and Capacitor plugin that gives web, iOS and Android apps one set() and get() API over browser storage, SQLite, the iOS Keychain and Android EncryptedSharedPreferences.",
+  "definition": "Strata Storage is a free, MIT-licensed npm package and Capacitor plugin that gives web, iOS and Android apps one set() and get() API over browser storage, SQLite, the iOS Keychain and Android Keystore encryption.",
   "description": "Strata Storage gives web and Capacitor apps one set() and get() API over browser storage, SQLite and the Keychain. Free, MIT-licensed, no runtime dependencies.",
   "primaryKeyword": "capacitor storage",
   "secondaryKeywords": [
@@ -48,7 +48,7 @@
     }
   ],
   "releaseDate": "2025-07-31",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "themeColor": "#f5f8fc",
   "author": {
     "name": "Ahsan Mahmood",

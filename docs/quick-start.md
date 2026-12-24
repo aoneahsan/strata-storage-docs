@@ -7,7 +7,7 @@ description: "Install Strata Storage, then write, read and remove your first val
 
 # Quick Start
 
-Your first `set()` needs an available adapter. The exported `storage` instance registers the standard web adapters and initialises on first use. You don't construct or initialise it.
+Your first `set()` needs an available adapter. The `storage` instance in `strata-storage/default` registers the standard web adapters and initialises on first use. You don't construct or initialise it.
 
 <a id="install"></a>
 ## 📦 Install&nbsp;[#](#install)
@@ -22,7 +22,7 @@ The package is ESM-only and requires [Node 24.13 or later](https://github.com/ao
 ## 🛠️ Write and read a value&nbsp;[#](#write-and-read-a-value)
 
 ```typescript
-import { storage } from 'strata-storage';
+import { storage } from 'strata-storage/default';
 
 await storage.set('draft', { title: 'First pass' });
 const draft = await storage.get<{ title: string }>('draft');
@@ -64,7 +64,7 @@ The core API works without a provider. For a framework, create an instance with 
 - [Vue](/examples/frameworks/vue): bind composables with `createStrataComposables()`.
 - [Angular](/examples/frameworks/angular): provide an instance through `provideStrata()`.
 
-On iOS and Android, register the Capacitor adapters, run `yarn cap sync`, and verify reads and writes on a device. A browser test does not exercise Keychain, EncryptedSharedPreferences, SQLite or the native filesystem. Follow the [device verification guide](/guides/platforms/device-verification).
+On iOS and Android, register the Capacitor adapters, run `yarn cap sync`, and verify reads and writes on a device. A browser test does not exercise Keychain, Android Keystore encryption, SQLite or the native filesystem. Follow the [device verification guide](/guides/platforms/device-verification).
 
 <a id="explore-feature-guides-and-limits"></a>
 ## 🎛️ Explore feature guides and limits&nbsp;[#](#explore-feature-guides-and-limits)

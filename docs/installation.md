@@ -2,12 +2,12 @@
 title: Install Strata Storage
 sidebar_position: 2
 topics: [installation, capacitor]
-description: "Install Strata Storage 4.0.1 with Node 24.13 or later, verify a browser write, then add a framework binding, the Capacitor adapters or Firebase when needed."
+description: "Install Strata Storage 5.0.0 with Node 24.13 or later, verify a browser write, then add a framework binding, the Capacitor adapters or Firebase when needed."
 ---
 
 # Installation
 
-Strata Storage 4.0.1 requires Node 24.13 or later in the toolchain and ships as ESM. The core package has no runtime dependencies. Framework, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements. Its native plugin targets Capacitor 9; Capacitor 8 apps use the 3.x line.
+Strata Storage 5.0.0 requires Node 24.13 or later in the toolchain and ships as ESM. The core package has no runtime dependencies. Framework, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements. Its native plugin targets Capacitor 9. 5.x is the maintained line: 4.x and older get no more releases. Coming from 4.x, read the [migration guide](./migration.md#from-4x-to-50) first.
 
 ## Add the package
 
