@@ -98,7 +98,7 @@ function readPage(source: string): Page {
     page.headings.push({ line, level: heading[1].length, text: heading[2], id: heading[3] ?? slugger.slug(plain) });
   });
   const text = prose.join('\n').replace(/^---\n[\s\S]*?\n---\n/, '');
-  page.prose = text.split('\n').map((line) => line.trim());
+  page.prose = text.split('\n').map((line) => line.replace(/\s*\{#[\w-]+\}\s*$/, '').trim());
   page.inline = [...new Set([...text.matchAll(/`([^`\n]+)`/g)].map((m) => m[1]))].sort().join('\n');
   page.links = [...text.matchAll(/\]\(([^)\s]+)/g), ...text.matchAll(/(?:href|to)="([^"]+)"/g)].map((m) => m[1]).sort().join('\n');
   page.rows = [...text.matchAll(/^\|.*$/gm)].map((m) => (m[0].match(/(?<!\\)\|/g) ?? []).length).join(' ');
