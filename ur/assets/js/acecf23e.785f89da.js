@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkstrata_storage_docs=self.webpackChunkstrata_storage_docs||[]).push([["3220"],{1912(t){t.exports=JSON.parse('{"blogBasePath":"/ur/blog","blogTitle":"Strata Storage \u0631\u06CC\u0644\u06CC\u0632 \u0646\u0648\u0679\u0633","authorsListPath":"/ur/blog/authors"}')}}]);

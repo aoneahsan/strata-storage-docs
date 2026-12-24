@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="/ar/blog/rss.xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <atom:link href="https://stratastorage-docs.aoneahsan.com/ar/feed.xml" rel="self" type="application/rss+xml"/>
+        <title>Strata Storage release notes</title>
+        <link>https://stratastorage-docs.aoneahsan.com/ar/blog/</link>
+        <description>Every Strata Storage release, newest first.</description>
+        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>ar</language>
+        <copyright>Made by the Strata Storage team.</copyright>
+        <item>
+            <title><![CDATA[Strata Storage 5.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-0/</guid>
+            <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[خمسة إصلاحات لحالات كان Strata يتابع فيها بصمت بينما البيانات غير قابلة للوصول أو غير مشفّرة. وأربعة تغيّر ما تراه شيفرة التطبيق، ولذلك هو إصدار رئيسي.]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-500">ما الذي تغيّر في Strata Storage 5.0.0؟<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-0/#what-changed-in-strata-storage-500" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما الذي تغيّر في Strata Storage 5.0.0؟" title="إرتباط مُبـاشر بالعنوان ما الذي تغيّر في Strata Storage 5.0.0؟" translate="no">​</a></h2>
+<p>خمسة إصلاحات لحالات كان Strata يتابع فيها بصمت بينما البيانات غير قابلة للوصول أو غير مشفّرة. وأربعة منها تغيّر ما تراه شيفرة التطبيق، ولذلك هذا إصدار رئيسي.</p>
+<!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">تغييرات غير متوافقة<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-0/#breaking" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات غير متوافقة" title="إرتباط مُبـاشر بالعنوان تغييرات غير متوافقة" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>القراءة الفاشلة ترمي خطأ.</strong> كانت <code>get()</code> على المخازن الأصلية الأربعة و<code>localStorage</code> و<code>sessionStorage</code> وCache API تجيب بـ <code>null</code> عندما لا يكون شيء مخزّنًا وعندما تفشل القراءة أيضًا. أما الآن فيُرفض الفشل بالخطأ الجديد <code>StorageReadError</code> ‏(<code>code: 'STORAGE_READ_FAILED'</code>)؛ وتعني <code>null</code> أنه لا شيء مخزّن. وإذا كان التطبيق يفهم <code>null</code> على أنها «لا تسجيل دخول»، فلن يُخرج المستخدمين بعد الآن بسبب مخزن مفاتيح مقفل.</li>
+<li class=""><strong>لا يرجع <code>secure</code> أبدًا إلى مخزن غير مشفّر.</strong> مع <code>defaultStorages: ['secure', 'localStorage']</code> وبلا محوّلات أصلية مسجلة، كان 4.x يكتب القيمة في <code>localStorage</code>. أما 5.0 فيرمي خطأ. تُضبط <code>allowInsecureFallback: 'web'</code> للسماح بذلك في المتصفحات فقط، أو <code>true</code> للسماح به في كل مكان. وأي مخزن آخر في القائمة لم يسجله شيء لا يزال يُتخطى، مع تحذير واحد في وحدة التحكم.</li>
+<li class=""><strong>انتقل المثيل الجاهز <code>storage</code> إلى <code>strata-storage/default</code>،</strong> مع <code>ensureInitialized</code> والتصدير الافتراضي. ولم يعد استيراد <code>strata-storage</code> ينشئ مثيلًا. وأخذ تصدير صغير واحد منه يكلف الآن 0.3 kB بعد gzip، بعد أن كان 20.4 kB. ولا يزال التطبيق الذي يستدعي <code>defineStorage()</code> يحمل محوّلات الويب، ويكبر بمقدار 0.9 kB.</li>
+<li class=""><strong>يستورد <code>strata-storage/capacitor</code> ‏<code>@capacitor/core</code> بنفسه.</strong> كان يبحث عن الإضافة في <code>window.Capacitor</code>، وهذا لا ينجح إلا بعد أن يحمّل التطبيق <code>@capacitor/core</code>. وقبل ذلك كان كل مخزن أصلي يعلن أنه غير متاح، بلا رجعة.</li>
+<li class=""><strong>لم تعد نسخة المتصفح من الإضافة تقدم <code>secure</code>.</strong> كانت تحفظ تلك القيم في IndexedDB بلا تشفير.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">ما تغيّر<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-0/#changed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما تغيّر" title="إرتباط مُبـاشر بالعنوان ما تغيّر" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>يستخدم التشفير على Android مفاتيح محفوظة في Android Keystore</strong> ‏(AES-256-GCM للإدخالات وHMAC-SHA256 لأسمائها) بدل <code>EncryptedSharedPreferences</code> المهملة من Jetpack. وتنتقل القيم التي كتبها 4.x إلى الملف الجديد عند أول قراءة لكل منها؛ ولا تُزال النسخة القديمة إلا بعد وجود الجديدة على القرص. واختفت ملاحظة الإهمال في Gradle. وإذا كانت شيفرة أصلية في التطبيق تفتح الملف القديم مباشرة، فتُقرأ تلك القيم عبر Strata بدلًا من ذلك.</li>
+<li class="">تحمل الأخطاء الأصلية سببها في الرسالة.</li>
+<li class="">اعتماديات التطوير والتطبيق التجريبي على الإصدارات الحالية.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">ما أُصلح<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-0/#fixed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما أُصلح" title="إرتباط مُبـاشر بالعنوان ما أُصلح" translate="no">​</a></h3>
+<ul>
+<li class="">إذا أغلقت علامة تبويب اتصال علامة أخرى بـ IndexedDB أو بـ Cache، تعيد الثانية فتحه عند الاستدعاء التالي. وكانت الاستدعاءات تفشل حتى إعادة تحميل الصفحة.</li>
+<li class="">iOS: لم تعد فئات التخزين تضع <code>@objc</code> على دوال لا تستطيع Objective-C تمثيلها، وهو ما يرفضه مصرّف Swift. لم تُصرَّف مصادر iOS في هذا الإصدار؛ وإذا أبلغ البناء عن خطأ، يُرجى فتح تذكرة.</li>
+<li class="">يبلّغ Android وiOS عن صف أو ملف SQLite تالف بدل اعتباره غير موجود.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deprecated">مهمل<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-0/#deprecated" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان مهمل" title="إرتباط مُبـاشر بالعنوان مهمل" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>أُغلق 4.x ولن تصدر له إصدارات أخرى.</strong> يُستخدم 5.x. الخطوات في <a href="https://stratastorage-docs.aoneahsan.com/migration/#from-4x-to-50" target="_blank" rel="noopener noreferrer" class="">خطوات الترحيل</a>.</li>
+</ul>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
+<p>سجل الإصدار في <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">سجل التغييرات الكامل</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 4.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-4-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-4-0-1/</guid>
+            <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[يحدّث Strata Storage 4.0.1 أدوات التطوير وأدوات تطبيق Android التجريبي لتطبيقات Capacitor 9 مع إبقاء واجهة التخزين وصيغ البيانات بلا تغيير.]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-401">ما الذي تغيّر في Strata Storage 4.0.1؟<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-4-0-1/#what-changed-in-strata-storage-401" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما الذي تغيّر في Strata Storage 4.0.1؟" title="إرتباط مُبـاشر بالعنوان ما الذي تغيّر في Strata Storage 4.0.1؟" translate="no">​</a></h2>
+<p>يحدّث Strata Storage 4.0.1 أدوات التطوير وأدوات تطبيق Android التجريبي لتطبيقات Capacitor 9 مع إبقاء واجهة التخزين وصيغ البيانات بلا تغيير. ينتقل Android Gradle Plugin إلى 9.5.3 وGradle إلى 9.9.3 وGoogle Services إلى 4.6.0 وAndroidX WebKit إلى 1.18.0.</p>
+<!-- -->
+<p>يفشل بناء مكتبة Android الآن عند أخطاء lint. ويقلّص إصدار التطبيق التجريبي الموارد ليكتمل تقرير lint. وتبقى اعتماديات وقت التشغيل صفرًا. ونطاق الاعتمادية النظيرة Capacitor 9 بلا تغيير. وإذا كان التطبيق يستخدم Capacitor 8، فيمكنه البقاء على 3.x، وهو خط لا تصدر له إصدارات جديدة.</p>
+<p>ترقية تطبيق Capacitor 9 بالأمر:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@4.0.1</span><br></div></code></pre></div></div></div>
+<p>سجل الإصدار في <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">سجل التغييرات الكامل</a>.</p>
+<p>لإعداد Capacitor 9 نفسه، يُتبع <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">دليل Capacitor</a> ثم <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">التحقق على الجهاز</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 4.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-4-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-4-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[ينقل Strata Storage 4.0.0 الإضافة الأصلية إلى Capacitor 9 ويحتاج إلى Android API 26 أو iOS 16. وآخر إصدار لتطبيقات Capacitor 8 هو 3.1.7.]]></description>
+            <content:encoded><![CDATA[<p>تنتقل الإضافة الأصلية إلى <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/guides/platforms/capacitor/">Capacitor 9</a>. وتحتاج إلى Android API 26 أو أحدث، أو iOS 16 أو أحدث.</p>
+<!-- -->
+<p>تقدم إضافة Android الآن قواعد R8 الخاصة بها للتطبيق، وتُصرَّف على API 37. وإذا كان التطبيق لا يزال على Capacitor 8، فآخر إصدار له هو 3.1.7. ولا تذهب الإصلاحات الجديدة إلا إلى أحدث إصدار رئيسي.</p>
+<p>كُتب في 24 ديسمبر 2026 من سجل التغييرات. الإصدار الحالي في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.7]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-7/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-7/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[يغيّر Strata Storage 3.1.7 التوثيق فقط: يبدأ README بجدول الأماكن التي توجد فيها الحزمة. ولا تحتاج شيفرة التطبيق إلى تغيير.]]></description>
+            <content:encoded><![CDATA[<p>توثيق فقط. يبدأ README بجدول <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/apps/">الأماكن التي يوجد فيها Strata Storage</a>: ‏npm والموقع والتوثيق.</p>
+<!-- -->
+<p>كُتب في 24 ديسمبر 2026 من سجل التغييرات. الإصدار الحالي في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.6]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-6/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-6/</guid>
+            <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[يُبقي Strata Storage 3.1.6 شيفرة التشفير والضغط والمزامنة خارج حزمة التطبيق حتى تفعيلها، أي نحو 11 kB بعد التصغير. والواجهة بلا تغيير.]]></description>
+            <content:encoded><![CDATA[<p>المخازن التي تترك <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/guides/features/encryption/">التشفير</a> و<a class="" href="https://stratastorage-docs.aoneahsan.com/ar/guides/features/compression/">الضغط</a> و<a class="" href="https://stratastorage-docs.aoneahsan.com/ar/guides/features/sync/">المزامنة</a> متوقفة لم تعد تحمل شيفرتها.</p>
+<!-- -->
+<p>تحمّل <code>Strata</code> الآن هذه المديرات الثلاثة أثناء <code>initialize()</code>، وفقط عندما تفعّل الإعدادات الميزة. وهذا نحو 11 kB من الشيفرة المصغّرة. وفي أحد التطبيقات التي تستخدم الحزمة، انخفض التحميل الأول بمقدار 3.3 kB بعد gzip. والواجهة والسلوك وقت التشغيل بلا تغيير، ولا تزال المديرات الثلاثة كلها مصدَّرة.</p>
+<p>كُتب في 24 ديسمبر 2026 من سجل التغييرات. الإصدار الحالي في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.5]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-5/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-5/</guid>
+            <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[‏Strata Storage 3.1.5 إصدار صيانة: يذكر README إصدار Node الصحيح للمشروع، وأدوات البناء محدّثة. لا تغيير في الواجهة.]]></description>
+            <content:encoded><![CDATA[<p>إصدار صيانة. الواجهة والشيفرة التي تعمل بلا تغيير.</p>
+<!-- -->
+<p>صُحّح سطر Node في README: يحتاج المشروع إلى <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/installation/">Node 24.13 أو أحدث</a>. أما إصدار Node الذي نبني به الحزمة فرقم آخر، وكانت الجملة القديمة تخلط بين الاثنين. وانتقلت أدوات البناء وlint والاختبار إلى أحدث إصداراتها المستقرة.</p>
+<p>كُتب في 24 ديسمبر 2026 من سجل التغييرات. الإصدار الحالي في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.4]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-4/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-4/</guid>
+            <pubDate>Sat, 31 Oct 2026 18:42:51 GMT</pubDate>
+            <description><![CDATA[يضيف Strata Storage 3.1.4 اسمي محوّلي Firebase الاختياريين إلى StorageType، فيجتاز { storage: 'firestore' } و{ storage: 'realtime' } فحص الأنواع بلا تحويل.]]></description>
+            <content:encoded><![CDATA[<p>يصلح الإصدار 3.1.4 أسماء TypeScript لمحوّلي Firebase الاختياريين. فبعد تسجيل محوّل Firestore أو Realtime Database، يمكن اختيار <code>{ storage: 'firestore' }</code> أو <code>{ storage: 'realtime' }</code> بلا تحويل للنوع.</p>
+<!-- -->
+<p>كان المحوّلان يعملان وقت التشغيل أصلًا. ويضيف هذا الإصدار اسميهما إلى <code>StorageType</code> ويحدّث إرشادات الإصدار في README؛ ولا يغيّر السلوك وقت التشغيل. ينبغي تسجيل محوّل Firebase الاختياري قبل اختياره، واختبار المسار الذي يستخدمه التطبيق.</p>
+<p>الترقية بالأمر:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@3.1.4</span><br></div></code></pre></div></div></div>
+<p>سجل الإصدار بدقة في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات الكامل</a>.</p>
+<p>يبيّن <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/guides/platforms/firebase/">دليل Firebase</a> كيفية تسجيل محوّلي Firestore وRealtime Database قبل اختيارهما.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.3]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-3/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-3/</guid>
+            <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[يغيّر Strata Storage 3.1.3 التوثيق فقط: أُزيلت شارة CI من README لأن الإصدارات تُبنى ويُتحقق منها محليًا. ولا تحتاج شيفرة التطبيق إلى تغيير.]]></description>
+            <content:encoded><![CDATA[<p>توثيق فقط: أُزيلت شارة CI من README لأن الإصدارات تُبنى ويُتحقق منها محليًا.</p>
+<!-- -->
+<p>توثيق فقط: لا تغيير في الشيفرة ولا الواجهة ولا <code>dist/</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">ما تغيّر<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-3/#changed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما تغيّر" title="إرتباط مُبـاشر بالعنوان ما تغيّر" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>README:</strong> أُزيلت شارة CI (تُبنى الإصدارات ويُتحقق منها محليًا؛ ولا يوجد CI مستضاف)، ويقول قسم القيود إن الفحوص تعمل قبل كل إصدار.</li>
+</ul>
+<p>السجل الكامل: <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>. التثبيت: <code>yarn add strata-storage@3.1.3</code>.</p>
+<p>لمن يستخدم الحزمة لأول مرة، تكون البداية بـ <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/quick-start/">البدء السريع</a>: كتابة واحدة وقراءة واحدة في متصفح.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.2]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-2/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-2/</guid>
+            <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[لا تغيير في الواجهة في Strata Storage 3.1.2: أُزيل سكربت التثبيت، وانتقلت أداة سطر الأوامر إلى bin/، وأصبحت قيم Android SDK الاحتياطية 36. وما يعنيه ذلك.]]></description>
+            <content:encoded><![CDATA[<p>لا تغيير في الواجهة: أُزيل سكربت التثبيت، وانتقلت أداة سطر الأوامر إلى bin/، وقيم Android SDK الاحتياطية هي 36.</p>
+<!-- -->
+<p>لا تغيير في JavaScript ولا الواجهة: ‏<code>dist/</code> مكافئ لما في 3.1.1.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="removed">ما أُزيل<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-2/#removed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما أُزيل" title="إرتباط مُبـاشر بالعنوان ما أُزيل" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>سكربت <code>postinstall</code>.</strong> لم يعد تثبيت الحزمة يشغّل أي شيء في المشروع؛ وخطوات الإعداد التي كان يطبعها (ومنها <code>npx cap sync</code> لتطبيقات Capacitor) موجودة في قسم البدء السريع في README.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">ما تغيّر<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-2/#changed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما تغيّر" title="إرتباط مُبـاشر بالعنوان ما تغيّر" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>انتقلت أداة سطر الأوامر <code>npx strata-storage</code> من <code>scripts/</code> إلى <code>bin/</code>.</strong> والأمر نفسه بلا تغيير.</li>
+<li class=""><strong>Android:</strong> أصبحت القيمتان الاحتياطيتان <code>compileSdkVersion</code> و<code>targetSdkVersion</code> (لا تُستخدمان إلا عندما لا يضبطهما التطبيق) 36. وتبقى الأولوية لقيم التطبيق نفسه.</li>
+<li class=""><strong>البناء والفحوص:</strong> يحل <code>tsc</code> + <code>tsc-alias</code> محل سكربت البناء المخصص، ويشغّل <code>yarn gates</code> ‏typecheck وlint والبناء ومجموعة اختبارات Vitest على <code>dist/</code> المبني (شرط ملكية التخزين وصف الإصدار في README).</li>
+</ul>
+<p>السجل الكامل: <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>. التثبيت: <code>yarn add strata-storage@3.1.2</code>.</p>
+<p>في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/installation/">صفحة التثبيت</a> خطوات التثبيت الحالية للحزمة ولمحوّلات Capacitor الاختيارية.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-1/</guid>
+            <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[يصلح Strata Storage 3.1.1 الاستيراد الخام إلى المفتاح نفسه، فيحافظ استيراد إدخال تحت مفتاحه على القيمة المرحَّلة بدل فقدانها (ISSUE-14).]]></description>
+            <content:encoded><![CDATA[<p>يحافظ الاستيراد الخام إلى المفتاح نفسه على القيمة المرحَّلة (ISSUE-14).</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">ما أُصلح<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-1/#fixed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما أُصلح" title="إرتباط مُبـاشر بالعنوان ما أُصلح" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>يحافظ الاستيراد الخام إلى المفتاح نفسه على القيمة المرحَّلة</strong> (ISSUE-14). عندما تجعل <code>keyPrefix: false</code> المصدر الخام المسمى والوجهة المفتاح الفعلي نفسه، تُبقي <code>importRawSync</code> الآن غلاف Strata المكتوب حديثًا بدل حذفه. ولا يزال الاستيراد بين مفتاحين مختلفين يزيل المصدر بعد نجاح الكتابة في الوجهة فقط.</li>
+</ul>
+<p>السجل الكامل: <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>. التثبيت: <code>yarn add strata-storage@3.1.1</code>.</p>
+<p>يبيّن <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/api/core/strata/#importrawsync">مرجع <code>importRawSync()</code></a> كيف يعمل الاستيراد الخام، ومعه حالة المفتاح نفسه التي يصلحها هذا الإصدار.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-1/</guid>
+            <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[يصلح Strata Storage 3.0.1 بناء Android: تستطيع التطبيقات على Android Gradle Plugin حالي ضبط strata-storage من جديد (ISSUE-12). لا تغيير في الواجهة ولا البيانات.]]></description>
+            <content:encoded><![CDATA[<p>‏Android: تضبط التطبيقات المستخدمة للحزمة على AGP الحالي strata-storage من جديد (ISSUE-12).</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">ما أُصلح<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-1/#fixed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما أُصلح" title="إرتباط مُبـاشر بالعنوان ما أُصلح" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Android: كانت التطبيقات المستخدمة للحزمة على AGP الحالي تفشل في ضبط <code>:strata-storage</code></strong> ‏(ISSUE-12). كان <code>android/build.gradle</code> يشير إلى <code>getDefaultProguardFile('proguard-android.txt')</code>، وترفضه الإصدارات الحالية من Android Gradle Plugin وقت الضبط لأنه يتضمن <code>-dontoptimize</code>، فيفشل بناء التطبيق كله مع أن المكتبة تضبط <code>minifyEnabled false</code>. وهو يستخدم الآن <code>proguard-android-optimize.txt</code>، مثل كل إضافات Capacitor الرسمية. لا تغيير في JavaScript ولا الواجهة.</li>
+</ul>
+<p>السجل الكامل: <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>. التثبيت: <code>yarn add strata-storage@3.0.1</code>.</p>
+<p>لإعداد المحوّلات الأصلية على Android، يشرح <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/guides/platforms/android/">دليل Android</a> إضافة Capacitor والمخزن الذي يستخدمه كل محوّل.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-0/</guid>
+            <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[يضيف Strata Storage 3.1.0 ‏importRawSync، التي تتبنى إدخالًا خارجيًا واحدًا من localStorage أو sessionStorage بصيغة Strata، مع إصلاحات ذلك الإصدار.]]></description>
+            <content:encoded><![CDATA[<p>تتبنى importRawSync إدخالًا خارجيًا واحدًا من localStorage أو sessionStorage؛ وعادت البادئة إلى مفاتيح sessionStorage ‏(ISSUE-13).</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">ما أُضيف<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-0/#added" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما أُضيف" title="إرتباط مُبـاشر بالعنوان ما أُضيف" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>importRawSync(rawKey, key, options)</code></strong>: تتبنى إدخالًا خارجيًا واحدًا من <code>localStorage</code> / <code>sessionStorage</code>، محددًا بمفتاحه الفعلي الدقيق، في مفتاح Strata، وتحذف الأصل. وهي مسار الترحيل للبيانات التي كتبها شيء غير هذه المكتبة (مخزن zustand سابق لـ Strata، أو استدعاء <code>setItem</code> خام)، والتي تتعمد المسارات الضمنية ألا تتبناها أبدًا. يُحفظ النص الخام كما هو؛ وتفوز القيمة الموجودة في <code>key</code> ولا يُنقل شيء. ظهرت الحاجة إليها أثناء نقل مخازن zustand الـ 22 في ZTools إلى Strata.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">ما أُصلح<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-1-0/#fixed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما أُصلح" title="إرتباط مُبـاشر بالعنوان ما أُصلح" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>لم تكن مفاتيح <code>sessionStorage</code> تحمل بادئة</strong> (ISSUE-13). وثّق 3.0.0 منطقتي الويب كلتيهما على أنهما تُكتبان تحت <code>strata:</code>، لكن مُنشئ <code>SessionStorageAdapter</code> كان يجعل بادئته الافتراضية <code>''</code>، فيلغي القيمة الافتراضية المشتركة. وهو يستخدم الآن <code>DEFAULT_WEB_KEY_PREFIX</code>؛ وتنتقل مفاتيح الأغلفة المجردة الموجودة من تلقاء نفسها عند القراءة.</li>
+</ul>
+<p>السجل الكامل: <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>. التثبيت: <code>yarn add strata-storage@3.1.0</code>.</p>
+<p>في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/api/core/strata/#importrawsync">مرجع <code>importRawSync()</code></a> التوقيع والقيمة المعادة والحالات التي تعيد فيها <code>null</code>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-0/</guid>
+            <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[يضع Strata Storage 3.0.0 البادئة strata: على مفاتيح localStorage وsessionStorage وينقل مفاتيح 2.x الموجودة عند القراءة، مع خطوات الترحيل.]]></description>
+            <content:encoded><![CDATA[<p>تضيف محوّلات الويب الآن البادئة strata: إلى مفاتيحها، مع ترحيل تلقائي للبيانات الموجودة.</p>
+<!-- -->
+<p><strong>تغيير غير متوافق: تضيف محوّلات الويب الآن البادئة <code>strata:</code> إلى مفاتيحها.</strong> يعيد سطر واحد السلوك القديم، وتنتقل البيانات الموجودة من تلقاء نفسها عند القراءة؛ لكن ينبغي قراءة ملاحظات الترحيل قبل الترقية، لأن من يقرأ مفتاحًا فعليًا من خارج هذه المكتبة يجب أن يختار عدم استخدام البادئة.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">تغييرات غير متوافقة<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-0/#breaking" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات غير متوافقة" title="إرتباط مُبـاشر بالعنوان تغييرات غير متوافقة" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>تُكتب مفاتيح <code>localStorage</code> و<code>sessionStorage</code> الآن تحت <code>strata:</code>.</strong> و<code>DEFAULT_WEB_KEY_PREFIX</code> مصدَّر. قبل هذا الإصدار كانت البادئة الافتراضية نصًا فارغًا، فكانت مفاتيح هذه المكتبة بلا بادئة بين مفاتيح كل سكربت آخر على الأصل. جعل 2.9.0 ذلك <em>آمنًا</em>، فالمفتاح لنا فقط إذا كانت قيمته غلاف <code>StorageValue</code>؛ وهذا الإصدار يجعله <em>مرتبًا</em>، فتُعرف مفاتيحنا من أسمائها أيضًا.
+<ul>
+<li class=""><code>cookies</code> بلا تغيير: كانت بادئتها الافتراضية <code>strata_</code> أصلًا، ونقلها سيعطّل ملفات تعريف الارتباط الموجودة بلا فائدة.</li>
+<li class="">لكل من <code>indexedDB</code> و<code>cache</code> مخزن مسمى، ولـ <code>memory</code> ‏Map خاصة بها، ويضيف محوّل URL بادئة إلى معاملاته أصلًا. ولا يمكن أن يتعارض أي منها مع مفاتيح سكربت آخر، فلا يتغير أي منها.</li>
+<li class=""><code>namespace</code> آلية منفصلة ولا تتأثر. والمفتاح الفعلي هو <code>&lt;keyPrefix&gt;&lt;namespace&gt;:&lt;key&gt;</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">ما أُضيف<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-0/#added" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما أُضيف" title="إرتباط مُبـاشر بالعنوان ما أُضيف" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>keyPrefix</code></strong>: تُضبط على <code>false</code> (أو <code>''</code>) لسلوك ما قبل 3.0، أو على نص لبادئة خاصة. ولا تزال <code>adapters.localStorage.prefix</code> لكل محوّل تتقدم عليها.</li>
+<li class=""><strong><code>migrateLegacyKeys</code></strong> (الافتراضي <code>true</code>): تبني الإدخالات السابقة لـ 3.0 التي بلا بادئة عند القراءة.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="migration">الترحيل<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-0/#migration" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان الترحيل" title="إرتباط مُبـاشر بالعنوان الترحيل" translate="no">​</a></h2>
+<p><strong>لا يحتاج معظم المستخدمين إلى فعل شيء.</strong> عند عدم وجود قيمة تحت <code>strata:&lt;key&gt;</code>، يبحث المحوّل عن <code>&lt;key&gt;</code> المجرد، وإذا كانت القيمة من قيمنا ينقلها تحت البادئة ويعيدها. فتبقى البيانات في المتناول.</p>
+<p>لهذا الترحيل ثلاث خصائص، جرى التحقق من كل منها في متصفح:</p>
+<ul>
+<li class=""><strong>يحدث لكل مفتاح عند قراءته، ولا يكون مسحًا جماعيًا أبدًا.</strong> فالمسح سيتبنى كل غلاف بلا بادئة على الأصل، بما فيه مفاتيح مثيل اختار عدم استخدام البادئة أو تطبيق مجاور لا يزال على 2.x.</li>
+<li class=""><strong>لا يتبنى أبدًا قيمة ليست لنا</strong>؛ وفحص الغلاف في 2.9.0 هو ما يجعله آمنًا من الأساس. وقد تُرك مفتاح <code>_cltk</code> وُضع للاختبار في مكانه تمامًا.</li>
+<li class=""><strong>لا يستبدل أبدًا.</strong> تفوز القيمة الموجودة تحت المفتاح ذي البادئة ويُترك الإدخال القديم كما هو.</li>
+</ul>
+<p>🔴 <strong>تُضبط <code>keyPrefix: false</code> إذا كان أي شيء خارج هذه المكتبة يقرأ مفتاحًا فعليًا مباشرة</strong>، مثل سكربت سمة يعمل قبل الرسم وقبل تحميل أي وحدة، أو مسجّل يقرأ مستواه بنفسه. يعرف هؤلاء القراء اسم المفتاح بالضبط، والبادئة تغيّر هذا الاسم دون علمهم. يُبقي الترحيل <em>البيانات</em> في متناول هذه المكتبة؛ ولا يستطيع إصلاح قارئ كُتب فيه الاسم حرفيًا.</p>
+<div class="block_iprY"><div class="language-typescript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-typescript codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token comment" style="color:#66665a;font-style:italic">// Frozen physical key names, or an external reader — keep 2.x behaviour:</span><span class="token plain"></span><br></div><div class="token-line"><span class="token plain"></span><span class="token keyword" style="color:#00009f">export</span><span class="token plain"> </span><span class="token keyword" style="color:#00009f">const</span><span class="token plain"> storage </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">defineStorage</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> keyPrefix</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#1b706e">false</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">)</span><span class="token punctuation" style="color:#393A34">;</span><br></div></code></pre></div></div></div>
+<p>🔴 <strong>تطبيقان يتشاركان أصلًا واحدًا، وأحدهما لا يزال على 2.x:</strong> تُضبط <code>migrateLegacyKeys: false</code> على التطبيق الذي جرت ترقيته، حتى لا ينقل مفاتيح لا يزال الآخر يقرؤها. والأفضل أن يُعطى كل تطبيق <code>namespace</code>؛ فقد كانا يتصادمان قبل هذا الإصدار أصلًا.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">ما أُصلح<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-3-0-0/#fixed" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما أُصلح" title="إرتباط مُبـاشر بالعنوان ما أُصلح" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>لم يعد المؤقت النشط يُبقي عملية Node حية.</strong> تُبقي <code>setInterval</code> حلقة الأحداث مفتوحة، فكان السكربت القصير (خطوة بناء أو أداة سطر أوامر أو تجهيز SSR) الذي ينشئ مثيلًا لا ينتهي أبدًا ما لم يستدع <code>close()</code> أيضًا. وبالقياس: بقي سكربت ينفذ <code>set</code>/<code>get</code> واحدة معلّقًا حتى إنهائه عند 120s، وينتهي الآن فورًا. وطُبّقت <code>unref</code> على المؤقتات الثلاثة (TTL في المحوّل، والتنظيف عبر المحوّلات، والنسخ الاحتياطي التلقائي)؛ ولا أثر لذلك في المتصفحات.</li>
+</ul>
+<p>السجل الكامل: <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>. التثبيت: <code>yarn add strata-storage@3.0.0</code>.</p>
+<p>ينبغي قبل التحديث قراءة <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/configuration/#key-prefix">بادئة المفاتيح وترحيل 3.0.0</a>: يشرح هذا القسم متى ينتقل المفتاح القديم وكيف يبقى المفتاح خامًا بـ <code>keyPrefix: false</code>.</p>]]></content:encoded>
+        </item>
+    </channel>
+</rss>

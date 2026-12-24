@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="atom.xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://stratastorage-docs.aoneahsan.com/ur/blog/</id>
+    <title>Strata Storage release notes</title>
+    <updated>2026-12-24T00:00:00.000Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/ur/blog/"/>
+    <subtitle>Every Strata Storage release, newest first.</subtitle>
+    <icon>https://stratastorage-docs.aoneahsan.com/ur/img/favicon.svg</icon>
+    <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/"/>
+        <updated>2026-12-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[ان صورتوں کی پانچ درستیاں جن میں ڈیٹا تک رسائی نہ ہونے یا اس کے انکرپٹڈ نہ ہونے پر بھی Strata خاموشی سے چلتا رہتا تھا۔ چار سے وہ بدلتا ہے جو آپ کے کوڈ کو نظر آتا ہے، اس لیے یہ میجر ریلیز ہے۔]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-500">Strata Storage 5.0.0 میں کیا بدلا؟<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/#what-changed-in-strata-storage-500" class="hash-link" aria-label="Strata Storage 5.0.0 میں کیا بدلا؟ کا براہ راست لنک" title="Strata Storage 5.0.0 میں کیا بدلا؟ کا براہ راست لنک" translate="no">​</a></h2>
+<p>ان صورتوں کی پانچ درستیاں جن میں ڈیٹا تک رسائی نہ ہونے یا اس کے انکرپٹڈ نہ ہونے پر بھی Strata خاموشی سے چلتا رہتا تھا۔ ان میں سے چار سے وہ بدلتا ہے جو آپ کے کوڈ کو نظر آتا ہے، اس لیے یہ میجر ریلیز ہے۔</p>
+<!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">غیر مطابق تبدیلیاں<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/#breaking" class="hash-link" aria-label="غیر مطابق تبدیلیاں کا براہ راست لنک" title="غیر مطابق تبدیلیاں کا براہ راست لنک" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>ناکام ریڈ ایرر دیتا ہے۔</strong> چاروں نیٹو اسٹورز، <code>localStorage</code>، <code>sessionStorage</code> اور Cache API پر <code>get()</code> پہلے دونوں صورتوں میں <code>null</code> لوٹاتا تھا: جب کچھ محفوظ نہ ہو، اور جب ریڈ ناکام ہو۔ اب ناکامی پر نیا <code>StorageReadError</code> آتا ہے (<code>code: 'STORAGE_READ_FAILED'</code>)؛ <code>null</code> کا مطلب ہے کہ کچھ محفوظ نہیں۔ آپ <code>null</code> کو “سائن آؤٹ” سمجھتے ہیں تو اب کلیدوں کا اسٹور لاک ہونے پر لوگ سائن آؤٹ نہیں ہوتے۔</li>
+<li class=""><strong><code>secure</code> کبھی بغیر انکرپشن والے اسٹور پر نہیں جاتا۔</strong> <code>defaultStorages: ['secure', 'localStorage']</code> ہو اور کوئی نیٹو اڈاپٹر رجسٹر نہ ہو تو 4.x ویلیو <code>localStorage</code> میں لکھ دیتا تھا۔ 5.0 ایرر دیتا ہے۔ صرف براؤزرز میں اجازت دینی ہو تو <code>allowInsecureFallback: 'web'</code> رکھیں، اور ہر جگہ دینی ہو تو <code>true</code>۔ فہرست کا کوئی اور اسٹور جو رجسٹر نہ ہوا ہو، پہلے کی طرح چھوڑ دیا جاتا ہے، کنسول میں ایک انتباہ کے ساتھ۔</li>
+<li class=""><strong>بنا بنایا <code>storage</code> اب <code>strata-storage/default</code> میں ہے،</strong> <code>ensureInitialized</code> اور ڈیفالٹ ایکسپورٹ سمیت۔ <code>strata-storage</code> امپورٹ کرنے سے اب انسٹنس نہیں بنتا۔ اس سے ایک چھوٹا ایکسپورٹ لینے کا خرچ gzip کے بعد 0.3 kB ہے، جو پہلے 20.4 kB تھا۔ <code>defineStorage()</code> کال کرنے والی ایپ میں ویب اڈاپٹرز اب بھی آتے ہیں، اور وہ 0.9 kB بڑھتی ہے۔</li>
+<li class=""><strong><code>strata-storage/capacitor</code> اب <code>@capacitor/core</code> خود امپورٹ کرتا ہے۔</strong> پہلے یہ پلگ اِن کو <code>window.Capacitor</code> پر ڈھونڈتا تھا، جو تبھی ہوتا ہے جب ایپ <code>@capacitor/core</code> لوڈ کر چکی ہو۔ اس سے پہلے ہر نیٹو اسٹور خود کو ہمیشہ کے لیے غیر دستیاب بتا دیتا تھا۔</li>
+<li class=""><strong>پلگ اِن کا براؤزر والا ورژن اب <code>secure</code> نہیں دیتا۔</strong> وہ یہ ویلیوز بغیر انکرپشن کے IndexedDB میں رکھتا تھا۔</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">جو بدلا<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/#changed" class="hash-link" aria-label="جو بدلا کا براہ راست لنک" title="جو بدلا کا براہ راست لنک" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Android کی انکرپشن اب Android Keystore میں رکھی کلیدیں استعمال کرتی ہے</strong> (اندراج کے لیے AES-256-GCM، ان کے ناموں کے لیے HMAC-SHA256)، Jetpack کے متروک <code>EncryptedSharedPreferences</code> کی جگہ۔ 4.x کی لکھی ہوئی ہر ویلیو پہلی بار پڑھے جانے پر نئی فائل میں جاتی ہے؛ پرانی کاپی تبھی ہٹتی ہے جب نئی ڈسک پر آ چکی ہو۔ Gradle کا متروک ہونے والا نوٹ اب نہیں آتا۔ آپ کا اپنا نیٹو کوڈ پرانی فائل براہِ راست کھولتا ہے تو وہ ویلیوز اب Strata کے ذریعے پڑھیں۔</li>
+<li class="">نیٹو ایررز کے پیغام میں اب ان کی وجہ بھی ہوتی ہے۔</li>
+<li class="">ڈویلپمنٹ ڈیپنڈنسیز اور ڈیمو ایپ موجودہ ریلیزز پر ہیں۔</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">درستیاں<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/#fixed" class="hash-link" aria-label="درستیاں کا براہ راست لنک" title="درستیاں کا براہ راست لنک" translate="no">​</a></h3>
+<ul>
+<li class="">جس ٹیب کا IndexedDB کنکشن یا Cache کسی دوسرے ٹیب نے بند کر دیا ہو، وہ اگلی کال پر اسے دوبارہ کھولتا ہے۔ پہلے وہ صفحہ ری لوڈ ہونے تک ناکام رہتا تھا۔</li>
+<li class="">iOS: اسٹوریج کلاسز اب ان میتھڈز پر <code>@objc</code> نہیں لگاتیں جنہیں Objective-C ظاہر نہیں کر سکتا اور Swift کمپائلر رد کر دیتا ہے۔ اس ریلیز کا iOS سورس کمپائل نہیں کیا گیا؛ آپ کے بلڈ میں ایرر آئے تو براہِ کرم issue کھولیں۔</li>
+<li class="">Android اور iOS خراب SQLite سطر یا فائل کو غائب سمجھنے کے بجائے اس کی خبر دیتے ہیں۔</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deprecated">متروک<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/#deprecated" class="hash-link" aria-label="متروک کا براہ راست لنک" title="متروک کا براہ راست لنک" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>4.x بند ہو چکا ہے اور اس کی مزید کوئی ریلیز نہیں آئے گی۔</strong> 5.x استعمال کریں۔ <a href="https://stratastorage-docs.aoneahsan.com/migration/#from-4x-to-50" target="_blank" rel="noopener noreferrer" class="">مائیگریشن کے قدم</a> دیکھیں۔</li>
+</ul>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
+<p>ریلیز کی تفصیل کے لیے <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">تبدیلیوں کا پورا ریکارڈ</a> پڑھیں۔</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 4.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-4-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-4-0-1/"/>
+        <updated>2026-12-03T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 4.0.1 میں Capacitor 9 ایپس کے لیے ڈویلپمنٹ اور Android ڈیمو کے ٹولز تازہ کیے گئے، جبکہ اسٹوریج API اور ڈیٹا کے فارمیٹس ویسے ہی ہیں۔]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-401">Strata Storage 4.0.1 میں کیا بدلا؟<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-4-0-1/#what-changed-in-strata-storage-401" class="hash-link" aria-label="Strata Storage 4.0.1 میں کیا بدلا؟ کا براہ راست لنک" title="Strata Storage 4.0.1 میں کیا بدلا؟ کا براہ راست لنک" translate="no">​</a></h2>
+<p>Strata Storage 4.0.1 میں Capacitor 9 ایپس کے لیے ڈویلپمنٹ اور Android ڈیمو کے ٹولز تازہ کیے گئے، جبکہ اسٹوریج API اور ڈیٹا کے فارمیٹس ویسے ہی ہیں۔ Android Gradle Plugin اب 9.5.3، Gradle 9.9.3، Google Services 4.6.0 اور AndroidX WebKit 1.18.0 پر ہے۔</p>
+<!-- -->
+<p>Android لائبریری کا بلڈ اب lint کے ایررز پر ناکام ہوتا ہے۔ ڈیمو کی ریلیز ریسورسز گھٹاتی ہے تاکہ اس کی lint رپورٹ مکمل ہو۔ رن ٹائم ڈیپنڈنسیز اب بھی صفر ہیں۔ Capacitor 9 کی peer حد نہیں بدلی۔ آپ کی ایپ Capacitor 8 استعمال کرتی ہے تو وہ 3.x پر رہ سکتی ہے، مگر اس کی نئی ریلیز نہیں آئے گی۔</p>
+<p>Capacitor 9 والی ایپ کو یوں اپ گریڈ کریں:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@4.0.1</span><br></div></code></pre></div></div></div>
+<p>ریلیز کی تفصیل کے لیے <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">تبدیلیوں کا پورا ریکارڈ</a> پڑھیں۔</p>
+<p>Capacitor 9 کے اپنے سیٹ اپ کے لیے پہلے <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">Capacitor گائیڈ</a> پر چلیں، پھر <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">ڈیوائس پر جانچ</a> کی گائیڈ پر۔</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 4.0.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-4-0-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-4-0-0/"/>
+        <updated>2026-12-01T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 4.0.0 نیٹو پلگ اِن کو Capacitor 9 پر لاتا ہے اور اسے Android API 26 یا iOS 16 چاہیے۔ Capacitor 8 والی ایپس کے لیے آخری ورژن 3.1.7 ہے۔]]></summary>
+        <content type="html"><![CDATA[<p>نیٹو پلگ اِن <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/guides/platforms/capacitor/">Capacitor 9</a> پر آ گیا ہے۔ اسے Android API 26 یا نیا، یا iOS 16 یا نیا چاہیے۔</p>
+<!-- -->
+<p>Android پلگ اِن اب آپ کی ایپ کو اپنے R8 اصول ساتھ دیتا ہے، اور API 37 پر کمپائل ہوتا ہے۔ آپ کی ایپ ابھی Capacitor 8 پر ہے تو اس کے لیے آخری ورژن 3.1.7 ہے۔ نئی درستیاں صرف تازہ ترین میجر ورژن میں آتی ہیں۔</p>
+<p>یہ تحریر 24 دسمبر 2026 کو تبدیلیوں کے ریکارڈ سے لکھی گئی۔ موجودہ ورژن کے لیے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a> دیکھیں۔</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.7]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-7/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-7/"/>
+        <updated>2026-11-20T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.7 میں صرف ڈاکیومنٹیشن بدلی ہے: README کے شروع میں اب ان جگہوں کا ٹیبل ہے جہاں پیکیج ملتا ہے۔ آپ کے کوڈ میں کچھ نہیں بدلنا۔]]></summary>
+        <content type="html"><![CDATA[<p>صرف ڈاکیومنٹیشن۔ README کے شروع میں اب <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/apps/">ان جگہوں کا ٹیبل ہے جہاں Strata Storage ملتا ہے</a>: npm، ویب سائٹ اور ڈاکس۔</p>
+<!-- -->
+<p>یہ تحریر 24 دسمبر 2026 کو تبدیلیوں کے ریکارڈ سے لکھی گئی۔ موجودہ ورژن کے لیے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a> دیکھیں۔</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.6]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-6/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-6/"/>
+        <updated>2026-11-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.6 انکرپشن، کمپریشن اور سنک کا کوڈ تب تک آپ کے بنڈل میں نہیں لاتا جب تک آپ انہیں آن نہ کریں؛ منیفائی ہو کر یہ تقریباً 11 kB ہے۔ API نہیں بدلا۔]]></summary>
+        <content type="html"><![CDATA[<p>جن اسٹورز میں <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/guides/features/encryption/">انکرپشن</a>، <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/guides/features/compression/">کمپریشن</a> اور <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/guides/features/sync/">سنک</a> بند ہوں، ان کے ساتھ اب ان کا کوڈ نہیں آتا۔</p>
+<!-- -->
+<p><code>Strata</code> اب یہ تینوں مینیجر <code>initialize()</code> کے دوران لوڈ کرتا ہے، اور وہ بھی صرف تب جب آپ کی کنفیگریشن وہ خصوصیت آن کرے۔ منیفائی ہو کر یہ تقریباً 11 kB کوڈ ہے۔ پیکیج استعمال کرنے والی ایک ایپ میں پہلا لوڈ gzip کے بعد 3.3 kB کم ہوا۔ API اور رن ٹائم کا رویہ نہیں بدلا، اور تینوں مینیجر اب بھی ایکسپورٹ ہوتے ہیں۔</p>
+<p>یہ تحریر 24 دسمبر 2026 کو تبدیلیوں کے ریکارڈ سے لکھی گئی۔ موجودہ ورژن کے لیے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a> دیکھیں۔</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.5]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-5/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-5/"/>
+        <updated>2026-11-16T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.5 دیکھ بھال کی ریلیز ہے: README اب آپ کے پراجیکٹ کے لیے Node کا درست ورژن بتاتی ہے، اور بلڈ کے ٹولز تازہ ہیں۔ API نہیں بدلا۔]]></summary>
+        <content type="html"><![CDATA[<p>دیکھ بھال کی ریلیز۔ API اور آپ کے ہاں چلنے والا کوڈ ویسا ہی ہے۔</p>
+<!-- -->
+<p>README میں Node والی سطر درست کر دی گئی: آپ کے پراجیکٹ کو <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/installation/">Node 24.13 یا نیا</a> چاہیے۔ ہم پیکیج جس Node ورژن سے بلڈ کرتے ہیں وہ الگ نمبر ہے، اور پرانا جملہ دونوں کو ملا دیتا تھا۔ بلڈ، lint اور ٹیسٹ کے ٹولز اپنے تازہ ترین مستحکم ورژنز پر آ گئے۔</p>
+<p>یہ تحریر 24 دسمبر 2026 کو تبدیلیوں کے ریکارڈ سے لکھی گئی۔ موجودہ ورژن کے لیے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a> دیکھیں۔</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.4]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-4/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-4/"/>
+        <updated>2026-10-31T18:42:51.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.4 نے اختیاری Firebase اڈاپٹرز کے نام StorageType میں شامل کیے، اس لیے { storage: 'firestore' } اور { storage: 'realtime' } کسی cast کے بغیر درست مانے جاتے ہیں۔]]></summary>
+        <content type="html"><![CDATA[<p>ورژن 3.1.4 اختیاری Firebase اڈاپٹرز کے TypeScript نام درست کرتا ہے۔ Firestore یا Realtime Database اڈاپٹر رجسٹر کرنے کے بعد آپ کسی type cast کے بغیر <code>{ storage: 'firestore' }</code> یا <code>{ storage: 'realtime' }</code> چن سکتے ہیں۔</p>
+<!-- -->
+<p>رن ٹائم پر یہ اڈاپٹرز پہلے سے چلتے تھے۔ یہ ریلیز ان کے نام <code>StorageType</code> میں شامل کرتی ہے اور README میں ریلیز کی ہدایات تازہ کرتی ہے؛ رن ٹائم کا رویہ نہیں بدلتا۔ اختیاری Firebase اڈاپٹر کو چننے سے پہلے رجسٹر کریں، اور جو راستہ آپ کی ایپ استعمال کرتی ہے اسے جانچیں۔</p>
+<p>اپ گریڈ کی کمانڈ:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@3.1.4</span><br></div></code></pre></div></div></div>
+<p>ریلیز کی پوری تفصیل <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کے ریکارڈ</a> میں پڑھیں۔</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/ur/guides/platforms/firebase/">Firebase گائیڈ</a> دکھاتی ہے کہ Firestore اور Realtime Database اڈاپٹرز کو چننے سے پہلے رجسٹر کیسے کریں۔</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.3]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-3/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-3/"/>
+        <updated>2026-10-31T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.3 میں صرف ڈاکیومنٹیشن بدلی ہے: README سے CI کا بیج ہٹا دیا گیا، کیونکہ ریلیزز مقامی طور پر بلڈ اور جانچی جاتی ہیں۔ آپ کے کوڈ میں کچھ نہیں بدلنا۔]]></summary>
+        <content type="html"><![CDATA[<p>صرف ڈاکیومنٹیشن: README سے CI کا بیج ہٹا دیا گیا، کیونکہ ریلیزز مقامی طور پر بلڈ اور جانچی جاتی ہیں۔</p>
+<!-- -->
+<p>صرف ڈاکیومنٹیشن: کوڈ، API یا <code>dist/</code> میں کوئی تبدیلی نہیں۔</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">جو بدلا<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-3/#changed" class="hash-link" aria-label="جو بدلا کا براہ راست لنک" title="جو بدلا کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>README:</strong> CI کا بیج ہٹا دیا گیا (ریلیزز مقامی طور پر بلڈ اور جانچی جاتی ہیں؛ ہوسٹ کیا ہوا CI نہیں ہے)، اور حدود والا حصہ بتاتا ہے کہ جانچیں ہر ریلیز سے پہلے چلتی ہیں۔</li>
+</ul>
+<p>پوری تاریخ: <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a>۔ انسٹال: <code>yarn add strata-storage@3.1.3</code>۔</p>
+<p>پیکیج نیا ہے؟ <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/quick-start/">فوری آغاز</a> سے شروع کریں: براؤزر میں ایک بار لکھنا اور ایک بار پڑھنا۔</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.2]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-2/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-2/"/>
+        <updated>2026-10-30T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.2 میں API نہیں بدلا: انسٹال اسکرپٹ ہٹ گیا، CLI اب bin/ میں ہے، اور Android SDK کی متبادل ویلیوز 36 ہیں۔ آپ کے لیے اس کا مطلب یہاں ہے۔]]></summary>
+        <content type="html"><![CDATA[<p>API میں کوئی تبدیلی نہیں: انسٹال اسکرپٹ ہٹ گیا، CLI اب bin/ میں ہے، اور Android SDK کی متبادل ویلیوز 36 ہیں۔</p>
+<!-- -->
+<p>JavaScript یا API میں کوئی تبدیلی نہیں: <code>dist/</code> ورژن 3.1.1 کے برابر ہے۔</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="removed">جو ہٹایا گیا<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-2/#removed" class="hash-link" aria-label="جو ہٹایا گیا کا براہ راست لنک" title="جو ہٹایا گیا کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>postinstall</code> اسکرپٹ۔</strong> پیکیج انسٹال کرنے سے اب آپ کے پراجیکٹ میں کچھ نہیں چلتا؛ یہ جو سیٹ اپ کے قدم دکھاتا تھا (Capacitor ایپس کے لیے <code>npx cap sync</code> سمیت) وہ README کے فوری آغاز میں ہیں۔</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">جو بدلا<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-2/#changed" class="hash-link" aria-label="جو بدلا کا براہ راست لنک" title="جو بدلا کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>npx strata-storage</code> CLI، <code>scripts/</code> سے <code>bin/</code> میں منتقل ہوا۔</strong> کمانڈ وہی ہے۔</li>
+<li class=""><strong>Android:</strong> متبادل <code>compileSdkVersion</code> اور <code>targetSdkVersion</code> (جو تبھی استعمال ہوتے ہیں جب آپ کی ایپ انہیں سیٹ نہ کرے) اب 36 ہیں۔ آپ کی ایپ کی اپنی ویلیوز اب بھی ترجیح رکھتی ہیں۔</li>
+<li class=""><strong>بلڈ اور جانچیں:</strong> اپنے بلڈ اسکرپٹ کی جگہ <code>tsc</code> + <code>tsc-alias</code> ہیں، اور <code>yarn gates</code> میں typecheck، lint، build اور بنے ہوئے <code>dist/</code> پر Vitest کے ٹیسٹ چلتے ہیں (اسٹوریج کی کیز پہچاننے کی جانچ اور README میں ورژن کی سطر)۔</li>
+</ul>
+<p>پوری تاریخ: <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a>۔ انسٹال: <code>yarn add strata-storage@3.1.2</code>۔</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/ur/installation/">انسٹالیشن کے صفحے</a> پر پیکیج اور اختیاری Capacitor اڈاپٹرز انسٹال کرنے کے موجودہ قدم ہیں۔</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-1/"/>
+        <updated>2026-10-21T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.1 میں ایک ہی کی پر سادہ امپورٹ درست ہوا: اندراج اپنی ہی کی پر امپورٹ کرنے سے منتقل شدہ ویلیو کھونے کے بجائے برقرار رہتی ہے (ISSUE-14)۔]]></summary>
+        <content type="html"><![CDATA[<p>ایک ہی کی پر سادہ امپورٹ میں منتقل شدہ ویلیو برقرار رہتی ہے (ISSUE-14)۔</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">درستیاں<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-1/#fixed" class="hash-link" aria-label="درستیاں کا براہ راست لنک" title="درستیاں کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>ایک ہی کی پر سادہ امپورٹ منتقل شدہ ویلیو برقرار رکھتا ہے</strong> (ISSUE-14)۔ <code>keyPrefix: false</code> کی وجہ سے سادہ اصل اور نئی جگہ کی اصل کی ایک ہی ہو تو <code>importRawSync</code> اب نیا لکھا ہوا Strata ریپر مٹانے کے بجائے رکھتا ہے۔ الگ کیز والے امپورٹ میں اصل اندراج اب بھی تبھی ہٹتا ہے جب نئی جگہ لکھنا کامیاب ہو جائے۔</li>
+</ul>
+<p>پوری تاریخ: <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a>۔ انسٹال: <code>yarn add strata-storage@3.1.1</code>۔</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/ur/api/core/strata/#importrawsync"><code>importRawSync()</code> کا حوالہ</a> دکھاتا ہے کہ سادہ امپورٹ کیسے چلتا ہے، ایک ہی کی والی اس صورت سمیت جو اس ریلیز میں درست ہوئی۔</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-1/"/>
+        <updated>2026-09-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.0.1 میں Android کا بلڈ ٹھیک ہوا: موجودہ Android Gradle Plugin والی ایپس پھر سے strata-storage کنفیگر کر سکتی ہیں (ISSUE-12)۔ API یا ڈیٹا نہیں بدلا۔]]></summary>
+        <content type="html"><![CDATA[<p>Android: موجودہ AGP والی ایپس پھر سے strata-storage کنفیگر کر سکتی ہیں (ISSUE-12)۔</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">درستیاں<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-1/#fixed" class="hash-link" aria-label="درستیاں کا براہ راست لنک" title="درستیاں کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Android: موجودہ AGP والی ایپس <code>:strata-storage</code> کنفیگر نہیں کر پاتی تھیں</strong> (ISSUE-12)۔ <code>android/build.gradle</code> میں <code>getDefaultProguardFile('proguard-android.txt')</code> کا حوالہ تھا، جسے Android Gradle Plugin کے موجودہ ورژنز کنفیگر ہوتے وقت رد کر دیتے ہیں کیونکہ اس میں <code>-dontoptimize</code> ہے؛ یوں پوری ایپ کا بلڈ ناکام ہوتا تھا، حالانکہ لائبریری <code>minifyEnabled false</code> رکھتی ہے۔ اب ہر سرکاری Capacitor پلگ اِن کی طرح <code>proguard-android-optimize.txt</code> استعمال ہوتا ہے۔ JavaScript یا API میں کوئی تبدیلی نہیں۔</li>
+</ul>
+<p>پوری تاریخ: <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a>۔ انسٹال: <code>yarn add strata-storage@3.0.1</code>۔</p>
+<p>Android پر نیٹو اڈاپٹرز سیٹ اپ کر رہے ہیں؟ <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/guides/platforms/android/">Android گائیڈ</a> میں Capacitor پلگ اِن اور یہ بات ہے کہ ہر اڈاپٹر کون سا اسٹور استعمال کرتا ہے۔</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-0/"/>
+        <updated>2026-09-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.0 میں importRawSync شامل ہوا، جو localStorage یا sessionStorage کا کسی اور کا لکھا ہوا ایک اندراج Strata کے اپنے فارمیٹ میں لیتا ہے؛ ریلیز کی درستیاں بھی ساتھ ہیں۔]]></summary>
+        <content type="html"><![CDATA[<p>importRawSync کسی اور کا لکھا ہوا localStorage یا sessionStorage کا ایک اندراج اپناتا ہے؛ sessionStorage کی کیز پر پھر سے سابقہ لگتا ہے (ISSUE-13)۔</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">جو شامل ہوا<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-0/#added" class="hash-link" aria-label="جو شامل ہوا کا براہ راست لنک" title="جو شامل ہوا کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>importRawSync(rawKey, key, options)</code></strong>: کسی اور کا لکھا ہوا <code>localStorage</code> / <code>sessionStorage</code> کا ایک اندراج، جسے اس کی عین اصل کی سے بتایا گیا ہو، strata کی ایک کی میں لیتا ہے اور اصل مٹا دیتا ہے۔ یہ اس ڈیٹا کی منتقلی کا راستہ ہے جو اس لائبریری نے نہیں لکھا (strata سے پہلے کا zustand اسٹور، یا سیدھا <code>setItem</code>)؛ خودکار راستے اسے جان بوجھ کر کبھی نہیں اپناتے۔ سٹرنگ جوں کی توں رہتی ہے؛ <code>key</code> پر پہلے سے ویلیو ہو تو وہی رہتی ہے اور کچھ منتقل نہیں ہوتا۔ اس کی ضرورت ZTools کے 22 zustand اسٹورز strata پر لاتے ہوئے سامنے آئی۔</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">درستیاں<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-1-0/#fixed" class="hash-link" aria-label="درستیاں کا براہ راست لنک" title="درستیاں کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>sessionStorage</code> کی کیز پر سابقہ نہیں لگتا تھا</strong> (ISSUE-13)۔ 3.0.0 کی ڈاکیومنٹیشن کے مطابق دونوں ویب جگہیں <code>strata:</code> کے ساتھ لکھی جاتی تھیں، مگر <code>SessionStorageAdapter</code> کا کنسٹرکٹر اپنا سابقہ ڈیفالٹ طور پر <code>''</code> رکھتا تھا اور مشترکہ ڈیفالٹ پر حاوی ہو جاتا تھا۔ اب یہ <code>DEFAULT_WEB_KEY_PREFIX</code> استعمال کرتا ہے؛ بغیر سابقے والی موجودہ ریپر کیز پڑھے جانے پر خود منتقل ہو جاتی ہیں۔</li>
+</ul>
+<p>پوری تاریخ: <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a>۔ انسٹال: <code>yarn add strata-storage@3.1.0</code>۔</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/ur/api/core/strata/#importrawsync"><code>importRawSync()</code> کے حوالے</a> میں اس کا سگنیچر، لوٹائی جانے والی ویلیو اور وہ صورتیں ہیں جن میں یہ <code>null</code> لوٹاتا ہے۔</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.0.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-0/"/>
+        <updated>2026-09-01T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.0.0 میں localStorage اور sessionStorage کی کیز پر strata: کا سابقہ لگتا ہے اور 2.x کی موجودہ کیز پڑھتے وقت منتقل ہوتی ہیں؛ مائیگریشن کے قدم ساتھ ہیں۔]]></summary>
+        <content type="html"><![CDATA[<p>ویب اڈاپٹرز اب اپنی کیز پر strata: کا سابقہ لگاتے ہیں، اور موجودہ ڈیٹا خود منتقل ہوتا ہے۔</p>
+<!-- -->
+<p><strong>غیر مطابق تبدیلی: ویب اڈاپٹرز اب اپنی کیز پر <code>strata:</code> کا سابقہ لگاتے ہیں۔</strong> ایک سطر سے پرانا رویہ واپس آ جاتا ہے، اور موجودہ ڈیٹا پڑھے جانے پر خود منتقل ہوتا ہے۔ پھر بھی اپ گریڈ سے پہلے مائیگریشن کے نوٹس پڑھیں، کیونکہ جہاں اس لائبریری کے باہر سے اصل کی پڑھی جاتی ہو وہاں سابقہ بند رکھنا ضروری ہے۔</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">غیر مطابق تبدیلیاں<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-0/#breaking" class="hash-link" aria-label="غیر مطابق تبدیلیاں کا براہ راست لنک" title="غیر مطابق تبدیلیاں کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>localStorage</code> اور <code>sessionStorage</code> کی کیز اب <code>strata:</code> کے سابقے کے ساتھ لکھی جاتی ہیں۔</strong> <code>DEFAULT_WEB_KEY_PREFIX</code> ایکسپورٹ ہوتا ہے۔ اس ریلیز سے پہلے ڈیفالٹ سابقہ خالی سٹرنگ تھا، یعنی اس لائبریری کی کیز اوریجن کے ہر دوسرے اسکرپٹ کی کیز کے بیچ بغیر سابقے کے پڑی رہتی تھیں۔ 2.9.0 نے اسے <em>محفوظ</em> بنایا (کی ہماری تبھی ہے جب اس کی ویلیو <code>StorageValue</code> ریپر ہو)، اور یہ اسے <em>صاف ستھرا</em> بناتا ہے، تاکہ ہماری کیز نام سے بھی پہچانی جائیں۔
+<ul>
+<li class=""><code>cookies</code> نہیں بدلیں: ان کا ڈیفالٹ پہلے سے <code>strata_</code> تھا، اور انہیں بدلنے سے موجودہ cookies بے فائدہ ٹوٹ جاتیں۔</li>
+<li class=""><code>indexedDB</code> اور <code>cache</code> کا اپنے نام کا اسٹور ہے، <code>memory</code> کا اپنا Map ہے، اور URL اڈاپٹر اپنے پیرامیٹرز پر پہلے سے سابقہ لگاتا ہے۔ ان میں سے کوئی کسی اور اسکرپٹ کی کیز سے نہیں ٹکرا سکتا، اس لیے کوئی نہیں بدلا۔</li>
+<li class=""><code>namespace</code> الگ چیز ہے اور اس پر کوئی اثر نہیں۔ اصل کی <code>&lt;keyPrefix&gt;&lt;namespace&gt;:&lt;key&gt;</code> ہے۔</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">جو شامل ہوا<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-0/#added" class="hash-link" aria-label="جو شامل ہوا کا براہ راست لنک" title="جو شامل ہوا کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>keyPrefix</code></strong>: 3.0 سے پہلے والے رویے کے لیے <code>false</code> (یا <code>''</code>) رکھیں، یا اپنے سابقے کے لیے سٹرنگ دیں۔ اڈاپٹر کا اپنا <code>adapters.localStorage.prefix</code> اب بھی اس پر ترجیح رکھتا ہے۔</li>
+<li class=""><strong><code>migrateLegacyKeys</code></strong> (ڈیفالٹ <code>true</code>): 3.0 سے پہلے کے بغیر سابقے والے اندراج پڑھتے وقت اپناتا ہے۔</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="migration">مائیگریشن<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-0/#migration" class="hash-link" aria-label="مائیگریشن کا براہ راست لنک" title="مائیگریشن کا براہ راست لنک" translate="no">​</a></h2>
+<p><strong>زیادہ تر لوگوں کو کچھ نہیں کرنا۔</strong> <code>strata:&lt;key&gt;</code> پر کچھ نہ ملے تو اڈاپٹر سادہ <code>&lt;key&gt;</code> دیکھتا ہے، اور ویلیو ہماری ہو تو اسے سابقے کے نیچے منتقل کر کے لوٹا دیتا ہے۔ آپ کے ڈیٹا تک رسائی برقرار رہتی ہے۔</p>
+<p>اس مائیگریشن کی تین باتیں، ہر ایک براؤزر میں جانچی ہوئی:</p>
+<ul>
+<li class=""><strong>ایک ایک کی، پڑھتے وقت؛ اکٹھا کبھی نہیں۔</strong> اکٹھی منتقلی اوریجن کا ہر بغیر سابقے والا ریپر اپنا لیتی، ان کیز سمیت جو کسی ایسے انسٹنس کی ہوں جس نے سابقہ بند رکھا ہو یا 2.x پر چلنے والی ساتھ کی کسی ایپ کی۔</li>
+<li class=""><strong>جو ویلیو ہماری نہیں، اسے کبھی نہیں اپناتا</strong>؛ یہ محفوظ ہی 2.9.0 کی ریپر والی جانچ کی وجہ سے ہے۔ آزمائش کے لیے رکھی گئی <code>_cltk</code> وہیں رہتی ہے جہاں تھی۔</li>
+<li class=""><strong>موجودہ ویلیو کبھی نہیں مٹاتا۔</strong> سابقے والی کی پر پہلے سے ویلیو ہو تو وہی رہتی ہے اور پرانا اندراج نہیں چھیڑا جاتا۔</li>
+</ul>
+<p>🔴 <strong>اس لائبریری کے باہر کوئی چیز اصل کی براہِ راست پڑھتی ہو تو <code>keyPrefix: false</code> رکھیں</strong>، جیسے صفحہ بننے سے پہلے، کسی ماڈیول کے لوڈ ہونے سے بھی پہلے چلنے والا تھیم کا اسکرپٹ، یا اپنی سطح خود پڑھنے والا لاگر۔ ایسے کوڈ کو کی کا عین نام معلوم ہوتا ہے، اور سابقہ وہ نام بدل دیتا ہے۔ مائیگریشن <em>ڈیٹا</em> کو اس لائبریری کے ذریعے قابلِ رسائی رکھتی ہے؛ جس کوڈ میں کی کا نام پکا لکھا ہو، اسے ٹھیک نہیں کر سکتی۔</p>
+<div class="block_iprY"><div class="language-typescript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-typescript codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token comment" style="color:#66665a;font-style:italic">// Frozen physical key names, or an external reader — keep 2.x behaviour:</span><span class="token plain"></span><br></div><div class="token-line"><span class="token plain"></span><span class="token keyword" style="color:#00009f">export</span><span class="token plain"> </span><span class="token keyword" style="color:#00009f">const</span><span class="token plain"> storage </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">defineStorage</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> keyPrefix</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#1b706e">false</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">)</span><span class="token punctuation" style="color:#393A34">;</span><br></div></code></pre></div></div></div>
+<p>🔴 <strong>ایک ہی اوریجن پر دو ایپس، جن میں سے ایک ابھی 2.x پر ہے:</strong> اپ گریڈ کی ہوئی ایپ پر <code>migrateLegacyKeys: false</code> رکھیں، تاکہ وہ ایسی کیز منتقل نہ کرے جو دوسری ایپ اب بھی پڑھتی ہے۔ بہتر یہ ہے کہ ہر ایپ کو <code>namespace</code> دیں؛ وہ اس ریلیز سے پہلے بھی آپس میں ٹکرا رہی تھیں۔</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">درستیاں<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-0/#fixed" class="hash-link" aria-label="درستیاں کا براہ راست لنک" title="درستیاں کا براہ راست لنک" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>چلتا ہوا ٹائمر اب Node کے پروسیس کو زندہ نہیں رکھتا۔</strong> <code>setInterval</code> event loop کو کھلا رکھتا ہے، اس لیے انسٹنس بنانے والا چھوٹا اسکرپٹ (بلڈ کا قدم، CLI، SSR کی تیاری) <code>close()</code> کال کیے بغیر ختم نہیں ہوتا تھا۔ پیمائش: ایک <code>set</code>/<code>get</code> کرنے والا اسکرپٹ 120s پر بند کیے جانے تک اٹکا رہا، اور اب فوراً ختم ہو جاتا ہے۔ تینوں ٹائمرز (اڈاپٹر کا TTL، تمام اڈاپٹرز کی صفائی، خودکار بیک اپ) پر اب <code>unref</code> لگتا ہے؛ براؤزرز میں اس کا کوئی اثر نہیں۔</li>
+</ul>
+<p>پوری تاریخ: <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a>۔ انسٹال: <code>yarn add strata-storage@3.0.0</code>۔</p>
+<p>اپ ڈیٹ سے پہلے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/configuration/#key-prefix">کی کا سابقہ اور 3.0.0 کی مائیگریشن</a> پڑھیں: اس میں ہے کہ پرانی کی کب منتقل ہوتی ہے اور <code>keyPrefix: false</code> سے اصل کی کیسے برقرار رکھی جائے۔</p>]]></content>
+    </entry>
+</feed>

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="rss.xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Strata Storage release notes</title>
+        <link>https://stratastorage-docs.aoneahsan.com/ja/blog/</link>
+        <description>Every Strata Storage release, newest first.</description>
+        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>ja</language>
+        <copyright>Made by the Strata Storage team.</copyright>
+        <item>
+            <title><![CDATA[Strata Storage 5.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-0/</guid>
+            <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[データに届かない、または暗号化されていないのに、Strata が何も知らせずに動き続けていた場合への修正が 5 つあります。4 つはコードから見える動作を変えるため、メジャーリリースです。]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-500">Strata Storage 5.0.0 の変更点<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-0/#what-changed-in-strata-storage-500" class="hash-link" aria-label="Strata Storage 5.0.0 の変更点 への直接リンク" title="Strata Storage 5.0.0 の変更点 への直接リンク" translate="no">​</a></h2>
+<p>データに届かない、または暗号化されていないのに、Strata が何も知らせずに動き続けていた場合への修正が 5 つあります。そのうち 4 つはコードから見える動作を変えるため、メジャーリリースとしました。</p>
+<!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">破壊的変更<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-0/#breaking" class="hash-link" aria-label="破壊的変更 への直接リンク" title="破壊的変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>読み取りに失敗するとエラーを投げます。</strong> 4 つのネイティブの保存先、<code>localStorage</code>、<code>sessionStorage</code>、Cache API の <code>get()</code> は、これまで、何も保存されていないときも、読み取りに失敗したときも <code>null</code> を返していました。今は、失敗すると新しい <code>StorageReadError</code>（<code>code: 'STORAGE_READ_FAILED'</code>）でリジェクトされ、<code>null</code> は何も保存されていないことを意味します。<code>null</code> を「ログアウト済み」として扱っているなら、鍵の保管場所がロックされていただけでユーザーをログアウトさせることがなくなります。</li>
+<li class=""><strong><code>secure</code> は、暗号化されていない保存先に決して切り替わりません。</strong> <code>defaultStorages: ['secure', 'localStorage']</code> でネイティブのアダプターが登録されていないとき、4.x は値を <code>localStorage</code> に書き込んでいました。5.0 はエラーを投げます。ブラウザーでだけ許すには <code>allowInsecureFallback: 'web'</code> を、どこでも許すには <code>true</code> を設定してください。一覧にあるほかの保存先が登録されていない場合は、これまでどおり飛ばし、コンソールに警告を 1 回出します。</li>
+<li class=""><strong>すぐ使える <code>storage</code> は <code>strata-storage/default</code> に移りました。</strong> <code>ensureInitialized</code> と既定のエクスポートも一緒です。<code>strata-storage</code> をインポートしても、もうインスタンスは作られません。小さなエクスポートを 1 つ取り込むときの大きさは、gzip 後 20.4 kB から 0.3 kB に減りました。<code>defineStorage()</code> を呼ぶアプリは、これまでどおりウェブのアダプターを含み、0.9 kB 増えます。</li>
+<li class=""><strong><code>strata-storage/capacitor</code> は、自分で <code>@capacitor/core</code> をインポートします。</strong> 以前は <code>window.Capacitor</code> でプラグインを探していましたが、これはアプリが <code>@capacitor/core</code> を読み込んだ後でなければ動きません。それより前だと、すべてのネイティブの保存先が、使えないと報告したままになっていました。</li>
+<li class=""><strong>プラグインのブラウザー版は、<code>secure</code> を提供しなくなりました。</strong> 以前は、その値を暗号化せずに IndexedDB に置いていました。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">変更<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-0/#changed" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Android の暗号化は、Android Keystore に置いた鍵を使います</strong>（項目には AES-256-GCM、その名前には HMAC-SHA256）。Jetpack の非推奨の <code>EncryptedSharedPreferences</code> に代わるものです。4.x が書いた値は、それぞれ最初に読み取るときに新しいファイルへ移り、古いコピーは、新しいものがディスクに書かれた後にだけ消えます。Gradle の非推奨の通知は出なくなりました。自分のネイティブのコードが古いファイルを直接開いているなら、代わりに Strata を通して値を読み取ってください。</li>
+<li class="">ネイティブのエラーは、メッセージに原因を含みます。</li>
+<li class="">開発用の依存とデモアプリを、今のリリースに更新しました。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修正<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-0/#fixed" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">IndexedDB の接続や Cache が別のタブに閉じられても、次の呼び出しで開き直します。以前は、ページを再読み込みするまで失敗していました。</li>
+<li class="">iOS：ストレージのクラスで、Objective-C が表せないメソッドに <code>@objc</code> を付けないようにしました。Swift コンパイラーが拒むためです。このリリースの iOS のソースは、まだコンパイルして確かめていません。ビルドでエラーが出たら、issue を立ててください。</li>
+<li class="">Android と iOS は、SQLite の壊れた行やファイルを、存在しないものとして扱わずに報告します。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deprecated">非推奨<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-0/#deprecated" class="hash-link" aria-label="非推奨 への直接リンク" title="非推奨 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>4.x は終了し、新しいリリースはもうありません。</strong> 5.x を使ってください。<a href="https://stratastorage-docs.aoneahsan.com/migration/#from-4x-to-50" target="_blank" rel="noopener noreferrer" class="">移行の手順</a>に沿って進めてください。</li>
+</ul>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
+<p>リリースの記録は、<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完全な変更履歴</a>をご覧ください。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 4.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-4-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-4-0-1/</guid>
+            <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 4.0.1 は、Capacitor 9 のアプリ向けに、開発用と Android のデモのツールチェーンを更新します。ストレージの API とデータ形式は変わりません。]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-401">Strata Storage 4.0.1 の変更点<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-4-0-1/#what-changed-in-strata-storage-401" class="hash-link" aria-label="Strata Storage 4.0.1 の変更点 への直接リンク" title="Strata Storage 4.0.1 の変更点 への直接リンク" translate="no">​</a></h2>
+<p>Strata Storage 4.0.1 は、Capacitor 9 のアプリ向けに、開発用と Android のデモのツールチェーンを更新します。ストレージの API とデータ形式は変わりません。Android Gradle Plugin は 9.5.3、Gradle は 9.9.3、Google Services は 4.6.0、AndroidX WebKit は 1.18.0 になりました。</p>
+<!-- -->
+<p>Android ライブラリのビルドは、lint のエラーがあると失敗するようになりました。デモのリリースはリソースを縮小するので、lint のレポートが完了します。実行時の依存はこれまでどおりゼロで、Capacitor 9 のピア依存の範囲も変わりません。アプリが Capacitor 8 を使っているなら、3.x のまま使えますが、3.x に新しいリリースはありません。</p>
+<p>Capacitor 9 のアプリを更新するには：</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@4.0.1</span><br></div></code></pre></div></div></div>
+<p>リリースの記録は、<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完全な変更履歴</a>をご覧ください。</p>
+<p>Capacitor 9 の準備そのものは、<a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">Capacitor ガイド</a>、続いて<a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">実機での検証</a>に沿って進めてください。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 4.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-4-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-4-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 4.0.0 は、ネイティブのプラグインを Capacitor 9 に移し、Android API 26 または iOS 16 が必要です。Capacitor 8 のアプリ向けの最後のバージョンは 3.1.7 です。]]></description>
+            <content:encoded><![CDATA[<p>ネイティブのプラグインが <a class="" href="https://stratastorage-docs.aoneahsan.com/ja/guides/platforms/capacitor/">Capacitor 9</a> に移ります。Android API 26 以降、または iOS 16 以降が必要です。</p>
+<!-- -->
+<p>Android のプラグインは、自分の R8 ルールをアプリに提供し、API 37 でコンパイルするようになりました。アプリがまだ Capacitor 8 なら、使える最後のバージョンは 3.1.7 です。新しい修正が入るのは、最新のメジャーバージョンだけです。</p>
+<p>変更履歴をもとに、2026 年 12 月 24 日に書きました。今のバージョンは<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>をご覧ください。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.7]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-7/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-7/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.7 はドキュメントだけの変更です。README の冒頭に、パッケージの公開先の表を置きました。コードの変更は必要ありません。]]></description>
+            <content:encoded><![CDATA[<p>ドキュメントだけの変更です。README の冒頭に、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/apps/">Strata Storage の公開先</a>の表を置きました。npm、ウェブサイト、ドキュメントです。</p>
+<!-- -->
+<p>変更履歴をもとに、2026 年 12 月 24 日に書きました。今のバージョンは<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>をご覧ください。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.6]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-6/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-6/</guid>
+            <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.6 では、オンにするまで、暗号化、圧縮、同期のコードがバンドルに入りません。圧縮（minify）後で約 11 kB の分です。API は変わりません。]]></description>
+            <content:encoded><![CDATA[<p><a class="" href="https://stratastorage-docs.aoneahsan.com/ja/guides/features/encryption/">暗号化</a>、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/guides/features/compression/">圧縮</a>、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/guides/features/sync/">同期</a>をオフにしているストアに、そのコードが入らなくなりました。</p>
+<!-- -->
+<p><code>Strata</code> は、この 3 つのマネージャーを <code>initialize()</code> の間に、設定でその機能をオンにしているときだけ読み込むようになりました。圧縮（minify）後のコードで約 11 kB の分です。このパッケージを使うあるアプリでは、最初の読み込みが gzip 後で 3.3 kB 減りました。API と実行時の動作は変わらず、3 つのマネージャーはこれまでどおりエクスポートされています。</p>
+<p>変更履歴をもとに、2026 年 12 月 24 日に書きました。今のバージョンは<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>をご覧ください。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.5]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-5/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-5/</guid>
+            <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.5 は保守のリリースです。README に、プロジェクトに必要な正しい Node のバージョンを書き、ビルドのツールを最新にしました。API の変更はありません。]]></description>
+            <content:encoded><![CDATA[<p>保守のリリースです。API と、実行されるコードは変わりません。</p>
+<!-- -->
+<p>README の Node の行を直しました。プロジェクトに必要なのは <a class="" href="https://stratastorage-docs.aoneahsan.com/ja/installation/">Node 24.13 以降</a>です。パッケージのビルドに使う Node のバージョンは別の数字で、以前の文では 2 つが混ざっていました。ビルド、lint、テストのツールは、最新の安定版に移しました。</p>
+<p>変更履歴をもとに、2026 年 12 月 24 日に書きました。今のバージョンは<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>をご覧ください。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.4]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-4/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-4/</guid>
+            <pubDate>Sat, 31 Oct 2026 18:42:51 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.4 は、任意の Firebase アダプターの名前を StorageType に加えます。{ storage: 'firestore' } と { storage: 'realtime' } が、キャストなしで型チェックを通ります。]]></description>
+            <content:encoded><![CDATA[<p>バージョン 3.1.4 は、任意の Firebase アダプターの TypeScript での名前を直します。Firestore または Realtime Database のアダプターを登録すれば、型のキャストなしで <code>{ storage: 'firestore' }</code> や <code>{ storage: 'realtime' }</code> を選べます。</p>
+<!-- -->
+<p>アダプターは、実行時にはすでに動いていました。このリリースは、その名前を <code>StorageType</code> に加え、README のリリースの説明を更新するもので、実行時の動作は変わりません。任意の Firebase アダプターは選ぶ前に登録し、アプリが使う経路を試してください。</p>
+<p>更新するには：</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@3.1.4</span><br></div></code></pre></div></div></div>
+<p>正確なリリースの記録は、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">完全な変更履歴</a>をご覧ください。</p>
+<p>Firestore と Realtime Database のアダプターを選ぶ前に登録する方法は、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/guides/platforms/firebase/">Firebase ガイド</a>で説明しています。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.3]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-3/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-3/</guid>
+            <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.3 はドキュメントだけの変更です。リリースは手元でビルドして検証しているため、README から CI のバッジをなくしました。コードの変更は必要ありません。]]></description>
+            <content:encoded><![CDATA[<p>ドキュメントだけの変更です。リリースは手元でビルドして検証しているため、README から CI のバッジをなくしました。</p>
+<!-- -->
+<p>ドキュメントだけの変更です。コード、API、<code>dist/</code> に変更はありません。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">変更<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-3/#changed" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>README：</strong> CI のバッジをなくしました（リリースは手元でビルドして検証していて、ホスト型の CI はありません）。制限の節には、リリースのたびに品質の確認を実行すると書きました。</li>
+</ul>
+<p>これまでの変更は<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>に、インストールは <code>yarn add strata-storage@3.1.3</code> で。</p>
+<p>このパッケージが初めてなら、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/quick-start/">クイックスタート</a>から始めてください。ブラウザーでの書き込みと読み取りを 1 回ずつ行います。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.2]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-2/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-2/</guid>
+            <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.2 に API の変更はありません。インストール時のスクリプトをなくし、CLI を bin/ に移し、Android SDK のフォールバックは 36 になりました。その影響を説明します。]]></description>
+            <content:encoded><![CDATA[<p>API の変更はありません。インストール時のスクリプトをなくし、CLI を bin/ に移し、Android SDK のフォールバックは 36 になりました。</p>
+<!-- -->
+<p>JavaScript と API に変更はありません。<code>dist/</code> は 3.1.1 のものと同等です。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="removed">削除<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-2/#removed" class="hash-link" aria-label="削除 への直接リンク" title="削除 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>postinstall</code> スクリプト。</strong> パッケージをインストールしても、プロジェクトでは何も実行されなくなりました。以前表示していた準備の手順（Capacitor アプリの <code>npx cap sync</code> を含む）は、README のクイックスタートにあります。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">変更<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-2/#changed" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>npx strata-storage</code> の CLI を <code>scripts/</code> から <code>bin/</code> に移しました。</strong> コマンドは変わりません。</li>
+<li class=""><strong>Android：</strong> フォールバックの <code>compileSdkVersion</code> と <code>targetSdkVersion</code>（アプリが設定していないときだけ使われます）は 36 になりました。アプリ自身の値がこれまでどおり優先されます。</li>
+<li class=""><strong>ビルドと品質の確認：</strong> 独自のビルドスクリプトを <code>tsc</code> と <code>tsc-alias</code> に置き換えました。<code>yarn gates</code> は、型チェック、lint、ビルドと、ビルド済みの <code>dist/</code> に対する Vitest のテスト（ストレージの持ち主の判定と、README のバージョンの行）を実行します。</li>
+</ul>
+<p>これまでの変更は<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>に、インストールは <code>yarn add strata-storage@3.1.2</code> で。</p>
+<p>パッケージと、任意の Capacitor アダプターの今のインストール手順は、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/installation/">インストールのページ</a>にあります。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-1/</guid>
+            <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.1 は、同じキーへの生データの取り込みを直します。項目を元と同じキーに取り込んでも、移した値が失われず、残るようになりました（ISSUE-14）。]]></description>
+            <content:encoded><![CDATA[<p>同じキーへの生データの取り込みで、移した値が残ります（ISSUE-14）。</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修正<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-1/#fixed" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>同じキーへの生データの取り込みで、移した値が保たれます</strong>（ISSUE-14）。<code>keyPrefix: false</code> のために、指定した生の元と移す先が同じ物理的なキーになるとき、<code>importRawSync</code> は、新しく書いた Strata のラッパーを削除せずに残すようになりました。キーが違う場合は、これまでどおり、移す先への書き込みが成功した後にだけ元を削除します。</li>
+</ul>
+<p>これまでの変更は<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>に、インストールは <code>yarn add strata-storage@3.1.1</code> で。</p>
+<p>生データの取り込みの仕組みは、このリリースで直した同じキーの場合も含めて、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/api/core/strata/#importrawsync"><code>importRawSync()</code> のリファレンス</a>で説明しています。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-1/</guid>
+            <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.0.1 は Android のビルドを直します。今の Android Gradle Plugin を使うアプリで、strata-storage をまた構成できます（ISSUE-12）。API とデータに変更はありません。]]></description>
+            <content:encoded><![CDATA[<p>Android：今の AGP を使うアプリで、strata-storage をまた構成できるようになりました（ISSUE-12）。</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修正<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-1/#fixed" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Android：今の AGP を使うアプリが <code>:strata-storage</code> の構成に失敗していました</strong>（ISSUE-12）。<code>android/build.gradle</code> が参照していた <code>getDefaultProguardFile('proguard-android.txt')</code> は、<code>-dontoptimize</code> を含むため、今の Android Gradle Plugin では構成の時点で拒まれます。そのため、ライブラリが <code>minifyEnabled false</code> を設定していても、アプリ全体のビルドが失敗していました。今は、公式の Capacitor プラグインと同じく <code>proguard-android-optimize.txt</code> を使います。JavaScript と API に変更はありません。</li>
+</ul>
+<p>これまでの変更は<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>に、インストールは <code>yarn add strata-storage@3.0.1</code> で。</p>
+<p>Android でネイティブのアダプターを準備するなら、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/guides/platforms/android/">Android ガイド</a>をご覧ください。Capacitor プラグインと、各アダプターが使う保存先を説明しています。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-0/</guid>
+            <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.0 は importRawSync を加えます。ほかのものが書いた localStorage や sessionStorage の項目を 1 つ、Strata の形式に取り込みます。同じリリースの修正も紹介します。]]></description>
+            <content:encoded><![CDATA[<p>importRawSync は、ほかのものが書いた localStorage や sessionStorage の項目を 1 つ取り込みます。sessionStorage のキーには、また接頭辞が付きます（ISSUE-13）。</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">追加<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-0/#added" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>importRawSync(rawKey, key, options)</code></strong>：正確な物理的なキーで指定した、ほかのものが書いた <code>localStorage</code> / <code>sessionStorage</code> の項目を 1 つだけ strata のキーに取り込み、元を削除します。このライブラリ以外が書いたデータ（strata を使う前の zustand のストア、直接の <code>setItem</code>）のための移行手段で、自動の経路はこうしたデータを意図して取り込みません。生の文字列はそのまま保たれます。<code>key</code> に既存の値があればそちらが優先され、何も移りません。ZTools の 22 個の zustand のストアを strata に移す作業で見つかりました。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修正<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-1-0/#fixed" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>sessionStorage</code> のキーに接頭辞が付いていませんでした</strong>（ISSUE-13）。3.0.0 のドキュメントは、両方のウェブの領域を <code>strata:</code> の下に書くと説明していましたが、<code>SessionStorageAdapter</code> のコンストラクターは接頭辞の既定値を <code>''</code> にして、共有の既定値を上書きしていました。今は <code>DEFAULT_WEB_KEY_PREFIX</code> を使います。接頭辞のない既存のラッパーのキーは、読み取り時に自動で移ります。</li>
+</ul>
+<p>これまでの変更は<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>に、インストールは <code>yarn add strata-storage@3.1.0</code> で。</p>
+<p>シグネチャ、戻り値、<code>null</code> を返す場合は、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/api/core/strata/#importrawsync"><code>importRawSync()</code> のリファレンス</a>にあります。</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-0/</guid>
+            <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.0.0 は、localStorage と sessionStorage のキーに strata: の接頭辞を付け、既存の 2.x のキーを読み取り時に移します。移行の手順も説明します。]]></description>
+            <content:encoded><![CDATA[<p>ウェブアダプターのキーに strata: の接頭辞が付くようになり、既存のデータは自動で移行します。</p>
+<!-- -->
+<p><strong>破壊的変更：ウェブアダプターのキーに <code>strata:</code> の接頭辞が付くようになりました。</strong> 1 行で以前の動作に戻せ、既存のデータは読み取り時に自動で移ります。それでも、更新の前に移行の注意を読んでください。このライブラリの外から物理的なキーを読んでいる場合は、接頭辞を使わない設定が必要だからです。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">破壊的変更<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-0/#breaking" class="hash-link" aria-label="破壊的変更 への直接リンク" title="破壊的変更 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>localStorage</code> と <code>sessionStorage</code> のキーは <code>strata:</code> の下に書かれるようになりました。</strong> <code>DEFAULT_WEB_KEY_PREFIX</code> をエクスポートしています。これまでの既定の接頭辞は空の文字列だったので、このライブラリのキーは、接頭辞のないまま、オリジンのほかのスクリプトのキーに混ざっていました。2.9.0 は、値が <code>StorageValue</code> のラッパーであるときだけ自分のキーとすることで、これを<em>安全</em>にしました。今回はそれを<em>整理</em>し、名前でも自分のキーを見分けられるようにします。
+<ul>
+<li class=""><code>cookies</code> は変わりません。すでに既定で <code>strata_</code> を使っていて、移しても既存の Cookie が壊れるだけで、得るものがないためです。</li>
+<li class=""><code>indexedDB</code> と <code>cache</code> は名前付きのストアを、<code>memory</code> は自分の Map を持ち、URL アダプターはすでにパラメーターに接頭辞を付けています。どれもほかのスクリプトのキーと衝突しないので、変わりません。</li>
+<li class=""><code>namespace</code> は別の仕組みで、影響はありません。物理的なキーは <code>&lt;keyPrefix&gt;&lt;namespace&gt;:&lt;key&gt;</code> です。</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">追加<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-0/#added" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>keyPrefix</code></strong>：3.0 より前の動作にするには <code>false</code>（または <code>''</code>）、自分の接頭辞にするには文字列を設定します。アダプターごとの <code>adapters.localStorage.prefix</code> が、これまでどおり優先されます。</li>
+<li class=""><strong><code>migrateLegacyKeys</code></strong>（既定は <code>true</code>）：3.0 より前の接頭辞のない項目を、読み取り時に取り込みます。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="migration">移行<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-0/#migration" class="hash-link" aria-label="移行 への直接リンク" title="移行 への直接リンク" translate="no">​</a></h2>
+<p><strong>ほとんどの利用者は、何もする必要がありません。</strong> <code>strata:&lt;key&gt;</code> に値がなければ、アダプターは接頭辞のない <code>&lt;key&gt;</code> を探し、その値がこのライブラリのものなら、接頭辞の下に移して返します。データには、これまでどおり届きます。</p>
+<p>この移行の 3 つの性質は、それぞれブラウザーで検証済みです。</p>
+<ul>
+<li class=""><strong>キーごとに、読み取り時に移し、一括では移しません。</strong> 一括にすると、接頭辞を使わない設定のインスタンスや、まだ 2.x を使う同じオリジンの別のアプリのキーまで、接頭辞のないラッパーをすべて取り込んでしまいます。</li>
+<li class=""><strong>自分のものでない値は、決して取り込みません。</strong> 移行が安全なのは、2.9.0 のラッパーの確認があるからです。試しに置いた <code>_cltk</code> は、元の場所にそのまま残ります。</li>
+<li class=""><strong>決して上書きしません。</strong> 接頭辞付きのキーにすでにある値が優先され、古い項目には触れません。</li>
+</ul>
+<p>🔴 <strong>このライブラリの外の何かが物理的なキーを直接読むなら、<code>keyPrefix: false</code> を使ってください。</strong> モジュールの読み込み前に動く描画前のテーマ用スクリプトや、自分のレベルを読むロガーなどです。そうした読み手はキーの名前を正確に知っていて、接頭辞はその足元で名前を変えてしまいます。移行は、このライブラリから<em>データ</em>に届く状態を保ちますが、名前を直接書いた読み手までは直せません。</p>
+<div class="block_iprY"><div class="language-typescript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-typescript codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token comment" style="color:#66665a;font-style:italic">// Frozen physical key names, or an external reader — keep 2.x behaviour:</span><span class="token plain"></span><br></div><div class="token-line"><span class="token plain"></span><span class="token keyword" style="color:#00009f">export</span><span class="token plain"> </span><span class="token keyword" style="color:#00009f">const</span><span class="token plain"> storage </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">defineStorage</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> keyPrefix</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#1b706e">false</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">)</span><span class="token punctuation" style="color:#393A34">;</span><br></div></code></pre></div></div></div>
+<p>🔴 <strong>1 つのオリジンを 2 つのアプリが共有し、片方がまだ 2.x の場合：</strong> 更新した側で <code>migrateLegacyKeys: false</code> を設定し、もう片方がまだ読むキーを移さないようにしてください。できれば、それぞれのアプリに <code>namespace</code> を付けるほうがよい方法です。この 2 つは、このリリースの前からすでに衝突していました。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修正<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-3-0-0/#fixed" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>動いているタイマーが、Node のプロセスを生かし続けることはなくなりました。</strong> <code>setInterval</code> はイベントループを開いたままにするので、インスタンスを作る短いスクリプト（ビルドの手順、CLI、SSR のウォームアップ）は、<code>close()</code> も呼ばない限り終了しませんでした。測定では、<code>set</code>/<code>get</code> を 1 回行うスクリプトが、120 秒で強制終了されるまで止まったままでしたが、今はすぐに終了します。3 つのタイマー（アダプターの TTL、アダプターをまたぐ片付け、自動バックアップ）はすべて <code>unref</code> されます。ブラウザーでは何も変わりません。</li>
+</ul>
+<p>これまでの変更は<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>に、インストールは <code>yarn add strata-storage@3.0.0</code> で。</p>
+<p>更新の前に、<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/configuration/#key-prefix">キーの接頭辞と 3.0.0 の移行</a>をお読みください。古いキーがいつ移るかと、<code>keyPrefix: false</code> で生のキーを保つ方法を説明しています。</p>]]></content:encoded>
+        </item>
+    </channel>
+</rss>

@@ -17,6 +17,7 @@ Install: `npm install strata-storage` (or `yarn add strata-storage`).
 Package: https://www.npmjs.com/package/strata-storage
 Docs: https://stratastorage-docs.aoneahsan.com/
 Website: https://stratastorage.aoneahsan.com/
+Languages: English at /, and /zh-Hans/, /hi/, /es/, /ar/, /fr/, /pt-BR/, /ru/, /ja/ and /ur/ for the other nine.
 For AI agents: https://stratastorage-docs.aoneahsan.com/ai/
 Full text (one file for ingestion): https://stratastorage-docs.aoneahsan.com/llms-full.txt
 

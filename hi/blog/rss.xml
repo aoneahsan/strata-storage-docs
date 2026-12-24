@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="rss.xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Strata Storage release notes</title>
+        <link>https://stratastorage-docs.aoneahsan.com/hi/blog/</link>
+        <description>Every Strata Storage release, newest first.</description>
+        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>hi</language>
+        <copyright>Made by the Strata Storage team.</copyright>
+        <item>
+            <title><![CDATA[Strata Storage 5.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-0/</guid>
+            <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[पाँच सुधार उन स्थितियों के लिए, जहाँ डेटा तक पहुँच नहीं थी या वह एन्क्रिप्ट नहीं था और Strata चुपचाप चलता रहता था। चार की वजह से आपके कोड को मिलने वाला नतीजा बदलता है, इसलिए यह मेजर रिलीज़ है।]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-500">Strata Storage 5.0.0 में क्या बदला?<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-0/#what-changed-in-strata-storage-500" class="hash-link" aria-label="Strata Storage 5.0.0 में क्या बदला? का सीधा लिंक" title="Strata Storage 5.0.0 में क्या बदला? का सीधा लिंक" translate="no">​</a></h2>
+<p>पाँच सुधार उन स्थितियों के लिए, जहाँ डेटा तक पहुँच नहीं थी या वह एन्क्रिप्ट नहीं था और Strata चुपचाप चलता रहता था। इनमें से चार की वजह से आपके कोड को मिलने वाला नतीजा बदलता है, इसलिए यह मेजर रिलीज़ है।</p>
+<!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">ब्रेकिंग चेंज<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-0/#breaking" class="hash-link" aria-label="ब्रेकिंग चेंज का सीधा लिंक" title="ब्रेकिंग चेंज का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>रीड विफल हो, तो एरर आता है।</strong> चारों नेटिव स्टोर, <code>localStorage</code>, <code>sessionStorage</code> और Cache API पर <code>get()</code> पहले दोनों स्थितियों में <code>null</code> देता था: कुछ स्टोर न होने पर भी और रीड विफल होने पर भी। अब विफलता नए <code>StorageReadError</code> (<code>code: 'STORAGE_READ_FAILED'</code>) से रिजेक्ट होती है; <code>null</code> का मतलब है कि कुछ स्टोर नहीं है। आपका ऐप <code>null</code> को "साइन आउट" मानता हो, तो अब बंद पड़े की-स्टोर की वजह से लोग साइन आउट नहीं होंगे।</li>
+<li class=""><strong><code>secure</code> अब कभी बिना एन्क्रिप्शन वाले स्टोर पर नहीं जाता।</strong> <code>defaultStorages: ['secure', 'localStorage']</code> हो और नेटिव अडैप्टर रजिस्टर न हों, तो 4.x वैल्यू <code>localStorage</code> में लिख देता था। 5.0 एरर देता है। इसे सिर्फ़ ब्राउज़र में होने देना हो, तो <code>allowInsecureFallback: 'web'</code> रखें, और हर जगह होने देना हो, तो <code>true</code>। सूची का कोई और स्टोर रजिस्टर न हो, तो वह अब भी छोड़ दिया जाता है और कंसोल में एक चेतावनी आती है।</li>
+<li class=""><strong>बना-बनाया <code>storage</code> अब <code>strata-storage/default</code> में है,</strong> <code>ensureInitialized</code> और डिफ़ॉल्ट एक्सपोर्ट के साथ। <code>strata-storage</code> इंपोर्ट करने से अब इंस्टेंस नहीं बनता। उससे एक छोटा एक्सपोर्ट लेने का ख़र्च gzip के बाद अब 0.3 kB है, पहले 20.4 kB था। <code>defineStorage()</code> कॉल करने वाले ऐप में वेब अडैप्टर अब भी आते हैं, और वह 0.9 kB बढ़ता है।</li>
+<li class=""><strong><code>strata-storage/capacitor</code> अब <code>@capacitor/core</code> को ख़ुद इंपोर्ट करता है।</strong> पहले वह प्लगइन को <code>window.Capacitor</code> पर ढूँढता था, जो तभी चलता है जब ऐप <code>@capacitor/core</code> लोड कर चुका हो। उससे पहले हर नेटिव स्टोर ख़ुद को अनुपलब्ध बताता था, और फिर वैसा ही रहता था।</li>
+<li class=""><strong>प्लगइन के ब्राउज़र वाले रूप में अब <code>secure</code> नहीं है।</strong> वह ये वैल्यू सादे IndexedDB में रखता था।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">क्या बदला<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-0/#changed" class="hash-link" aria-label="क्या बदला का सीधा लिंक" title="क्या बदला का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Android का एन्क्रिप्शन अब Android Keystore में रखी कुंजियाँ इस्तेमाल करता है</strong> (एंट्री के लिए AES-256-GCM, उनके नामों के लिए HMAC-SHA256), Jetpack के पुराने पड़ चुके <code>EncryptedSharedPreferences</code> की जगह। 4.x की लिखी वैल्यू पहली बार पढ़े जाने पर नई फ़ाइल में जाती हैं; पुरानी कॉपी तभी हटती है जब नई डिस्क पर आ चुकी हो। Gradle की deprecation वाली सूचना अब नहीं आती। आपका अपना नेटिव कोड पुरानी फ़ाइल सीधे खोलता हो, तो वे वैल्यू अब Strata से पढ़ें।</li>
+<li class="">नेटिव एरर के संदेश में अब उसकी वजह भी होती है।</li>
+<li class="">डेवलपमेंट डिपेंडेंसी और डेमो ऐप मौजूदा रिलीज़ पर हैं।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">क्या ठीक हुआ<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-0/#fixed" class="hash-link" aria-label="क्या ठीक हुआ का सीधा लिंक" title="क्या ठीक हुआ का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">जिस टैब का IndexedDB कनेक्शन या Cache किसी दूसरे टैब ने बंद कर दिया हो, वह अगली कॉल पर उसे फिर से खोल लेता है। पहले पेज रीलोड होने तक वह विफल होता रहता था।</li>
+<li class="">iOS: स्टोरेज क्लास अब उन मेथड पर <code>@objc</code> नहीं लगातीं जिन्हें Objective-C में लिखा नहीं जा सकता और जिन्हें Swift कंपाइलर ठुकरा देता है। इस रिलीज़ का iOS सोर्स कंपाइल करके नहीं देखा गया है; आपके बिल्ड में एरर आए, तो कृपया issue खोलें।</li>
+<li class="">Android और iOS अब SQLite की ख़राब पंक्ति या ख़राब फ़ाइल को "मौजूद नहीं" मानने के बजाय एरर बताते हैं।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deprecated">अब इस्तेमाल न करें<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-0/#deprecated" class="hash-link" aria-label="अब इस्तेमाल न करें का सीधा लिंक" title="अब इस्तेमाल न करें का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>4.x बंद हो चुका है और उसकी अब कोई रिलीज़ नहीं आएगी।</strong> 5.x इस्तेमाल करें। <a href="https://stratastorage-docs.aoneahsan.com/migration/#from-4x-to-50" target="_blank" rel="noopener noreferrer" class="">माइग्रेशन के चरण</a> पर चलें।</li>
+</ul>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
+<p>रिलीज़ का रिकॉर्ड <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">पूरे चेंजलॉग</a> में पढ़ें।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 4.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-4-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-4-0-1/</guid>
+            <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 4.0.1 में Capacitor 9 वाले ऐप के लिए डेवलपमेंट और Android डेमो का टूलचेन ताज़ा हुआ है; स्टोरेज API और डेटा के फ़ॉर्मैट पहले जैसे हैं।]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-401">Strata Storage 4.0.1 में क्या बदला?<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-4-0-1/#what-changed-in-strata-storage-401" class="hash-link" aria-label="Strata Storage 4.0.1 में क्या बदला? का सीधा लिंक" title="Strata Storage 4.0.1 में क्या बदला? का सीधा लिंक" translate="no">​</a></h2>
+<p>Strata Storage 4.0.1 में Capacitor 9 वाले ऐप के लिए डेवलपमेंट और Android डेमो का टूलचेन ताज़ा हुआ है; स्टोरेज API और डेटा के फ़ॉर्मैट पहले जैसे हैं। Android Gradle Plugin 9.5.3 पर, Gradle 9.9.3 पर, Google Services 4.6.0 पर और AndroidX WebKit 1.18.0 पर आ गए हैं।</p>
+<!-- -->
+<p>Android लाइब्रेरी का बिल्ड अब lint के एरर पर विफल होता है। डेमो की रिलीज़ resources घटाती है, ताकि उसकी lint रिपोर्ट पूरी हो। रनटाइम डिपेंडेंसी अब भी शून्य हैं। Capacitor 9 की peer सीमा वही है। आपका ऐप Capacitor 8 पर हो, तो वह 3.x पर रह सकता है, पर उसकी नई रिलीज़ नहीं आएगी।</p>
+<p>Capacitor 9 वाला ऐप अपग्रेड करने के लिए:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@4.0.1</span><br></div></code></pre></div></div></div>
+<p>रिलीज़ का रिकॉर्ड <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">पूरे चेंजलॉग</a> में पढ़ें।</p>
+<p>Capacitor 9 के सेटअप के लिए पहले <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">Capacitor गाइड</a> पर चलें और फिर <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">डिवाइस पर जाँच</a> की गाइड पर।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 4.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-4-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-4-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 4.0.0 नेटिव प्लगइन को Capacitor 9 पर लाता है और इसे Android API 26 या iOS 16 चाहिए। Capacitor 8 वाले ऐप के लिए आख़िरी वर्शन 3.1.7 है।]]></description>
+            <content:encoded><![CDATA[<p>नेटिव प्लगइन <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/guides/platforms/capacitor/">Capacitor 9</a> पर आ गया है। इसे Android API 26 या नया, या iOS 16 या नया चाहिए।</p>
+<!-- -->
+<p>Android प्लगइन अब अपने R8 नियम ख़ुद आपके ऐप को देता है और API 37 पर कंपाइल होता है। आपका ऐप अब भी Capacitor 8 पर हो, तो उसके लिए आख़िरी वर्शन 3.1.7 है। नए सुधार सिर्फ़ सबसे नए मेजर वर्शन में आते हैं।</p>
+<p>24 दिसंबर 2026 को चेंजलॉग से लिखा गया। मौजूदा वर्शन के लिए <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a> देखें।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.7]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-7/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-7/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.7 सिर्फ़ डॉक्स बदलता है: README की शुरुआत में अब उन जगहों की टेबल है जहाँ पैकेज मिलता है। आपके कोड में कुछ नहीं बदलना।]]></description>
+            <content:encoded><![CDATA[<p>सिर्फ़ डॉक्स। README की शुरुआत अब <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/apps/">Strata Storage कहाँ-कहाँ मिलता है</a>, इसकी टेबल से होती है: npm, वेबसाइट और डॉक्स।</p>
+<!-- -->
+<p>24 दिसंबर 2026 को चेंजलॉग से लिखा गया। मौजूदा वर्शन के लिए <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a> देखें।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.6]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-6/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-6/</guid>
+            <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.6 में एन्क्रिप्शन, कम्प्रेशन और सिंक का कोड तब तक आपके बंडल में नहीं आता जब तक आप उन्हें चालू न करें: मिनिफ़ाई करने के बाद क़रीब 11 kB। API वही है।]]></description>
+            <content:encoded><![CDATA[<p>जिन स्टोर में <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/guides/features/encryption/">एन्क्रिप्शन</a>, <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/guides/features/compression/">कम्प्रेशन</a> और <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/guides/features/sync/">सिंक</a> बंद हैं, उनमें अब इनका कोड नहीं आता।</p>
+<!-- -->
+<p><code>Strata</code> अब ये तीनों मैनेजर <code>initialize()</code> के दौरान लोड करता है, और तभी जब आपके कॉन्फ़िगरेशन में वह फ़ीचर चालू हो। यह मिनिफ़ाई करने के बाद क़रीब 11 kB कोड है। पैकेज इस्तेमाल करने वाले एक ऐप में पहला लोड gzip के बाद 3.3 kB घटा। API और रनटाइम का व्यवहार पहले जैसा है, और तीनों मैनेजर अब भी एक्सपोर्ट होते हैं।</p>
+<p>24 दिसंबर 2026 को चेंजलॉग से लिखा गया। मौजूदा वर्शन के लिए <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a> देखें।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.5]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-5/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-5/</guid>
+            <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.5 देखभाल वाली रिलीज़ है: README में आपके प्रोजेक्ट के लिए Node का सही वर्शन लिखा है और बिल्ड के टूल ताज़ा हैं। API में कोई बदलाव नहीं।]]></description>
+            <content:encoded><![CDATA[<p>देखभाल वाली रिलीज़। API और आपके यहाँ चलने वाला कोड पहले जैसा है।</p>
+<!-- -->
+<p>README में Node वाली पंक्ति ठीक की गई: आपके प्रोजेक्ट को <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/installation/">Node 24.13 या नया</a> चाहिए। हम पैकेज जिस Node वर्शन से बिल्ड करते हैं, वह अलग संख्या है, और पुराने वाक्य में दोनों मिल गए थे। बिल्ड, lint और टेस्ट के टूल अपने सबसे नए स्थिर वर्शन पर आ गए।</p>
+<p>24 दिसंबर 2026 को चेंजलॉग से लिखा गया। मौजूदा वर्शन के लिए <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a> देखें।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.4]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-4/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-4/</guid>
+            <pubDate>Sat, 31 Oct 2026 18:42:51 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.4 वैकल्पिक Firebase अडैप्टर के नाम StorageType में जोड़ता है, ताकि { storage: 'firestore' } और { storage: 'realtime' } बिना cast के टाइप-चेक हों।]]></description>
+            <content:encoded><![CDATA[<p>वर्शन 3.1.4 वैकल्पिक Firebase अडैप्टर के TypeScript वाले नाम ठीक करता है। Firestore या Realtime Database अडैप्टर रजिस्टर करने के बाद <code>{ storage: 'firestore' }</code> या <code>{ storage: 'realtime' }</code> बिना type cast के चुना जा सकता है।</p>
+<!-- -->
+<p>अडैप्टर रनटाइम पर पहले से चलते थे। यह रिलीज़ उनके नाम <code>StorageType</code> में जोड़ती है और README में रिलीज़ के निर्देश ताज़ा करती है; रनटाइम का व्यवहार नहीं बदलता। वैकल्पिक Firebase अडैप्टर चुनने से पहले उसे रजिस्टर करें, और आपका ऐप जो रास्ता इस्तेमाल करता है उसे जाँचें।</p>
+<p>अपग्रेड करने के लिए:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@3.1.4</span><br></div></code></pre></div></div></div>
+<p>रिलीज़ का पूरा रिकॉर्ड <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a> में पढ़ें।</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/hi/guides/platforms/firebase/">Firebase गाइड</a> में है कि Firestore और Realtime Database अडैप्टर चुनने से पहले उन्हें रजिस्टर कैसे करें।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.3]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-3/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-3/</guid>
+            <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.3 सिर्फ़ डॉक्स बदलता है: README से CI का बैज हटा, क्योंकि रिलीज़ लोकल मशीन पर बनती और जाँची जाती हैं। आपके कोड में कुछ नहीं बदलना।]]></description>
+            <content:encoded><![CDATA[<p>सिर्फ़ डॉक्स: README से CI का बैज हटा, क्योंकि रिलीज़ लोकल मशीन पर बनती और जाँची जाती हैं।</p>
+<!-- -->
+<p>सिर्फ़ डॉक्स: कोड, API या <code>dist/</code> में कोई बदलाव नहीं।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">क्या बदला<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-3/#changed" class="hash-link" aria-label="क्या बदला का सीधा लिंक" title="क्या बदला का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>README:</strong> CI का बैज हटा दिया गया (रिलीज़ लोकल मशीन पर बनती और जाँची जाती हैं; होस्ट किया हुआ CI नहीं है), और सीमाओं वाला हिस्सा बताता है कि हर रिलीज़ से पहले जाँचें चलती हैं।</li>
+</ul>
+<p>पूरा इतिहास: <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a>। इंस्टॉल करें: <code>yarn add strata-storage@3.1.3</code>।</p>
+<p>पैकेज आपके लिए नया है? <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/quick-start/">क्विक स्टार्ट</a> से शुरू करें: ब्राउज़र में एक बार लिखना और एक बार पढ़ना।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.2]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-2/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-2/</guid>
+            <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.2 में API का कोई बदलाव नहीं: इंस्टॉल स्क्रिप्ट हट गई, CLI bin/ में गया, और Android SDK के फ़ॉलबैक अब 36 हैं। आपके लिए इसका मतलब।]]></description>
+            <content:encoded><![CDATA[<p>API में कोई बदलाव नहीं: इंस्टॉल स्क्रिप्ट हट गई, CLI bin/ में चला गया, और Android SDK के फ़ॉलबैक 36 हैं।</p>
+<!-- -->
+<p>JavaScript या API में कोई बदलाव नहीं: <code>dist/</code> 3.1.1 वाले के बराबर है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="removed">क्या हटाया गया<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-2/#removed" class="hash-link" aria-label="क्या हटाया गया का सीधा लिंक" title="क्या हटाया गया का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>postinstall</code> स्क्रिप्ट।</strong> पैकेज इंस्टॉल करने पर अब आपके प्रोजेक्ट में कुछ नहीं चलता; सेटअप के जो चरण वह दिखाती थी (Capacitor ऐप के लिए <code>npx cap sync</code> समेत), वे README के क्विक स्टार्ट में हैं।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">क्या बदला<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-2/#changed" class="hash-link" aria-label="क्या बदला का सीधा लिंक" title="क्या बदला का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>npx strata-storage</code> CLI, <code>scripts/</code> से <code>bin/</code> में चला गया।</strong> कमांड वही है।</li>
+<li class=""><strong>Android:</strong> फ़ॉलबैक <code>compileSdkVersion</code> और <code>targetSdkVersion</code> (जो तभी लगते हैं जब आपका ऐप इन्हें न दे) अब 36 हैं। आपके ऐप की अपनी वैल्यू अब भी पहले मानी जाती हैं।</li>
+<li class=""><strong>बिल्ड और जाँचें:</strong> अपनी बिल्ड स्क्रिप्ट की जगह <code>tsc</code> + <code>tsc-alias</code> आ गए, और <code>yarn gates</code> typecheck, lint, build और बने हुए <code>dist/</code> पर Vitest के टेस्ट चलाता है (स्टोरेज किसका है, यह तय करने वाली जाँच और README की वर्शन वाली पंक्ति)।</li>
+</ul>
+<p>पूरा इतिहास: <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a>। इंस्टॉल करें: <code>yarn add strata-storage@3.1.2</code>।</p>
+<p>पैकेज और वैकल्पिक Capacitor अडैप्टर इंस्टॉल करने के मौजूदा चरण <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/installation/">इंस्टॉलेशन पेज</a> पर हैं।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-1/</guid>
+            <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.1 एक ही की पर raw इंपोर्ट ठीक करता है: एंट्री को उसी की पर इंपोर्ट करने से माइग्रेट की हुई वैल्यू खोती नहीं, बनी रहती है (ISSUE-14)।]]></description>
+            <content:encoded><![CDATA[<p>एक ही की पर raw इंपोर्ट माइग्रेट की हुई वैल्यू बचाए रखता है (ISSUE-14)।</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">क्या ठीक हुआ<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-1/#fixed" class="hash-link" aria-label="क्या ठीक हुआ का सीधा लिंक" title="क्या ठीक हुआ का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>एक ही की पर raw इंपोर्ट अब माइग्रेट की हुई वैल्यू बचाए रखता है</strong> (ISSUE-14)। <code>keyPrefix: false</code> की वजह से जब दिया गया raw स्रोत और मंज़िल एक ही असली की हों, तो <code>importRawSync</code> अब अभी-अभी लिखे गए Strata रैपर को मिटाता नहीं, रहने देता है। अलग-अलग की वाले इंपोर्ट में स्रोत अब भी तभी हटता है जब मंज़िल पर लिखाई सफल हो जाए।</li>
+</ul>
+<p>पूरा इतिहास: <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a>। इंस्टॉल करें: <code>yarn add strata-storage@3.1.1</code>।</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/hi/api/core/strata/#importrawsync"><code>importRawSync()</code> के रेफ़रेंस</a> में है कि raw इंपोर्ट कैसे चलता है, और एक ही की वाली वह स्थिति भी जो इस रिलीज़ में ठीक हुई।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-1/</guid>
+            <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.0.1 Android का बिल्ड ठीक करता है: मौजूदा Android Gradle Plugin वाले ऐप strata-storage फिर कॉन्फ़िगर कर सकते हैं (ISSUE-12)। API या डेटा वही है।]]></description>
+            <content:encoded><![CDATA[<p>Android: मौजूदा AGP वाले ऐप strata-storage को फिर से कॉन्फ़िगर कर पाते हैं (ISSUE-12)।</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">क्या ठीक हुआ<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-1/#fixed" class="hash-link" aria-label="क्या ठीक हुआ का सीधा लिंक" title="क्या ठीक हुआ का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Android: मौजूदा AGP वाले ऐप <code>:strata-storage</code> को कॉन्फ़िगर नहीं कर पाते थे</strong> (ISSUE-12)। <code>android/build.gradle</code> में <code>getDefaultProguardFile('proguard-android.txt')</code> था, जिसे Android Gradle Plugin के मौजूदा वर्शन कॉन्फ़िगरेशन के समय ही ठुकरा देते हैं, क्योंकि उसमें <code>-dontoptimize</code> है। इसलिए लाइब्रेरी में <code>minifyEnabled false</code> होने पर भी पूरे ऐप का बिल्ड विफल होता था। अब Capacitor के हर आधिकारिक प्लगइन की तरह <code>proguard-android-optimize.txt</code> इस्तेमाल होता है। JavaScript या API में कोई बदलाव नहीं।</li>
+</ul>
+<p>पूरा इतिहास: <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a>। इंस्टॉल करें: <code>yarn add strata-storage@3.0.1</code>।</p>
+<p>Android पर नेटिव अडैप्टर सेट कर रहे हैं? <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/guides/platforms/android/">Android गाइड</a> में Capacitor प्लगइन के बारे में है और यह भी कि हर अडैप्टर कौन-सा स्टोर इस्तेमाल करता है।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-0/</guid>
+            <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.0 में importRawSync जुड़ा है, जो localStorage या sessionStorage की एक बाहरी एंट्री को Strata के फ़ॉर्मैट में लाता है, साथ में उस रिलीज़ के सुधार।]]></description>
+            <content:encoded><![CDATA[<p>importRawSync, localStorage या sessionStorage की एक बाहरी एंट्री को ले आता है; sessionStorage की कीज़ पर प्रीफ़िक्स फिर लगने लगा है (ISSUE-13)।</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">क्या जुड़ा<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-0/#added" class="hash-link" aria-label="क्या जुड़ा का सीधा लिंक" title="क्या जुड़ा का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>importRawSync(rawKey, key, options)</code></strong>: <code>localStorage</code> / <code>sessionStorage</code> की किसी एक बाहरी एंट्री को, उसकी ठीक-ठीक असली की से पहचानकर, strata की में ले आता है और मूल एंट्री मिटा देता है। यह उस डेटा को लाने का रास्ता है जिसे इस लाइब्रेरी ने नहीं लिखा (strata से पहले का zustand स्टोर, सीधा <code>setItem</code>), और जिसे अपने आप चलने वाले रास्ते जान-बूझकर कभी नहीं लेते। raw स्ट्रिंग जैसी है वैसी ही रहती है; <code>key</code> पर पहले से वैल्यू हो, तो वही रहती है और कुछ नहीं हिलता। इसकी ज़रूरत ZTools के 22 zustand स्टोर strata पर लाते समय पता चली।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">क्या ठीक हुआ<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-1-0/#fixed" class="hash-link" aria-label="क्या ठीक हुआ का सीधा लिंक" title="क्या ठीक हुआ का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>sessionStorage</code> की कीज़ पर प्रीफ़िक्स नहीं लगता था</strong> (ISSUE-13)। 3.0.0 के डॉक्स में लिखा था कि वेब के दोनों स्टोर <code>strata:</code> के नीचे लिखते हैं, पर <code>SessionStorageAdapter</code> का constructor अपना प्रीफ़िक्स डिफ़ॉल्ट रूप से <code>''</code> रखता था और साझा डिफ़ॉल्ट दब जाता था। अब वह <code>DEFAULT_WEB_KEY_PREFIX</code> इस्तेमाल करता है; बिना प्रीफ़िक्स वाली पुरानी रैपर कीज़ पढ़े जाने पर ख़ुद माइग्रेट हो जाती हैं।</li>
+</ul>
+<p>पूरा इतिहास: <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a>। इंस्टॉल करें: <code>yarn add strata-storage@3.1.0</code>।</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/hi/api/core/strata/#importrawsync"><code>importRawSync()</code> के रेफ़रेंस</a> में उसका signature, लौटने वाली वैल्यू और वे स्थितियाँ हैं जिनमें वह <code>null</code> लौटाता है।</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-0/</guid>
+            <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.0.0 localStorage और sessionStorage की कीज़ पर strata: प्रीफ़िक्स लगाता है और 2.x की कीज़ पढ़े जाने पर ले जाता है; माइग्रेशन के चरण साथ हैं।]]></description>
+            <content:encoded><![CDATA[<p>वेब अडैप्टर अब अपनी कीज़ पर strata: प्रीफ़िक्स लगाते हैं, और मौजूदा डेटा अपने आप माइग्रेट होता है।</p>
+<!-- -->
+<p><strong>ब्रेकिंग चेंज: वेब अडैप्टर अब अपनी कीज़ पर <code>strata:</code> प्रीफ़िक्स लगाते हैं।</strong> एक लाइन से पुराना व्यवहार लौट आता है, और मौजूदा डेटा पढ़े जाने पर ख़ुद माइग्रेट होता है। फिर भी अपग्रेड से पहले माइग्रेशन के नोट पढ़ें, क्योंकि इस लाइब्रेरी से बाहर का कोई कोड असली की पढ़ता हो, तो यह प्रीफ़िक्स बंद करना ज़रूरी है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">ब्रेकिंग चेंज<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-0/#breaking" class="hash-link" aria-label="ब्रेकिंग चेंज का सीधा लिंक" title="ब्रेकिंग चेंज का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>localStorage</code> और <code>sessionStorage</code> की कीज़ अब <code>strata:</code> के नीचे लिखी जाती हैं।</strong> <code>DEFAULT_WEB_KEY_PREFIX</code> एक्सपोर्ट होता है। इस रिलीज़ से पहले डिफ़ॉल्ट प्रीफ़िक्स ख़ाली स्ट्रिंग था, इसलिए इस लाइब्रेरी की कीज़ ऑरिजिन की बाक़ी सभी स्क्रिप्ट की कीज़ के बीच बिना प्रीफ़िक्स के पड़ी रहती थीं। 2.9.0 ने इसे <em>सुरक्षित</em> बनाया था: की हमारी तभी है जब उसकी वैल्यू <code>StorageValue</code> रैपर हो। यह रिलीज़ इसे <em>सुथरा</em> बनाती है, ताकि हमारी कीज़ नाम से भी पहचानी जा सकें।
+<ul>
+<li class=""><code>cookies</code> वैसे ही हैं: उनका डिफ़ॉल्ट पहले से <code>strata_</code> था, और उन्हें बदलने से मौजूदा cookies बिना किसी फ़ायदे के टूट जातीं।</li>
+<li class=""><code>indexedDB</code> और <code>cache</code> का अपना नाम वाला स्टोर है, <code>memory</code> का अपना Map है, और URL अडैप्टर अपने पैरामीटर पर पहले से प्रीफ़िक्स लगाता है। इनमें से कोई भी दूसरी स्क्रिप्ट की कीज़ से नहीं टकरा सकता, इसलिए इनमें कुछ नहीं बदलता।</li>
+<li class=""><code>namespace</code> अलग चीज़ है और उस पर असर नहीं पड़ता। असली की <code>&lt;keyPrefix&gt;&lt;namespace&gt;:&lt;key&gt;</code> होती है।</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">क्या जुड़ा<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-0/#added" class="hash-link" aria-label="क्या जुड़ा का सीधा लिंक" title="क्या जुड़ा का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>keyPrefix</code></strong>: 3.0 से पहले वाले व्यवहार के लिए <code>false</code> (या <code>''</code>) रखें, या अपने प्रीफ़िक्स के लिए स्ट्रिंग दें। किसी अडैप्टर का अपना <code>adapters.localStorage.prefix</code> अब भी इससे पहले माना जाता है।</li>
+<li class=""><strong><code>migrateLegacyKeys</code></strong> (डिफ़ॉल्ट <code>true</code>): 3.0 से पहले की बिना प्रीफ़िक्स वाली एंट्री को पढ़ते समय ले लेता है।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="migration">माइग्रेशन<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-0/#migration" class="hash-link" aria-label="माइग्रेशन का सीधा लिंक" title="माइग्रेशन का सीधा लिंक" translate="no">​</a></h2>
+<p><strong>ज़्यादातर ऐप में कुछ नहीं करना होता।</strong> <code>strata:&lt;key&gt;</code> पर कुछ न मिले, तो अडैप्टर सादी <code>&lt;key&gt;</code> ढूँढता है और वैल्यू हमारी हो, तो उसे प्रीफ़िक्स के नीचे ले जाकर लौटाता है। आपका डेटा मिलता रहता है।</p>
+<p>इस माइग्रेशन की तीन बातें, जिनमें से हर एक ब्राउज़र में जाँची गई है:</p>
+<ul>
+<li class=""><strong>यह हर की के लिए अलग से, पढ़े जाने पर होता है; सब एक साथ कभी नहीं।</strong> सब एक साथ ले जाने पर ऑरिजिन का हर बिना प्रीफ़िक्स वाला रैपर आ जाता, उन इंस्टेंस की कीज़ भी जिनमें यह बंद है, और साथ के उस ऐप की भी जो अब भी 2.x पर है।</li>
+<li class=""><strong>जो वैल्यू हमारी नहीं, उसे यह कभी नहीं लेता।</strong> 2.9.0 की रैपर वाली जाँच की वजह से ही यह सुरक्षित है। जाँच के लिए रखी गई <code>_cltk</code> ठीक वहीं रही जहाँ थी।</li>
+<li class=""><strong>यह कभी ऊपर से नहीं लिखता।</strong> प्रीफ़िक्स वाली की पर पहले से वैल्यू हो, तो वही रहती है और पुरानी एंट्री को छुआ नहीं जाता।</li>
+</ul>
+<p>🔴 <strong>इस लाइब्रेरी से बाहर का कोई कोड असली की सीधे पढ़ता हो, तो <code>keyPrefix: false</code> रखें</strong>: जैसे पेज दिखने से पहले, किसी भी मॉड्यूल के लोड होने से पहले चलने वाली थीम स्क्रिप्ट, या अपना स्तर पढ़ने वाला लॉगर। ऐसा कोड की का ठीक-ठीक नाम जानता है, और प्रीफ़िक्स वह नाम बदल देता है। माइग्रेशन से <em>डेटा</em> इस लाइब्रेरी के ज़रिए मिलता रहता है; की का नाम जिस कोड में सीधे लिखा हो, उसे वह ठीक नहीं कर सकता।</p>
+<div class="block_iprY"><div class="language-typescript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-typescript codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token comment" style="color:#66665a;font-style:italic">// Frozen physical key names, or an external reader — keep 2.x behaviour:</span><span class="token plain"></span><br></div><div class="token-line"><span class="token plain"></span><span class="token keyword" style="color:#00009f">export</span><span class="token plain"> </span><span class="token keyword" style="color:#00009f">const</span><span class="token plain"> storage </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">defineStorage</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> keyPrefix</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#1b706e">false</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">)</span><span class="token punctuation" style="color:#393A34">;</span><br></div></code></pre></div></div></div>
+<p>🔴 <strong>एक ही ऑरिजिन पर दो ऐप हों और एक अब भी 2.x पर हो:</strong> अपग्रेड किए ऐप में <code>migrateLegacyKeys: false</code> रखें, ताकि वह उन कीज़ को न ले जाए जिन्हें दूसरा अब भी पढ़ता है। इससे भी अच्छा है कि हर ऐप को अलग <code>namespace</code> दें: वे इस रिलीज़ से पहले से ही टकरा रहे थे।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">क्या ठीक हुआ<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-3-0-0/#fixed" class="hash-link" aria-label="क्या ठीक हुआ का सीधा लिंक" title="क्या ठीक हुआ का सीधा लिंक" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>चलता हुआ टाइमर अब Node के प्रोसेस को चालू नहीं रखता।</strong> <code>setInterval</code> event loop को खुला रखता है, इसलिए इंस्टेंस बनाने वाली कोई छोटी स्क्रिप्ट (बिल्ड का चरण, CLI, SSR की तैयारी) तब तक बंद नहीं होती थी जब तक वह <code>close()</code> भी कॉल न करे। नापने पर: एक <code>set</code>/<code>get</code> करने वाली स्क्रिप्ट 120 सेकंड पर रोके जाने तक अटकी रही, और अब तुरंत बंद होती है। तीनों टाइमर (अडैप्टर का TTL, सभी अडैप्टर की सफ़ाई, अपने आप बैकअप) अब <code>unref</code> किए जाते हैं; ब्राउज़र में इसका कोई असर नहीं।</li>
+</ul>
+<p>पूरा इतिहास: <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/reference/changelog/">चेंजलॉग</a>। इंस्टॉल करें: <code>yarn add strata-storage@3.0.0</code>।</p>
+<p>अपडेट करने से पहले <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/configuration/#key-prefix">की का प्रीफ़िक्स और 3.0.0 का माइग्रेशन</a> पढ़ें: उसमें लिखा है कि पुरानी की कब जाती है और <code>keyPrefix: false</code> से सीधी की कैसे रखी जाए।</p>]]></content:encoded>
+        </item>
+    </channel>
+</rss>

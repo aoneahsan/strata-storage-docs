@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="rss.xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Strata Storage release notes</title>
+        <link>https://stratastorage-docs.aoneahsan.com/fr/blog/</link>
+        <description>Every Strata Storage release, newest first.</description>
+        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>fr</language>
+        <copyright>Made by the Strata Storage team.</copyright>
+        <item>
+            <title><![CDATA[Strata Storage 5.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-5-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-5-0-0/</guid>
+            <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Cinq corrections pour des cas où Strata continuait en silence avec des données inaccessibles ou non chiffrées. Quatre changent ce que voit votre code.]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-500">Qu’est-ce qui change dans Strata Storage 5.0.0 ?<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-5-0-0/#what-changed-in-strata-storage-500" class="hash-link" aria-label="Lien direct vers Qu’est-ce qui change dans Strata Storage 5.0.0 ?" title="Lien direct vers Qu’est-ce qui change dans Strata Storage 5.0.0 ?" translate="no">​</a></h2>
+<p>Cinq corrections pour des cas où Strata continuait en silence alors que des données étaient inaccessibles ou non chiffrées. Quatre d’entre elles changent ce que voit votre code : c’est donc une version majeure.</p>
+<!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">Changements incompatibles<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-5-0-0/#breaking" class="hash-link" aria-label="Lien direct vers Changements incompatibles" title="Lien direct vers Changements incompatibles" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Une lecture ratée lève une erreur.</strong> <code>get()</code> sur les quatre stockages natifs, <code>localStorage</code>, <code>sessionStorage</code> et l’API Cache répondait <code>null</code> aussi bien quand rien n’était stocké que quand la lecture échouait. Un échec est maintenant rejeté avec la nouvelle <code>StorageReadError</code> (<code>code: 'STORAGE_READ_FAILED'</code>) ; <code>null</code> signifie que rien n’est stocké. Si vous traitez <code>null</code> comme « déconnecté », vous ne déconnectez plus personne à cause d’un magasin de clés verrouillé.</li>
+<li class=""><strong><code>secure</code> ne se replie jamais sur un stockage non chiffré.</strong> Avec <code>defaultStorages: ['secure', 'localStorage']</code> et aucun adaptateur natif enregistré, 4.x écrivait la valeur dans <code>localStorage</code>. 5.0 lève une erreur. Mettez <code>allowInsecureFallback: 'web'</code> pour l’autoriser dans les navigateurs seulement, ou <code>true</code> pour l’autoriser partout. Tout autre stockage de la liste que rien n’a enregistré est toujours ignoré, avec un avertissement dans la console.</li>
+<li class=""><strong>Le <code>storage</code> prêt à l’emploi est passé dans <code>strata-storage/default</code>,</strong> avec <code>ensureInitialized</code> et l’export par défaut. Importer <code>strata-storage</code> ne construit plus d’instance. En tirer un seul petit export coûte maintenant 0,3&nbsp;ko avec gzip, contre 20,4&nbsp;ko avant. Une application qui appelle <code>defineStorage()</code> porte toujours les adaptateurs web et grossit de 0,9&nbsp;ko.</li>
+<li class=""><strong><code>strata-storage/capacitor</code> importe lui-même <code>@capacitor/core</code>.</strong> Il cherchait auparavant le plugin sur <code>window.Capacitor</code>, ce qui ne marche qu’une fois <code>@capacitor/core</code> chargé par l’application. Avant cela, chaque stockage natif se déclarait indisponible, pour de bon.</li>
+<li class=""><strong>La version navigateur du plugin ne propose plus <code>secure</code>.</strong> Elle gardait ces valeurs en clair dans IndexedDB.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">Modifié<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-5-0-0/#changed" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Le chiffrement Android utilise des clés gardées dans Android Keystore</strong> (AES-256-GCM pour les entrées, HMAC-SHA256 pour leurs noms) à la place d’<code>EncryptedSharedPreferences</code> de Jetpack, déprécié. Les valeurs écrites par 4.x passent dans le nouveau fichier à leur première lecture ; l’ancienne copie ne disparaît qu’une fois la nouvelle sur le disque. L’avis de dépréciation de Gradle a disparu. Si votre propre code natif ouvre directement l’ancien fichier, lisez plutôt ces valeurs avec Strata.</li>
+<li class="">Les erreurs natives portent leur cause dans le message.</li>
+<li class="">Les dépendances de développement et l’application de démonstration sont à jour.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">Corrigé<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-5-0-0/#fixed" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class="">Un onglet dont la connexion IndexedDB ou le Cache a été fermé par un autre onglet le rouvre à l’appel suivant. Il échouait jusque-là jusqu’au rechargement de la page.</li>
+<li class="">iOS : les classes de stockage ne marquent plus <code>@objc</code> des méthodes qu’Objective-C ne peut pas représenter, ce que le compilateur Swift refuse. Le code iOS de cette version n’a pas été compilé ; si votre compilation signale une erreur, ouvrez un ticket.</li>
+<li class="">Android et iOS signalent une ligne ou un fichier SQLite endommagé au lieu de le traiter comme absent.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deprecated">Déprécié<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-5-0-0/#deprecated" class="hash-link" aria-label="Lien direct vers Déprécié" title="Lien direct vers Déprécié" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>4.x est fermé et ne reçoit plus de publications.</strong> Utilisez 5.x. Suivez les <a href="https://stratastorage-docs.aoneahsan.com/migration/#from-4x-to-50" target="_blank" rel="noopener noreferrer" class="">étapes de migration</a>.</li>
+</ul>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
+<p>Lisez le <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">journal complet</a> pour le détail de la version.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 4.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-4-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-4-0-1/</guid>
+            <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 4.0.1 met à jour l’outillage de développement et de la démo Android pour Capacitor 9, sans toucher à l’API ni aux formats de données.]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-401">Qu’est-ce qui change dans Strata Storage 4.0.1 ?<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-4-0-1/#what-changed-in-strata-storage-401" class="hash-link" aria-label="Lien direct vers Qu’est-ce qui change dans Strata Storage 4.0.1 ?" title="Lien direct vers Qu’est-ce qui change dans Strata Storage 4.0.1 ?" translate="no">​</a></h2>
+<p>Strata Storage 4.0.1 met à jour l’outillage de développement et de la démonstration Android pour les applications Capacitor 9, sans changer l’API de stockage ni les formats de données. Android Gradle Plugin passe à 9.5.3, Gradle à 9.9.3, Google Services à 4.6.0 et AndroidX WebKit à 1.18.0.</p>
+<!-- -->
+<p>La compilation de la bibliothèque Android échoue maintenant en cas d’erreur de lint. La version de production de la démonstration réduit ses ressources pour que son rapport de lint se termine. Il n’y a toujours aucune dépendance d’exécution. La plage peer Capacitor 9 ne change pas. Si votre application utilise Capacitor 8, elle peut rester en 3.x, qui ne reçoit plus de version.</p>
+<p>Mettez à jour une application Capacitor 9 avec :</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@4.0.1</span><br></div></code></pre></div></div></div>
+<p>Lisez le <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">journal complet</a> pour le détail de la version.</p>
+<p>Pour la mise en place de Capacitor 9, suivez le <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">guide Capacitor</a>, puis la <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">vérification sur appareil</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 4.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-4-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-4-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 4.0.0 fait passer le plugin natif à Capacitor 9 et demande l’API Android 26 ou iOS 16. La dernière version pour Capacitor 8 est 3.1.7.]]></description>
+            <content:encoded><![CDATA[<p>Le plugin natif passe à <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/guides/platforms/capacitor/">Capacitor 9</a>. Il demande l’API Android 26 ou plus récente, ou iOS 16 ou plus récent.</p>
+<!-- -->
+<p>Le plugin Android fournit maintenant ses propres règles R8 à votre application et se compile avec l’API 37. Si votre application est encore sur Capacitor 8, sa dernière version est 3.1.7. Les nouvelles corrections ne vont que dans la version majeure la plus récente.</p>
+<p>Écrit le 24 décembre 2026 d’après le journal des modifications. Pour la version actuelle, voir le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.7]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-7/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-7/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.7 ne change que la documentation : le README s’ouvre sur un tableau des endroits où trouver le paquet. Votre code n’a pas à changer.]]></description>
+            <content:encoded><![CDATA[<p>Documentation seulement. Le README s’ouvre sur un tableau des <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/apps/">endroits où trouver Strata Storage</a> : npm, le site web et la documentation.</p>
+<!-- -->
+<p>Écrit le 24 décembre 2026 d’après le journal des modifications. Pour la version actuelle, voir le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.6]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-6/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-6/</guid>
+            <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.6 garde chiffrement, compression et synchronisation hors de votre bundle tant qu’ils sont désactivés : environ 11 ko minifiés en moins.]]></description>
+            <content:encoded><![CDATA[<p>Les stockages qui laissent le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/guides/features/encryption/">chiffrement</a>, la <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/guides/features/compression/">compression</a> et la <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/guides/features/sync/">synchronisation</a> désactivés n’en portent plus le code.</p>
+<!-- -->
+<p><code>Strata</code> charge maintenant ces trois gestionnaires pendant <code>initialize()</code>, et seulement quand votre configuration active la fonctionnalité. Cela représente environ 11&nbsp;ko de code minifié. Dans une application qui utilise le paquet, le premier chargement a baissé de 3,3&nbsp;ko avec gzip. L’API et le comportement à l’exécution ne changent pas, et les trois gestionnaires sont toujours exportés.</p>
+<p>Écrit le 24 décembre 2026 d’après le journal des modifications. Pour la version actuelle, voir le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.5]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-5/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-5/</guid>
+            <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.5 est une version de maintenance : le README indique la bonne version de Node et les outils de compilation sont à jour. API inchangée.]]></description>
+            <content:encoded><![CDATA[<p>Une version de maintenance. L’API et le code que vous exécutez ne changent pas.</p>
+<!-- -->
+<p>La ligne du README sur Node est corrigée : votre projet demande <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/installation/">Node 24.13 ou plus récent</a>. La version de Node avec laquelle nous compilons le paquet est un autre nombre, et l’ancienne phrase mélangeait les deux. Les outils de compilation, de lint et de test sont passés à leurs dernières versions stables.</p>
+<p>Écrit le 24 décembre 2026 d’après le journal des modifications. Pour la version actuelle, voir le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal</a>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.4]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-4/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-4/</guid>
+            <pubDate>Sat, 31 Oct 2026 18:42:51 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.4 ajoute les adaptateurs Firebase facultatifs à StorageType : { storage: 'firestore' } et { storage: 'realtime' } passent sans cast.]]></description>
+            <content:encoded><![CDATA[<p>La version 3.1.4 corrige les noms TypeScript des adaptateurs Firebase facultatifs. Après avoir enregistré l’adaptateur Firestore ou Realtime Database, vous pouvez choisir <code>{ storage: 'firestore' }</code> ou <code>{ storage: 'realtime' }</code> sans conversion de type.</p>
+<!-- -->
+<p>Les adaptateurs fonctionnaient déjà à l’exécution. Cette version ajoute leurs noms à <code>StorageType</code> et met à jour les consignes de version du README ; elle ne change pas le comportement à l’exécution. Enregistrez l’adaptateur Firebase facultatif avant de le choisir, et testez la voie que votre application utilise.</p>
+<p>Mettez à jour avec :</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@3.1.4</span><br></div></code></pre></div></div></div>
+<p>Lisez le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal complet</a> pour le détail exact de la version.</p>
+<p>Le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/guides/platforms/firebase/">guide Firebase</a> montre comment enregistrer les adaptateurs Firestore et Realtime Database avant de les choisir.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.3]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-3/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-3/</guid>
+            <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.3 ne change que la documentation : le README perd son badge de CI, car les versions se vérifient localement. Votre code ne change pas.]]></description>
+            <content:encoded><![CDATA[<p>Documentation seulement : le README perd son badge de CI, car les versions sont compilées et vérifiées localement.</p>
+<!-- -->
+<p>Documentation seulement : aucun changement de code, d’API ou de <code>dist/</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">Modifié<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-3/#changed" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>README :</strong> le badge de CI a disparu (les versions sont compilées et vérifiées localement ; il n’y a pas de CI hébergée), et la section Limitations dit que les contrôles passent avant chaque version.</li>
+</ul>
+<p>Historique complet : <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">le journal des modifications</a>. Installation : <code>yarn add strata-storage@3.1.3</code>.</p>
+<p>Vous découvrez le paquet ? Commencez par le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/quick-start/">démarrage rapide</a> : une écriture et une lecture dans un navigateur.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.2]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-2/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-2/</guid>
+            <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.2 ne change pas l’API : plus de script d’installation, le CLI passe dans bin/, et les replis du SDK Android sont à 36. Les effets.]]></description>
+            <content:encoded><![CDATA[<p>Aucun changement d’API : le script d’installation a disparu, le CLI est passé dans bin/, et les valeurs de repli du SDK Android sont à 36.</p>
+<!-- -->
+<p>Aucun changement de JavaScript ni d’API : <code>dist/</code> équivaut à celui de 3.1.1.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="removed">Retiré<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-2/#removed" class="hash-link" aria-label="Lien direct vers Retiré" title="Lien direct vers Retiré" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Le script <code>postinstall</code>.</strong> Installer le paquet n’exécute plus rien dans votre projet ; les étapes qu’il affichait (dont <code>npx cap sync</code> pour les applications Capacitor) sont dans le démarrage rapide du README.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">Modifié<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-2/#changed" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>La commande <code>npx strata-storage</code> est passée de <code>scripts/</code> à <code>bin/</code>.</strong> Elle ne change pas.</li>
+<li class=""><strong>Android :</strong> les valeurs de repli <code>compileSdkVersion</code> et <code>targetSdkVersion</code> (utilisées seulement quand votre application ne les fixe pas) sont maintenant 36. Les valeurs de votre application l’emportent toujours.</li>
+<li class=""><strong>Compilation et contrôles :</strong> <code>tsc</code> + <code>tsc-alias</code> remplacent le script de compilation maison, et <code>yarn gates</code> lance les types, le lint, la compilation et une suite Vitest sur le <code>dist/</code> compilé (le test d’appartenance des clés et la ligne de version du README).</li>
+</ul>
+<p>Historique complet : <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">le journal des modifications</a>. Installation : <code>yarn add strata-storage@3.1.2</code>.</p>
+<p>La <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/installation/">page d’installation</a> donne les étapes actuelles pour le paquet et les adaptateurs Capacitor facultatifs.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-1/</guid>
+            <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.1 corrige les imports bruts sous la même clé : importer une entrée sous sa propre clé garde la valeur migrée (ISSUE-14).]]></description>
+            <content:encoded><![CDATA[<p>Les imports bruts sous la même clé gardent la valeur migrée (ISSUE-14).</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">Corrigé<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-1/#fixed" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Les imports bruts sous la même clé gardent la valeur migrée</strong> (ISSUE-14). Quand <code>keyPrefix: false</code> fait de la source brute et de la destination la même clé physique, <code>importRawSync</code> garde maintenant l’enveloppe Strata fraîchement écrite au lieu de la supprimer. Les imports entre clés distinctes ne suppriment toujours la source qu’après une écriture réussie.</li>
+</ul>
+<p>Historique complet : <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">le journal des modifications</a>. Installation : <code>yarn add strata-storage@3.1.1</code>.</p>
+<p>La <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/api/core/strata/#importrawsync">référence d’<code>importRawSync()</code></a> montre comment fonctionne un import brut, y compris le cas de la même clé que cette version corrige.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-1/</guid>
+            <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.0.1 corrige la compilation Android : un Android Gradle Plugin actuel configure de nouveau strata-storage (ISSUE-12). API inchangée.]]></description>
+            <content:encoded><![CDATA[<p>Android : les applications sur un AGP actuel configurent de nouveau strata-storage (ISSUE-12).</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">Corrigé<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-1/#fixed" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Android : les applications sur un AGP actuel ne pouvaient pas configurer <code>:strata-storage</code></strong> (ISSUE-12). <code>android/build.gradle</code> faisait référence à <code>getDefaultProguardFile('proguard-android.txt')</code>, que les versions actuelles d’Android Gradle Plugin refusent à la configuration parce qu’il contient <code>-dontoptimize</code> ; toute la compilation de l’application échouait donc, alors que la bibliothèque met <code>minifyEnabled false</code>. Il utilise maintenant <code>proguard-android-optimize.txt</code>, comme tous les plugins Capacitor officiels. Aucun changement de JavaScript ni d’API.</li>
+</ul>
+<p>Historique complet : <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">le journal des modifications</a>. Installation : <code>yarn add strata-storage@3.0.1</code>.</p>
+<p>Vous mettez en place les adaptateurs natifs sur Android ? Le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/guides/platforms/android/">guide Android</a> décrit le plugin Capacitor et le stockage utilisé par chaque adaptateur.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.1.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-0/</guid>
+            <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.1.0 ajoute importRawSync, qui reprend une entrée étrangère de localStorage ou sessionStorage au format de Strata, et ses corrections.]]></description>
+            <content:encoded><![CDATA[<p>importRawSync reprend une entrée étrangère de localStorage ou sessionStorage ; les clés de sessionStorage ont de nouveau un préfixe (ISSUE-13).</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">Ajouté<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-0/#added" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>importRawSync(rawKey, key, options)</code></strong> : reprend UNE entrée étrangère de <code>localStorage</code> / <code>sessionStorage</code>, désignée par sa clé physique exacte, dans une clé strata, et supprime l’original. C’est la voie de migration pour des données écrites par autre chose que cette bibliothèque (un store zustand d’avant strata, un <code>setItem</code> brut), que les voies implicites ne reprennent jamais, volontairement. La chaîne brute est gardée telle quelle ; une valeur déjà présente sous <code>key</code> l’emporte et rien n’est déplacé. Trouvé en faisant passer les 22 stores zustand de ZTools à strata.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">Corrigé<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-1-0/#fixed" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Les clés de <code>sessionStorage</code> n’avaient pas de préfixe</strong> (ISSUE-13). 3.0.0 documentait les deux zones web comme écrites sous <code>strata:</code>, mais le constructeur de <code>SessionStorageAdapter</code> mettait son préfixe à <code>''</code> par défaut et écrasait la valeur commune. Il utilise maintenant <code>DEFAULT_WEB_KEY_PREFIX</code> ; les clés nues existantes migrent d’elles-mêmes à la lecture.</li>
+</ul>
+<p>Historique complet : <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">le journal des modifications</a>. Installation : <code>yarn add strata-storage@3.1.0</code>.</p>
+<p>La <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/api/core/strata/#importrawsync">référence d’<code>importRawSync()</code></a> donne la signature, la valeur de retour et les cas où elle renvoie <code>null</code>.</p>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Strata Storage 3.0.0]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-0/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-0/</guid>
+            <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Strata Storage 3.0.0 met le préfixe strata: sur les clés localStorage et sessionStorage et déplace les clés 2.x à la lecture ; voici les étapes à suivre.]]></description>
+            <content:encoded><![CDATA[<p>Les adaptateurs web préfixent maintenant leurs clés avec strata:, avec une migration automatique des données existantes.</p>
+<!-- -->
+<p><strong>Changement incompatible : les adaptateurs web préfixent maintenant leurs clés avec <code>strata:</code>.</strong> Une ligne rétablit l’ancien comportement, et les données existantes migrent d’elles-mêmes à la lecture ; mais lisez les notes de migration avant de mettre à jour, car un projet qui lit une clé physique hors de cette bibliothèque doit refuser le préfixe.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">Changements incompatibles<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-0/#breaking" class="hash-link" aria-label="Lien direct vers Changements incompatibles" title="Lien direct vers Changements incompatibles" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Les clés de <code>localStorage</code> et <code>sessionStorage</code> sont maintenant écrites sous <code>strata:</code>.</strong> <code>DEFAULT_WEB_KEY_PREFIX</code> est exporté. Avant cette version, le préfixe par défaut était une chaîne vide : les clés de cette bibliothèque se trouvaient donc sans préfixe parmi celles de tous les autres scripts de l’origine. 2.9.0 rendait cela <em>sûr</em> (une clé n’est à nous que si sa valeur est une enveloppe <code>StorageValue</code>), et ceci le rend <em>ordonné</em> : nos clés se reconnaissent aussi à leur nom.
+<ul>
+<li class=""><code>cookies</code> ne change pas : leur préfixe par défaut était déjà <code>strata_</code>, et les déplacer casserait des cookies existants sans aucun gain.</li>
+<li class=""><code>indexedDB</code> et <code>cache</code> possèdent un stockage nommé, <code>memory</code> possède son propre Map, et l’adaptateur URL préfixe déjà ses paramètres. Aucun ne peut entrer en collision avec les clés d’un autre script, donc aucun ne change.</li>
+<li class=""><code>namespace</code> est un mécanisme distinct et n’est pas touché. La clé physique est <code>&lt;keyPrefix&gt;&lt;namespace&gt;:&lt;key&gt;</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">Ajouté<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-0/#added" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>keyPrefix</code></strong> : mettez <code>false</code> (ou <code>''</code>) pour le comportement d’avant 3.0, ou une chaîne pour votre propre préfixe. Un <code>adapters.localStorage.prefix</code> par adaptateur l’emporte toujours sur lui.</li>
+<li class=""><strong><code>migrateLegacyKeys</code></strong> (par défaut <code>true</code>) : reprend à la lecture les entrées sans préfixe d’avant 3.0.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="migration">Migration<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-0/#migration" class="hash-link" aria-label="Lien direct vers Migration" title="Lien direct vers Migration" translate="no">​</a></h2>
+<p><strong>La plupart des projets n’ont rien à faire.</strong> En cas d’absence sous <code>strata:&lt;key&gt;</code>, l’adaptateur cherche la clé nue <code>&lt;key&gt;</code> et, si la valeur est l’une des nôtres, la déplace sous le préfixe et la renvoie. Vos données restent accessibles.</p>
+<p>Trois propriétés de cette migration, chacune vérifiée dans un navigateur :</p>
+<ul>
+<li class=""><strong>Elle se fait clé par clé, à la lecture, jamais par un balayage global.</strong> Un balayage reprendrait toutes les enveloppes sans préfixe de l’origine, y compris les clés d’une instance qui a refusé le préfixe ou d’une application voisine encore en 2.x.</li>
+<li class=""><strong>Elle ne reprend jamais une valeur qui n’est pas à nous</strong> ; c’est le contrôle d’enveloppe de 2.9.0 qui la rend sûre. Une clé <code>_cltk</code> placée exprès reste exactement où elle est.</li>
+<li class=""><strong>Elle n’écrase jamais.</strong> Une valeur déjà présente sous la clé préfixée l’emporte et l’ancienne entrée n’est pas touchée.</li>
+</ul>
+<p>🔴 <strong>Mettez <code>keyPrefix: false</code> si quelque chose hors de cette bibliothèque lit directement une clé physique</strong> : un script de thème exécuté avant l’affichage et avant tout module, ou un journal qui lit son propre niveau. Ces lecteurs connaissent le nom exact de la clé, et un préfixe le change sous leurs pieds. La migration garde les <em>données</em> accessibles par cette bibliothèque ; elle ne peut pas corriger un lecteur au nom codé en dur.</p>
+<div class="block_iprY"><div class="language-typescript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-typescript codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token comment" style="color:#66665a;font-style:italic">// Frozen physical key names, or an external reader — keep 2.x behaviour:</span><span class="token plain"></span><br></div><div class="token-line"><span class="token plain"></span><span class="token keyword" style="color:#00009f">export</span><span class="token plain"> </span><span class="token keyword" style="color:#00009f">const</span><span class="token plain"> storage </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">defineStorage</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> keyPrefix</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#1b706e">false</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">)</span><span class="token punctuation" style="color:#393A34">;</span><br></div></code></pre></div></div></div>
+<p>🔴 <strong>Deux applications partagent une origine, l’une encore en 2.x :</strong> mettez <code>migrateLegacyKeys: false</code> sur celle qui est à jour, pour qu’elle ne déplace pas des clés que l’autre lit encore. Mieux, donnez un <code>namespace</code> à chaque application ; elles étaient déjà en collision avant cette version.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">Corrigé<a href="https://stratastorage-docs.aoneahsan.com/fr/blog/strata-storage-3-0-0/#fixed" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Un minuteur actif ne garde plus un processus Node en vie.</strong> <code>setInterval</code> retient la boucle d’événements : un script court (une étape de build, un CLI, un préchauffage SSR) qui créait une instance ne se terminait donc jamais sans appeler aussi <code>close()</code>. Mesuré : un script qui faisait un <code>set</code>/<code>get</code> restait bloqué jusqu’à son arrêt forcé au bout de 120 s, et se termine maintenant tout de suite. Les trois minuteurs (TTL de l’adaptateur, nettoyage entre adaptateurs, sauvegarde automatique) passent par <code>unref</code> ; dans les navigateurs, cela n’a aucun effet.</li>
+</ul>
+<p>Historique complet : <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">le journal des modifications</a>. Installation : <code>yarn add strata-storage@3.0.0</code>.</p>
+<p>Avant de mettre à jour, lisez <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/configuration/#key-prefix">le préfixe des clés et la migration de 3.0.0</a> : la page explique quand une ancienne clé est déplacée et comment garder une clé brute avec <code>keyPrefix: false</code>.</p>]]></content:encoded>
+        </item>
+    </channel>
+</rss>

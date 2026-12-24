@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="atom.xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/</id>
+    <title>Strata Storage release notes</title>
+    <updated>2026-12-24T00:00:00.000Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/"/>
+    <subtitle>Every Strata Storage release, newest first.</subtitle>
+    <icon>https://stratastorage-docs.aoneahsan.com/zh-Hans/img/favicon.svg</icon>
+    <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-0/"/>
+        <updated>2026-12-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[五项修复，针对的都是数据无法访问或没有加密时 Strata 却悄悄继续运行的情况。其中四项会改变你的代码看到的结果，所以这是一个主版本。]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-500">Strata Storage 5.0.0 改了什么？<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-0/#what-changed-in-strata-storage-500" class="hash-link" aria-label="Strata Storage 5.0.0 改了什么？的直接链接" title="Strata Storage 5.0.0 改了什么？的直接链接" translate="no">​</a></h2>
+<p>五项修复，针对的都是数据无法访问或没有加密时 Strata 却悄悄继续运行的情况。其中四项会改变你的代码看到的结果，所以这是一个主版本。</p>
+<!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">不兼容变更<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-0/#breaking" class="hash-link" aria-label="不兼容变更的直接链接" title="不兼容变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>读取失败会抛出错误。</strong> 四个原生存储、<code>localStorage</code>、<code>sessionStorage</code> 和 Cache API 上的 <code>get()</code>，过去在什么都没存和读取失败时都返回 <code>null</code>。现在，失败会以新的 <code>StorageReadError</code>（<code>code: 'STORAGE_READ_FAILED'</code>）拒绝；<code>null</code> 表示什么都没存。如果你把 <code>null</code> 当作“已退出登录”，以后就不会再因为密钥存储被锁住而让用户退出登录了。</li>
+<li class=""><strong><code>secure</code> 绝不回退到未加密的存储。</strong> 在设置了 <code>defaultStorages: ['secure', 'localStorage']</code> 而没有注册原生适配器时，4.x 会把值写入 <code>localStorage</code>。5.0 会抛出错误。设置 <code>allowInsecureFallback: 'web'</code> 可以只在浏览器中允许这样做，设为 <code>true</code> 则在任何地方都允许。列表中其他没有注册的存储仍会被跳过，并在控制台给出一次警告。</li>
+<li class=""><strong>现成的 <code>storage</code> 移到了 <code>strata-storage/default</code>，</strong> <code>ensureInitialized</code> 和默认导出也一起移过去。导入 <code>strata-storage</code> 不再创建实例。从中取一个小导出，现在 gzip 后只有 0.3 kB，以前是 20.4 kB。调用 <code>defineStorage()</code> 的应用仍然带着网页适配器，体积增加 0.9 kB。</li>
+<li class=""><strong><code>strata-storage/capacitor</code> 会自己导入 <code>@capacitor/core</code>。</strong> 它以前在 <code>window.Capacitor</code> 上查找插件，而这只有在应用加载了 <code>@capacitor/core</code> 之后才有效。在那之前，每个原生存储都会报告自己不可用，而且再也不会恢复。</li>
+<li class=""><strong>插件的浏览器版本不再提供 <code>secure</code>。</strong> 它以前把这些值以明文存在 IndexedDB 中。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">变更<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-0/#changed" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Android 加密使用保存在 Android Keystore 中的密钥</strong>（条目用 AES-256-GCM，名称用 HMAC-SHA256），取代 Jetpack 中已弃用的 <code>EncryptedSharedPreferences</code>。4.x 写入的值会在第一次被读取时移到新文件；只有新副本写到磁盘之后，旧副本才会删除。Gradle 的弃用提示也没有了。如果你自己的原生代码直接打开旧文件，请改为通过 Strata 读取这些值。</li>
+<li class="">原生错误的消息中会写明原因。</li>
+<li class="">开发依赖和演示应用都使用当前版本。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修复<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-0/#fixed" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">如果一个标签页的 IndexedDB 连接或 Cache 被另一个标签页关闭，它会在下一次调用时重新打开。以前要重新加载页面才能恢复。</li>
+<li class="">iOS：存储类不再把 Objective-C 无法表示的方法标记为 <code>@objc</code>，Swift 编译器会拒绝这种写法。这个版本的 iOS 源代码没有编译过；如果你的构建报错，请提交 issue。</li>
+<li class="">Android 和 iOS 会报告损坏的 SQLite 行或文件，不再把它当作不存在。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deprecated">弃用<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-0/#deprecated" class="hash-link" aria-label="弃用的直接链接" title="弃用的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>4.x 已经关闭，不再发布新版本。</strong> 请使用 5.x。请按<a href="https://stratastorage-docs.aoneahsan.com/migration/#from-4x-to-50" target="_blank" rel="noopener noreferrer" class="">迁移步骤</a>操作。</li>
+</ul>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
+<p>版本记录请看<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完整的更新日志</a>。</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 4.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-4-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-4-0-1/"/>
+        <updated>2026-12-03T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 4.0.1 为 Capacitor 9 应用更新了开发工具链和 Android 演示应用的工具链，存储 API 和数据格式保持不变。]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-401">Strata Storage 4.0.1 改了什么？<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-4-0-1/#what-changed-in-strata-storage-401" class="hash-link" aria-label="Strata Storage 4.0.1 改了什么？的直接链接" title="Strata Storage 4.0.1 改了什么？的直接链接" translate="no">​</a></h2>
+<p>Strata Storage 4.0.1 为 Capacitor 9 应用更新了开发工具链和 Android 演示应用的工具链，存储 API 和数据格式保持不变。Android Gradle Plugin 升到 9.5.3，Gradle 升到 9.9.3，Google Services 升到 4.6.0，AndroidX WebKit 升到 1.18.0。</p>
+<!-- -->
+<p>Android 库的构建现在遇到 lint 错误就会失败。演示应用的正式构建会压缩资源，让 lint 报告能够完成。运行时依赖仍然为零。Capacitor 9 的 peer 范围不变。如果你的应用使用 Capacitor 8，可以留在 3.x，但它不再发布新版本。</p>
+<p>升级 Capacitor 9 应用：</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@4.0.1</span><br></div></code></pre></div></div></div>
+<p>版本记录请看<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完整的更新日志</a>。</p>
+<p>Capacitor 9 本身的设置，请先看 <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">Capacitor 指南</a>，再做<a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">真机验证</a>。</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 4.0.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-4-0-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-4-0-0/"/>
+        <updated>2026-12-01T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 4.0.0 把原生插件升到 Capacitor 9，需要 Android API 26 或 iOS 16。适用于 Capacitor 8 应用的最后一个版本是 3.1.7。]]></summary>
+        <content type="html"><![CDATA[<p>原生插件升到了 <a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/guides/platforms/capacitor/">Capacitor 9</a>。它需要 Android API 26 或更高版本，或 iOS 16 或更高版本。</p>
+<!-- -->
+<p>Android 插件现在会向你的应用提供自己的 R8 规则，并以 API 37 编译。如果你的应用还在使用 Capacitor 8，适用于它的最后一个版本是 3.1.7。新的修复只进入最新的主版本。</p>
+<p>2026 年 12 月 24 日根据更新日志撰写。当前版本请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.7]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-7/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-7/"/>
+        <updated>2026-11-20T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.7 只改了文档：README 开头多了一张表，列出可以找到这个包的地方。你的代码不需要改动。]]></summary>
+        <content type="html"><![CDATA[<p>只改了文档。README 开头是一张表，列出<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/apps/">可以找到 Strata Storage 的地方</a>：npm、网站和文档。</p>
+<!-- -->
+<p>2026 年 12 月 24 日根据更新日志撰写。当前版本请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.6]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-6/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-6/"/>
+        <updated>2026-11-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.6 在你开启加密、压缩和同步之前，不会把它们的代码放进打包文件，压缩后约 11 kB。API 没有变化。]]></summary>
+        <content type="html"><![CDATA[<p>没有开启<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/guides/features/encryption/">加密</a>、<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/guides/features/compression/">压缩</a>和<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/guides/features/sync/">同步</a>的实例，不再携带它们的代码。</p>
+<!-- -->
+<p><code>Strata</code> 现在在 <code>initialize()</code> 期间才加载这三个管理器，而且只在你的配置开启了相应功能时加载。这部分代码压缩后约 11 kB。在一个使用这个包的应用中，首次加载减少了 3.3 kB（gzip 后）。API 和运行时行为没有变化，三个管理器仍然导出。</p>
+<p>2026 年 12 月 24 日根据更新日志撰写。当前版本请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.5]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-5/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-5/"/>
+        <updated>2026-11-16T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.5 是维护版本：README 写明了你的项目需要的正确 Node 版本，构建工具也已更新。没有 API 变化。]]></summary>
+        <content type="html"><![CDATA[<p>一个维护版本。API 和你运行的代码都没有变化。</p>
+<!-- -->
+<p>README 中关于 Node 的那一行已更正：你的项目需要 <a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/installation/">Node 24.13 或更高版本</a>。我们构建这个包所用的 Node 版本是另一个数字，以前那句话把两者混在了一起。构建、lint 和测试工具都升到了最新稳定版。</p>
+<p>2026 年 12 月 24 日根据更新日志撰写。当前版本请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.4]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-4/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-4/"/>
+        <updated>2026-10-31T18:42:51.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.4 把可选的 Firebase 适配器名称加入 StorageType，{ storage: 'firestore' } 和 { storage: 'realtime' } 不用类型断言就能通过检查。]]></summary>
+        <content type="html"><![CDATA[<p>3.1.4 版修正了可选 Firebase 适配器的 TypeScript 名称。注册 Firestore 或 Realtime Database 适配器之后，不用类型断言就可以选择 <code>{ storage: 'firestore' }</code> 或 <code>{ storage: 'realtime' }</code>。</p>
+<!-- -->
+<p>这两个适配器在运行时本来就能工作。这个版本把它们的名称加入 <code>StorageType</code>，并更新了 README 中的发布说明；运行时行为没有变化。选择可选的 Firebase 适配器之前请先注册它，并测试你的应用实际使用的路径。</p>
+<p>升级命令：</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@3.1.4</span><br></div></code></pre></div></div></div>
+<p>确切的版本记录请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">完整的更新日志</a>。</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/guides/platforms/firebase/">Firebase 指南</a>说明了怎样在选择 Firestore 和 Realtime Database 适配器之前注册它们。</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.3]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-3/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-3/"/>
+        <updated>2026-10-31T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.3 只改了文档：README 去掉了 CI 徽章，因为每个版本都在本地构建和验证。你的代码不需要改动。]]></summary>
+        <content type="html"><![CDATA[<p>只改了文档：README 去掉了 CI 徽章，因为每个版本都在本地构建和验证。</p>
+<!-- -->
+<p>只有文档：代码、API 和 <code>dist/</code> 都没有变化。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">变更<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-3/#changed" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>README：</strong> 去掉了 CI 徽章（每个版本都在本地构建和验证，没有托管的 CI），“限制”一节写明每次发布前都会运行检查。</li>
+</ul>
+<p>完整历史：<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。安装：<code>yarn add strata-storage@3.1.3</code>。</p>
+<p>第一次接触这个包？从<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/quick-start/">快速入门</a>开始：在浏览器里写一次、读一次。</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.2]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-2/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-2/"/>
+        <updated>2026-10-30T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.2 没有 API 变化：安装脚本已去掉，命令行工具移到 bin/，Android SDK 的后备值改为 36。这里说明对你有什么影响。]]></summary>
+        <content type="html"><![CDATA[<p>没有 API 变化：安装脚本已去掉，命令行工具移到 bin/，Android SDK 的后备值是 36。</p>
+<!-- -->
+<p>JavaScript 和 API 没有变化：<code>dist/</code> 与 3.1.1 的等效。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="removed">移除<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-2/#removed" class="hash-link" aria-label="移除的直接链接" title="移除的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>postinstall</code> 脚本。</strong> 安装这个包不再在你的项目中运行任何东西；它以前打印的设置步骤（包括 Capacitor 应用需要的 <code>npx cap sync</code>）已写在 README 的快速入门中。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">变更<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-2/#changed" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>命令行工具 <code>npx strata-storage</code> 从 <code>scripts/</code> 移到了 <code>bin/</code>。</strong> 命令没有变化。</li>
+<li class=""><strong>Android：</strong> 后备的 <code>compileSdkVersion</code> 和 <code>targetSdkVersion</code>（仅在你的应用没有设置时使用）现在是 36。你的应用自己的值仍然优先。</li>
+<li class=""><strong>构建和检查：</strong> <code>tsc</code> + <code>tsc-alias</code> 取代了自定义构建脚本，<code>yarn gates</code> 会依次运行类型检查、lint、构建，以及针对已构建 <code>dist/</code> 的 Vitest 测试（判断数据归属的规则和 README 的版本行）。</li>
+</ul>
+<p>完整历史：<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。安装：<code>yarn add strata-storage@3.1.2</code>。</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/installation/">安装页面</a>写明了这个包和可选的 Capacitor 适配器目前的安装步骤。</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-1/"/>
+        <updated>2026-10-21T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.1 修复了同键原始导入：把一个条目导入到它自己的键下时，会保留迁移后的值，不再丢失（ISSUE-14）。]]></summary>
+        <content type="html"><![CDATA[<p>同键的原始导入会保留迁移后的值（ISSUE-14）。</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修复<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-1/#fixed" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>同键的原始导入会保留迁移后的值</strong>（ISSUE-14）。当 <code>keyPrefix: false</code> 让指定的原始来源和目标成为同一个物理键时，<code>importRawSync</code> 现在会保留刚写入的 Strata 包装记录，不再删除它。不同键的导入仍然只在写入目标成功之后才删除来源。</li>
+</ul>
+<p>完整历史：<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。安装：<code>yarn add strata-storage@3.1.1</code>。</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/api/core/strata/#importrawsync"><code>importRawSync()</code> 参考</a>说明了原始导入的工作方式，包括这个版本修复的同键情况。</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-1/"/>
+        <updated>2026-09-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.0.1 修复了 Android 构建：使用当前 Android Gradle Plugin 的应用又能配置 strata-storage 了（ISSUE-12）。API 和数据没有变化。]]></summary>
+        <content type="html"><![CDATA[<p>Android：使用当前 AGP 的应用又能配置 strata-storage 了（ISSUE-12）。</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修复<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-1/#fixed" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Android：使用当前 AGP 的应用无法配置 <code>:strata-storage</code></strong>（ISSUE-12）。<code>android/build.gradle</code> 引用了 <code>getDefaultProguardFile('proguard-android.txt')</code>，而当前的 Android Gradle Plugin 会在配置阶段拒绝它，因为其中包含 <code>-dontoptimize</code>。结果，尽管这个库设置了 <code>minifyEnabled false</code>，整个应用的构建还是会失败。现在它像所有官方 Capacitor 插件一样使用 <code>proguard-android-optimize.txt</code>。JavaScript 和 API 没有变化。</li>
+</ul>
+<p>完整历史：<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。安装：<code>yarn add strata-storage@3.0.1</code>。</p>
+<p>要在 Android 上设置原生适配器？<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/guides/platforms/android/">Android 指南</a>介绍了 Capacitor 插件，以及每个适配器使用哪个存储。</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-0/"/>
+        <updated>2026-09-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.0 新增 importRawSync，把一个外来的 localStorage 或 sessionStorage 条目转成 Strata 自己的格式，并包含该版本的修复。]]></summary>
+        <content type="html"><![CDATA[<p>importRawSync 可以接管一个外来的 localStorage 或 sessionStorage 条目；sessionStorage 的键重新有了前缀（ISSUE-13）。</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">新增<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-0/#added" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>importRawSync(rawKey, key, options)</code></strong>：按确切的物理键指定一个外来的 <code>localStorage</code> / <code>sessionStorage</code> 条目，把它接管为一个 Strata 键，并删除原来的条目。这是为这个库以外的程序写入的数据（使用 Strata 之前的 zustand store、直接的 <code>setItem</code>）准备的迁移途径，自动途径有意从不接管这些数据。原始字符串保持原样；如果 <code>key</code> 处已有值，则以它为准，什么都不移动。这个需求是把 ZTools 的 22 个 zustand store 迁到 Strata 时发现的。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修复<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-1-0/#fixed" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>sessionStorage</code> 的键没有前缀</strong>（ISSUE-13）。3.0.0 的文档说两种网页存储都写在 <code>strata:</code> 之下，但 <code>SessionStorageAdapter</code> 的构造函数把前缀默认为 <code>''</code>，覆盖了共用的默认值。现在它使用 <code>DEFAULT_WEB_KEY_PREFIX</code>；已有的、不带前缀的包装记录会在读取时自行迁移。</li>
+</ul>
+<p>完整历史：<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。安装：<code>yarn add strata-storage@3.1.0</code>。</p>
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/api/core/strata/#importrawsync"><code>importRawSync()</code> 参考</a>写明了签名、返回值，以及返回 <code>null</code> 的情况。</p>]]></content>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.0.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-0/"/>
+        <updated>2026-09-01T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.0.0 给 localStorage 和 sessionStorage 的键加上 strata: 前缀，并在读取时移动现有的 2.x 键，附迁移步骤。]]></summary>
+        <content type="html"><![CDATA[<p>网页适配器现在给键加上 strata: 前缀，并自动迁移现有数据。</p>
+<!-- -->
+<p><strong>不兼容变更：网页适配器现在给键加上 <code>strata:</code> 前缀。</strong> 一行配置就能恢复旧行为，现有数据会在读取时自行迁移；但升级之前请先读迁移说明，因为在这个库之外读取物理键的程序必须关闭前缀。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">不兼容变更<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-0/#breaking" class="hash-link" aria-label="不兼容变更的直接链接" title="不兼容变更的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>localStorage</code> 和 <code>sessionStorage</code> 的键现在写在 <code>strata:</code> 之下。</strong> 导出了 <code>DEFAULT_WEB_KEY_PREFIX</code>。在这个版本之前，默认前缀是空字符串，所以这个库的键没有前缀，混在同源其他脚本的键之中。2.9.0 让这种做法变得<em>安全</em>：只有值是 <code>StorageValue</code> 包装时，键才算我们的。这个版本让它变得<em>整洁</em>，从名称也能认出我们的键。
+<ul>
+<li class=""><code>cookies</code> 不变：它默认就用 <code>strata_</code>，移动它们只会破坏现有的 cookies，没有任何好处。</li>
+<li class=""><code>indexedDB</code> 和 <code>cache</code> 有自己命名的存储，<code>memory</code> 有自己的 Map，URL 适配器已经给参数加了前缀。它们都不会与其他脚本的键冲突，所以都不变。</li>
+<li class=""><code>namespace</code> 是另一套机制，不受影响。物理键是 <code>&lt;keyPrefix&gt;&lt;namespace&gt;:&lt;key&gt;</code>。</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="added">新增<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-0/#added" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong><code>keyPrefix</code></strong>：设为 <code>false</code>（或 <code>''</code>）恢复 3.0 之前的行为，或设为字符串使用你自己的前缀。逐个适配器设置的 <code>adapters.localStorage.prefix</code> 仍然优先。</li>
+<li class=""><strong><code>migrateLegacyKeys</code></strong>（默认 <code>true</code>）：读取时接管 3.0 之前没有前缀的条目。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="migration">迁移<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-0/#migration" class="hash-link" aria-label="迁移的直接链接" title="迁移的直接链接" translate="no">​</a></h2>
+<p><strong>大多数用户什么都不用做。</strong> 在 <code>strata:&lt;key&gt;</code> 找不到时，适配器会查找不带前缀的 <code>&lt;key&gt;</code>，如果值是我们的，就把它移到前缀之下并返回。你的数据一直可以访问。</p>
+<p>这次迁移有三个特性，每个都在浏览器中验证过：</p>
+<ul>
+<li class=""><strong>逐个键、在读取时进行，绝不一次性全部移动。</strong> 全部移动会接管同源所有没有前缀的包装记录，包括关闭了前缀的实例，或仍在使用 2.x 的相邻应用的键。</li>
+<li class=""><strong>绝不接管不属于我们的值。</strong> 正是 2.9.0 的包装检查让迁移变得安全。特意放进去的 <code>_cltk</code> 会原封不动地留在原处。</li>
+<li class=""><strong>绝不覆盖。</strong> 带前缀的键已有值时以它为准，旧条目保持不变。</li>
+</ul>
+<p>🔴 <strong>如果这个库之外有程序直接读取物理键，请设置 <code>keyPrefix: false</code></strong>，例如在任何模块加载之前运行的首屏主题脚本，或读取自身级别的日志程序。它们知道确切的键名，而前缀会在它们不知情时改掉键名。迁移能让<em>数据</em>通过这个库继续可用，但修不了写死键名的读取程序。</p>
+<div class="block_iprY"><div class="language-typescript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-typescript codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token comment" style="color:#66665a;font-style:italic">// Frozen physical key names, or an external reader — keep 2.x behaviour:</span><span class="token plain"></span><br></div><div class="token-line"><span class="token plain"></span><span class="token keyword" style="color:#00009f">export</span><span class="token plain"> </span><span class="token keyword" style="color:#00009f">const</span><span class="token plain"> storage </span><span class="token operator" style="color:#393A34">=</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">defineStorage</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> keyPrefix</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#1b706e">false</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">)</span><span class="token punctuation" style="color:#393A34">;</span><br></div></code></pre></div></div></div>
+<p>🔴 <strong>两个应用共用一个源，其中一个仍在使用 2.x：</strong> 在已升级的那个上设置 <code>migrateLegacyKeys: false</code>，免得它移走另一个仍在读取的键。更好的做法是给每个应用一个 <code>namespace</code>，它们在这个版本之前就已经在冲突了。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">修复<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-3-0-0/#fixed" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>活动的计时器不再让 Node 进程一直运行。</strong> <code>setInterval</code> 会让事件循环保持开启，所以创建了实例的短脚本（构建步骤、命令行工具、SSR 预热）除非也调用 <code>close()</code>，否则永远不会退出。实测：一个只做一次 <code>set</code>/<code>get</code> 的脚本会一直挂起，直到 120s 时被终止，现在会立即退出。三个计时器（适配器 TTL、跨适配器清理、自动备份）都做了 <code>unref</code>；在浏览器中没有任何影响。</li>
+</ul>
+<p>完整历史：<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。安装：<code>yarn add strata-storage@3.0.0</code>。</p>
+<p>更新之前，请阅读<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/configuration/#key-prefix">键前缀和 3.0.0 迁移</a>：它说明旧键什么时候移动，以及怎样用 <code>keyPrefix: false</code> 保留原始键。</p>]]></content>
+    </entry>
+</feed>

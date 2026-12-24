@@ -181,11 +181,9 @@ Files are placed in `Context.getFilesDir()`, the app-internal private storage
 area. No filesystem permissions are required (no `READ_EXTERNAL_STORAGE` or
 `WRITE_EXTERNAL_STORAGE`).
 
-`androidx.security:security-crypto 1.1.0` (stable) is required for v2.6.0 —
-this dependency is used by the Secure adapter, not the Filesystem adapter, but
-both live in the same Gradle build. The Filesystem adapter itself stores values
-as plain JSON without additional OS-level encryption. For sensitive data, use the
-[Secure adapter](./secure.md) instead.
+The Filesystem adapter stores values as plain JSON, with no encryption of its
+own. For sensitive data, use the [Secure adapter](./secure.md), which encrypts
+each entry with a key held in the Android Keystore.
 
 ## Use Cases
 
@@ -2111,8 +2109,8 @@ try {
     await storage.set('data', value); // Retry
   } else if (error instanceof EncryptionError) {
     // Handle encryption error
-    console.error('Encryption failed, storing unencrypted');
-    await storage.set('data', value, { encrypt: false });
+    // The value isn't saved. Don't retry with encrypt: false.
+    console.error('Encryption failed, value not saved:', error.message);
   } else if (error instanceof StrataError) {
     // Handle any other Strata error
     console.error('Storage error:', error.message);
@@ -2129,10 +2127,10 @@ try {
 async function saveWithFallback(key: string, value: unknown) {
   const storageTypes: StorageType[] = ['indexedDB', 'localStorage', 'memory'];
   
-  for (const storage of storageTypes) {
+  for (const target of storageTypes) {
     try {
-      await storage.set(key, value, { storage });
-      return storage;
+      await storage.set(key, value, { storage: target });
+      return target;
     } catch (error) {
       if (error instanceof AdapterNotAvailableError) {
         continue; // Try next storage
@@ -2573,8 +2571,8 @@ storage.subscribe(cb, { storage: 'indexedDB' });
 ```
 
 :::note Before 2.9.0
-The unscoped form **threw** `NotSupportedError: Operation 'subscribe' is not supported by indexedDB
-adapter`, because the fan-out did not skip backends that cannot subscribe — and `indexedDB` is registered
+The unscoped form **threw**
+`NotSupportedError: Operation 'subscribe' is not supported by indexedDB adapter`, because the fan-out did not skip backends that cannot subscribe — and `indexedDB` is registered
 on every default instance. Since the throw propagated out of whatever set up the subscription, it
 commonly took application boot down with it. Scoping to `{ storage: 'localStorage' }` was the workaround;
 it still works and is tighter when only one backend matters.
@@ -3216,14 +3214,15 @@ type QueryCondition = {
 };
 ```
 
-A query is a map of field paths (e.g. `value`, `tags`, `metadata.role`,
-`created`) to either a literal (matched with `$eq`) or a `QueryOperators` object.
+A query maps field paths inside the stored value (e.g. `status`, `profile.role`) to either a
+literal (matched with `$eq`) or a `QueryOperators` object. Wrapper fields such as `tags` and
+`created` are not queryable.
 
 ```typescript
 // examples
-{ value: 42 }                       // value === 42
-{ 'metadata.role': { $in: ['admin', 'owner'] } }
-{ created: { $gte: Date.now() - 86400000 } }
+{ status: 'active' }                // status === 'active'
+{ 'profile.role': { $in: ['admin', 'owner'] } }
+{ startedAt: { $gte: Date.now() - 86400000 } }
 ```
 
 ### QueryOperators
@@ -3355,6 +3354,2149 @@ See [Error Classes](./errors.md) for error type definitions.
 - Learn about [Error Classes](./errors.md)
 - Explore [Storage Adapters](../adapters/README.md)
 - Read the [API Reference](../README.md)
+
+
+================================================================================
+# Compression API
+URL: https://stratastorage-docs.aoneahsan.com/api/features/compression
+================================================================================
+
+# Compression API
+
+Automatic data compression to reduce storage size and optimize performance.
+
+## Overview
+
+Strata Storage includes built-in compression using a pure JavaScript implementation of the LZ-string algorithm. This reduces storage footprint for large objects while maintaining fast performance.
+
+## Configuration
+
+### Global Compression
+
+Enable compression for all data:
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage({
+  compression: {
+    enabled: true,
+    threshold: 1024 // Only compress data larger than 1KB
+  }
+});
+
+// All large objects are now automatically compressed
+await storage.set('largeData', bigObject);
+```
+
+### Per-Operation Compression
+
+Compress specific values:
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage({ compression: { enabled: true } });
+
+// Skip compression for a specific value.
+await storage.set('small', 'value', { compress: false });
+
+// Allow compression for a specific value when it reduces size.
+await storage.set('large', bigObject, {
+  compress: true
+});
+```
+
+The per-operation flag controls a configured compressor. `compress: true` on an instance without `compression.enabled: true` does not initialize one.
+
+## API Reference
+
+### CompressionConfig
+
+Configuration options for compression:
+
+```typescript
+interface CompressionConfig {
+  enabled?: boolean; // Enable/disable compression
+  threshold?: number; // Minimum size in bytes to compress (default: 1024)
+  algorithm?: 'lz'; // Compression algorithm (only the bundled zero-dependency LZ codec is implemented)
+}
+```
+
+### SetOptions.compress
+
+Per-operation compression flag:
+
+```typescript
+interface SetOptions {
+  compress?: boolean; // Override global compression setting
+  // ... other options
+}
+```
+
+## Methods
+
+### Automatic Compression/Decompression
+
+Compression and decompression happen automatically:
+
+```typescript
+// Data is compressed when stored
+await storage.set('data', largeObject, { compress: true });
+
+// Data is decompressed when retrieved
+const data = await storage.get('data'); // Returns original object
+```
+
+### Manual Compression
+
+Use the exported `CompressionManager` class directly. Its `compress`/`decompress`
+methods are async; `compress()` returns a `CompressedData` object, or the original
+value when it is below the threshold or would not get smaller:
+
+```typescript
+import { CompressionManager } from 'strata-storage';
+
+const manager = new CompressionManager({ threshold: 1024 });
+const data = 'Large string data...'.repeat(1000);
+
+// Compress -> CompressedData | original value
+const compressed = await manager.compress(data);
+
+if (manager.isCompressedData(compressed)) {
+  console.log(`Original: ${compressed.originalSize} bytes`);
+  console.log(`Compressed: ${compressed.compressedSize} bytes`);
+
+  // Decompress -> original value
+  const decompressed = await manager.decompress(compressed);
+  console.log(decompressed === data); // true
+}
+```
+
+### Inspect Compression Results
+
+`CompressionManager` reports whether a value compressed and by how much:
+
+```typescript
+import { CompressionManager } from 'strata-storage';
+
+const manager = new CompressionManager({ threshold: 1024 });
+const result = await manager.compress(largeObject);
+
+if (manager.isCompressedData(result)) {
+  console.log(result.originalSize); // Size before compression (bytes)
+  console.log(result.compressedSize); // Size after compression (bytes)
+  console.log(manager.getCompressionRatio(result)); // e.g. 0.3
+  console.log(manager.getSavingsPercentage(result)); // e.g. 70
+}
+```
+
+## Examples
+
+### Basic Compression
+
+```typescript
+const storage = defineStorage({
+  compression: {
+    enabled: true,
+    threshold: 1024 // Compress data > 1KB
+  }
+});
+
+// Small data - not compressed
+await storage.set('small', 'Hello'); // 5 bytes, not compressed
+
+// Large data - compressed
+await storage.set('large', 'x'.repeat(2000), {
+  compress: true
+}); // 2000 bytes, compressed
+```
+
+### Selective Compression
+
+```typescript
+const storage = defineStorage({ compression: { enabled: true } });
+
+// Skip a small value deliberately.
+await storage.set('config', { theme: 'dark', lang: 'en' }, { compress: false });
+
+// Ask the configured compressor to examine larger values.
+await storage.set('article', longArticleText, { compress: true });
+await storage.set('logs', largeLogArray, { compress: true });
+```
+
+The compressor may keep an input uncompressed when compression would not reduce its size.
+
+### Compression with Encryption
+
+Compression runs before encryption when both are configured. Supply the
+password at runtime from your application's authentication or a user-entered
+secret; do not embed it in a browser bundle or store it beside the encrypted
+value.
+
+```typescript
+function createPrivateStorage(encryptionPassword: string) {
+  return defineStorage({
+    compression: { enabled: true, threshold: 512 },
+    encryption: { enabled: true, password: encryptionPassword },
+  });
+}
+```
+
+### Choosing a Threshold
+
+The threshold is chosen when the storage instance is created. Test
+representative values on your target devices and set a threshold that avoids
+compressing small writes. `navigator.storage.estimate()` reports an origin's
+estimated storage budget; it does not establish a reliable `localStorage`
+capacity or an ideal compression threshold.
+
+### Compression Measurement
+
+Measure a representative value with the exported manager. This reports the
+codec's result for that sample; it is not a measurement of the complete
+adapter write or of every value stored by an instance.
+
+```typescript
+import { CompressionManager } from 'strata-storage';
+
+const sample = { entries: Array.from({ length: 100 }, () => 'repeated text') };
+const compressor = new CompressionManager({ threshold: 1024 });
+const start = performance.now();
+const result = await compressor.compress(sample);
+const elapsedMs = performance.now() - start;
+
+if (compressor.isCompressedData(result)) {
+  console.log({
+    originalBytes: result.originalSize,
+    compressedBytes: result.compressedSize,
+    elapsedMs,
+  });
+} else {
+  console.log({ compressed: false, elapsedMs });
+}
+```
+
+## Performance Considerations
+
+### When to Use Compression
+
+**✅ Good compression candidates:**
+- Text content (articles, logs, JSON strings)
+- Repetitive data
+- Large arrays with similar items
+- Base64-encoded data
+
+**❌ Poor compression candidates:**
+- Already compressed data (images, videos)
+- Encrypted data (no patterns to compress)
+- Very small data (<1KB overhead not worth it)
+- Highly random data
+
+### Compression Impact
+
+Compression ratio and time depend on the input and device. Measure with your
+actual values on the platforms you support. Repetitive text often compresses
+well; already-compressed images and random bytes often do not. The bundled
+compressor does not promise a fixed reduction or latency.
+
+## Best Practices
+
+### 1. Set Appropriate Threshold
+
+Set a threshold for the value sizes you actually write. A very low threshold
+spends time checking small values even when the compressor decides to leave
+them unchanged.
+
+```typescript
+const storage = defineStorage({
+  compression: { enabled: true, threshold: 1024 }
+});
+```
+
+### 2. Combine with Right Storage Adapter
+
+```typescript
+// Skip compression when the value is already small enough for your use case.
+await storage.set('largeData', data, {
+  storage: 'indexedDB',
+  compress: false
+});
+
+// Compression can reduce repetitive values before a browser storage write.
+await storage.set('largeData', data, {
+  storage: 'localStorage',
+  compress: true
+});
+```
+
+### 3. Don't Compress Already Compressed Data
+
+```typescript
+// ❌ BAD - Double compression
+const imageBase64 = '...'; // Already compressed
+await storage.set('image', imageBase64, { compress: true });
+
+// ✅ GOOD - Skip compression
+await storage.set('image', imageBase64, { compress: false });
+```
+
+## Error Handling
+
+```typescript
+import { CompressionError } from 'strata-storage';
+
+try {
+  await storage.set('data', largeData, { compress: true });
+} catch (error) {
+  if (error instanceof CompressionError) {
+    console.error('Compression failed:', error.message);
+    // Fallback: Store without compression
+    await storage.set('data', largeData, { compress: false });
+  }
+}
+```
+
+## See Also
+
+- [Encryption API](./encryption.md)
+- [TTL API](./ttl.md)
+- [Storage Adapters](../adapters/README.md)
+
+
+================================================================================
+# Encryption API Reference
+URL: https://stratastorage-docs.aoneahsan.com/api/features/encryption
+================================================================================
+
+# Encryption API Reference
+
+API documentation for the encryption feature in Strata Storage.
+
+> **Runtime support:** Encryption uses the Web Crypto API (`crypto.subtle`). The package requires Node 24.13 or later for Node/SSR use. Check `globalThis.crypto.subtle` in the target runtime before depending on encryption.
+
+## Classes
+
+### EncryptionManager
+
+Manages encryption/decryption operations using Web Crypto API.
+
+```typescript
+class EncryptionManager {
+  constructor(config?: EncryptionConfig)
+  isAvailable(): boolean
+  encrypt(data: unknown, password: string): Promise<EncryptedData>
+  decrypt<T = unknown>(encrypted: EncryptedData, password: string): Promise<T>
+  generatePassword(length?: number): string
+  hash(data: string): Promise<string>
+  clearCache(): void
+}
+```
+
+> `encrypt` accepts any JSON-serializable value (it `JSON.stringify`s the input),
+> and `decrypt` returns the original deserialized value (`Promise<T>`), not a raw
+> string. Key/salt/IV derivation is internal — there is no public
+> `generateKey`/`generateSalt`/`generateIV`.
+
+## Interfaces
+
+### EncryptionConfig
+
+The options accepted by `EncryptionManager` (the algorithm/KDF parameters):
+
+```typescript
+interface EncryptionConfig {
+  algorithm?: 'AES-GCM' | 'AES-CBC'; // default: 'AES-GCM'
+  keyLength?: 128 | 192 | 256;       // AES key length in bits (default: 256)
+  iterations?: number;               // PBKDF2 iterations (default: 600000)
+  saltLength?: number;               // Salt length in bytes (default: 16)
+  keyDerivation?: 'PBKDF2';          // Only PBKDF2 is supported
+}
+```
+
+> `enabled` and `password` are **storage-level** options — you set them on the
+> `Strata` constructor's `encryption` block (see [Usage with Strata](#usage-with-strata)),
+> not inside `EncryptionManager`'s `EncryptionConfig`.
+
+**Algorithms:**
+- **`AES-GCM`** (default) — authenticated encryption (AEAD); the GCM auth tag is
+  appended to the ciphertext.
+- **`AES-CBC`** — CBC mode is **authenticated via Encrypt-then-MAC**: a separate
+  HMAC-SHA256 key is derived (domain-separated) from the same password and an
+  HMAC tag over `iv ‖ ciphertext` is stored in `mac` and **verified before
+  decryption**. This closes CBC's malleability / padding-oracle gap.
+
+### EncryptedData
+
+```typescript
+interface EncryptedData {
+  data: string;        // Base64 encoded ciphertext
+  salt: string;        // Base64 encoded salt
+  iv: string;          // Base64 encoded initialization vector
+  algorithm: string;   // Algorithm used ('AES-GCM' | 'AES-CBC')
+  iterations: number;  // PBKDF2 iterations actually used (used on decrypt)
+  mac?: string;        // Base64 HMAC-SHA256 over (iv || ciphertext) — AES-CBC only
+}
+```
+
+> **Breaking for legacy AES-CBC data:** AES-CBC ciphertexts written before
+> authentication was added have no `mac` and now fail closed with a clear
+> "re-encrypt" error on read. Re-encrypt those values (read with an older build,
+> write with this one) or switch them to `AES-GCM`. **`AES-GCM` data — the
+> default — is unaffected.**
+
+## Methods
+
+### encrypt
+
+Encrypts any JSON-serializable value using the configured algorithm (AES-GCM by
+default, or authenticated AES-CBC) with PBKDF2 key derivation. The value is
+`JSON.stringify`d internally; the salt and IV are generated per call.
+
+```typescript
+async encrypt(data: unknown, password: string): Promise<EncryptedData>
+```
+
+**Parameters:**
+- `data`: The value to encrypt (any JSON-serializable value)
+- `password`: The password for encryption
+
+**Returns:** Promise resolving to the encrypted data structure
+
+**Example:**
+```typescript
+const encrypted = await encryptionManager.encrypt(
+  { token: 'sensitive data' },
+  'strong-password'
+);
+```
+
+### decrypt
+
+Decrypts data produced by `encrypt`, returning the original deserialized value.
+
+```typescript
+async decrypt<T = unknown>(encrypted: EncryptedData, password: string): Promise<T>
+```
+
+**Parameters:**
+- `encrypted`: The encrypted data structure
+- `password`: The password for decryption
+
+**Returns:** Promise resolving to the original (JSON-deserialized) value
+
+**Throws:** `EncryptionError` if the MAC/auth check fails or the password is wrong
+
+**Example:**
+```typescript
+try {
+  const decrypted = await encryptionManager.decrypt<{ token: string }>(
+    encrypted,
+    'strong-password'
+  );
+} catch (error) {
+  console.error('Wrong password or corrupted/tampered data');
+}
+```
+
+### generatePassword
+
+Generates a cryptographically-random password (unbiased rejection sampling).
+
+```typescript
+generatePassword(length?: number): string
+```
+
+### hash
+
+Returns a hex SHA-256 hash of the input string.
+
+```typescript
+async hash(data: string): Promise<string>
+```
+
+## Usage with Strata
+
+### Global Encryption
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage({
+  encryption: {
+    enabled: true,
+    password: 'global-password',
+    algorithm: 'AES-GCM', // or 'AES-CBC' (authenticated via Encrypt-then-MAC)
+    iterations: 600000
+  }
+});
+
+// All operations are encrypted
+await storage.set('key', 'value');
+```
+
+### Per-Operation Encryption
+
+```typescript
+await storage.set('key', 'value', {
+  encrypt: true,
+  encryptionPassword: 'specific-password'
+});
+```
+
+## Security Considerations
+
+1. **Password Strength**: Use strong, unique passwords
+2. **Key Derivation**: Higher iterations = more secure but slower
+3. **Salt**: Always use random salts (handled automatically)
+4. **IV**: Always use random IVs (handled automatically)
+5. **HTTPS**: Required for Web Crypto API in browsers
+
+## Platform Support
+
+The encryption feature uses the **Web Crypto API** (`globalThis.crypto.subtle`)
+on every platform — there is no native CryptoKit/Keystore code path here. (Native
+Keychain/Keystore is the separate [Secure adapter](../adapters/capacitor/secure.md),
+which is about *where* keys live, not this content-encryption feature.)
+
+| Platform | Support | Implementation |
+|----------|---------|----------------|
+| Web (browser / Web Worker) | ✅ | `crypto.subtle` |
+| Capacitor (iOS/Android webview) | ✅ | `crypto.subtle` |
+| Node.js / SSR (Node 24.13+) | ✅ when `crypto.subtle` is available | `globalThis.crypto.subtle` |
+
+## Error Handling
+
+```typescript
+import { EncryptionError } from 'strata-storage';
+
+try {
+  await storage.get('encrypted-key');
+} catch (error) {
+  if (error instanceof EncryptionError) {
+    // Handle encryption/decryption errors
+    console.error('Encryption error:', error.message);
+  }
+}
+```
+
+## See Also
+
+- [Encryption Guide](../../guides/features/encryption.md)
+- [Error Types](../core/errors.md)
+
+
+================================================================================
+# Migration API
+URL: https://stratastorage-docs.aoneahsan.com/api/features/migration
+================================================================================
+
+# Migration API
+
+Data migration and versioning utilities for evolving your storage schema.
+
+> **Note:** Migrations are an **EXPERIMENTAL, adapter-level utility** (`MigrationManager`). They are **not** configured through `StrataConfig` — there is no `migrations` option on `new Strata(...)`. You run them explicitly against a low-level storage **adapter** (e.g. `LocalStorageAdapter`, `IndexedDBAdapter`).
+
+## Overview
+
+As your application evolves, you may need to change the structure of stored data. The Migration API provides a small, standalone tool — `MigrationManager` — to safely transform data from old formats to new formats. It tracks the current schema version internally (under the key `__strata_version__`) and runs the registered migrations needed to move **up** or **down** to a target version.
+
+## Importing
+
+Everything ships from the main package entry point:
+
+```typescript
+import { MigrationManager, LocalStorageAdapter } from 'strata-storage';
+import type { Migration } from 'strata-storage';
+```
+
+## The `Migration` Interface
+
+```typescript
+interface Migration {
+  version: number;
+  up: (adapter: StorageAdapter) => Promise<void>;
+  down?: (adapter: StorageAdapter) => Promise<void>;
+}
+```
+
+- `version` — the schema version this migration produces. Migrations are run in ascending order when migrating up, and in descending order when migrating down.
+- `up` — applies the migration. Receives the low-level `StorageAdapter`.
+- `down` — optional reverse migration, used when migrating to a lower target version.
+
+The `up`/`down` callbacks receive a `StorageAdapter`, so they read and write through the adapter's primitives: `adapter.get(key)`, `adapter.set(key, value)`, `adapter.remove(key)`, `adapter.keys()`, `adapter.has(key)`, and `adapter.clear()`. Note that `adapter.get(key)` returns a `StorageValue` wrapper (`{ value, created, updated, ... }` or `null`), and `adapter.set(key, value)` expects that same wrapper shape.
+
+## The `MigrationManager` Class
+
+`MigrationManager` has exactly two public methods:
+
+| Method | Description |
+|--------|-------------|
+| `register(migration: Migration): void` | Register a migration. Migrations are kept sorted by `version`. |
+| `migrate(adapter: StorageAdapter, targetVersion: number): Promise<void>` | Migrate the adapter's data up or down to `targetVersion`. |
+
+```typescript
+const manager = new MigrationManager();
+manager.register(migration);
+await manager.migrate(adapter, targetVersion);
+```
+
+`migrate()` reads the current version from the adapter, compares it to `targetVersion`, and:
+
+- runs each pending migration's `up()` in ascending order when moving **up**, or
+- runs each migration's `down()` in descending order when moving **down**.
+
+After each step it persists the new version under `__strata_version__`. If the current version already equals `targetVersion`, `migrate()` is a no-op.
+
+## Setting Up an Adapter
+
+`migrate()` operates on an initialized adapter, **not** a `Strata` instance:
+
+```typescript
+import { LocalStorageAdapter } from 'strata-storage';
+
+const adapter = new LocalStorageAdapter();
+await adapter.initialize();
+```
+
+Any adapter that implements `StorageAdapter` works — for example `IndexedDBAdapter`, `MemoryAdapter`, or a Capacitor adapter.
+
+## Defining and Running Migrations
+
+### Basic Migration
+
+```typescript
+import { MigrationManager, LocalStorageAdapter } from 'strata-storage';
+import type { Migration } from 'strata-storage';
+
+const adapter = new LocalStorageAdapter();
+await adapter.initialize();
+
+const manager = new MigrationManager();
+
+manager.register({
+  version: 1,
+  up: async (a) => {
+    // Add a default theme if none exists
+    const theme = await a.get('theme');
+    if (!theme) {
+      await a.set('theme', { value: 'light', created: Date.now(), updated: Date.now() });
+    }
+  },
+});
+
+manager.register({
+  version: 2,
+  up: async (a) => {
+    // Rename 'username' to a structured 'user' record
+    const username = await a.get<string>('username');
+    if (username) {
+      await a.set('user', {
+        value: { name: username.value },
+        created: Date.now(),
+        updated: Date.now(),
+      });
+      await a.remove('username');
+    }
+  },
+});
+
+// Migrate up to version 2 (runs v1 then v2 as needed)
+await manager.migrate(adapter, 2);
+```
+
+### Migration with Rollback
+
+Provide a `down` function so the migration can be reversed when you migrate to a lower target version:
+
+```typescript
+const migration: Migration = {
+  version: 2,
+  up: async (a) => {
+    const username = await a.get<string>('username');
+    if (username) {
+      await a.set('user', {
+        value: { name: username.value },
+        created: Date.now(),
+        updated: Date.now(),
+      });
+      await a.remove('username');
+    }
+  },
+  down: async (a) => {
+    const user = await a.get<{ name: string }>('user');
+    if (user?.value?.name) {
+      await a.set('username', {
+        value: user.value.name,
+        created: Date.now(),
+        updated: Date.now(),
+      });
+      await a.remove('user');
+    }
+  },
+};
+
+manager.register(migration);
+
+// Roll back to version 1 (runs v2's `down`)
+await manager.migrate(adapter, 1);
+```
+
+## Real-World Examples
+
+### User Profile Migration
+
+```typescript
+import { MigrationManager, IndexedDBAdapter } from 'strata-storage';
+
+const adapter = new IndexedDBAdapter();
+await adapter.initialize();
+
+const manager = new MigrationManager();
+
+// Version 2: migrate flat username/email into a single user object
+manager.register({
+  version: 2,
+  up: async (a) => {
+    const username = await a.get<string>('username');
+    const email = await a.get<string>('email');
+
+    if (username || email) {
+      await a.set('user', {
+        value: {
+          username: username?.value ?? '',
+          email: email?.value ?? '',
+          createdAt: Date.now(),
+        },
+        created: Date.now(),
+        updated: Date.now(),
+      });
+
+      await a.remove('username');
+      await a.remove('email');
+    }
+  },
+  down: async (a) => {
+    const user = await a.get<{ username: string; email: string }>('user');
+    if (user) {
+      const now = Date.now();
+      await a.set('username', { value: user.value.username, created: now, updated: now });
+      await a.set('email', { value: user.value.email, created: now, updated: now });
+      await a.remove('user');
+    }
+  },
+});
+
+// Version 3: add user preferences
+manager.register({
+  version: 3,
+  up: async (a) => {
+    const user = await a.get<Record<string, unknown>>('user');
+    if (user && !user.value.preferences) {
+      await a.set('user', {
+        value: {
+          ...user.value,
+          preferences: { theme: 'light', language: 'en', notifications: true },
+        },
+        created: user.created,
+        updated: Date.now(),
+      });
+    }
+  },
+  down: async (a) => {
+    const user = await a.get<Record<string, unknown>>('user');
+    if (user?.value?.preferences) {
+      const { preferences, ...rest } = user.value as Record<string, unknown>;
+      await a.set('user', { value: rest, created: user.created, updated: Date.now() });
+    }
+  },
+});
+
+await manager.migrate(adapter, 3);
+```
+
+### Settings Structure Migration
+
+```typescript
+// Migrate from flat settings to a nested structure
+manager.register({
+  version: 2,
+  up: async (a) => {
+    const theme = await a.get<string>('setting_theme');
+    const lang = await a.get<string>('setting_language');
+    const notifications = await a.get<boolean>('setting_notifications');
+
+    await a.set('settings', {
+      value: {
+        appearance: { theme: theme?.value ?? 'light' },
+        locale: { language: lang?.value ?? 'en' },
+        notifications: { enabled: notifications?.value ?? true },
+      },
+      created: Date.now(),
+      updated: Date.now(),
+    });
+
+    await a.remove('setting_theme');
+    await a.remove('setting_language');
+    await a.remove('setting_notifications');
+  },
+  down: async (a) => {
+    const settings = await a.get<{
+      appearance?: { theme?: string };
+      locale?: { language?: string };
+      notifications?: { enabled?: boolean };
+    }>('settings');
+
+    if (settings) {
+      const now = Date.now();
+      await a.set('setting_theme', { value: settings.value.appearance?.theme, created: now, updated: now });
+      await a.set('setting_language', { value: settings.value.locale?.language, created: now, updated: now });
+      await a.set('setting_notifications', { value: settings.value.notifications?.enabled, created: now, updated: now });
+      await a.remove('settings');
+    }
+  },
+});
+```
+
+### Data Type Migration
+
+```typescript
+// Convert date strings to timestamps across all task records
+manager.register({
+  version: 2,
+  up: async (a) => {
+    const keys = await a.keys();
+
+    for (const key of keys) {
+      if (!key.startsWith('task:')) continue;
+
+      const record = await a.get<{ dueDate?: unknown; createdAt?: unknown }>(key);
+      if (!record) continue;
+
+      const task = { ...record.value };
+      let changed = false;
+
+      if (typeof task.dueDate === 'string') {
+        task.dueDate = new Date(task.dueDate).getTime();
+        changed = true;
+      }
+      if (typeof task.createdAt === 'string') {
+        task.createdAt = new Date(task.createdAt).getTime();
+        changed = true;
+      }
+
+      if (changed) {
+        await a.set(key, { value: task, created: record.created, updated: Date.now() });
+      }
+    }
+  },
+});
+```
+
+### Namespace Migration
+
+```typescript
+// Add namespacing to keys
+manager.register({
+  version: 2,
+  up: async (a) => {
+    const keyMapping: Record<string, string> = {
+      theme: 'app:theme',
+      language: 'app:language',
+      token: 'auth:token',
+      user: 'auth:user',
+    };
+
+    for (const [oldKey, newKey] of Object.entries(keyMapping)) {
+      const record = await a.get(oldKey);
+      if (record !== null) {
+        await a.set(newKey, record);
+        await a.remove(oldKey);
+      }
+    }
+  },
+  down: async (a) => {
+    const keyMapping: Record<string, string> = {
+      'app:theme': 'theme',
+      'app:language': 'language',
+      'auth:token': 'token',
+      'auth:user': 'user',
+    };
+
+    for (const [newKey, oldKey] of Object.entries(keyMapping)) {
+      const record = await a.get(newKey);
+      if (record !== null) {
+        await a.set(oldKey, record);
+        await a.remove(newKey);
+      }
+    }
+  },
+});
+```
+
+## Best Practices
+
+1. **Version Sequentially**: Start at 1, increment by 1.
+2. **Initialize the adapter first**: Call `await adapter.initialize()` before `migrate()`.
+3. **Provide Rollback**: Implement `down` whenever a migration is reversible.
+4. **Preserve the wrapper**: Remember `get()` returns `{ value, created, updated }` and `set()` expects the same shape — re-wrap your transformed value.
+5. **Back Up Data**: Snapshot critical data before running migrations (see `snapshot()`/`restore()` in the disaster-recovery features).
+6. **Keep migrations small**: One focused change per version is easier to test and reverse.
+7. **Migrations are experimental**: Test thoroughly against real adapter data before relying on them in production.
+
+## See Also
+
+- [Query API](./query.md)
+- [Encryption API](./encryption.md)
+- [TTL API](./ttl.md)
+
+
+================================================================================
+# Query API: operators and options
+URL: https://stratastorage-docs.aoneahsan.com/api/features/query
+================================================================================
+
+# Query API
+
+Advanced querying and filtering capabilities for stored data.
+
+## Overview
+
+Strata Storage includes a zero-dependency query engine with MongoDB-like operators. A query matches against the **decoded user value** — the exact object you passed to `set()` — using **bare field names** (e.g. `{ price: { $gte: 10 } }`, or a dot path like `{ 'address.city': 'NYC' }` for a nested field).
+
+The single query method is `query(condition, options?)`. It returns an array of `{ key, value }` objects.
+
+> **What is NOT queryable.** `query()` only sees the stored value. The wrapper fields `key`, `tags`, `created`, `updated`, `expires`, and `metadata` are **not** queryable — a condition like `{ tags: { $in: ['work'] } }` or `{ 'value.price': 1 }` matches nothing. To filter by key, use `storage.keys(pattern)`; to act on tagged items, use `storage.clear({ tags: ['work'] })`.
+
+> There is **no** `queryKeys()` or `queryValues()` method. Derive keys/values by mapping over the results: `(await storage.query(...)).map(r => r.key)`.
+
+> Query needs **no configuration** — there is no `query` config block. Just `set()` your data and call `query()`.
+
+## Quick example
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage();
+
+await storage.set('user:1', { name: 'John', age: 30, role: 'admin' });
+await storage.set('user:2', { name: 'Jane', age: 25, role: 'user' });
+await storage.set('user:3', { name: 'Bob', age: 35, role: 'user' });
+
+// Match against the stored value with bare field names + operators
+const results = await storage.query({
+  role: 'user',
+  age: { $gte: 30 },
+});
+// → [{ key: 'user:3', value: { name: 'Bob', age: 35, role: 'user' } }]
+```
+
+## Storing data
+
+`query()` filters on the fields **inside** the stored value, so put anything you want to filter on into the value object:
+
+```typescript
+await storage.set('doc1', { title: 'Meeting Notes', category: 'work', priority: 1 });
+await storage.set('doc2', { title: 'Personal Reminder', category: 'personal', priority: 3 });
+await storage.set('doc3', { title: 'Project Plan', category: 'work', priority: 2 });
+```
+
+> The `set()` `tags` option (`{ tags: ['work'] }`) is still useful, but tagged items are selected via `storage.clear({ tags })`, not `query()`.
+
+## Supported Operators
+
+The query engine supports **only** these operators:
+
+| Operator | Meaning |
+|----------|---------|
+| `$eq` / `$ne` | Equals / not equals |
+| `$gt` / `$gte` / `$lt` / `$lte` | Numeric / string / date comparison |
+| `$in` / `$nin` | Value is (not) one of an array; for an array-valued field (e.g. a `roles` array inside the value), matches when the field contains any listed value |
+| `$regex` | Regular-expression match on a string field |
+| `$exists` | Field is present / absent |
+| `$type` | Field is of a JS type (`'string'`, `'number'`, `'array'`, `'date'`, ...) |
+| `$and` / `$or` / `$not` | Logical composition of sub-conditions |
+
+> There is **no** `$startsWith`, `$endsWith`, `$contains`, or `$between`. Use `$regex` for prefix (`{ $regex: '^value' }`) or substring (`{ $regex: 'value' }`) matching, and `$gte` + `$lte` for ranges.
+
+## query(condition, options?)
+
+Query data based on a condition:
+
+```typescript
+const results = await storage.query({
+  category: 'work'
+});
+
+console.log(results);
+// [
+//   { key: 'doc1', value: {...} },
+//   { key: 'doc3', value: {...} }
+// ]
+```
+
+Get only the matching keys or values by mapping the results:
+
+```typescript
+const matches = await storage.query({ category: 'work' });
+const keys = matches.map(r => r.key);     // ['doc1', 'doc3']
+const values = matches.map(r => r.value); // [{...}, {...}]
+```
+
+## Query Examples
+
+### Filtering by key (not via `query()`)
+
+`query()` cannot filter by key — `key` is a wrapper field, not part of the stored value. Use `storage.keys(pattern)` to match keys instead:
+
+```typescript
+// Keys starting with 'user:'
+await storage.keys('user:');
+
+// Keys matching a RegExp
+await storage.keys(/^user:.*$/);
+```
+
+### Match value fields
+
+Use bare field names; for a nested field use a dot path from the value root (e.g. `'address.city'`).
+
+```typescript
+// Price between 10 and 100 (ranges use $gte + $lte)
+await storage.query({
+  price: { $gte: 10, $lte: 100 }
+});
+
+// Substring match on a value field (substring matching uses $regex)
+await storage.query({
+  title: { $regex: 'Meeting' }
+});
+
+// Field presence and type
+await storage.query({
+  email: { $exists: true, $type: 'string' }
+});
+
+// Nested field
+await storage.query({
+  'address.city': 'NYC'
+});
+```
+
+### Logical composition
+
+```typescript
+// AND across value fields
+await storage.query({
+  $and: [
+    { category: 'work' },
+    { priority: { $lte: 2 } }
+  ]
+});
+
+// OR
+await storage.query({
+  $or: [
+    { category: 'work' },
+    { category: 'project' }
+  ]
+});
+
+// NOT
+await storage.query({
+  $not: { category: 'archived' }
+});
+```
+
+> **Tags are not queryable.** A condition on `tags` matches nothing. To act on tagged items use `storage.clear({ tags: ['work'] })`.
+
+### Combine criteria
+
+```typescript
+// Multiple value fields are ANDed together
+await storage.query({
+  status: 'published',
+  category: 'work'
+});
+```
+
+## Query Options
+
+`query()` accepts an optional second argument for sorting, pagination, and projection. Use **bare value field names** everywhere (the engine resolves them against the stored value).
+
+```typescript
+interface QueryOptions {
+  sort?: string | Record<string, 1 | -1>; // bare value field(s); 1 = asc, -1 = desc
+  skip?: number;                          // skip N results (pagination)
+  limit?: number;                         // cap result count
+  select?: string[];                      // project only these value fields
+}
+// `storage?: StorageType` (from StorageOptions) is also accepted to restrict the query to one backend.
+```
+
+```typescript
+// Page 2 of work docs, highest priority first, only the title field
+await storage.query(
+  { category: 'work' },
+  { sort: { priority: -1 }, skip: 20, limit: 10, select: ['title'] }
+);
+```
+
+## Real-World Example
+
+```typescript
+import { defineStorage, type Strata } from 'strata-storage';
+
+interface Doc {
+  title: string;
+  category: string;
+  createdAt: number;
+}
+
+class DocumentStore {
+  private storage: Strata = defineStorage();
+
+  async saveDocument(id: string, doc: Doc) {
+    // Put filterable fields inside the value
+    await this.storage.set(`doc:${id}`, doc);
+  }
+
+  async findByCategory(category: string) {
+    return this.storage.query<Doc>({ category });
+  }
+
+  async findWorkDocuments() {
+    return this.storage.query<Doc>(
+      { category: 'work' },
+      { sort: { createdAt: -1 } }
+    );
+  }
+
+  async searchByTitle(term: string) {
+    // Substring matching uses $regex
+    return this.storage.query<Doc>({
+      title: { $regex: term }
+    });
+  }
+}
+
+// Usage
+const docs = new DocumentStore();
+await docs.saveDocument('1', { title: 'Plan', category: 'work', createdAt: Date.now() });
+const work = await docs.findWorkDocuments();
+```
+
+## Performance
+
+- `query()` reads and decodes every key in the target adapter, then filters in memory — there is no index.
+- Narrow the working set first: pick one backend with `{ storage }`, or pre-filter keys with `storage.keys(pattern)`.
+- Use `limit` / `skip` to paginate large result sets.
+
+## API Reference
+
+```typescript
+// Each field maps to a literal value or an operators object.
+type QueryCondition = {
+  [field: string]: unknown | QueryOperators;
+};
+
+interface QueryOperators {
+  $eq?: unknown;
+  $ne?: unknown;
+  $gt?: number | string;
+  $gte?: number | string;
+  $lt?: number | string;
+  $lte?: number | string;
+  $in?: unknown[];
+  $nin?: unknown[];
+  $regex?: string | RegExp;
+  $exists?: boolean;
+  $type?: string;
+  $and?: QueryCondition[];
+  $or?: QueryCondition[];
+  $not?: QueryCondition;
+}
+
+// query() resolves to:
+type QueryResult<T> = Array<{ key: string; value: T }>;
+```
+
+## See Also
+
+- [TTL API](./ttl.md)
+- [Sync API](./sync.md)
+- [Migration API](./migration.md)
+
+
+================================================================================
+# Recovery & Integrity
+URL: https://stratastorage-docs.aoneahsan.com/api/features/recovery
+================================================================================
+
+# Recovery & Integrity
+
+## Overview
+
+Strata Storage includes a set of opt-in recovery features for data you cannot afford to silently lose: integrity checksums, durable writes, mirroring with read-repair, and integrity-verified snapshots. Added in `2.5.0`. **Every feature here is off by default** — each adds overhead, so enable only what a given dataset needs.
+
+## Features
+
+- **Integrity checksums** — detect accidental corruption on read with a fast FNV-1a checksum.
+- **Durable writes** — read each write back and retry until it is confirmed.
+- **Mirroring** — copy writes to backup adapters and recover (read-repair) from them on corruption or a primary miss.
+- **Snapshots & auto-backup** — produce portable, checksum-verified backups and schedule them.
+
+## Integrity Checksums
+
+Enable with `integrity: true` on the instance, or per call with `{ verify: true }`. Strata computes an FNV-1a checksum over each stored value and verifies it on every read.
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage({ integrity: true });
+
+await storage.set('config', settings);     // checksum stored alongside the value
+const config = await storage.get('config'); // verified on read
+```
+
+When a read fails verification, Strata responds in this order:
+
+1. If `mirror` is configured, it attempts read-repair from a mirror (see below).
+2. Otherwise, if `{ ignoreCorruption: true }` was passed, it returns `null`.
+3. Otherwise, it throws a typed `IntegrityError`.
+
+```typescript
+import { IntegrityError } from 'strata-storage';
+
+try {
+  const value = await storage.get('config');
+} catch (error) {
+  if (error instanceof IntegrityError) {
+    // The stored value did not match its checksum.
+  }
+}
+
+// Or degrade gracefully:
+const value = await storage.get('config', { ignoreCorruption: true }); // null if corrupted
+```
+
+> **Honest note:** these checksums are **FNV-1a, which is non-cryptographic**. They cheaply detect *accidental* corruption — truncated writes, bit flips, partial storage. They do **not** resist deliberate tampering: an attacker who can modify the value can recompute the checksum. For tamper resistance, use the [encryption feature](../../guides/features/encryption.md).
+
+### Standalone checksum helpers
+
+The checksum functions are exported for direct use:
+
+```typescript
+import { computeChecksum, verifyChecksum } from 'strata-storage';
+
+const sum = computeChecksum({ a: 1 });          // 8-char hex string
+const ok = verifyChecksum({ a: 1 }, sum);        // true
+verifyChecksum({ a: 1 }, undefined);             // true — nothing to verify
+```
+
+`verifyChecksum` returns `true` when no checksum is supplied, so it is safe to call unconditionally.
+
+## Durable Writes
+
+Enable with `durableWrites: true` on the instance, or per call with `{ durable: true }`. After writing, Strata reads the value back and compares checksums, retrying on mismatch. If it cannot confirm the write after a few attempts, it throws a `StorageError`.
+
+```typescript
+const storage = defineStorage({ durableWrites: true });
+await storage.set('order', order); // confirmed written, or throws StorageError
+```
+
+This adds one read per write. Use it for writes that must not be lost, not for high-frequency hot paths.
+
+## Mirroring (Read-Repair)
+
+`mirror: [storageType, ...]` copies every write and remove to the listed backup storage types. On a primary read miss or a corruption detected by the integrity check, Strata recovers the value from the first mirror that still verifies, and repairs the primary in place.
+
+```typescript
+const storage = defineStorage({
+  defaultStorages: ['localStorage'],
+  integrity: true,        // needed for corruption detection
+  mirror: ['indexedDB'],  // localStorage is primary; indexedDB is the backup
+});
+
+await storage.set('profile', profile); // written to localStorage AND indexedDB
+const profile = await storage.get('profile'); // repaired from indexedDB if localStorage is corrupt
+```
+
+The mirror adapters must be registered on the instance (the default web adapters cover `localStorage` and `indexedDB`). Mirror failures are logged but never block the primary operation.
+
+## Snapshots & Auto-Backup
+
+### snapshot() / restore()
+
+`snapshot()` exports all data (including metadata) into a portable string that embeds a checksum manifest. `restore()` validates that checksum and throws `IntegrityError` if the backup is corrupted. A raw `export()` string (no manifest) is also accepted by `restore()`.
+
+```typescript
+const backup = await storage.snapshot();   // store/download this string
+await storage.restore(backup);             // validates checksum, then restores
+```
+
+Snapshot payloads are restored with their full value wrappers intact, so TTL, tags, encryption flags, and checksums survive a restore (unlike `import()`, which re-wraps values through `set()`).
+
+### Scheduled auto-backup
+
+`autoBackup` schedules periodic snapshots to a durable adapter:
+
+```typescript
+const storage = defineStorage({
+  autoBackup: {
+    interval: 5 * 60_000,   // every 5 minutes
+    storage: 'indexedDB',   // where to write the snapshot
+    key: '__strata_backup__', // optional, this is the default
+  },
+});
+```
+
+The timer is cleared automatically when you call `storage.close()`.
+
+## Configuration Reference
+
+| Config field | Per-call option | Default | Effect |
+|--------------|-----------------|---------|--------|
+| `integrity: boolean` | `verify: boolean` | off | Compute + verify an FNV-1a checksum per value. |
+| `durableWrites: boolean` | `durable: boolean` | off | Read back and verify each write, retrying on mismatch. |
+| `mirror: StorageType[]` | — | none | Copy writes/removes to backups; read-repair on corruption/miss. |
+| `autoBackup: { interval, storage, key? }` | — | none | Periodic `snapshot()` to a durable adapter. |
+| — | `ignoreCorruption: boolean` | off | On a failed integrity check (after mirror repair), return `null` instead of throwing. |
+
+## Cost & Trade-offs
+
+- Integrity adds a small per-value hash on read and write.
+- Durable writes add one extra read per write.
+- Mirroring multiplies write cost by the number of mirrors.
+- Auto-backup serializes all data on each interval — choose an interval and durable adapter that match your data size.
+
+Enable these per dataset, not globally, unless the whole store is recovery-critical.
+
+## See Also
+
+- [Strata Class API](../core/strata.md) — `snapshot()`, `restore()`, recovery config
+- [Error Classes](../core/errors.md) — `IntegrityError`, `StorageError`
+- [Encryption](../../guides/features/encryption.md) — for tamper resistance (checksums are not cryptographic)
+
+
+================================================================================
+# Synchronization API
+URL: https://stratastorage-docs.aoneahsan.com/api/features/sync
+================================================================================
+
+# Synchronization API
+
+Real-time cross-tab synchronization for browser-based applications.
+
+## Overview
+
+Strata Storage provides automatic synchronization of data changes across multiple browser tabs and windows. When data is modified in one tab, other tabs are immediately notified and can react to the changes.
+
+This feature uses BroadcastChannel API (modern browsers) with a fallback to storage events for broader compatibility.
+
+> **Hardened (v2.7.0):** origin IDs are generated with `crypto.randomUUID()`, and
+> inbound BroadcastChannel messages are validated before they are applied. The
+> storage-event fallback is localStorage-only (cross-tab).
+
+## Configuration
+
+### Enable Synchronization
+
+```typescript
+import { Strata, defineStorage } from 'strata-storage';
+
+const storage = defineStorage({
+  sync: {
+    enabled: true,
+    storages: ['localStorage', 'indexedDB'], // Storages to keep in sync (optional)
+  }
+});
+
+```
+
+### Configuration Options
+
+```typescript
+interface SyncConfig {
+  enabled?: boolean; // Enable/disable sync
+  storages?: StorageType[]; // Which storages participate in sync
+  conflictResolution?: 'latest' | 'merge' | ((conflicts: unknown[]) => unknown);
+  // How to resolve concurrent writes (default: 'latest')
+}
+```
+
+## Subscribing to Changes
+
+### Basic Subscription
+
+Subscribe to all storage changes:
+
+```typescript
+const storage = defineStorage({
+  sync: { enabled: true }
+});
+
+
+// Subscribe to changes
+const unsubscribe = storage.subscribe((change) => {
+  console.log('Change detected:', change);
+  // {
+  //   key: 'username',
+  //   newValue: 'john_doe',
+  //   oldValue: undefined,
+  //   source: 'remote',
+  //   storage: 'localStorage',
+  //   timestamp: 1640000000000
+  // }
+});
+
+// Unsubscribe when done
+unsubscribe();
+```
+
+### Subscribe to Specific Keys
+
+The subscribe callback fires for every change, so filter inside the callback
+using `change.key`:
+
+```typescript
+// React to a single key
+storage.subscribe((change) => {
+  if (change.key === 'theme') {
+    console.log('Theme changed to:', change.newValue);
+    applyTheme(change.newValue);
+  }
+});
+
+// React to a set of keys
+const watched = new Set(['user', 'profile', 'settings']);
+storage.subscribe((change) => {
+  if (change.key && watched.has(change.key)) {
+    console.log('User data changed:', change);
+  }
+});
+```
+
+### Subscribe to Key Patterns
+
+```typescript
+// React to keys matching a pattern
+storage.subscribe((change) => {
+  if (change.key && /^pref:/.test(change.key)) {
+    console.log('User preference changed:', change);
+  }
+});
+```
+
+## Change Events
+
+### StorageChange Shape
+
+The subscribe callback receives a `StorageChange`. There is no `type` field —
+infer the operation from `newValue`/`oldValue`:
+
+```typescript
+interface StorageChange<T = unknown> {
+  key: string;
+  oldValue?: T; // undefined when the key did not previously exist
+  newValue?: T; // undefined when the key was removed
+  source: 'local' | 'remote' | 'sync'; // change category, not a tab id
+  storage: StorageType; // storage adapter the change came from
+  timestamp: number;
+}
+```
+
+### Event Examples
+
+**Value set (created):**
+```typescript
+{
+  key: 'username',
+  newValue: 'john_doe',
+  oldValue: undefined,
+  source: 'remote',
+  storage: 'localStorage',
+  timestamp: 1640000000000
+}
+```
+
+**Value removed (`newValue` is undefined):**
+```typescript
+{
+  key: 'username',
+  newValue: undefined,
+  oldValue: 'john_doe',
+  source: 'remote',
+  storage: 'localStorage',
+  timestamp: 1640000000000
+}
+```
+
+## Methods
+
+### subscribe(callback, options?)
+
+Subscribe to change events. The optional `options` only narrows which storage
+and namespace are observed (`StorageOptions`); there is no per-subscription key
+or type filter — filter inside the callback via `change.key`:
+
+```typescript
+const unsubscribe = storage.subscribe(
+  (change) => {
+    // Handle change; filter on change.key as needed
+  },
+  {
+    storage: 'localStorage', // Optional: only this storage adapter
+    namespace: 'app' // Optional: only this namespace
+  }
+);
+```
+
+### unsubscribe()
+
+The function returned by `subscribe` removes that subscription:
+
+```typescript
+const unsubscribe = storage.subscribe((change) => {
+  console.log(change);
+});
+
+// Later...
+unsubscribe();
+```
+
+## Real-World Examples
+
+### Theme Synchronization
+
+```typescript
+class ThemeManager {
+  private storage: Strata;
+
+  constructor() {
+    this.storage = defineStorage({
+      sync: { enabled: true }
+    });
+  }
+
+  async initialize() {
+    await this.storage.initialize();
+
+    // Subscribe to theme changes from other tabs
+    this.storage.subscribe((change) => {
+      if (change.key === 'theme') {
+        this.applyTheme(change.newValue);
+      }
+    });
+
+    // Apply initial theme
+    const theme = await this.storage.get('theme') || 'light';
+    this.applyTheme(theme);
+  }
+
+  async setTheme(theme: 'light' | 'dark') {
+    await this.storage.set('theme', theme);
+    // Other tabs will automatically receive this change
+  }
+
+  private applyTheme(theme: string) {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+}
+
+// Usage
+const themeManager = new ThemeManager();
+await themeManager.initialize();
+
+// Change theme in one tab
+await themeManager.setTheme('dark');
+// All other tabs automatically update
+```
+
+### Session UI refresh
+
+Authentication belongs to the server or identity provider. Do not copy session tokens into Strata's default browser adapters. If your application already has a server-owned session, a non-secret local event can tell other tabs to recheck it:
+
+```typescript
+const storage = defineStorage({ sync: { enabled: true } });
+
+const unsubscribe = storage.subscribe(change => {
+  if (change.key === 'session-check' && change.source === 'remote') {
+    // Ask your server or identity provider for current session state.
+    void refreshSessionFromServer();
+  }
+});
+
+await storage.set('session-check', Date.now(), { storage: 'localStorage' });
+// Call unsubscribe() when this view is removed.
+```
+
+This event is only a hint. It does not create, renew, or revoke a session.
+
+### Shopping Cart Sync
+
+```typescript
+interface CartItem {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+}
+
+class ShoppingCart {
+  private storage: Strata;
+  private onUpdateCallback?: (cart: CartItem[]) => void;
+
+  constructor() {
+    this.storage = defineStorage({
+      sync: { enabled: true }
+    });
+  }
+
+  async initialize() {
+    await this.storage.initialize();
+
+    // Sync cart updates across tabs
+    this.storage.subscribe((change) => {
+      if (change.key === 'cart') {
+        this.onUpdateCallback?.(change.newValue || []);
+      }
+    });
+  }
+
+  async addItem(item: CartItem) {
+    const cart = await this.getCart();
+    const existing = cart.find(i => i.id === item.id);
+
+    if (existing) {
+      existing.quantity += item.quantity;
+    } else {
+      cart.push(item);
+    }
+
+    await this.storage.set('cart', cart);
+    // Other tabs will automatically update
+  }
+
+  async removeItem(itemId: string) {
+    const cart = await this.getCart();
+    const filtered = cart.filter(i => i.id !== itemId);
+    await this.storage.set('cart', filtered);
+  }
+
+  async getCart(): Promise<CartItem[]> {
+    return await this.storage.get('cart') || [];
+  }
+
+  onUpdate(callback: (cart: CartItem[]) => void) {
+    this.onUpdateCallback = callback;
+  }
+}
+
+// Usage in React
+function CartComponent() {
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const cartManager = useRef(new ShoppingCart());
+
+  useEffect(() => {
+    const manager = cartManager.current;
+
+    manager.initialize().then(() => {
+      manager.getCart().then(setCart);
+      manager.onUpdate(setCart);
+    });
+  }, []);
+
+  return (
+    <div>
+      {cart.map(item => (
+        <div key={item.id}>{item.name} x {item.quantity}</div>
+      ))}
+    </div>
+  );
+}
+```
+
+### Notification Sync
+
+```typescript
+interface Notification {
+  id: string;
+  title: string;
+  message: string;
+  read: boolean;
+  timestamp: number;
+}
+
+class NotificationManager {
+  private storage: Strata;
+  private onNewNotification?: (notification: Notification) => void;
+
+  constructor() {
+    this.storage = defineStorage({
+      sync: { enabled: true }
+    });
+  }
+
+  async initialize() {
+    await this.storage.initialize();
+
+    // Listen for new notifications
+    this.storage.subscribe((change) => {
+      if (change.key?.startsWith('notification:')) {
+        if (!change.oldValue && change.newValue) {
+          // New notification
+          this.onNewNotification?.(change.newValue);
+        }
+      }
+    });
+  }
+
+  async addNotification(notification: Notification) {
+    await this.storage.set(`notification:${notification.id}`, notification);
+  }
+
+  async markAsRead(notificationId: string) {
+    const notification = await this.storage.get(`notification:${notificationId}`);
+    if (notification) {
+      notification.read = true;
+      await this.storage.set(`notification:${notificationId}`, notification);
+    }
+  }
+
+  async getUnreadNotifications(): Promise<Notification[]> {
+    const keys = await this.storage.keys();
+    const notificationKeys = keys.filter(k => k.startsWith('notification:'));
+
+    const notifications: Notification[] = [];
+    for (const key of notificationKeys) {
+      const notification = await this.storage.get(key);
+      if (notification && !notification.read) {
+        notifications.push(notification);
+      }
+    }
+
+    return notifications.sort((a, b) => b.timestamp - a.timestamp);
+  }
+
+  onNew(callback: (notification: Notification) => void) {
+    this.onNewNotification = callback;
+  }
+}
+
+// Usage
+const notifications = new NotificationManager();
+await notifications.initialize();
+
+notifications.onNew((notification) => {
+  // Show toast/banner in this tab when notification added in another tab
+  showToast(notification.title, notification.message);
+});
+```
+
+## Advanced Usage
+
+### Conflict Resolution
+
+Handle conflicts when same key is updated in multiple tabs:
+
+```typescript
+storage.subscribe((change) => {
+  if (change.key === 'counter') {
+    // Resolve conflict: always use higher value
+    const currentValue = await storage.get('counter') || 0;
+    const newValue = change.newValue || 0;
+
+    if (newValue > currentValue) {
+      // Accept remote change
+      await storage.set('counter', newValue);
+    } else {
+      // Keep local value
+      console.log('Conflict resolved: keeping local value');
+    }
+  }
+});
+```
+
+### Custom Sync Logic
+
+```typescript
+import type { StorageChange } from 'strata-storage';
+
+class CustomSyncManager {
+  private storage: Strata;
+  private syncQueue: StorageChange[] = [];
+
+  constructor() {
+    this.storage = defineStorage({
+      sync: { enabled: true }
+    });
+  }
+
+  async initialize() {
+    await this.storage.initialize();
+
+    this.storage.subscribe((change) => {
+      this.syncQueue.push(change);
+      this.processSyncQueue();
+    });
+  }
+
+  private async processSyncQueue() {
+    // Batch process changes
+    if (this.syncQueue.length === 0) return;
+
+    const changes = [...this.syncQueue];
+    this.syncQueue = [];
+
+    // Group changes by key
+    const grouped = changes.reduce((acc, change) => {
+      if (!acc[change.key]) acc[change.key] = [];
+      acc[change.key].push(change);
+      return acc;
+    }, {} as Record<string, StorageChange[]>);
+
+    // Apply latest change for each key
+    for (const [key, keyChanges] of Object.entries(grouped)) {
+      const latest = keyChanges[keyChanges.length - 1];
+      await this.applyChange(latest);
+    }
+  }
+
+  private async applyChange(change: StorageChange) {
+    // Custom sync logic
+    console.log('Applying synced change:', change);
+  }
+}
+```
+
+## Browser Support
+
+| Feature | Chrome | Firefox | Safari | Edge |
+|---------|--------|---------|--------|------|
+| BroadcastChannel | 54+ | 38+ | 15.4+ | 79+ |
+| Storage Events | All | All | All | All |
+
+Strata automatically uses BroadcastChannel when available and falls back to storage events for older browsers.
+
+## Performance Considerations
+
+### Filter Early in the Callback
+
+The callback fires for every change, so return early for keys you don't care
+about to keep handlers cheap:
+
+```typescript
+storage.subscribe((change) => {
+  // Bail out fast for unrelated keys
+  if (change.key !== 'theme') return;
+  updateTheme(change.newValue);
+});
+```
+
+### Scope by Storage or Namespace
+
+Pass `storage`/`namespace` options so the subscription only observes the
+adapter or namespace you care about:
+
+```typescript
+storage.subscribe(
+  (change) => {
+    updateTheme(change.newValue);
+  },
+  { storage: 'localStorage', namespace: 'app' }
+);
+```
+
+## Best Practices
+
+1. **Filter early in the callback** by checking `change.key` before doing work
+2. **Scope subscriptions** with the `storage`/`namespace` options when possible
+3. **Clean up subscriptions** when components unmount
+4. **Handle conflicts** with `sync.conflictResolution` (default `'latest'`)
+5. **Use TTL** for temporary synced data
+
+## See Also
+
+- [Query API](./query.md)
+- [TTL API](./ttl.md)
+- [Encryption API](./encryption.md)
+
+
+================================================================================
+# TTL (Time-To-Live) Management
+URL: https://stratastorage-docs.aoneahsan.com/api/features/ttl
+================================================================================
+
+# TTL (Time-To-Live) Management
+
+## Overview
+
+The TTL feature in Strata Storage provides automatic expiration of stored items. This helps manage storage space and ensures data freshness by automatically removing expired items.
+
+## Features
+
+- **Automatic Expiration**: Items expire automatically after the specified time
+- **Sliding Expiration**: Optional TTL reset on access
+- **Batch Cleanup**: Efficient removal of multiple expired items
+- **Flexible Configuration**: Per-item or global TTL settings
+- **Cross-Platform Support**: Works on all platforms (web, iOS, Android)
+
+## Basic Usage
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage({
+  ttl: {
+    defaultTTL: 3600000, // 1 hour default TTL
+    cleanupInterval: 60000, // Check every minute
+    autoCleanup: true // Enable automatic cleanup
+  }
+});
+
+// Set with TTL
+await storage.set('temporary-data', data, {
+  ttl: 300000 // Expires in 5 minutes
+});
+
+// Set with sliding expiration
+await storage.set('session-data', sessionInfo, {
+  ttl: 1800000, // 30 minutes
+  sliding: true // Reset TTL on each access
+});
+
+// Set to expire at specific time
+await storage.set('daily-cache', cache, {
+  expireAt: new Date(Date.now() + 24 * 60 * 60 * 1000)
+});
+```
+
+## Configuration Options
+
+### Global TTL Configuration
+
+```typescript
+interface TTLConfig {
+  // Default TTL for all items (milliseconds)
+  defaultTTL?: number;
+  
+  // How often to check for expired items (milliseconds)
+  cleanupInterval?: number;
+  
+  // Automatically remove expired items
+  autoCleanup?: boolean;
+  
+  // Maximum items to check per cleanup cycle
+  batchSize?: number;
+  
+  // Callback invoked with the keys that expired during a cleanup cycle
+  onExpire?: (keys: string[]) => void;
+}
+```
+
+### Per-Item TTL Options
+
+```typescript
+interface StorageOptions {
+  // Time to live in milliseconds
+  ttl?: number;
+  
+  // Reset TTL on access
+  sliding?: boolean;
+  
+  // Expire at specific time
+  expireAt?: Date | number;
+  
+  // Expire after a certain date
+  expireAfter?: Date | number;
+}
+```
+
+## Advanced Usage
+
+### Conditional TTL
+
+```typescript
+// Set different TTL based on content type
+const ttl = data.type === 'cache' ? 300000 : 3600000;
+await storage.set(key, data, { ttl });
+```
+
+### Manual Cleanup
+
+```typescript
+// Manually trigger a sweep of expired items; resolves with the number removed
+const removed = await storage.cleanupExpired();
+console.log(`Removed ${removed} expired items`);
+```
+
+### TTL with Encryption
+
+```typescript
+// Combine TTL with encryption
+await storage.set('secure-temp', sensitiveData, {
+  ttl: 600000, // 10 minutes
+  encrypt: true,
+  encryptionPassword: 'secret'
+});
+```
+
+## Platform-Specific Behavior
+
+### Web
+- Uses a JavaScript interval for periodic cleanup while the instance is active
+- Browser background tab throttling can delay the cleanup sweep
+- Expired values are also removed on read, including after a page reload
+
+### iOS/Android
+- Uses the same JavaScript interval in the Capacitor webview while the app is active
+- Background suspension can delay the cleanup sweep
+- Expired values are removed on the next read after the app resumes
+
+## Performance Considerations
+
+1. **Batch Size**: Adjust `batchSize` based on your data volume
+2. **Check Interval**: Balance between timely cleanup and performance
+3. **Store Size**: The sweep reads every record, so a large store takes longer
+4. **Memory Usage**: Expired items consume memory until cleaned
+
+## Best Practices
+
+1. **Use appropriate TTL values**:
+   - Cache: 5-30 minutes
+   - Session: 30 minutes - 2 hours
+   - Temporary: 1-24 hours
+   - Long-term: Days or weeks
+
+2. **Enable sliding expiration for active data**:
+   ```typescript
+   await storage.set('active-session', data, {
+     ttl: 1800000,
+     sliding: true
+   });
+   ```
+
+3. **Combine with tags for bulk operations**:
+   ```typescript
+   await storage.set('cache-item', data, {
+     ttl: 300000,
+     tags: ['cache', 'api']
+   });
+   
+   // Clear all expired cache items
+   await storage.clear({
+     tags: ['cache'],
+     olderThan: Date.now()
+   });
+   ```
+
+4. **Monitor cleanup via the `onExpire` callback**:
+   ```typescript
+   const storage = defineStorage({
+     ttl: {
+       autoCleanup: true,
+       onExpire: (keys) => {
+         console.log(`Cleaned ${keys.length} expired items`);
+       }
+     }
+   });
+   ```
+
+## API Reference
+
+### TTLManager Class
+
+```typescript
+class TTLManager {
+  constructor(config?: TTLConfig);
+  
+  // Calculate expiration timestamp
+  calculateExpiration(options?: StorageOptions): number | undefined;
+  
+  // Check if value is expired
+  isExpired(value: StorageValue): boolean;
+  
+  // Start automatic cleanup
+  startAutoCleanup(
+    getKeys: () => Promise<string[]>,
+    getItem: (key: string) => Promise<StorageValue | null>,
+    removeItem: (key: string) => Promise<void>
+  ): void;
+  
+  // Stop automatic cleanup
+  stopAutoCleanup(): void;
+  
+  // Perform a cleanup sweep of expired items; resolves with the removed items
+  cleanup(
+    getKeys: () => Promise<string[]>,
+    getItem: (key: string) => Promise<StorageValue | null>,
+    removeItem: (key: string) => Promise<void>
+  ): Promise<ExpiredItem[]>;
+}
+```
+
+## Examples
+
+### Shopping Cart with TTL
+
+```typescript
+// Cart expires after 1 hour of inactivity
+await storage.set('shopping-cart', cartItems, {
+  ttl: 3600000,
+  sliding: true,
+  tags: ['cart', 'user-123']
+});
+```
+
+### API Response Caching
+
+```typescript
+// Cache API responses with different TTLs
+await storage.set(`api-${endpoint}`, response, {
+  ttl: endpoint.includes('/static') ? 86400000 : 300000
+});
+```
+
+### Session Management
+
+```typescript
+// Session with absolute expiration
+const sessionEnd = Date.now() + (8 * 3600000); // 8 hours
+await storage.set('user-session', session, {
+  expireAt: sessionEnd,
+  encrypt: true
+});
+```
+
+## Troubleshooting
+
+### Items Not Expiring
+
+1. Check if auto-cleanup is enabled
+2. Verify TTL values are in milliseconds
+3. Ensure cleanup interval is reasonable
+4. Read the key: an expired value returns `null` even when the sweep hasn't run
+
+### Performance Issues
+
+1. Increase cleanup interval
+2. Reduce batch size
+3. Keep large, short-lived data in its own instance
+
+### Memory Usage
+
+1. Lower the cleanup interval
+2. Reduce TTL values
+3. Manually trigger cleanup
+4. Monitor storage size
+
+## Related Features
+
+- [Encryption](./encryption.md) - Secure storage with encryption
+- [Compression](./compression.md) - Reduce storage size
+- [Sync](./sync.md) - Cross-tab synchronization
+- [Queries](./query.md) - Query stored data
 
 
 ================================================================================
@@ -3985,7 +6127,7 @@ export async function moveFromIdbKeyval(): Promise<void> {
 
 ## What you take on
 
-You're trading 805 bytes for a larger package; the table below has both measurements. Features such as [TTL](../guides/features/ttl.md) and [encryption](../guides/features/encryption.md) are off until you ask for them, so a plain `set()` behaves as it did.
+You're trading 830 bytes for a larger package; the table below has both measurements. Features such as [TTL](../guides/features/ttl.md) and [encryption](../guides/features/encryption.md) are off until you ask for them, so a plain `set()` behaves as it did.
 
 Delete the old database with idb-keyval's `clear()` in a later release, after you've read real keys back.
 
@@ -4648,7 +6790,6 @@ compression: {
 sync: {
   enabled: true,                // Enable cross-tab sync
   storages: ['localStorage'],   // Storages to sync (cross-tab fallback is localStorage-only)
-  interval: 5000,               // Optional periodic sync interval (ms)
   conflictResolution: 'latest'  // 'latest' | 'merge' | custom function
 }
 ```
@@ -4679,8 +6820,7 @@ const devConfig = {
   encryption: { enabled: false }, // Disable for debugging
   compression: { enabled: false },
   sync: {
-    enabled: true,
-    interval: 0 // 0 = event-driven (no polling)
+    enabled: true
   }
 };
 ```
@@ -4779,7 +6919,7 @@ Unchanged: `cookies` (already `strata_`), `indexedDB` and `cache` (named stores)
 
 ## Shared storage areas and key ownership {#key-ownership}
 
-`localStorage`, `sessionStorage` and cookies are shared with every other script on the origin, and the
+`localStorage`, `sessionStorage` and cookies are shared with every other script on the origin.
 `localStorage` and `sessionStorage` use the `strata:` prefix by default since 3.0.0. **Since 2.9.0 an adapter identifies its own data by shape**
 — a key is its own only when the stored value is a `StorageValue` envelope — so `keys()`, the TTL sweep
 and `clear()` never touch data this library did not write.
@@ -4998,7 +7138,7 @@ Strata Storage is a local key/value layer, not an analytics provider. You can us
 - [Query and clear local records](#query)
 
 <a id="record"></a>
-## 📝 Record an event&nbsp;[#](#record)
+## 📝 Record an event {#record}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -5031,7 +7171,7 @@ async function trackPageView(hasConsent: boolean): Promise<void> {
 The event stores a path, not the full URL with query parameters. The 7-day TTL bounds the local queue; an event that expires before delivery is lost. Choose retention from your product's privacy policy and operational needs.
 
 <a id="replay"></a>
-## 📤 Replay the outbox&nbsp;[#](#replay)
+## 📤 Replay the outbox {#replay}
 
 ```typescript
 async function sendPendingEvents(): Promise<void> {
@@ -5061,7 +7201,7 @@ async function sendPendingEvents(): Promise<void> {
 `/api/analytics` is your own endpoint. It must validate the event, enforce consent and deduplicate the operation ID before accepting it. A failed HTTP status leaves the event queued. Aggregate counts and charts on the server; a client-side scan of local events cannot represent all users.
 
 <a id="query"></a>
-## 🔎 Query and clear local records&nbsp;[#](#query)
+## 🔎 Query and clear local records {#query}
 
 ```typescript
 const docsViews = await storage.query<PageEvent>({
@@ -5089,7 +7229,7 @@ An Angular service can own one Strata instance and expose the operations your co
 - [Subscriptions and limits](#subscriptions)
 
 <a id="service"></a>
-## 🧩 Draft service&nbsp;[#](#service)
+## 🧩 Draft service {#service}
 
 ```typescript
 import { Injectable } from '@angular/core';
@@ -5136,7 +7276,7 @@ export class DraftStorageService {
 Inject `DraftStorageService` into a component, call its async methods and show a pending or failure state around writes. `load()` returns `null` for a missing draft. The service uses only public methods; it never reaches into a private `.storage` field from another class.
 
 <a id="subscriptions"></a>
-## 🔄 Subscriptions and limits&nbsp;[#](#subscriptions)
+## 🔄 Subscriptions and limits {#subscriptions}
 
 `subscribe()` returns an unsubscribe function. A component that registers a callback should call it when the component is destroyed. The `localStorage` adapter emits local writes and browser storage events from other tabs. The `indexedDB` adapter does not advertise change observation, so don't move this subscription to IndexedDB and assume it will fire.
 
@@ -6293,7 +8433,7 @@ Strata Storage can hold pending writes. It doesn't supply a server, conflict pol
 - [Recovery boundaries](#boundaries)
 
 <a id="outbox"></a>
-## 🔄 Queue and replay&nbsp;[#](#outbox)
+## 🔄 Queue and replay {#outbox}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -6346,7 +8486,7 @@ async function replayDrafts(): Promise<void> {
 `/api/drafts` stands for your own authenticated endpoint. It must deduplicate `Idempotency-Key` and return 2xx only after it has accepted the write; a 4xx/5xx response leaves the local record queued. Call `replayDrafts()` on startup, resume and a possible reconnection. An `online` event is a hint, not proof that the request will succeed.
 
 <a id="boundaries"></a>
-## ⚠️ Recovery boundaries&nbsp;[#](#boundaries)
+## ⚠️ Recovery boundaries {#boundaries}
 
 Each operation has its own storage key, so replay doesn't replace a whole queue and erase writes added during the loop. Two tabs can still replay the same key, and a crash can happen after server success but before local removal. Server idempotency handles both cases. For concurrent edits of the same draft, define a revision and conflict policy on the server; this example does not resolve them.
 
@@ -6499,7 +8639,7 @@ URL: https://stratastorage-docs.aoneahsan.com/examples/error-handling
 - [Encryption failures](#encryption)
 
 <a id="write"></a>
-## ⚠️ Handle a failed write&nbsp;[#](#write)
+## ⚠️ Handle a failed write {#write}
 
 ```typescript
 import {
@@ -6531,7 +8671,7 @@ async function saveDraft(title: string): Promise<'saved' | 'retry'> {
 A `null` read isn't a write error, and a failed write shouldn't be presented as saved. Store a draft in memory only if losing it on reload is acceptable.
 
 <a id="fallback"></a>
-## 🗂️ Try persistent adapters in order&nbsp;[#](#fallback)
+## 🗂️ Try persistent adapters in order {#fallback}
 
 The `storage` option can list adapters by availability, but a write failure after selection is not a promise to retry the next backend. To handle write failures, attempt each adapter yourself:
 
@@ -6555,7 +8695,7 @@ async function saveWithFallback(value: string): Promise<StorageType> {
 Record the returned adapter if later reads must target the same place. A browser may deny both paths.
 
 <a id="encryption"></a>
-## 🔐 Encryption failures&nbsp;[#](#encryption)
+## 🔐 Encryption failures {#encryption}
 
 An encrypted read needs the same user-supplied password used for the write. Configure encryption on the instance before using `encrypt: true`; see the [encryption guide](../guides/features/encryption.md). `EncryptionError` lets you offer a password retry without treating the value as absent.
 
@@ -6685,7 +8825,7 @@ A local draft can restore small text fields after a reload. It doesn't submit th
 - [Recovery boundary](#boundary)
 
 <a id="draft"></a>
-## 📝 Draft operations&nbsp;[#](#draft)
+## 📝 Draft operations {#draft}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -6715,7 +8855,7 @@ async function discardDraft(): Promise<void> {
 Call `loadDraft()` before filling the form fields. `null` means there is no saved draft. Await `saveDraft()` before telling the user that the draft is saved.
 
 <a id="schedule"></a>
-## ⏱️ Schedule a save&nbsp;[#](#schedule)
+## ⏱️ Schedule a save {#schedule}
 
 ```typescript
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -6740,7 +8880,7 @@ function stopDraftAutoSave(): void {
 Call `scheduleDraftSave()` after a field changes and `stopDraftAutoSave()` when the form view closes. The queued Promise serializes writes so an older save doesn't finish after a newer one. A write can still fail; keep the form visible and show a retry instead of claiming success.
 
 <a id="boundary"></a>
-## ⚠️ Recovery boundary&nbsp;[#](#boundary)
+## ⚠️ Recovery boundary {#boundary}
 
 `localStorage` quota and availability vary by browser. Test restore after reload and after a failed write. Form submission is confirmed by your server, and a file upload needs its own server-issued upload ID and retry protocol; a stored progress percentage cannot resume bytes by itself.
 
@@ -8274,7 +10414,7 @@ Storage speed depends on the adapter, browser or device, value size and the rest
 - [Query costs](#query)
 
 <a id="measure"></a>
-## ⏱️ Measure a bounded sample&nbsp;[#](#measure)
+## ⏱️ Measure a bounded sample {#measure}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -8301,7 +10441,7 @@ const readMilliseconds = performance.now() - readStarted;
 Run this in each target browser with representative values. `writeMilliseconds` and `readMilliseconds` are measurements from that run, not a package-wide speed claim. Clean up the sample keys when the measurement ends.
 
 <a id="path"></a>
-## 🗂️ Choose the storage path&nbsp;[#](#path)
+## 🗂️ Choose the storage path {#path}
 
 `memory` loses values on reload. `localStorage` writes synchronously in the browser. `indexedDB` is an async browser backend. Set the adapter explicitly when your data's persistence matters:
 
@@ -8328,7 +10468,7 @@ await compressedStorage.set('article', articleText, {
 Replace the sample `articleText` with your application's value. Compare a representative write and read with compression on and off before enabling it for a workload.
 
 <a id="query"></a>
-## 🔎 Query costs&nbsp;[#](#query)
+## 🔎 Query costs {#query}
 
 `storage.query()` scans selected adapter keys and decodes each value before matching. Strata doesn't expose IndexedDB indexes or SQL indexes through its key/value API. Use a server-side query for large or shared datasets; keep local queries bounded and measure them on the target device.
 
@@ -8347,7 +10487,7 @@ Strata Storage's `query()` reads values from the selected adapter and matches fi
 - [Limits](#limits)
 
 <a id="round-trip"></a>
-## 🔎 A browser round-trip&nbsp;[#](#round-trip)
+## 🔎 A browser round-trip {#round-trip}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -8372,7 +10512,7 @@ const active = await storage.query<{
 The object passed to `query()` names value fields directly. Use `status`, not `value.status`; the returned `key` is outside the value and isn't a condition field.
 
 <a id="operators"></a>
-## 🧭 Operators and result options&nbsp;[#](#operators)
+## 🧭 Operators and result options {#operators}
 
 ```typescript
 const adultsInTeam = await storage.query<{
@@ -8396,7 +10536,7 @@ Supported comparisons include `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`,
 `sort`, `skip` and `limit` shape the returned array after matching. `select` projects value fields. The result remains an array of `{ key, value }` records.
 
 <a id="limits"></a>
-## ⚠️ Limits&nbsp;[#](#limits)
+## ⚠️ Limits {#limits}
 
 `query()` scans selected adapter keys and decodes their values. The `indexedDB` and `sqlite` adapters don't expose database indexes through `StrataConfig`. For large or shared datasets, query and aggregate on your server; this client-side API is for bounded local data.
 
@@ -8902,7 +11042,7 @@ A cart in `localStorage` can survive a browser reload. It is a draft of the shop
 - [Limits](#limits)
 
 <a id="cart"></a>
-## 🛒 Save and read a cart&nbsp;[#](#cart)
+## 🛒 Save and read a cart {#cart}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -8943,7 +11083,7 @@ async function clearCart(): Promise<void> {
 `readCart()` returns an empty cart when the key is absent. Surface write failures to the shopper before saying an item was saved.
 
 <a id="limits"></a>
-## ⚠️ Limits&nbsp;[#](#limits)
+## ⚠️ Limits {#limits}
 
 A cart update is a read followed by a write, not an atomic transaction. Two tabs can race and overwrite each other's changes. If a shopper signs in or checks out, merge and validate the cart on your server with a conflict policy; don't treat `localStorage` as shared account state.
 
@@ -8964,7 +11104,7 @@ A TTL gives a stored value an expiry time. Strata returns `null` after that time
 - [Inspect and change expiry](#inspect)
 
 <a id="expiry"></a>
-## ⏱️ Relative and absolute expiry&nbsp;[#](#expiry)
+## ⏱️ Relative and absolute expiry {#expiry}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -8989,7 +11129,7 @@ const preview = await storage.get<{ title: string }>('preview', options);
 `ttl` is a duration in milliseconds from the write. `expireAt` is a future `Date` or epoch-millisecond timestamp. A past `expireAt` doesn't create a future expiry; use a relative expression when the example should keep working next year.
 
 <a id="sliding"></a>
-## 🔄 Sliding expiry&nbsp;[#](#sliding)
+## 🔄 Sliding expiry {#sliding}
 
 ```typescript
 const slidingStorage = defineStorage({
@@ -9011,7 +11151,7 @@ const draft = await slidingStorage.get<string>('draft', {
 With `slidingTTL` and a configured `defaultTTL`, each successful read of an unexpired value refreshes its expiry. A per-write `sliding: true` flag alone does not supply the duration needed for a later read to extend it.
 
 <a id="inspect"></a>
-## 🔎 Inspect and change expiry&nbsp;[#](#inspect)
+## 🔎 Inspect and change expiry {#inspect}
 
 ```typescript
 const remainingMs = await storage.getTTL('preview', options);
@@ -9123,7 +11263,7 @@ A Vue composable can wrap one Strata instance for small browser state. This exam
 - [Usage and limits](#usage)
 
 <a id="composable"></a>
-## 🧩 Composable&nbsp;[#](#composable)
+## 🧩 Composable {#composable}
 
 ```typescript
 import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
@@ -9181,7 +11321,7 @@ export function useStoredValue<T>(key: string, initial: T) {
 ```
 
 <a id="usage"></a>
-## 🔄 Usage and limits&nbsp;[#](#usage)
+## 🔄 Usage and limits {#usage}
 
 Call `useStoredValue('draft-title', '')` from a component's `setup()` and replace the returned `value` through `save()`. `shallowRef` tracks replacement, not deep mutations of an object. Show a pending state until `ready` is true and a retry when `error` is set.
 
@@ -9311,7 +11451,7 @@ This page is a dense, single-screen map of `strata-storage` for AI coding agents
 into **any** project by matching the host project's needs to the right adapters
 and features — without reading the whole site.
 
-> **Package:** `strata-storage` · current version **2.8.2** · MIT · **zero runtime dependencies**.
+> **Package:** `strata-storage` · current major **5.x** · MIT · **zero runtime dependencies**.
 > Install: `npm i strata-storage` (or `yarn add strata-storage`). Node ≥ 24.13.
 
 > Machine-readable companions: [`/llms.txt`](https://stratastorage-docs.aoneahsan.com/llms.txt)
@@ -9495,6 +11635,1401 @@ The published `StorageType` is a fixed union of built-in adapter names. A new ar
 ## Validation
 
 Register the adapter on a fresh `Strata`, run `set` → `get` → `remove` → `get`, then check `keys`, `clear`, TTL and `close`. Run availability and persistence checks on the target platform. The [adapter reference](../../api/adapters/README.md) lists the built-in names.
+
+
+================================================================================
+# Compression Guide
+URL: https://stratastorage-docs.aoneahsan.com/guides/features/compression
+================================================================================
+
+# Compression Guide
+
+Guide for using compression features in Strata Storage to optimize storage space.
+
+## Overview
+
+Strata Storage includes built-in LZ-string compression to automatically reduce storage size for large data.
+
+## Quick Start
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+// Enable compression globally
+const storage = defineStorage({
+  compression: {
+    enabled: true,
+    threshold: 1024 // Compress data > 1KB
+  }
+});
+
+// Or per operation
+await storage.set('large_data', data, {
+  compress: true
+});
+```
+
+## Configuration
+
+```typescript
+interface CompressionConfig {
+  enabled?: boolean;      // Enable by default
+  algorithm?: 'lz';       // Compression algorithm
+  threshold?: number;     // Size threshold in bytes (1024)
+}
+```
+
+## Usage Examples
+
+### Automatic Compression
+
+```typescript
+// Automatically compress large data
+const storage = defineStorage({
+  compression: {
+    enabled: true,
+    threshold: 5000 // 5KB
+  }
+});
+
+// This will be compressed if > 5KB
+await storage.set('dataset', largeDataset);
+```
+
+### Manual Compression
+
+```typescript
+// Force compression regardless of size
+await storage.set('data', smallData, {
+  compress: true
+});
+
+// Disable compression for specific data
+await storage.set('already_compressed', zipFile, {
+  compress: false
+});
+```
+
+### Compression Detection
+
+```typescript
+import { CompressionManager } from 'strata-storage';
+
+// Measure how a value compresses with the CompressionManager
+const compression = new CompressionManager({ threshold: 1024 });
+const result = await compression.compress(value);
+
+if (compression.isCompressedData(result)) {
+  console.log('Original size:', result.originalSize);
+  console.log('Compressed size:', result.compressedSize);
+  console.log('Savings %:', compression.getSavingsPercentage(result));
+}
+```
+
+## Compression Strategies
+
+### 1. Selective Compression
+
+```typescript
+class SmartCompression {
+  async store(key: string, value: unknown) {
+    const serialized = JSON.stringify(value);
+    const shouldCompress = this.shouldCompress(serialized);
+    
+    await storage.set(key, value, {
+      compress: shouldCompress
+    });
+  }
+  
+  shouldCompress(data: string): boolean {
+    // Don't compress already compressed formats
+    if (this.isCompressed(data)) return false;
+    
+    // Check compression ratio
+    const ratio = this.estimateCompressionRatio(data);
+    return ratio > 0.3; // 30% reduction
+  }
+}
+```
+
+### 2. Type-Based Compression
+
+```typescript
+// Compress specific data types
+async function storeWithCompression(key: string, value: unknown) {
+  const options: StorageOptions = {};
+  
+  if (typeof value === 'string' && value.length > 1000) {
+    options.compress = true;
+  } else if (Array.isArray(value) && value.length > 100) {
+    options.compress = true;
+  } else if (value instanceof ArrayBuffer) {
+    options.compress = false; // Binary data
+  }
+  
+  await storage.set(key, value, options);
+}
+```
+
+### 3. Compression + Encryption
+
+```typescript
+// Compress before encryption for better security
+await storage.set('sensitive_data', largeData, {
+  compress: true,  // First compress
+  encrypt: true    // Then encrypt
+});
+// Order: Original → Compressed → Encrypted → Stored
+```
+
+## Performance Considerations
+
+### Compression Overhead
+
+Compression time depends on the value and device. Measure your own workload; the codec skips values below the configured threshold and stores the original when compression would not reduce its size.
+
+### When to Use Compression
+
+✅ **Good for:**
+- JSON data with repetitive structure
+- Text content (logs, documents)
+- CSV or tabular data
+- Large configuration objects
+
+❌ **Avoid for:**
+- Already compressed data (images, videos, zip)
+- Small data (<1KB)
+- Binary data
+- Frequently accessed data (CPU overhead)
+
+## Platform-Specific Notes
+
+### Web Browser Limits
+
+```typescript
+// Browser storage quotas vary; compression can reduce stored text size.
+const storage = defineStorage({
+  compression: {
+    enabled: true,
+    threshold: 500 // Lower threshold for web
+  }
+});
+```
+
+### Mobile Optimization
+
+```typescript
+// Balance compression with battery usage
+const storage = defineStorage({
+  compression: {
+    enabled: true,
+    threshold: 10000 // Higher threshold on mobile
+  }
+});
+```
+
+Register Capacitor adapters before selecting native storage on a device.
+
+## Monitoring Compression
+
+```typescript
+import { CompressionManager } from 'strata-storage';
+
+class CompressionMonitor {
+  private compression = new CompressionManager({ threshold: 1024 });
+
+  async getCompressionStats() {
+    const keys = await storage.keys();
+    let totalOriginal = 0;
+    let totalCompressed = 0;
+    
+    for (const key of keys) {
+      const value = await storage.get(key);
+      const result = await this.compression.compress(value);
+      if (this.compression.isCompressedData(result)) {
+        totalOriginal += result.originalSize;
+        totalCompressed += result.compressedSize;
+      }
+    }
+    
+    return {
+      totalOriginal,
+      totalCompressed,
+      ratio: totalCompressed / totalOriginal,
+      saved: totalOriginal - totalCompressed
+    };
+  }
+}
+```
+
+## Best Practices
+
+1. **Set Appropriate Thresholds**: Don't compress tiny data
+2. **Test Compression Ratios**: Measure actual benefits
+3. **Consider Access Patterns**: Frequent access = less compression
+4. **Combine with Other Features**: Compression + TTL for caches
+5. **Monitor Performance**: Track compression overhead
+
+## Troubleshooting
+
+### Compression Not Working
+
+```typescript
+// Debug compression
+const storage = defineStorage({
+  compression: { enabled: true },
+  debug: { enabled: true, verbosity: 'verbose' }
+});
+```
+
+### Data Corruption
+
+```typescript
+import { CompressionError } from 'strata-storage';
+
+// Handle compression/decompression errors
+try {
+  const data = await storage.get('compressed_key');
+} catch (error) {
+  if (error instanceof CompressionError) {
+    console.error('Failed to decompress value:', error.message);
+    // Remove or re-write the corrupted entry as needed
+    await storage.remove('compressed_key');
+  }
+}
+```
+
+## See Also
+
+- [API Reference - Compression](../../api/features/compression.md)
+- [Storage Adapters](../../api/adapters/README.md)
+
+
+================================================================================
+# Encryption Guide
+URL: https://stratastorage-docs.aoneahsan.com/guides/features/encryption
+================================================================================
+
+# Encryption Guide
+
+Complete guide for using encryption features in Strata Storage.
+
+## Overview
+
+Strata Storage provides built-in authenticated encryption using the Web Crypto
+API (`globalThis.crypto.subtle`) — the same code path on web, Capacitor webviews,
+and Node.js / SSR (the package requires Node 24.13 or later). Two algorithms are available:
+
+- **`AES-GCM`** (default) — authenticated encryption (AEAD).
+- **`AES-CBC`** — authenticated via **Encrypt-then-MAC** (HMAC-SHA256 over
+  `iv ‖ ciphertext`, with a separate domain-separated key, verified before
+  decrypt).
+
+## Quick Start
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+// Enable encryption globally
+const storage = defineStorage({
+  encryption: {
+    enabled: true,
+    password: 'your-secure-password'
+  }
+});
+
+// Or per operation
+await storage.set('sensitive', data, {
+  encrypt: true,
+  encryptionPassword: 'specific-password'
+});
+```
+
+## Encryption Configuration
+
+```typescript
+interface EncryptionConfig {
+  enabled?: boolean;                 // Enable encryption by default (storage-level)
+  password?: string;                 // Default password (storage-level)
+  algorithm?: 'AES-GCM' | 'AES-CBC'; // Encryption algorithm (default: 'AES-GCM')
+  keyLength?: 128 | 192 | 256;       // AES key length in bits (default: 256)
+  keyDerivation?: 'PBKDF2';          // Key derivation function (only PBKDF2)
+  iterations?: number;               // PBKDF2 iterations (default: 600000)
+  saltLength?: number;               // Salt length in bytes (default: 16)
+}
+```
+
+> **PBKDF2 iterations default to 600,000** (OWASP guidance for PBKDF2-HMAC-SHA256).
+> The per-record iteration count is stored with each ciphertext and used on
+> decrypt, so raising the default never breaks older data.
+
+## Usage Examples
+
+### Basic Encryption
+
+```typescript
+// Encrypt specific data
+await storage.set('api_key', secretKey, {
+  encrypt: true
+});
+
+// Retrieve and auto-decrypt
+const key = await storage.get('api_key');
+```
+
+### Custom Password
+
+```typescript
+// Use different passwords for different data
+await storage.set('user_data', userData, {
+  encrypt: true,
+  encryptionPassword: userPassword
+});
+
+await storage.set('admin_data', adminData, {
+  encrypt: true,
+  encryptionPassword: adminPassword
+});
+```
+
+### Handling Decryption
+
+```typescript
+// Skip decryption
+const encrypted = await storage.get('secret', {
+  skipDecryption: true
+});
+console.log(encrypted); // Raw encrypted data
+
+// Ignore decryption errors
+const data = await storage.get('secret', {
+  ignoreDecryptionErrors: true
+});
+// Returns null if decryption fails
+```
+
+## Security Best Practices
+
+### 1. Password Management
+
+```typescript
+class SecurePasswordManager {
+  // Generate strong passwords
+  generatePassword(): string {
+    return storage.generatePassword(32);
+  }
+  
+  // Derive from user input
+  async derivePassword(userInput: string, salt: string) {
+    const hash = await storage.hash(userInput + salt);
+    return hash;
+  }
+}
+```
+
+### 2. Key Rotation
+
+```typescript
+class KeyRotation {
+  async rotateEncryptionKey(oldPassword: string, newPassword: string) {
+    // Get all encrypted items
+    const keys = await storage.keys();
+    
+    for (const key of keys) {
+      // Decrypt with old password
+      const value = await storage.get(key, {
+        encryptionPassword: oldPassword
+      });
+      
+      if (value !== null) {
+        // Re-encrypt with new password
+        await storage.set(key, value, {
+          encrypt: true,
+          encryptionPassword: newPassword
+        });
+      }
+    }
+  }
+}
+```
+
+### 3. Secure Storage Combination
+
+```typescript
+// Combine encryption with secure storage on mobile
+await storage.set('highly_sensitive', data, {
+  storage: 'secure',  // Use Keychain/Keystore
+  encrypt: true       // Additional encryption layer
+});
+```
+
+## Platform Considerations
+
+### Web Platform
+
+- Uses Web Crypto API
+- Requires HTTPS in production
+- SubtleCrypto not available in insecure contexts
+
+### iOS and Android
+
+- Encryption runs in the app's WebView with the same Web Crypto code as in a browser.
+- To keep a value in iOS Keychain or under a key in the Android Keystore, use the `secure` adapter. It is a separate feature, and Strata adds no biometric prompt to either.
+
+## Error Handling
+
+```typescript
+import { EncryptionError } from 'strata-storage';
+
+try {
+  await storage.get('encrypted_data');
+} catch (error) {
+  if (error instanceof EncryptionError) {
+    console.error('Decryption failed:', error.message);
+    // Handle wrong password, corrupted data, etc.
+  }
+}
+```
+
+## Performance Impact
+
+- Encryption adds PBKDF2 key derivation and AES work to each encrypted write and read; measure the cost with your data and device.
+- If you enable both compression and encryption, Strata Storage compresses before encrypting.
+- Encrypt only the values that need it.
+
+## Advanced Usage
+
+### Custom Encryption
+
+```typescript
+// Implement custom encryption adapter
+class CustomEncryption {
+  async encrypt(data: string, password: string): Promise<EncryptedData> {
+    // Custom implementation
+  }
+  
+  async decrypt(encrypted: EncryptedData, password: string): Promise<string> {
+    // Custom implementation
+  }
+}
+```
+
+### Encrypted Queries
+
+```typescript
+// Query encrypted data (requires decryption)
+const results = await storage.query({
+  type: 'user'
+}, {
+  encryptionPassword: password
+});
+```
+
+## See Also
+
+- [API Reference - Encryption](../../api/features/encryption.md)
+- [Secure Storage Adapter](../../api/adapters/capacitor/secure.md)
+
+
+================================================================================
+# Migrations Guide
+URL: https://stratastorage-docs.aoneahsan.com/guides/features/migrations
+================================================================================
+
+# Migrations Guide
+
+Guide for implementing data migrations and schema updates in Strata Storage.
+
+> **Note:** Migrations are an **EXPERIMENTAL, adapter-level utility** (`MigrationManager`). They are **not** configured through `StrataConfig` — there is no `migrations` option on `new Strata(...)`. You run them explicitly against a low-level storage **adapter** (e.g. `LocalStorageAdapter`, `IndexedDBAdapter`).
+
+## Overview
+
+`MigrationManager` is a small, standalone helper for handling data schema changes, format updates, and version upgrades. You register migrations, then call `migrate(adapter, targetVersion)` to move the adapter's data up or down to a target schema version. The current version is tracked internally under the key `__strata_version__`.
+
+## Quick Start
+
+```typescript
+import { MigrationManager, LocalStorageAdapter } from 'strata-storage';
+import type { Migration } from 'strata-storage';
+
+// 1. Create and initialize a storage adapter
+const adapter = new LocalStorageAdapter();
+await adapter.initialize();
+
+// 2. Define migrations
+const migrations: Migration[] = [
+  {
+    version: 1,
+    up: async (a) => {
+      // Add a default role to every user record
+      const keys = await a.keys();
+      for (const key of keys) {
+        if (!key.startsWith('user:')) continue;
+        const record = await a.get<Record<string, unknown>>(key);
+        if (record) {
+          await a.set(key, {
+            value: { ...record.value, roles: ['user'] },
+            created: record.created,
+            updated: Date.now(),
+          });
+        }
+      }
+    },
+  },
+];
+
+// 3. Register and run
+const manager = new MigrationManager();
+migrations.forEach((m) => manager.register(m));
+await manager.migrate(adapter, 1);
+```
+
+## The API
+
+```typescript
+interface Migration {
+  version: number;
+  up: (adapter: StorageAdapter) => Promise<void>;
+  down?: (adapter: StorageAdapter) => Promise<void>;
+}
+
+class MigrationManager {
+  register(migration: Migration): void;
+  migrate(adapter: StorageAdapter, targetVersion: number): Promise<void>;
+}
+```
+
+`MigrationManager` has exactly two public methods:
+
+- `register(migration)` — adds a migration; the manager keeps them sorted by `version`.
+- `migrate(adapter, targetVersion)` — runs the migrations needed to reach `targetVersion`, up or down.
+
+Inside `up`/`down` you work with the adapter primitives: `get`, `set`, `remove`, `keys`, `has`, `clear`. Remember that `get(key)` returns a `StorageValue` wrapper (`{ value, created, updated, ... }` or `null`), and `set(key, value)` expects the same wrapper shape.
+
+## Writing Migrations
+
+### Basic Migration
+
+```typescript
+const migration: Migration = {
+  version: 2,
+  up: async (a) => {
+    const keys = await a.keys();
+    const now = Date.now();
+
+    for (const key of keys) {
+      const record = await a.get<Record<string, unknown>>(key);
+      if (record && typeof record.value === 'object') {
+        await a.set(key, {
+          value: { ...record.value, createdAt: now, updatedAt: now },
+          created: record.created,
+          updated: now,
+        });
+      }
+    }
+  },
+};
+```
+
+### Migration with Rollback
+
+```typescript
+const migration: Migration = {
+  version: 3,
+  up: async (a) => {
+    const keys = await a.keys(/^user:/);
+
+    for (const key of keys) {
+      const record = await a.get<{ name: string; email: string; phone: string }>(key);
+      if (!record) continue;
+
+      // Old: { name, email, phone } → New: { profile, contact }
+      await a.set(key, {
+        value: {
+          profile: { name: record.value.name },
+          contact: { email: record.value.email, phone: record.value.phone },
+        },
+        created: record.created,
+        updated: Date.now(),
+      });
+    }
+  },
+  down: async (a) => {
+    const keys = await a.keys(/^user:/);
+
+    for (const key of keys) {
+      const record = await a.get<{
+        profile?: { name?: string };
+        contact?: { email?: string; phone?: string };
+      }>(key);
+      if (!record) continue;
+
+      // Revert to old structure
+      await a.set(key, {
+        value: {
+          name: record.value.profile?.name,
+          email: record.value.contact?.email,
+          phone: record.value.contact?.phone,
+        },
+        created: record.created,
+        updated: Date.now(),
+      });
+    }
+  },
+};
+```
+
+> `a.keys(pattern)` accepts a string or `RegExp` to filter keys, which is handy for targeting a subset of records.
+
+## Migration Strategies
+
+### 1. Schema Updates
+
+```typescript
+const schemaMigrations: Migration[] = [
+  {
+    version: 1,
+    up: async (a) => {
+      // Record an initial schema marker
+      await a.set('_schema', { value: { version: 1 }, created: Date.now(), updated: Date.now() });
+    },
+  },
+  {
+    version: 2,
+    up: async (a) => {
+      const keys = await a.keys(/^user:/);
+      for (const key of keys) {
+        const record = await a.get<Record<string, unknown>>(key);
+        if (!record) continue;
+        await a.set(key, {
+          value: {
+            ...record.value,
+            preferences: { theme: 'light', notifications: true, language: 'en' },
+          },
+          created: record.created,
+          updated: Date.now(),
+        });
+      }
+    },
+  },
+];
+```
+
+### 2. Data Format Changes
+
+```typescript
+const formatMigrations: Migration[] = [
+  {
+    version: 4,
+    up: async (a) => {
+      const keys = await a.keys();
+      for (const key of keys) {
+        const record = await a.get<{ created?: number; updated?: number }>(key);
+        if (!record) continue;
+
+        const value = { ...record.value };
+        if (typeof value.created === 'number') value.created = new Date(value.created).toISOString() as never;
+        if (typeof value.updated === 'number') value.updated = new Date(value.updated).toISOString() as never;
+
+        await a.set(key, { value, created: record.created, updated: Date.now() });
+      }
+    },
+  },
+  {
+    version: 5,
+    up: async (a) => {
+      const keys = await a.keys(/^user:/);
+      for (const key of keys) {
+        const record = await a.get<{ phone?: string }>(key);
+        if (!record?.value?.phone) continue;
+
+        const normalized = record.value.phone
+          .replace(/[^\d+]/g, '') // Remove non-digits except +
+          .replace(/^00/, '+'); // Convert 00 to +
+
+        await a.set(key, {
+          value: { ...record.value, phone: normalized },
+          created: record.created,
+          updated: Date.now(),
+        });
+      }
+    },
+  },
+];
+```
+
+### 3. Moving Data Between Adapters
+
+Because each migration receives a single adapter, moving data between two backends is done outside the manager — read from the source adapter and write to the destination:
+
+```typescript
+import { LocalStorageAdapter, IndexedDBAdapter } from 'strata-storage';
+
+const source = new LocalStorageAdapter();
+const target = new IndexedDBAdapter();
+await source.initialize();
+await target.initialize();
+
+const keys = await source.keys();
+for (const key of keys) {
+  const record = await source.get(key);
+  if (record !== null) {
+    await target.set(key, record);
+    await source.remove(key);
+  }
+}
+```
+
+## Error Handling
+
+`migrate()` runs migrations sequentially and persists the version after each successful step, so a failure stops the process at the last completed version. Wrap the call and react to failures yourself:
+
+```typescript
+try {
+  await manager.migrate(adapter, targetVersion);
+} catch (error) {
+  console.error('Migration failed:', error);
+  // Restore from a snapshot/backup, then investigate before retrying.
+}
+```
+
+If a migration is reversible, you can move back down to a known-good version:
+
+```typescript
+await manager.migrate(adapter, lastKnownGoodVersion);
+```
+
+## Testing Migrations
+
+Use an in-memory adapter to exercise a migration end-to-end without touching real storage:
+
+```typescript
+import { MigrationManager, MemoryAdapter } from 'strata-storage';
+
+async function testMigration(migration: Migration) {
+  const adapter = new MemoryAdapter();
+  await adapter.initialize();
+
+  // Seed test data
+  await adapter.set('user:1', {
+    value: { name: 'Ada', email: 'ada@example.com', phone: '555-0100' },
+    created: Date.now(),
+    updated: Date.now(),
+  });
+
+  const manager = new MigrationManager();
+  manager.register(migration);
+
+  // Run up
+  await manager.migrate(adapter, migration.version);
+  // ...assert the migrated shape via adapter.get(...)
+
+  // Run down (if reversible)
+  if (migration.down) {
+    await manager.migrate(adapter, migration.version - 1);
+    // ...assert the rolled-back shape
+  }
+
+  await adapter.clear();
+}
+```
+
+## Best Practices
+
+### 1. Incremental Migrations
+
+```typescript
+// Good: small, focused migrations
+const migrations: Migration[] = [
+  { version: 1, up: async (a) => { /* add created date */ } },
+  { version: 2, up: async (a) => { /* add updated date */ } },
+  { version: 3, up: async (a) => { /* add user roles */ } },
+];
+
+// Avoid: one giant migration that restructures everything at once.
+```
+
+### 2. Back Up Before Migrating
+
+Snapshot critical data before running migrations so you can restore if something goes wrong:
+
+```typescript
+const keys = await adapter.keys();
+const backup: Record<string, unknown> = {};
+for (const key of keys) backup[key] = await adapter.get(key);
+
+try {
+  await manager.migrate(adapter, targetVersion);
+} catch (error) {
+  // Restore from `backup`
+  for (const [key, record] of Object.entries(backup)) {
+    if (record !== null) await adapter.set(key, record as never);
+  }
+  throw error;
+}
+```
+
+> Strata also ships opt-in disaster-recovery features (`snapshot()` / `restore()`) at the `Strata` level — see the [recovery reference](../../api/features/recovery.md).
+
+### 3. Re-wrap Transformed Values
+
+`get()` returns `{ value, created, updated, ... }`. When you transform data, build a fresh wrapper for `set()` and preserve the original `created` timestamp where it matters:
+
+```typescript
+const record = await adapter.get(key);
+if (record) {
+  await adapter.set(key, {
+    value: transform(record.value),
+    created: record.created,
+    updated: Date.now(),
+  });
+}
+```
+
+## See Also
+
+- [API Reference - Migrations](../../api/features/migration.md)
+- [Configuration Guide](../../configuration.md)
+
+
+================================================================================
+# Query guide: filter stored values
+URL: https://stratastorage-docs.aoneahsan.com/guides/features/queries
+================================================================================
+
+# Query Guide
+
+Guide for using MongoDB-like queries to search and filter data in Strata Storage.
+
+## Overview
+
+Strata Storage provides a powerful query engine that supports complex filtering, similar to MongoDB's query syntax.
+
+> **Important — queries match the value you stored, by bare field name.**
+> `storage.query(condition)` evaluates each condition against the **decoded value** you stored,
+> using **bare** field names (with dot-notation for nested fields). Do **not** prefix fields with
+> `value.` — `{ 'value.age': 18 }` matches nothing.
+>
+> The record **wrapper** is not the value, so wrapper metadata is **not** queryable: the storage
+> **key**, the **tags** passed to `set(key, value, { tags })`, and the `created` / `updated` /
+> `expires` timestamps cannot be filtered with `query()`. To select records of a kind, store a
+> discriminator field on the value (e.g. `type: 'user'`) and query it; to bulk-operate by tag, use
+> `clear({ tags })`. (A property literally named `tags` *on your value* is, of course, queryable as
+> `{ tags: ... }`.)
+
+## Quick Start
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage();
+
+// Simple query — match fields on the stored value by bare name
+const users = await storage.query({
+  age: { $gte: 18 }
+});
+
+// Complex query
+const results = await storage.query({
+  $and: [
+    { status: 'active' },
+    { roles: { $in: ['premium'] } },
+    { createdAt: { $gt: new Date('2024-01-01').getTime() } }
+  ]
+});
+```
+
+## Query Syntax
+
+### Basic Queries
+
+```typescript
+// Exact match
+await storage.query({ name: 'John' });
+
+// Multiple conditions (implicit AND)
+await storage.query({
+  age: { $gte: 18 },
+  city: 'New York'
+});
+```
+
+### Comparison Operators
+
+```typescript
+// Numeric comparisons
+await storage.query({ age: { $gt: 18 } });   // Greater than
+await storage.query({ age: { $gte: 18 } });  // Greater than or equal
+await storage.query({ age: { $lt: 65 } });   // Less than
+await storage.query({ age: { $lte: 65 } });  // Less than or equal
+await storage.query({ age: { $eq: 25 } });   // Equal
+await storage.query({ age: { $ne: 25 } });   // Not equal
+
+// Range query (inclusive lo/hi — combined operators are AND-ed)
+await storage.query({
+  price: { $gte: 10, $lte: 100 }
+});
+```
+
+### String Operators
+
+```typescript
+// String matching
+await storage.query({
+  name: { $regex: '^John' },
+  email: { $regex: '@example.com$' },
+  description: { $regex: 'important' }
+});
+
+// Regular expression
+await storage.query({
+  username: { $regex: /^user_\d+$/ }
+});
+```
+
+### Array Operators
+
+```typescript
+// Array contains ($in matches when the array holds any listed element).
+// `tags` here is an array property ON the stored value — not the metadata tags
+// passed to set(key, value, { tags }), which query() cannot see.
+await storage.query({
+  tags: { $in: ['featured'] }
+});
+
+// Array contains any
+await storage.query({
+  tags: { $in: ['premium', 'featured'] }
+});
+
+// Array contains all — $and of memberships
+await storage.query({
+  // $containsAll = every tag present
+  $and: [
+    { tags: { $in: ['verified'] } },
+    { tags: { $in: ['premium'] } }
+  ]
+});
+
+// Array length is NOT a supported operator — filter on the results client-side:
+const withManyItems = (await storage.query({ items: { $exists: true } }))
+  .filter((r) => Array.isArray(r.value.items) && r.value.items.length >= 5);
+```
+
+### Logical Operators
+
+```typescript
+// AND
+await storage.query({
+  $and: [
+    { status: 'active' },
+    { age: { $gte: 18 } }
+  ]
+});
+
+// OR
+await storage.query({
+  $or: [
+    { role: 'admin' },
+    { role: 'moderator' }
+  ]
+});
+
+// NOT
+await storage.query({
+  $not: { status: 'deleted' }
+});
+```
+
+### Date Queries
+
+```typescript
+// Date comparisons run against timestamp fields you store ON the value.
+// (The wrapper's created / updated / expires timestamps are NOT queryable.)
+await storage.query({
+  createdAt: { $gt: new Date('2024-01-01').getTime() },
+  updatedAt: { $lt: Date.now() - 86400000 } // 24 hours ago
+});
+```
+
+## Advanced Queries
+
+### Nested Object Queries
+
+```typescript
+// Query nested properties
+await storage.query({
+  'address.city': 'New York',
+  'address.zip': { $regex: '^10' }
+});
+
+// Complex nested queries ($in checks array membership)
+await storage.query({
+  orders: {
+    $in: [{
+      status: 'completed',
+      amount: { $gte: 100 }
+    }]
+  }
+});
+```
+
+### Filtering by Key
+
+`query()` matches the stored **value**, not the storage **key** — `{ key: { $regex: ... } }`
+queries a property literally named `key` on your value (almost never what you want). To select by
+key, list keys and filter them yourself, then read the ones you need:
+
+```typescript
+// Filter keys by pattern (query() cannot do this)
+const userKeys = (await storage.keys()).filter((k) => k.startsWith('user:'));
+const users = await Promise.all(userKeys.map((k) => storage.get(k)));
+
+// Better: store a discriminator field on the value and query it
+await storage.set('user:1', { type: 'user', name: 'John', status: 'active' });
+const activeUsers = await storage.query({ type: 'user', status: 'active' });
+```
+
+### Querying Embedded Metadata
+
+The record wrapper's `metadata` and byte `size` are **not** queryable. If you need to filter on such
+attributes, embed them as ordinary fields on the value and query those by bare name:
+
+```typescript
+await storage.set('doc:1', {
+  source: 'api',
+  version: 3,
+  payload: { /* ... */ }
+});
+
+await storage.query({
+  source: 'api',
+  version: { $gte: 2 }
+});
+```
+
+## Query Options
+
+```typescript
+// Limit results
+const top10 = await storage.query(condition, {
+  limit: 10
+});
+
+// Skip results (pagination)
+const page2 = await storage.query(condition, {
+  skip: 20,
+  limit: 10
+});
+
+// Sort results (sort keys are bare value-field names — the engine reads value.<field>)
+const sorted = await storage.query(condition, {
+  sort: {
+    createdAt: -1, // Descending
+    name: 1        // Ascending
+  }
+});
+```
+
+## Real-World Examples
+
+### User Management
+
+```typescript
+class UserQuery {
+  async findActiveUsers() {
+    return await storage.query({
+      type: 'user',
+      status: 'active',
+      lastLogin: {
+        $gt: Date.now() - 30 * 24 * 60 * 60 * 1000 // 30 days
+      }
+    });
+  }
+  
+  async findUsersByRole(role: string) {
+    return await storage.query({
+      type: 'user',
+      roles: { $in: [role] }
+    });
+  }
+  
+  async findPremiumUsers() {
+    return await storage.query({
+      type: 'user',
+      $or: [
+        { subscription: 'premium' },
+        { subscription: 'enterprise' }
+      ]
+    });
+  }
+}
+```
+
+### Product Catalog
+
+```typescript
+class ProductQuery {
+  async searchProducts(criteria: SearchCriteria) {
+    const query: QueryCondition = {
+      type: 'product'
+    };
+    
+    if (criteria.category) {
+      query.category = criteria.category;
+    }
+    
+    if (criteria.minPrice || criteria.maxPrice) {
+      query.price = {
+        $gte: criteria.minPrice || 0,
+        $lte: criteria.maxPrice || Infinity
+      };
+    }
+    
+    if (criteria.inStock) {
+      query.stock = { $gt: 0 };
+    }
+    
+    if (criteria.tags?.length) {
+      // `tags` is an array property on the product value
+      query.tags = { $in: criteria.tags };
+    }
+    
+    return await storage.query(query, {
+      sort: { popularity: -1 },
+      limit: criteria.limit || 20
+    });
+  }
+}
+```
+
+### Analytics & Reporting
+
+```typescript
+class Analytics {
+  async getDailyStats(date: Date) {
+    const start = new Date(date);
+    start.setHours(0, 0, 0, 0);
+    
+    const end = new Date(date);
+    end.setHours(23, 59, 59, 999);
+    
+    return await storage.query({
+      type: 'event',
+      createdAt: { $gte: start.getTime(), $lte: end.getTime() }
+    });
+  }
+  
+  async getErrorLogs(severity: string) {
+    return await storage.query({
+      type: 'log',
+      level: severity,
+      resolved: false
+    }, {
+      sort: { createdAt: -1 },
+      limit: 100
+    });
+  }
+}
+```
+
+## Performance Optimization
+
+### Storage Choice
+
+```typescript
+// Choose IndexedDB for persistence; query() still scans stored values.
+const storage = defineStorage({
+  defaultStorages: ['indexedDB', 'memory']
+});
+```
+
+### Query Optimization
+
+```typescript
+// query() scans every key in the selected storage and matches the decoded value,
+// so keep conditions selective and cap the result set with `limit`.
+
+// Good — selective conditions + a limit
+await storage.query({
+  type: 'user',
+  status: 'active'
+}, { limit: 50 });
+
+// Costly — matches a large share of records
+await storage.query({
+  status: 'active'
+});
+```
+
+### Caching Query Results
+
+```typescript
+class CachedQuery {
+  private cache = new Map();
+  
+  async query(condition: QueryCondition, ttl = 60000) {
+    const cacheKey = JSON.stringify(condition);
+    const cached = this.cache.get(cacheKey);
+    
+    if (cached && cached.expires > Date.now()) {
+      return cached.results;
+    }
+    
+    const results = await storage.query(condition);
+    this.cache.set(cacheKey, {
+      results,
+      expires: Date.now() + ttl
+    });
+    
+    return results;
+  }
+}
+```
+
+## Limitations
+
+1. **No Joins**: Cannot join data across keys
+2. **No Aggregation**: No sum, avg, count operations
+3. **Memory Constraints**: Large result sets can impact performance
+4. **No Indexes**: Every query reads and decodes every record in the store
+
+## Best Practices
+
+1. **Use Key Prefixes**: Filter by key pattern when possible
+2. **Limit Results**: Always use limits for large datasets
+3. **Read by Key**: Use `get()` when you already know the key
+4. **Cache Results**: Cache query results when appropriate
+5. **Test Performance**: Profile queries with large datasets
+
+## See Also
+
+- [API Reference - Query](../../api/features/query.md)
+- [Storage Adapters](../../api/adapters/README.md)
+
+
+================================================================================
+# Cross-tab sync
+URL: https://stratastorage-docs.aoneahsan.com/guides/features/sync
+================================================================================
+
+# Cross-Tab Sync Guide
+
+Strata Storage can notify another browser tab when a value changes. `BroadcastChannel` is the primary path. The browser's `storage` event is a `localStorage` fallback; `sessionStorage` does not cross tabs through that event.
+
+## Quick Start
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage({
+  defaultStorages: ['localStorage', 'memory'],
+  sync: { enabled: true, storages: ['localStorage'] },
+});
+
+const unsubscribe = storage.subscribe((change) => {
+  if (change.source === 'remote' && change.key === 'draft') {
+    // Reload this key into your own UI state.
+  }
+});
+
+await storage.set('draft', { title: 'First draft' }, {
+  storage: 'localStorage',
+});
+
+// When the screen or app shell is removed:
+unsubscribe();
+```
+
+The receiving tab should read the key again when it gets a remote notification. A notification is not an atomic merge of two simultaneous writes.
+
+## Configuration
+
+```typescript
+const storage = defineStorage({
+  sync: {
+    enabled: true,
+    storages: ['localStorage', 'indexedDB'],
+    conflictResolution: 'latest',
+  },
+});
+```
+
+`sync` accepts `enabled`, `storages` and `conflictResolution` (`'latest'`, `'merge'`, or a callback). There is no per-call `syncEnabled` option or top-level `onLog` hook. If a key must stay local, put it in a storage type outside the configured sync list or use a separate instance.
+
+## Limits
+
+- `sessionStorage` is tab scoped; do not use it as a cross-tab fallback.
+- A storage event on `localStorage` is raised by writes in another tab, not the current one.
+- Native iOS and Android storage behavior needs device verification; this browser guide does not prove cross-device sync.
+
+## See Also
+
+- [Sync API reference](../../api/features/sync.md)
+- [Web platform guide](../platforms/web.md)
+
+
+================================================================================
+# Time-to-live guide
+URL: https://stratastorage-docs.aoneahsan.com/guides/features/ttl
+================================================================================
+
+# Time-to-Live (TTL) Guide
+
+`ttl` is a duration in milliseconds. `expireAt` is a `Date` or an absolute epoch-millisecond timestamp. A read of an expired key returns `null`.
+
+## Quick Start
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage({
+  ttl: { autoCleanup: true, cleanupInterval: 60_000 },
+});
+
+await storage.set('draft', { title: 'First draft' }, {
+  ttl: 3_600_000,
+});
+const draft = await storage.get<{ title: string }>('draft');
+```
+
+`defineStorage()` registers the web adapters and initializes on first use. Call `registerCapacitorAdapters(storage)` before selecting a native adapter in a Capacitor app.
+
+## Expiration Options
+
+```typescript
+await storage.set('short_cache', data, { ttl: 300_000 });
+await storage.set('daily_cache', data, {
+  expireAt: new Date('2027-01-01T00:00:00Z'),
+});
+await storage.set('active_session', data, {
+  ttl: 1_800_000,
+  sliding: true,
+});
+```
+
+`sliding: true` extends an item's expiry on access. `expireAfter` is a backward-compatible alias of **absolute** `expireAt`; for a duration from now, use `ttl`.
+
+## Inspect and Change Expiry
+
+```typescript
+const remainingMs = await storage.getTTL('short_cache');
+await storage.extendTTL('short_cache', 60_000);
+const expiring = await storage.getExpiring(300_000);
+await storage.persist('short_cache');
+const removed = await storage.cleanupExpired();
+```
+
+`getTTL()` returns `null` for a key without an expiry. `extendTTL()` requires an existing key. `persist()` removes its expiry. `getExpiring()` returns keys and `expiresIn` values inside the requested window. `cleanupExpired()` returns the number removed. There is no `setTTL()` method on the public `Strata` instance; write the value again with a new `ttl` or `expireAt` when that is what you need.
+
+## Cleanup Configuration
+
+`StrataConfig.ttl` accepts `defaultTTL`, `cleanupInterval`, `autoCleanup`, `batchSize`, `slidingTTL` and `onExpire`. The default cleanup interval is 60 seconds; `autoCleanup: false` disables the periodic sweep. A value can still be treated as expired when read.
+
+## See Also
+
+- [TTL API reference](../../api/features/ttl.md)
+- [Caching patterns](../patterns/caching.md)
 
 
 ================================================================================
@@ -9754,15 +13289,13 @@ Use the [device verification guide](./device-verification.md) on both iOS and An
 URL: https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification
 ================================================================================
 
-# Device Verification Guide — Native Storage (v2.6.0)
+# Check native storage on a device
 
 > **Audience:** The package author (or a contributor who has Xcode and Android Studio available).
 >
 > **Purpose:** The quality gates (typecheck + build + lint) cover the JS/TS layer but cannot reach the native bridge. Every change to the iOS Swift or Android Java code must be verified by hand on a simulator or real device. This guide gives you the exact steps and the expected results so nothing is skipped.
 >
-> **v2.6.0 scope:** SQLite multi-store isolation, value round-trip shape, `size(true)` response, the new Filesystem backend, and `androidx.security 1.1.0` on Android.
-
-For the current 5.x release, use a Capacitor 9 host with Android API 26 or newer, compile SDK 37, or iOS 16 or newer. The storage operations in this matrix still apply; the native setup below uses the current platform floors.
+> **Covers 5.x:** a Capacitor 9 host with Android API 26 or newer and compile SDK 37, or iOS 16 or newer.
 
 ---
 
@@ -9774,7 +13307,7 @@ For the current 5.x release, use a Capacitor 9 host with Android API 26 or newer
    - [3.1 Preferences (UserDefaults / SharedPreferences)](#31-preferences-userdefaults--sharedpreferences)
    - [3.2 Secure (Keychain / Android Keystore)](#32-secure-keychain--android-keystore)
    - [3.3 SQLite](#33-sqlite)
-   - [3.4 Filesystem (new in v2.6.0)](#34-filesystem-new-in-v260)
+   - [3.4 Filesystem](#34-filesystem)
    - [3.5 `isAvailable` per storage type](#35-isavailable-per-storage-type)
 4. [Expected-vs-actual checklist](#4-expected-vs-actual-checklist)
 5. [Troubleshooting](#5-troubleshooting)
@@ -9853,13 +13386,13 @@ pod install
 cd ../..
 ```
 
-If the project uses Swift Package Manager instead of CocoaPods, open `ios/App/App.xcworkspace` in Xcode, navigate to **File > Packages > Resolve Package Versions**, and wait for resolution to finish.
+If the project uses Swift Package Manager instead of CocoaPods, open `ios/App/App.xcodeproj` in Xcode, navigate to **File > Packages > Resolve Package Versions**, and wait for resolution to finish.
 
-Open the workspace — never the `.xcodeproj` directly:
+With CocoaPods, open the workspace, never the `.xcodeproj`:
 
 ```bash
 npx cap open ios
-# or: open ios/App/App.xcworkspace
+# or, with CocoaPods: open ios/App/App.xcworkspace
 ```
 
 Select a simulator or connected device in the Xcode toolbar, then press **Run** (⌘R).
@@ -10003,11 +13536,24 @@ console.log('PASS secure persistence');
 | `get` after `remove` | Returns `null` |
 | `get` after app restart | Returns the exact secret string (Keychain / Android Keystore survived the restart) |
 
+#### 3.2b Android: upgrading from 4.x
+
+Version 4.x kept secure values in Jetpack's `EncryptedSharedPreferences`. 5.x keeps them in its own file, encrypted with keys from the Android Keystore, and moves each old value the first time it is read.
+
+1. Install a build of the host app that uses `strata-storage@4.0.1` and write `secure_token` with the snippet above.
+2. Install a build that uses 5.x over it. Do not uninstall in between, because that deletes the data.
+3. Read `secure_token`. It must return the same secret.
+4. Force-stop the app, open it again and read once more. The value now comes from the new file.
+
+#### 3.2c Android: after a restore
+
+A backup can bring back the encrypted file but never its key. Read a secure value on the restored install: `get()` must reject with `StorageReadError` (`code: 'STORAGE_READ_FAILED'`). A `null` here would mean "nothing stored", which is not true.
+
 ---
 
 ### 3.3 SQLite
 
-SQLite receives the most changes in v2.6.0. There are four things to verify: (a) the full `StorageValue` wrapper survives a round-trip, (b) TTL expiry returns null after the deadline, (c) two adapter instances with different `database`/`table` do not share data, and (d) `size(true)` returns the `detailed` breakdown.
+There are four things to verify: (a) the full `StorageValue` wrapper survives a round-trip, (b) TTL expiry returns null after the deadline, (c) two adapter instances with different `database`/`table` do not share data, and (d) `size(true)` returns the `detailed` breakdown.
 
 #### 3.3a Value round-trip with tags, TTL, and metadata
 
@@ -10052,7 +13598,7 @@ async function testSqliteRoundTrip() {
 }
 ```
 
-**What is being verified:** Before v2.6.0 the native `get` handler returned the raw column bytes rather than the full `StorageValue<T>` object. The JS adapter does `result.value as StorageValue<T>` — if native sends back only the inner value, all the shape checks above fail.
+**What is being verified:** the native `get` handler returns the full `StorageValue<T>` object, not the raw column bytes. The JS adapter does `result.value as StorageValue<T>` — if native sends back only the inner value, all the shape checks above fail.
 
 #### 3.3b TTL expiry
 
@@ -10085,7 +13631,7 @@ async function testSqliteTtl() {
 }
 ```
 
-#### 3.3c Multi-store isolation (new in v2.6.0)
+#### 3.3c Multi-store isolation
 
 This is the core of the multi-store contract: two `SqliteAdapter` instances with different `database` or `table` parameters must map to separate physical tables and never bleed data into each other.
 
@@ -10130,7 +13676,7 @@ async function testSqliteMultiStore() {
 }
 ```
 
-**What is being verified:** Before v2.6.0 the `database` and `table` parameters were passed through the JS adapter but the native handler ignored them, mapping every adapter to the same `strata_storage.db / storage` table. Both stores would return whichever value was written last. After the fix, `alpha.db` and `beta.db` are distinct files on disk.
+**What is being verified:** the native handler uses the `database` and `table` it is given, so `alpha.db` and `beta.db` are distinct files on disk. If it ignored them, both stores would return whichever value was written last.
 
 #### 3.3d `size(true)` shape
 
@@ -10153,7 +13699,7 @@ async function testSqliteDetailedSize() {
   console.assert(typeof info.count === 'number', 'FAIL sqlite size: count not a number');
   console.assert(info.count >= 2, 'FAIL sqlite size: count below 2 after seeding');
 
-  // v2.6.0 contract — these must be populated when detailed=true
+  // These must be populated when detailed=true
   console.assert(info.detailed !== undefined, 'FAIL sqlite size: detailed undefined');
   console.assert(typeof info.detailed?.keys === 'number', 'FAIL sqlite size: detailed.keys not a number');
   console.assert(typeof info.detailed?.values === 'number', 'FAIL sqlite size: detailed.values not a number');
@@ -10186,7 +13732,7 @@ Exact byte values will vary by device and row content; what matters is that all 
 
 ---
 
-### 3.4 Filesystem (new in v2.6.0)
+### 3.4 Filesystem
 
 **Native backing:** one JSON file per key, written under a dedicated subdirectory of the app's sandboxed storage:
 
@@ -10310,6 +13856,8 @@ Print or copy this table. Tick each cell as you work through the test matrix on 
 | **Secure — set / get** | ☐ | ☐ | ☐ | ☐ |
 | **Secure — remove** | ☐ | ☐ | ☐ | ☐ |
 | **Secure — persistence across restart** | ☐ | ☐ | ☐ | ☐ |
+| **Secure — a value written by 4.x reads after the upgrade** | — | — | ☐ | ☐ |
+| **Secure — after a restore, `get` throws and does not return null** | — | — | ☐ | ☐ |
 | **SQLite — value round-trip (wrapper shape)** | ☐ | ☐ | ☐ | ☐ |
 | **SQLite — TTL expiry returns null** | ☐ | ☐ | ☐ | ☐ |
 | **SQLite — multi-store isolation** | ☐ | ☐ | ☐ | ☐ |
@@ -10320,7 +13868,6 @@ Print or copy this table. Tick each cell as you work through the test matrix on 
 | **Filesystem — size** | ☐ | ☐ | ☐ | ☐ |
 | **Filesystem — clear** | ☐ | ☐ | ☐ | ☐ |
 | **Filesystem — file visible in Documents dir** | ☐ | ☐ | ☐ | ☐ |
-| **Android: androidx.security 1.1.0 Gradle sync** | — | — | ☐ | ☐ |
 
 ---
 
@@ -10330,9 +13877,9 @@ Print or copy this table. Tick each cell as you work through the test matrix on 
 
 The JavaScript layer receives `undefined` from all native calls when the `CAP_PLUGIN` macro in `StrataStoragePlugin.m` is missing a method or the file was not compiled into the native target. Check:
 
-1. Open `ios/Plugin/StrataStoragePlugin.m` and confirm the method you are calling appears in the `CAP_PLUGIN(StrataStoragePlugin, "StrataStorage", ...)` block. The full list for v2.6.0 should be:
+1. Open `ios/Plugin/StrataStoragePlugin.m` and confirm the method you are calling appears in the `CAP_PLUGIN(StrataStoragePlugin, "StrataStorage", ...)` block. The full list should be:
    ```
-   isAvailable, get, set, remove, clear, keys, size, query,
+   isAvailable, get, set, remove, clear, keys, size, query, cleanupExpired,
    getUserDefaults, setUserDefaults, getKeychain, setKeychain
    ```
    Filesystem operations go through the generic `get/set/remove/clear/keys/size` methods with `storage: 'filesystem'` — they do not require separate CAP_PLUGIN entries.
@@ -10360,24 +13907,17 @@ android {
 }
 ```
 
-### Android: Gradle sync error `Could not resolve androidx.security:security-crypto:1.1.0`
+### Android: `StorageReadError` for a key that is "not on this device"
 
-Ensure the `google()` repository is listed in `android/build.gradle` (project-level):
+The app's data came back from a backup, and Android never backs up the key that encrypted it. Those values cannot be read again. Clear the secure store and have the person sign in once more:
 
-```groovy
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
+```typescript
+await storage.clear({ storage: 'secure' });
 ```
-
-Then run **File > Sync Project with Gradle Files**.
 
 ### SQLite multi-store: both stores return the same value
 
-The native `get`/`set`/`clear`/`keys` handlers receive `database` and `table` from the JS options object. If both stores still collide after the v2.6.0 update, log the raw Capacitor call options in the native handler to confirm the parameters arrive. On Android this is `call.getString("database")` in the Java handler; on iOS it is `call.getString("database")` in the Swift handler. A `nil` return means the JS adapter is not passing the parameter.
+The native `get`/`set`/`clear`/`keys` handlers receive `database` and `table` from the JS options object. If both stores still collide, log the raw Capacitor call options in the native handler to confirm the parameters arrive. On Android this is `call.getString("database")` in the Java handler; on iOS it is `call.getString("database")` in the Swift handler. A `nil` return means the JS adapter is not passing the parameter.
 
 ### Filesystem: `isAvailable()` returns `false`
 
@@ -10386,10 +13926,6 @@ The `FilesystemAdapter.isAvailable()` calls `StrataStorage.isAvailable({ storage
 ### Xcode: `StrataStoragePlugin` class not found at runtime
 
 Clean derived data — in Xcode go to **Product > Clean Build Folder** (⇧⌘K), delete `~/Library/Developer/Xcode/DerivedData`, then rebuild. If the class is still not found, confirm `StrataStoragePlugin.swift` is included in the target's **Compile Sources** build phase.
-
----
-
-*Last updated: 2026-05-27 — covers strata-storage v2.6.0 native changes.*
 
 
 ================================================================================
@@ -10817,7 +14353,7 @@ export const storage = defineStorage({
 });
 ```
 
-Make one instance per app and import it wherever you read or write. `defineStorage()` registers the standard browser adapters and initialises on first use, so there's no setup call to await at start-up. The package also exports a ready-made `storage` singleton with the default order (`localStorage`, `indexedDB`, `sessionStorage`, then `memory`); use your own instance as soon as you need a different order, encryption or any other option. [Configuration](./configuration.md) lists every option.
+Make one instance per app and import it wherever you read or write. `defineStorage()` registers the standard browser adapters and initialises on first use, so there's no setup call to await at start-up. `strata-storage/default` also exports a ready-made `storage` singleton with the default order (`localStorage`, `indexedDB`, `sessionStorage`, then `memory`); use your own instance as soon as you need a different order, encryption or any other option. [Configuration](./configuration.md) lists every option.
 
 ### Add the native adapters in a Capacitor app
 
@@ -10968,7 +14504,7 @@ Four opt-in options guard values that must not quietly go bad. `integrity` store
 - **Stored record**: the wrapper Strata writes around your value, carrying expiry, tags and checksums.
 - **TTL**: time to live, a duration in milliseconds after which a value reads as `null`.
 - **Sliding expiry**: TTL that restarts on every read.
-- **Tag**: a label attached with `{ tags: [...] }`, used by `query()` and by `clear({ tags })`.
+- **Tag**: a label attached with `{ tags: [...] }`, so `clear({ tags })` can remove a group of values. `query()` doesn't read tags.
 - **Query condition**: an object such as `{ age: { $gte: 18 } }` matched against fields of the stored value.
 - **Cross-tab sync**: change events delivered to other tabs of the same origin. It isn't cross-device sync.
 - **Sync call**: a non-async method such as `getSync()`, usable only on memory, localStorage, sessionStorage, cookies and url.
@@ -11134,7 +14670,7 @@ URL: https://stratastorage-docs.aoneahsan.com/quick-start
 Your first `set()` needs an available adapter. The `storage` instance in `strata-storage/default` registers the standard web adapters and initialises on first use. You don't construct or initialise it.
 
 <a id="install"></a>
-## 📦 Install&nbsp;[#](#install)
+## 📦 Install {#install}
 
 ```bash
 yarn add strata-storage
@@ -11143,7 +14679,7 @@ yarn add strata-storage
 The package is ESM-only and requires [Node 24.13 or later](https://github.com/aoneahsan/strata-storage/blob/main/package.json) in your toolchain. It has no runtime dependencies. React, Vue, Angular, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements.
 
 <a id="write-and-read-a-value"></a>
-## 🛠️ Write and read a value&nbsp;[#](#write-and-read-a-value)
+## 🛠️ Write and read a value {#write-and-read-a-value}
 
 ```typescript
 import { storage } from 'strata-storage/default';
@@ -11162,7 +14698,7 @@ The default preference order is `localStorage`, `indexedDB`, `sessionStorage`, t
 `get<T>()` returns `T | null` when you supply `T`; without it the result is `unknown | null`. The type parameter describes your data to TypeScript. It does not validate stored data at runtime.
 
 <a id="configure-one-instance-for-your-app"></a>
-## ⚙️ Configure one instance for your app&nbsp;[#](#configure-one-instance-for-your-app)
+## ⚙️ Configure one instance for your app {#configure-one-instance-for-your-app}
 
 Use `defineStorage()` when you need a different adapter preference or feature set. It registers the standard web adapters and initialises lazily, just like `storage`.
 
@@ -11180,7 +14716,7 @@ const theme = await appStorage.get<string>('theme');
 `defaultStorages` sets preference order; it does **not** limit which adapters are registered. To exclude an adapter, use `adapters: { <name>: false }` in the configuration. [Configuration](/configuration) explains adapter options and the `strata:` key prefix used by `localStorage` and `sessionStorage` since 3.0.
 
 <a id="choose-a-framework-or-native-guide"></a>
-## 📱 Choose a framework or native guide&nbsp;[#](#choose-a-framework-or-native-guide)
+## 📱 Choose a framework or native guide {#choose-a-framework-or-native-guide}
 
 The core API works without a provider. For a framework, create an instance with `defineStorage()` and bind it:
 
@@ -11191,7 +14727,7 @@ The core API works without a provider. For a framework, create an instance with 
 On iOS and Android, register the Capacitor adapters, run `yarn cap sync`, and verify reads and writes on a device. A browser test does not exercise Keychain, Android Keystore encryption, SQLite or the native filesystem. Follow the [device verification guide](/guides/platforms/device-verification).
 
 <a id="explore-feature-guides-and-limits"></a>
-## 🎛️ Explore feature guides and limits&nbsp;[#](#explore-feature-guides-and-limits)
+## 🎛️ Explore feature guides and limits {#explore-feature-guides-and-limits}
 
 - [Encryption](/guides/features/encryption) and [compression](/guides/features/compression) are opt-in and use the asynchronous API.
 - [Expiry](/api/features/ttl) supports absolute or sliding TTL.
@@ -11200,7 +14736,7 @@ On iOS and Android, register the Capacitor adapters, run `yarn cap sync`, and ve
 - If one browser app only needs `localStorage`, use it directly.
 
 <a id="api-reference"></a>
-## ➡️ API reference&nbsp;[#](#api-reference)
+## ➡️ API reference {#api-reference}
 
 Open the [API reference](/api/core/strata) for method and option contracts, or try the [basic usage examples](/examples/basic-usage) for another round-trip.
 
@@ -11274,7 +14810,7 @@ The storage API, data formats, Capacitor 9 peer range and zero-runtime-dependenc
 
 ### Changed
 
-- The native plugin targets Capacitor 9, Android API 26 or newer, and iOS 16 or newer. Capacitor 8 apps can continue using the 3.x release line.
+- The native plugin targets Capacitor 9, Android API 26 or newer, and iOS 16 or newer. Capacitor 8 apps can stay on 3.x, which gets no more releases.
 - Android supplies R8 consumer rules to host apps. The plugin build uses Android Gradle Plugin 9.4.1 and compiles against API 37.
 - Development dependencies were updated to current supported stable releases. TypeScript remains on 6.0.3 while the lint parser does not support TypeScript 7.
 
@@ -11765,9 +15301,7 @@ See [MIGRATION.md](../migration.md) for detailed migration instructions from v1.
 
 ## Support Policy
 
-- **Current version** (2.x): Full support, active development
-- **Previous major version** (1.x): Security fixes only for 6 months after 2.0 release
-- **Older versions**: No longer supported
+Only the current major version, 5.x, gets releases: features, fixes and dependency updates. Every earlier major is closed. If you're on one, upgrade with the [migration guide](../migration.md).
 
 ## Reporting Issues
 
@@ -11990,24 +15524,17 @@ storage.subscribe(cb, { storage: 'localStorage' });
 
 **Problem**: Browser storage quota exceeded.
 
-**Solution**:
+**Solution**: `localStorage` and `sessionStorage` hold about 5 MB per origin. Keep larger values in IndexedDB, and remove what has expired before you try again:
 
 ```typescript
 import { QuotaExceededError } from 'strata-storage';
 
 try {
-  await storage.set('data', largeData);
+  await storage.set('data', largeData, { storage: 'localStorage' });
 } catch (error) {
-  if (error instanceof QuotaExceededError) {
-    // Option 1: Clear old data
-    await storage.clear();
-
-    // Option 2: Use compression
-    await storage.set('data', largeData, { compress: true });
-
-    // Option 3: Switch to IndexedDB
-    await storage.set('data', largeData, { storage: 'indexedDB' });
-  }
+  if (!(error instanceof QuotaExceededError)) throw error;
+  await storage.cleanupExpired();
+  await storage.set('data', largeData, { storage: 'indexedDB' });
 }
 ```
 
@@ -12064,7 +15591,7 @@ if (available.includes('indexedDB')) {
 
 ```typescript
 const storage = defineStorage({
-  defaultStorage: 'memory' // Works in all modes
+  defaultStorages: ['localStorage', 'indexedDB', 'memory']
 });
 ```
 
@@ -12084,52 +15611,42 @@ const storage = defineStorage({
 
 **Problem**: Cannot access storage from different origin.
 
-**Solution**: Storage is origin-specific by design. Use postMessage for cross-origin:
+**Solution**: The browser keeps each origin's storage apart. Pass the value with `postMessage`, name the origin you send to, and check the origin of what you receive:
 
 ```typescript
-// In iframe
-window.parent.postMessage({ key: 'value' }, '*');
+// In the iframe
+window.parent.postMessage({ theme: 'dark' }, 'https://app.example.com');
 
-// In parent
-window.addEventListener('message', (event) => {
-  await storage.set(event.data.key, event.data.value);
+// In the parent
+window.addEventListener('message', async (event) => {
+  if (event.origin !== 'https://widget.example.com') return;
+  await storage.set('theme', event.data.theme);
 });
 ```
 
 ### iOS Issues
 
-#### Keychain Access Denied
+#### Keychain Read Fails After a Restart
 
-**Problem**: Cannot access Keychain storage on iOS.
+**Problem**: The `secure` adapter throws `StorageReadError` on iOS.
 
-**Solution**: Add usage description to `Info.plist`:
-
-```xml
-<key>NSFaceIDUsageDescription</key>
-<string>This app uses secure storage to protect your data</string>
-```
+**Solution**: Keychain items can't be read until the device has been unlocked once after a restart. If your app runs in the background, try again when it comes to the front. Don't treat the error as "nothing stored". Strata asks for no Face ID permission, so `Info.plist` needs no entry for it.
 
 #### Data Lost After App Update
 
 **Problem**: Data disappears after updating app.
 
-**Solution**: Don't use `.tmp` or `.cache` directories:
+**Solution**: Values kept in the WebView's own storage can be cleared by the system. In a native app, keep what must last in a native adapter:
 
 ```typescript
-// Use UserDefaults or Keychain for persistent data
 await storage.set('key', 'value', { storage: 'preferences' });
 ```
 
-#### SQLite Permission Denied
+#### SQLite Database Can't Be Opened
 
 **Problem**: Cannot create/access SQLite database.
 
-**Solution**: Ensure using correct directory:
-
-```typescript
-// Use documents directory, not tmp
-await storage.set('key', 'value', { storage: 'sqlite' });
-```
+**Solution**: Strata creates the database in the app's documents directory, so there is no path to set. Run `npx cap sync`, rebuild the app, and read the native message in the error.
 
 ### Android Issues
 
@@ -12145,14 +15662,11 @@ A `StorageReadError` saying the data was encrypted with a key that is "not on th
 
 **Problem**: Database is locked error.
 
-**Solution**: Ensure proper connection management:
+**Solution**: Create one instance and import it wherever you need it:
 
 ```typescript
-// Don't open multiple connections
-const storage = defineStorage(); // Reuse instance
-
-// Use throughout app
-await storage.set('key', 'value');
+// storage.ts
+export const storage = defineStorage();
 ```
 
 ## Performance Issues
@@ -12161,39 +15675,25 @@ await storage.set('key', 'value');
 
 **Problem**: Writing data is slow.
 
-**Solution**:
+**Solution**: Start independent writes together, and turn compression off for small values:
 
 ```typescript
-// Start independent writes together
 await Promise.all([
   storage.set('key1', 'value1'),
   storage.set('key2', 'value2'),
   storage.set('key3', 'value3')
 ]);
 
-// Disable compression for small data
 await storage.set('small', 'value', { compress: false });
-
-// Use faster storage adapter
-await storage.set('key', 'value', { storage: 'memory' });
 ```
 
 ### Slow Reads
 
 **Problem**: Reading data is slow.
 
-**Solution**:
+**Solution**: Read independent keys together, and keep a value you read often in your app's own state. A query reads every record in the store, so use `get()` when you know the key:
 
 ```typescript
-// Use memory caching
-const storage = defineStorage({
-  cache: {
-    enabled: true,
-    maxSize: 100 // Cache 100 items
-  }
-});
-
-// Read multiple keys at once
 const values = await Promise.all(
   ['key1', 'key2', 'key3'].map((key) => storage.get(key))
 );
@@ -12203,23 +15703,14 @@ const values = await Promise.all(
 
 **Problem**: App uses too much memory.
 
-**Solution**:
+**Solution**: Give the memory adapter a limit in bytes, and keep large values in IndexedDB or SQLite:
 
 ```typescript
-// Limit cache size
 const storage = defineStorage({
-  cache: {
-    enabled: true,
-    maxSize: 50 // Smaller cache
-  }
+  adapters: { memory: { maxSize: 5 * 1024 * 1024 } }
 });
 
-// Don't store large objects in memory adapter
-// Use IndexedDB or SQLite instead
 await storage.set('large', bigData, { storage: 'indexedDB' });
-
-// Clear memory periodically
-await storage.clear({ storage: 'memory' });
 ```
 
 ## Data Persistence Issues
@@ -12337,22 +15828,22 @@ const storage = StrataStorage.defineStorage();
 
 ```typescript
 // React
-import { useStrata } from 'strata-storage/react';
+import { useStorage } from 'strata-storage/react';
 
 function MyComponent() {
-  const { data, loading, error } = useStrata<string>('key');
-  // data is typed as string | null
+  const [value, setValue, loading] = useStorage<string>('key');
+  // value is typed as string | null
 }
 
 // Vue
-import { useStrata } from 'strata-storage/vue';
+import { useStorage } from 'strata-storage/vue';
 
 interface MyData {
   value: string;
 }
 
-const { data, loading } = useStrata<MyData>('key');
-// data is Ref<MyData | null>
+const { value, loading } = useStorage<MyData>('key');
+// value is Ref<MyData | null>
 ```
 
 ## Still Having Issues?
@@ -12364,7 +15855,7 @@ If you're still experiencing problems:
 3. **Enable Debug Mode**:
    ```typescript
    const storage = defineStorage({
-     debug: { enabled: true, logOperations: true }
+     debug: { enabled: true, verbosity: 'verbose' }
    });
    ```
 4. **Contact us**: [Report an issue](https://stratastorage.aoneahsan.com/contact)
@@ -12633,7 +16124,7 @@ This page is a dense, single-screen map of strata-storage for AI coding agents
 into any project by matching the host project's needs to the right adapters
 and features — without reading the whole site.
 
-Package: strata-storage · current version 2.8.2 · MIT · zero runtime dependencies .
+Package: strata-storage · current major 5.x · MIT · zero runtime dependencies .
 Install: npm i strata-storage (or yarn add strata-storage ). Node ≥ 24.13.
 
 Machine-readable companions: /llms.txt
@@ -13281,11 +16772,9 @@ Files are placed in Context.getFilesDir() , the app-internal private storage
 area. No filesystem permissions are required (no READ_EXTERNAL_STORAGE or
 WRITE_EXTERNAL_STORAGE ).
 
-androidx.security:security-crypto 1.1.0 (stable) is required for v2.6.0 —
-this dependency is used by the Secure adapter, not the Filesystem adapter, but
-both live in the same Gradle build. The Filesystem adapter itself stores values
-as plain JSON without additional OS-level encryption. For sensitive data, use the
-Secure adapter instead.
+The Filesystem adapter stores values as plain JSON, with no encryption of its
+own. For sensitive data, use the Secure adapter , which encrypts
+each entry with a key held in the Android Keystore.
 
 ## Use Cases
 
@@ -13369,7 +16858,7 @@ Capacitor runtime.
 - Device Verification Guide
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -15714,9 +19203,9 @@ await storage.set('data', value); // Retry
 
 // Handle encryption error
 
-console.error('Encryption failed, storing unencrypted');
+// The value isn't saved. Don't retry with encrypt: false.
 
-await storage.set('data', value, { encrypt: false });
+console.error('Encryption failed, value not saved:', error.message);
 
 } else if (error instanceof StrataError) {
 
@@ -15742,13 +19231,13 @@ async function saveWithFallback(key: string, value: unknown) {
 
 const storageTypes: StorageType[] = ['indexedDB', 'localStorage', 'memory'];
 
-for (const storage of storageTypes) {
+for (const target of storageTypes) {
 
 try {
 
-await storage.set(key, value, { storage });
+await storage.set(key, value, { storage: target });
 
-return storage;
+return target;
 
 } catch (error) {
 
@@ -16330,7 +19819,8 @@ storage.subscribe(cb, { storage: 'indexedDB' });
 ```
 
 :::note Before 2.9.0
-The unscoped form threw NotSupportedError: Operation 'subscribe' is not supported by indexedDB adapter , because the fan-out did not skip backends that cannot subscribe — and indexedDB is registered
+The unscoped form threw
+NotSupportedError: Operation 'subscribe' is not supported by indexedDB adapter , because the fan-out did not skip backends that cannot subscribe — and indexedDB is registered
 on every default instance. Since the throw propagated out of whatever set up the subscription, it
 commonly took application boot down with it. Scoping to { storage: 'localStorage' } was the workaround;
 it still works and is tighter when only one backend matters.
@@ -17169,17 +20659,18 @@ type QueryCondition = {
 };
 ```
 
-A query is a map of field paths (e.g. value , tags , metadata.role ,
-created ) to either a literal (matched with $eq ) or a QueryOperators object.
+A query maps field paths inside the stored value (e.g. status , profile.role ) to either a
+literal (matched with $eq ) or a QueryOperators object. Wrapper fields such as tags and
+created are not queryable.
 
 ```
 // examples
 
-{ value: 42 } // value === 42
+{ status: 'active' } // status === 'active'
 
-{ 'metadata.role': { $in: ['admin', 'owner'] } }
+{ 'profile.role': { $in: ['admin', 'owner'] } }
 
-{ created: { $gte: Date.now() - 86400000 } }
+{ startedAt: { $gte: Date.now() - 86400000 } }
 ```
 
 ### QueryOperators
@@ -17361,7 +20852,7 @@ See Error Classes for error type definitions.
 - Read the API Reference
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -19191,8 +22682,6 @@ enabled: true,
 
 storages: ['localStorage', 'indexedDB'], // Storages to keep in sync (optional)
 
-interval: 0 // Polling interval in ms; 0 = event-driven only (optional)
-
 }
 
 });
@@ -19206,8 +22695,6 @@ interface SyncConfig {
 enabled?: boolean; // Enable/disable sync
 
 storages?: StorageType[]; // Which storages participate in sync
-
-interval?: number; // Polling interval in ms (default: 0 = event-driven)
 
 conflictResolution?: 'latest' | 'merge' | ((conflicts: unknown[]) => unknown);
 
@@ -19953,7 +23440,7 @@ updateTheme(change.newValue);
 - Encryption API
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -20139,7 +23626,7 @@ encryptionPassword: 'secret'
 
 - Check Interval : Balance between timely cleanup and performance
 
-- Storage Type : Some adapters handle TTL more efficiently
+- Store Size : The sweep reads every record, so a large store takes longer
 
 - Memory Usage : Expired items consume memory until cleaned
 
@@ -20317,7 +23804,7 @@ encrypt: true
 
 - Ensure cleanup interval is reasonable
 
-- Check if storage adapter supports TTL
+- Read the key: an expired value returns null even when the sweep hasn't run
 
 ### Performance Issues
 
@@ -20325,7 +23812,7 @@ encrypt: true
 
 - Reduce batch size
 
-- Consider using different storage adapter
+- Keep large, short-lived data in its own instance
 
 ### Memory Usage
 
@@ -20348,7 +23835,7 @@ encrypt: true
 - Queries - Query stored data
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -20790,7 +24277,7 @@ Contributors to the package
 
 Strata Storage 4.0.1 refreshes the development and Android demo toolchains for Capacitor 9 apps while keeping the storage API and data formats unchanged. Android Gradle Plugin moves to 9.5.3, Gradle to 9.9.3, Google Services to 4.6.0 and AndroidX WebKit to 1.18.0.
 
-Android library builds now fail on lint errors. The demo release shrinks resources so its lint report completes. Runtime dependencies remain zero. The Capacitor 9 peer range is unchanged. If your app uses Capacitor 8, stay on the 3.x release line.
+Android library builds now fail on lint errors. The demo release shrinks resources so its lint report completes. Runtime dependencies remain zero. The Capacitor 9 peer range is unchanged. If your app uses Capacitor 8, it can stay on 3.x, which gets no more releases.
 
 Upgrade a Capacitor 9 app with:
 
@@ -21040,7 +24527,7 @@ Strata Storage reference pages: the changelog of every release, answers to the q
 
 ## 📄️Strata Storage changelog
 
-Every Strata Storage release by version and date, from the Capacitor 9 and native platform requirements in 4.0 back to the package's first release.
+Every Strata Storage release by version and date, from 5.0, where a failed read throws instead of returning null, back to the first release.
 
 ## 📄️Frequently asked questions
 
@@ -21520,7 +25007,7 @@ await storage.set('moved:idb-keyval', true);
 
 ## What you take on
 
-You're trading 805 bytes for a larger package; the table below has both measurements. Features such as TTL and encryption are off until you ask for them, so a plain set() behaves as it did.
+You're trading 830 bytes for a larger package; the table below has both measurements. Features such as TTL and encryption are off until you ask for them, so a plain set() behaves as it did.
 
 Delete the old database with idb-keyval's clear() in a later release, after you've read real keys back.
 
@@ -22117,8 +25604,6 @@ enabled: true, // Enable cross-tab sync
 
 storages: ['localStorage'], // Storages to sync (cross-tab fallback is localStorage-only)
 
-interval: 5000, // Optional periodic sync interval (ms)
-
 conflictResolution: 'latest' // 'latest' | 'merge' | custom function
 
 }
@@ -22161,9 +25646,7 @@ compression: { enabled: false },
 
 sync: {
 
-enabled: true,
-
-interval: 0 // 0 = event-driven (no polling)
+enabled: true
 
 }
 
@@ -22289,7 +25772,7 @@ url (already prefixes its params). namespace is a separate mechanism — the phy
 
 ## Shared storage areas and key ownership
 
-localStorage , sessionStorage and cookies are shared with every other script on the origin, and the
+localStorage , sessionStorage and cookies are shared with every other script on the origin.
 localStorage and sessionStorage use the strata: prefix by default since 3.0.0. Since 2.9.0 an adapter identifies its own data by shape
 — a key is its own only when the stored value is a StorageValue envelope — so keys() , the TTL sweep
 and clear() never touch data this library did not write.
@@ -23160,7 +26643,7 @@ Strata Storage is a local key/value layer, not an analytics provider. You can us
 
 - Query and clear local records
 
-## 📝 Record an event #
+## 📝 Record an event
 
 ```
 import { defineStorage } from 'strata-storage';
@@ -23208,7 +26691,7 @@ ttl: 7 * 24 * 60 * 60 * 1000,
 
 The event stores a path, not the full URL with query parameters. The 7-day TTL bounds the local queue; an event that expires before delivery is lost. Choose retention from your product's privacy policy and operational needs.
 
-## 📤 Replay the outbox #
+## 📤 Replay the outbox
 
 ```
 async function sendPendingEvents(): Promise {
@@ -23254,7 +26737,7 @@ if (response.ok) await storage.remove(key, { storage: 'indexedDB' });
 
 /api/analytics is your own endpoint. It must validate the event, enforce consent and deduplicate the operation ID before accepting it. A failed HTTP status leaves the event queued. Aggregate counts and charts on the server; a client-side scan of local events cannot represent all users.
 
-## 🔎 Query and clear local records #
+## 🔎 Query and clear local records
 
 ```
 const docsViews = await storage.query ({
@@ -23272,7 +26755,7 @@ await storage.clear({ storage: 'indexedDB', prefix: 'event:' });
 
 query() matches name and path because both fields are in the stored value. The result is this browser's local records only. If your app sends events to other providers too, consent withdrawal must cover those paths as well.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -23286,7 +26769,7 @@ An Angular service can own one Strata instance and expose the operations your co
 
 - Subscriptions and limits
 
-## 🧩 Draft service #
+## 🧩 Draft service
 
 ```
 import { Injectable } from '@angular/core';
@@ -23356,13 +26839,13 @@ if (change.key.startsWith('draft:')) onChange(change);
 
 Inject DraftStorageService into a component, call its async methods and show a pending or failure state around writes. load() returns null for a missing draft. The service uses only public methods; it never reaches into a private .storage field from another class.
 
-## 🔄 Subscriptions and limits #
+## 🔄 Subscriptions and limits
 
 subscribe() returns an unsubscribe function. A component that registers a callback should call it when the component is destroyed. The localStorage adapter emits local writes and browser storage events from other tabs. The indexedDB adapter does not advertise change observation, so don't move this subscription to IndexedDB and assume it will fire.
 
 query() scans decoded local values. Keep the namespace dedicated to drafts, or add a value field to distinguish records. For large datasets, let your server query and aggregate the records.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -24929,7 +28412,7 @@ Strata Storage can hold pending writes. It doesn't supply a server, conflict pol
 
 - Recovery boundaries
 
-## 🔄 Queue and replay #
+## 🔄 Queue and replay
 
 ```
 import { defineStorage } from 'strata-storage';
@@ -25013,13 +28496,13 @@ await storage.remove(key, { storage: 'indexedDB' });
 
 /api/drafts stands for your own authenticated endpoint. It must deduplicate Idempotency-Key and return 2xx only after it has accepted the write; a 4xx/5xx response leaves the local record queued. Call replayDrafts() on startup, resume and a possible reconnection. An online event is a hint, not proof that the request will succeed.
 
-## ⚠️ Recovery boundaries #
+## ⚠️ Recovery boundaries
 
 Each operation has its own storage key, so replay doesn't replace a whole queue and erase writes added during the loop. Two tabs can still replay the same key, and a crash can happen after server success but before local removal. Server idempotency handles both cases. For concurrent edits of the same draft, define a revision and conflict policy on the server; this example does not resolve them.
 
 query() matches decoded value fields, not physical key names or value.* paths. Use keys(/^outbox:/, { storage: 'indexedDB' }) to find the outbox, and keep account tokens in your server-owned session rather than this client store.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -25214,7 +28697,7 @@ get() returns null when a key is absent. A storage operation can still reject be
 
 - Encryption failures
 
-## ⚠️ Handle a failed write #
+## ⚠️ Handle a failed write
 
 ```
 import {
@@ -25264,7 +28747,7 @@ throw error;
 
 A null read isn't a write error, and a failed write shouldn't be presented as saved. Store a draft in memory only if losing it on reload is acceptable.
 
-## 🗂️ Try persistent adapters in order #
+## 🗂️ Try persistent adapters in order
 
 The storage option can list adapters by availability, but a write failure after selection is not a promise to retry the next backend. To handle write failures, attempt each adapter yourself:
 
@@ -25298,13 +28781,13 @@ throw new Error('The draft could not be saved in this browser.');
 
 Record the returned adapter if later reads must target the same place. A browser may deny both paths.
 
-## 🔐 Encryption failures #
+## 🔐 Encryption failures
 
 An encrypted read needs the same user-supplied password used for the write. Configure encryption on the instance before using encrypt: true ; see the encryption guide . EncryptionError lets you offer a password retry without treating the value as absent.
 
 There is no StrataConfig.onError callback and no NotFoundError for a missing key. Attach error reporting in your own catch block, and avoid logging the value or password.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -25475,7 +28958,7 @@ A local draft can restore small text fields after a reload. It doesn't submit th
 
 - Recovery boundary
 
-## 📝 Draft operations #
+## 📝 Draft operations
 
 ```
 import { defineStorage } from 'strata-storage';
@@ -25515,7 +28998,7 @@ await storage.remove('draft', draftOptions);
 
 Call loadDraft() before filling the form fields. null means there is no saved draft. Await saveDraft() before telling the user that the draft is saved.
 
-## ⏱️ Schedule a save #
+## ⏱️ Schedule a save
 
 ```
 let saveTimer: ReturnType | undefined;
@@ -25551,11 +29034,11 @@ clearTimeout(saveTimer);
 
 Call scheduleDraftSave() after a field changes and stopDraftAutoSave() when the form view closes. The queued Promise serializes writes so an older save doesn't finish after a newer one. A write can still fail; keep the form visible and show a retry instead of claiming success.
 
-## ⚠️ Recovery boundary #
+## ⚠️ Recovery boundary
 
 localStorage quota and availability vary by browser. Test restore after reload and after a failed write. Form submission is confirmed by your server, and a file upload needs its own server-issued upload ID and retry protocol; a stored progress percentage cannot resume bytes by itself.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -27551,7 +31034,7 @@ Storage speed depends on the adapter, browser or device, value size and the rest
 
 - Query costs
 
-## ⏱️ Measure a bounded sample #
+## ⏱️ Measure a bounded sample
 
 ```
 import { defineStorage } from 'strata-storage';
@@ -27589,7 +31072,7 @@ const readMilliseconds = performance.now() - readStarted;
 
 Run this in each target browser with representative values. writeMilliseconds and readMilliseconds are measurements from that run, not a package-wide speed claim. Clean up the sample keys when the measurement ends.
 
-## 🗂️ Choose the storage path #
+## 🗂️ Choose the storage path
 
 memory loses values on reload. localStorage writes synchronously in the browser. indexedDB is an async browser backend. Set the adapter explicitly when your data's persistence matters:
 
@@ -27625,11 +31108,11 @@ compress: true,
 
 Replace the sample articleText with your application's value. Compare a representative write and read with compression on and off before enabling it for a workload.
 
-## 🔎 Query costs #
+## 🔎 Query costs
 
 storage.query() scans selected adapter keys and decodes each value before matching. Strata doesn't expose IndexedDB indexes or SQL indexes through its key/value API. Use a server-side query for large or shared datasets; keep local queries bounded and measure them on the target device.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -27645,7 +31128,7 @@ Strata Storage's query() reads values from the selected adapter and matches fiel
 
 - Limits
 
-## 🔎 A browser round-trip #
+## 🔎 A browser round-trip
 
 ```
 import { defineStorage } from 'strata-storage';
@@ -27671,7 +31154,7 @@ const active = await storage.query ({ status: 'active' }, { storage: 'memory' })
 
 The object passed to query() names value fields directly. Use status , not value.status ; the returned key is outside the value and isn't a condition field.
 
-## 🧭 Operators and result options #
+## 🧭 Operators and result options
 
 ```
 const adultsInTeam = await storage.query ({
@@ -27697,11 +31180,11 @@ Supported comparisons include $eq , $ne , $gt , $gte , $lt , $lte , $in , $nin ,
 
 sort , skip and limit shape the returned array after matching. select projects value fields. The result remains an array of { key, value } records.
 
-## ⚠️ Limits #
+## ⚠️ Limits
 
 query() scans selected adapter keys and decodes their values. The indexedDB and sqlite adapters don't expose database indexes through StrataConfig . For large or shared datasets, query and aggregate on your server; this client-side API is for bounded local data.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -28310,7 +31793,7 @@ A cart in localStorage can survive a browser reload. It is a draft of the shoppe
 
 - Limits
 
-## 🛒 Save and read a cart #
+## 🛒 Save and read a cart
 
 ```
 import { defineStorage } from 'strata-storage';
@@ -28360,13 +31843,13 @@ await storage.remove('cart', cartOptions);
 
 readCart() returns an empty cart when the key is absent. Surface write failures to the shopper before saying an item was saved.
 
-## ⚠️ Limits #
+## ⚠️ Limits
 
 A cart update is a read followed by a write, not an atomic transaction. Two tabs can race and overwrite each other's changes. If a shopper signs in or checks out, merge and validate the cart on your server with a conflict policy; don't treat localStorage as shared account state.
 
 query() matches fields inside stored values. It cannot filter physical keys or wrapper fields such as key and value.timestamp . If you collect cart events, record the event name and timestamp in each value, then aggregate reports on the server after consent.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -28382,7 +31865,7 @@ A TTL gives a stored value an expiry time. Strata returns null after that time a
 
 - Inspect and change expiry
 
-## ⏱️ Relative and absolute expiry #
+## ⏱️ Relative and absolute expiry
 
 ```
 import { defineStorage } from 'strata-storage';
@@ -28414,7 +31897,7 @@ const preview = await storage.get ('preview', options);
 
 ttl is a duration in milliseconds from the write. expireAt is a future Date or epoch-millisecond timestamp. A past expireAt doesn't create a future expiry; use a relative expression when the example should keep working next year.
 
-## 🔄 Sliding expiry #
+## 🔄 Sliding expiry
 
 ```
 const slidingStorage = defineStorage({
@@ -28446,7 +31929,7 @@ storage: 'memory',
 
 With slidingTTL and a configured defaultTTL , each successful read of an unexpired value refreshes its expiry. A per-write sliding: true flag alone does not supply the duration needed for a later read to extend it.
 
-## 🔎 Inspect and change expiry #
+## 🔎 Inspect and change expiry
 
 ```
 const remainingMs = await storage.getTTL('preview', options);
@@ -28472,7 +31955,7 @@ getTTL() returns null for a key without expiry or one that is absent. getExpirin
 
 See the TTL guide for configuration and adapter behavior.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -28601,7 +32084,7 @@ A Vue composable can wrap one Strata instance for small browser state. This exam
 
 - Usage and limits
 
-## 🧩 Composable #
+## 🧩 Composable
 
 ```
 import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
@@ -28695,13 +32178,13 @@ return { value, ready, error, save };
 }
 ```
 
-## 🔄 Usage and limits #
+## 🔄 Usage and limits
 
 Call useStoredValue('draft-title', '') from a component's setup() and replace the returned value through save() . shallowRef tracks replacement, not deep mutations of an object. Show a pending state until ready is true and a retry when error is set.
 
 A subscription alone does not enable cross-tab sync; the instance above configures sync.enabled . The localStorage adapter emits local and remote changes. If you select another adapter, use the public StorageType type for its name and verify whether that adapter observes changes. The indexedDB adapter currently reports observable: false , so this subscription pattern must not be copied onto it unchanged.
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -29231,7 +32714,7 @@ const storage = defineStorage({
 
 compression: { enabled: true },
 
-debug: { enabled: true, verbosity: 'verbose', logOperations: true }
+debug: { enabled: true, verbosity: 'verbose' }
 
 });
 ```
@@ -29269,7 +32752,7 @@ await storage.remove('compressed_key');
 - Storage Adapters
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -29505,21 +32988,11 @@ encrypt: true // Additional encryption layer
 
 - SubtleCrypto not available in insecure contexts
 
-### iOS Platform
+### iOS and Android
 
-- Can combine with Keychain for key storage
+- Encryption runs in the app's WebView with the same Web Crypto code as in a browser.
 
-- Hardware encryption available
-
-- Biometric protection possible
-
-### Android Platform
-
-- Android Keystore integration
-
-- Hardware-backed keys on supported devices
-
-- Fingerprint/PIN protection
+- To keep a value in iOS Keychain or under a key in the Android Keystore, use the secure adapter. It is a separate feature, and Strata adds no biometric prompt to either.
 
 ## Error Handling
 
@@ -29598,7 +33071,7 @@ encryptionPassword: password
 - Secure Storage Adapter
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -30114,7 +33587,7 @@ throw error;
 }
 ```
 
-Strata also ships opt-in disaster-recovery features ( snapshot() / restore() ) at the Strata level — see the disaster-recovery guide.
+Strata also ships opt-in disaster-recovery features ( snapshot() / restore() ) at the Strata level — see the recovery reference .
 
 ### 3. Re-wrap Transformed Values
 
@@ -30145,7 +33618,7 @@ updated: Date.now(),
 - Configuration Guide
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -30738,7 +34211,7 @@ return results;
 
 - Memory Constraints : Large result sets can impact performance
 
-- Adapter Support : Not all adapters support all query features
+- No Indexes : Every query reads and decodes every record in the store
 
 ## Best Practices
 
@@ -30746,7 +34219,7 @@ return results;
 
 - Limit Results : Always use limits for large datasets
 
-- Index Fields : Create indexes for frequently queried fields
+- Read by Key : Use get() when you already know the key
 
 - Cache Results : Cache query results when appropriate
 
@@ -30759,7 +34232,7 @@ return results;
 - Storage Adapters
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -30823,7 +34296,7 @@ conflictResolution: 'latest',
 });
 ```
 
-sync accepts enabled , storages , interval and conflictResolution ( 'latest' , 'merge' , or a callback). There is no per-call syncEnabled option or top-level onLog hook. If a key must stay local, put it in a storage type outside the configured sync list or use a separate instance.
+sync accepts enabled , storages and conflictResolution ( 'latest' , 'merge' , or a callback). There is no per-call syncEnabled option or top-level onLog hook. If a key must stay local, put it in a storage type outside the configured sync list or use a separate instance.
 
 ## Limits
 
@@ -30840,7 +34313,7 @@ sync accepts enabled , storages , interval and conflictResolution ( 'latest' , '
 - Web platform guide
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
@@ -31229,7 +34702,7 @@ Last updated on Dec 24, 2026
 
 ---
 
-# Device Verification Guide — Native Storage (v2.6.0)
+# Check native storage on a device
 
 Source: https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/
 
@@ -31237,9 +34710,7 @@ Audience: The package author (or a contributor who has Xcode and Android Studio 
 
 Purpose: The quality gates (typecheck + build + lint) cover the JS/TS layer but cannot reach the native bridge. Every change to the iOS Swift or Android Java code must be verified by hand on a simulator or real device. This guide gives you the exact steps and the expected results so nothing is skipped.
 
-v2.6.0 scope: SQLite multi-store isolation, value round-trip shape, size(true) response, the new Filesystem backend, and androidx.security 1.1.0 on Android.
-
-For the current 5.x release, use a Capacitor 9 host with Android API 26 or newer, compile SDK 37, or iOS 16 or newer. The storage operations in this matrix still apply; the native setup below uses the current platform floors.
+Covers 5.x: a Capacitor 9 host with Android API 26 or newer and compile SDK 37, or iOS 16 or newer.
 
 ## Contents
 
@@ -31255,7 +34726,7 @@ For the current 5.x release, use a Capacitor 9 host with Android API 26 or newer
 
 - 3.3 SQLite
 
-- 3.4 Filesystem (new in v2.6.0)
+- 3.4 Filesystem
 
 - 3.5 isAvailable per storage type
 
@@ -31349,14 +34820,14 @@ pod install
 cd ../..
 ```
 
-If the project uses Swift Package Manager instead of CocoaPods, open ios/App/App.xcworkspace in Xcode, navigate to File > Packages > Resolve Package Versions , and wait for resolution to finish.
+If the project uses Swift Package Manager instead of CocoaPods, open ios/App/App.xcodeproj in Xcode, navigate to File > Packages > Resolve Package Versions , and wait for resolution to finish.
 
-Open the workspace — never the .xcodeproj directly:
+With CocoaPods, open the workspace, never the .xcodeproj :
 
 ```
 npx cap open ios
 
-# or: open ios/App/App.xcworkspace
+# or, with CocoaPods: open ios/App/App.xcworkspace
 ```
 
 Select a simulator or connected device in the Xcode toolbar, then press Run (⌘R).
@@ -31529,9 +35000,25 @@ Expected results:
 
 Step Expected get after set Returns the exact secret string keys Contains 'secure_token' get after remove Returns null get after app restart Returns the exact secret string (Keychain / Android Keystore survived the restart)
 
+#### 3.2b Android: upgrading from 4.x
+
+Version 4.x kept secure values in Jetpack's EncryptedSharedPreferences . 5.x keeps them in its own file, encrypted with keys from the Android Keystore, and moves each old value the first time it is read.
+
+- Install a build of the host app that uses strata-storage@4.0.1 and write secure_token with the snippet above.
+
+- Install a build that uses 5.x over it. Do not uninstall in between, because that deletes the data.
+
+- Read secure_token . It must return the same secret.
+
+- Force-stop the app, open it again and read once more. The value now comes from the new file.
+
+#### 3.2c Android: after a restore
+
+A backup can bring back the encrypted file but never its key. Read a secure value on the restored install: get() must reject with StorageReadError ( code: 'STORAGE_READ_FAILED' ). A null here would mean "nothing stored", which is not true.
+
 ### 3.3 SQLite
 
-SQLite receives the most changes in v2.6.0. There are four things to verify: (a) the full StorageValue wrapper survives a round-trip, (b) TTL expiry returns null after the deadline, (c) two adapter instances with different database / table do not share data, and (d) size(true) returns the detailed breakdown.
+There are four things to verify: (a) the full StorageValue wrapper survives a round-trip, (b) TTL expiry returns null after the deadline, (c) two adapter instances with different database / table do not share data, and (d) size(true) returns the detailed breakdown.
 
 #### 3.3a Value round-trip with tags, TTL, and metadata
 
@@ -31601,7 +35088,7 @@ console.log('PASS sqlite round-trip');
 }
 ```
 
-What is being verified: Before v2.6.0 the native get handler returned the raw column bytes rather than the full StorageValue<T> object. The JS adapter does result.value as StorageValue<T> — if native sends back only the inner value, all the shape checks above fail.
+What is being verified: the native get handler returns the full StorageValue<T> object, not the raw column bytes. The JS adapter does result.value as StorageValue<T> — if native sends back only the inner value, all the shape checks above fail.
 
 #### 3.3b TTL expiry
 
@@ -31649,7 +35136,7 @@ console.log('PASS sqlite TTL');
 }
 ```
 
-#### 3.3c Multi-store isolation (new in v2.6.0)
+#### 3.3c Multi-store isolation
 
 This is the core of the multi-store contract: two SqliteAdapter instances with different database or table parameters must map to separate physical tables and never bleed data into each other.
 
@@ -31717,7 +35204,7 @@ console.log('PASS sqlite multi-store');
 }
 ```
 
-What is being verified: Before v2.6.0 the database and table parameters were passed through the JS adapter but the native handler ignored them, mapping every adapter to the same strata_storage.db / storage table. Both stores would return whichever value was written last. After the fix, alpha.db and beta.db are distinct files on disk.
+What is being verified: the native handler uses the database and table it is given, so alpha.db and beta.db are distinct files on disk. If it ignored them, both stores would return whichever value was written last.
 
 #### 3.3d size(true) shape
 
@@ -31750,7 +35237,7 @@ console.assert(typeof info.count === 'number', 'FAIL sqlite size: count not a nu
 
 console.assert(info.count >= 2, 'FAIL sqlite size: count below 2 after seeding');
 
-// v2.6.0 contract — these must be populated when detailed=true
+// These must be populated when detailed=true
 
 console.assert(info.detailed !== undefined, 'FAIL sqlite size: detailed undefined');
 
@@ -31790,7 +35277,7 @@ console.assert(colSum > 0 && colSum Expected info shape:
 
 Exact byte values will vary by device and row content; what matters is that all three detailed fields are present and non-negative.
 
-### 3.4 Filesystem (new in v2.6.0)
+### 3.4 Filesystem
 
 Native backing: one JSON file per key, written under a dedicated subdirectory of the app's sandboxed storage:
 
@@ -31930,7 +35417,7 @@ isAvailable() returns false on the web (non-Capacitor) platform by design — is
 
 Print or copy this table. Tick each cell as you work through the test matrix on each platform. A cell is green when the console.assert calls all pass and the log prints PASS <section> .
 
-Test iOS Simulator iOS Real Device Android Emulator Android Real Device isAvailable — preferences ☐ ☐ ☐ ☐ isAvailable — secure ☐ ☐ ☐ ☐ isAvailable — sqlite ☐ ☐ ☐ ☐ isAvailable — filesystem ☐ ☐ ☐ ☐ Preferences — set / get ☐ ☐ ☐ ☐ Preferences — keys ☐ ☐ ☐ ☐ Preferences — remove ☐ ☐ ☐ ☐ Preferences — clear ☐ ☐ ☐ ☐ Preferences — persistence across restart ☐ ☐ ☐ ☐ Secure — set / get ☐ ☐ ☐ ☐ Secure — remove ☐ ☐ ☐ ☐ Secure — persistence across restart ☐ ☐ ☐ ☐ SQLite — value round-trip (wrapper shape) ☐ ☐ ☐ ☐ SQLite — TTL expiry returns null ☐ ☐ ☐ ☐ SQLite — multi-store isolation ☐ ☐ ☐ ☐ SQLite — size(true) shape ☐ ☐ ☐ ☐ Filesystem — isAvailable ☐ ☐ ☐ ☐ Filesystem — set / get ☐ ☐ ☐ ☐ Filesystem — keys / remove ☐ ☐ ☐ ☐ Filesystem — size ☐ ☐ ☐ ☐ Filesystem — clear ☐ ☐ ☐ ☐ Filesystem — file visible in Documents dir ☐ ☐ ☐ ☐ Android: androidx.security 1.1.0 Gradle sync — — ☐ ☐
+Test iOS Simulator iOS Real Device Android Emulator Android Real Device isAvailable — preferences ☐ ☐ ☐ ☐ isAvailable — secure ☐ ☐ ☐ ☐ isAvailable — sqlite ☐ ☐ ☐ ☐ isAvailable — filesystem ☐ ☐ ☐ ☐ Preferences — set / get ☐ ☐ ☐ ☐ Preferences — keys ☐ ☐ ☐ ☐ Preferences — remove ☐ ☐ ☐ ☐ Preferences — clear ☐ ☐ ☐ ☐ Preferences — persistence across restart ☐ ☐ ☐ ☐ Secure — set / get ☐ ☐ ☐ ☐ Secure — remove ☐ ☐ ☐ ☐ Secure — persistence across restart ☐ ☐ ☐ ☐ Secure — a value written by 4.x reads after the upgrade — — ☐ ☐ Secure — after a restore, get throws and does not return null — — ☐ ☐ SQLite — value round-trip (wrapper shape) ☐ ☐ ☐ ☐ SQLite — TTL expiry returns null ☐ ☐ ☐ ☐ SQLite — multi-store isolation ☐ ☐ ☐ ☐ SQLite — size(true) shape ☐ ☐ ☐ ☐ Filesystem — isAvailable ☐ ☐ ☐ ☐ Filesystem — set / get ☐ ☐ ☐ ☐ Filesystem — keys / remove ☐ ☐ ☐ ☐ Filesystem — size ☐ ☐ ☐ ☐ Filesystem — clear ☐ ☐ ☐ ☐ Filesystem — file visible in Documents dir ☐ ☐ ☐ ☐
 
 ## 5. Troubleshooting
 
@@ -31938,10 +35425,10 @@ Test iOS Simulator iOS Real Device Android Emulator Android Real Device isAvaila
 
 The JavaScript layer receives undefined from all native calls when the CAP_PLUGIN macro in StrataStoragePlugin.m is missing a method or the file was not compiled into the native target. Check:
 
-- Open ios/Plugin/StrataStoragePlugin.m and confirm the method you are calling appears in the CAP_PLUGIN(StrataStoragePlugin, "StrataStorage", ...) block. The full list for v2.6.0 should be:
+- Open ios/Plugin/StrataStoragePlugin.m and confirm the method you are calling appears in the CAP_PLUGIN(StrataStoragePlugin, "StrataStorage", ...) block. The full list should be:
 
 ```
-isAvailable, get, set, remove, clear, keys, size, query,
+isAvailable, get, set, remove, clear, keys, size, query, cleanupExpired,
 
 getUserDefaults, setUserDefaults, getKeychain, setKeychain
 ```
@@ -31980,29 +35467,17 @@ minSdkVersion 26
 }
 ```
 
-### Android: Gradle sync error Could not resolve androidx.security:security-crypto:1.1.0
+### Android: StorageReadError for a key that is "not on this device"
 
-Ensure the google() repository is listed in android/build.gradle (project-level):
+The app's data came back from a backup, and Android never backs up the key that encrypted it. Those values cannot be read again. Clear the secure store and have the person sign in once more:
 
 ```
-allprojects {
-
-repositories {
-
-google()
-
-mavenCentral()
-
-}
-
-}
+await storage.clear({ storage: 'secure' });
 ```
-
-Then run File > Sync Project with Gradle Files .
 
 ### SQLite multi-store: both stores return the same value
 
-The native get / set / clear / keys handlers receive database and table from the JS options object. If both stores still collide after the v2.6.0 update, log the raw Capacitor call options in the native handler to confirm the parameters arrive. On Android this is call.getString("database") in the Java handler; on iOS it is call.getString("database") in the Swift handler. A nil return means the JS adapter is not passing the parameter.
+The native get / set / clear / keys handlers receive database and table from the JS options object. If both stores still collide, log the raw Capacitor call options in the native handler to confirm the parameters arrive. On Android this is call.getString("database") in the Java handler; on iOS it is call.getString("database") in the Swift handler. A nil return means the JS adapter is not passing the parameter.
 
 ### Filesystem: isAvailable() returns false
 
@@ -32011,8 +35486,6 @@ The FilesystemAdapter.isAvailable() calls StrataStorage.isAvailable({ storage: '
 ### Xcode: StrataStoragePlugin class not found at runtime
 
 Clean derived data — in Xcode go to Product > Clean Build Folder (⇧⌘K), delete ~/Library/Developer/Xcode/DerivedData , then rebuild. If the class is still not found, confirm StrataStoragePlugin.swift is included in the target's Compile Sources build phase.
-
-Last updated: 2026-05-27 — covers strata-storage v2.6.0 native changes.
 Edit this page
 Last updated on Dec 24, 2026
 
@@ -32581,7 +36054,7 @@ Source: https://stratastorage-docs.aoneahsan.com/quick-start/
 
 Your first set() needs an available adapter. The storage instance in strata-storage/default registers the standard web adapters and initialises on first use. You don't construct or initialise it.
 
-## 📦 Install #
+## 📦 Install
 
 ```
 yarn add strata-storage
@@ -32589,7 +36062,7 @@ yarn add strata-storage
 
 The package is ESM-only and requires Node 24.13 or later in your toolchain. It has no runtime dependencies. React, Vue, Angular, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements.
 
-## 🛠️ Write and read a value #
+## 🛠️ Write and read a value
 
 ```
 import { storage } from 'strata-storage/default';
@@ -32609,7 +36082,7 @@ The default preference order is localStorage , indexedDB , sessionStorage , then
 
 get<T>() returns T | null when you supply T ; without it the result is unknown | null . The type parameter describes your data to TypeScript. It does not validate stored data at runtime.
 
-## ⚙️ Configure one instance for your app #
+## ⚙️ Configure one instance for your app
 
 Use defineStorage() when you need a different adapter preference or feature set. It registers the standard web adapters and initialises lazily, just like storage .
 
@@ -32629,7 +36102,7 @@ const theme = await appStorage.get ('theme');
 
 defaultStorages sets preference order; it does not limit which adapters are registered. To exclude an adapter, use adapters: { <name>: false } in the configuration. Configuration explains adapter options and the strata: key prefix used by localStorage and sessionStorage since 3.0.
 
-## 📱 Choose a framework or native guide #
+## 📱 Choose a framework or native guide
 
 The core API works without a provider. For a framework, create an instance with defineStorage() and bind it:
 
@@ -32641,7 +36114,7 @@ The core API works without a provider. For a framework, create an instance with 
 
 On iOS and Android, register the Capacitor adapters, run yarn cap sync , and verify reads and writes on a device. A browser test does not exercise Keychain, Android Keystore encryption, SQLite or the native filesystem. Follow the device verification guide .
 
-## 🎛️ Explore feature guides and limits #
+## 🎛️ Explore feature guides and limits
 
 - Encryption and compression are opt-in and use the asynchronous API.
 
@@ -32653,7 +36126,7 @@ On iOS and Android, register the Capacitor adapters, run yarn cap sync , and ver
 
 - If one browser app only needs localStorage , use it directly.
 
-## ➡️ API reference #
+## ➡️ API reference
 
 Open the API reference for method and option contracts, or try the basic usage examples for another round-trip.
 Edit this page
@@ -32736,7 +36209,7 @@ The storage API, data formats, Capacitor 9 peer range and zero-runtime-dependenc
 
 ### Changed
 
-- The native plugin targets Capacitor 9, Android API 26 or newer, and iOS 16 or newer. Capacitor 8 apps can continue using the 3.x release line.
+- The native plugin targets Capacitor 9, Android API 26 or newer, and iOS 16 or newer. Capacitor 8 apps can stay on 3.x, which gets no more releases.
 
 - Android supplies R8 consumer rules to host apps. The plugin build uses Android Gradle Plugin 9.4.1 and compiles against API 37.
 
@@ -33356,11 +36829,7 @@ See MIGRATION.md for detailed migration instructions from v1.x to v2.x.
 
 ## Support Policy
 
-- Current version (2.x): Full support, active development
-
-- Previous major version (1.x): Security fixes only for 6 months after 2.0 release
-
-- Older versions : No longer supported
+Only the current major version, 5.x, gets releases: features, fixes and dependency updates. Every earlier major is closed. If you're on one, upgrade with the migration guide .
 
 ## Reporting Issues
 
@@ -33612,32 +37081,22 @@ storage.subscribe(cb, { storage: 'localStorage' });
 
 Problem : Browser storage quota exceeded.
 
-Solution :
+Solution : localStorage and sessionStorage hold about 5 MB per origin. Keep larger values in IndexedDB, and remove what has expired before you try again:
 
 ```
 import { QuotaExceededError } from 'strata-storage';
 
 try {
 
-await storage.set('data', largeData);
+await storage.set('data', largeData, { storage: 'localStorage' });
 
 } catch (error) {
 
-if (error instanceof QuotaExceededError) {
+if (!(error instanceof QuotaExceededError)) throw error;
 
-// Option 1: Clear old data
-
-await storage.clear();
-
-// Option 2: Use compression
-
-await storage.set('data', largeData, { compress: true });
-
-// Option 3: Switch to IndexedDB
+await storage.cleanupExpired();
 
 await storage.set('data', largeData, { storage: 'indexedDB' });
-
-}
 
 }
 ```
@@ -33711,7 +37170,7 @@ Solution : Use memory adapter as fallback:
 ```
 const storage = defineStorage({
 
-defaultStorage: 'memory' // Works in all modes
+defaultStorages: ['localStorage', 'indexedDB', 'memory']
 
 });
 ```
@@ -33734,59 +37193,47 @@ defaultStorages: ['indexedDB', 'memory'] // Skip localStorage
 
 Problem : Cannot access storage from different origin.
 
-Solution : Storage is origin-specific by design. Use postMessage for cross-origin:
+Solution : The browser keeps each origin's storage apart. Pass the value with postMessage , name the origin you send to, and check the origin of what you receive:
 
 ```
-// In iframe
+// In the iframe
 
-window.parent.postMessage({ key: 'value' }, '*');
+window.parent.postMessage({ theme: 'dark' }, 'https://app.example.com');
 
-// In parent
+// In the parent
 
-window.addEventListener('message', (event) => {
+window.addEventListener('message', async (event) => {
 
-await storage.set(event.data.key, event.data.value);
+if (event.origin !== 'https://widget.example.com') return;
+
+await storage.set('theme', event.data.theme);
 
 });
 ```
 
 ### iOS Issues
 
-#### Keychain Access Denied
+#### Keychain Read Fails After a Restart
 
-Problem : Cannot access Keychain storage on iOS.
+Problem : The secure adapter throws StorageReadError on iOS.
 
-Solution : Add usage description to Info.plist :
-
-```
-NSFaceIDUsageDescription
-
-This app uses secure storage to protect your data
-```
+Solution : Keychain items can't be read until the device has been unlocked once after a restart. If your app runs in the background, try again when it comes to the front. Don't treat the error as "nothing stored". Strata asks for no Face ID permission, so Info.plist needs no entry for it.
 
 #### Data Lost After App Update
 
 Problem : Data disappears after updating app.
 
-Solution : Don't use .tmp or .cache directories:
+Solution : Values kept in the WebView's own storage can be cleared by the system. In a native app, keep what must last in a native adapter:
 
 ```
-// Use UserDefaults or Keychain for persistent data
-
 await storage.set('key', 'value', { storage: 'preferences' });
 ```
 
-#### SQLite Permission Denied
+#### SQLite Database Can't Be Opened
 
 Problem : Cannot create/access SQLite database.
 
-Solution : Ensure using correct directory:
-
-```
-// Use documents directory, not tmp
-
-await storage.set('key', 'value', { storage: 'sqlite' });
-```
+Solution : Strata creates the database in the app's documents directory, so there is no path to set. Run npx cap sync , rebuild the app, and read the native message in the error.
 
 ### Android Issues
 
@@ -33802,16 +37249,12 @@ A StorageReadError saying the data was encrypted with a key that is "not on this
 
 Problem : Database is locked error.
 
-Solution : Ensure proper connection management:
+Solution : Create one instance and import it wherever you need it:
 
 ```
-// Don't open multiple connections
+// storage.ts
 
-const storage = defineStorage(); // Reuse instance
-
-// Use throughout app
-
-await storage.set('key', 'value');
+export const storage = defineStorage();
 ```
 
 ## Performance Issues
@@ -33820,11 +37263,9 @@ await storage.set('key', 'value');
 
 Problem : Writing data is slow.
 
-Solution :
+Solution : Start independent writes together, and turn compression off for small values:
 
 ```
-// Start independent writes together
-
 await Promise.all([
 
 storage.set('key1', 'value1'),
@@ -33835,38 +37276,16 @@ storage.set('key3', 'value3')
 
 ]);
 
-// Disable compression for small data
-
 await storage.set('small', 'value', { compress: false });
-
-// Use faster storage adapter
-
-await storage.set('key', 'value', { storage: 'memory' });
 ```
 
 ### Slow Reads
 
 Problem : Reading data is slow.
 
-Solution :
+Solution : Read independent keys together, and keep a value you read often in your app's own state. A query reads every record in the store, so use get() when you know the key:
 
 ```
-// Use memory caching
-
-const storage = defineStorage({
-
-cache: {
-
-enabled: true,
-
-maxSize: 100 // Cache 100 items
-
-}
-
-});
-
-// Read multiple keys at once
-
 const values = await Promise.all(
 
 ['key1', 'key2', 'key3'].map((key) => storage.get(key))
@@ -33878,32 +37297,16 @@ const values = await Promise.all(
 
 Problem : App uses too much memory.
 
-Solution :
+Solution : Give the memory adapter a limit in bytes, and keep large values in IndexedDB or SQLite:
 
 ```
-// Limit cache size
-
 const storage = defineStorage({
 
-cache: {
-
-enabled: true,
-
-maxSize: 50 // Smaller cache
-
-}
+adapters: { memory: { maxSize: 5 * 1024 * 1024 } }
 
 });
 
-// Don't store large objects in memory adapter
-
-// Use IndexedDB or SQLite instead
-
 await storage.set('large', bigData, { storage: 'indexedDB' });
-
-// Clear memory periodically
-
-await storage.clear({ storage: 'memory' });
 ```
 
 ## Data Persistence Issues
@@ -34059,19 +37462,19 @@ Solution :
 ```
 // React
 
-import { useStrata } from 'strata-storage/react';
+import { useStorage } from 'strata-storage/react';
 
 function MyComponent() {
 
-const { data, loading, error } = useStrata ('key');
+const [value, setValue, loading] = useStorage ('key');
 
-// data is typed as string | null
+// value is typed as string | null
 
 }
 
 // Vue
 
-import { useStrata } from 'strata-storage/vue';
+import { useStorage } from 'strata-storage/vue';
 
 interface MyData {
 
@@ -34079,9 +37482,9 @@ value: string;
 
 }
 
-const { data, loading } = useStrata ('key');
+const { value, loading } = useStorage ('key');
 
-// data is Ref
+// value is Ref
 ```
 
 ## Still Having Issues?
@@ -34097,7 +37500,7 @@ If you're still experiencing problems:
 ```
 const storage = defineStorage({
 
-debug: { enabled: true, logOperations: true }
+debug: { enabled: true, verbosity: 'verbose' }
 
 });
 ```
