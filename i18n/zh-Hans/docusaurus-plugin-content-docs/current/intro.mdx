@@ -1,0 +1,278 @@
+---
+slug: /
+sidebar_position: 1
+sidebar_label: "简介"
+title: "Strata Storage 文档：网页与 Capacitor"
+description: "设置 Strata Storage，在浏览器里完成第一次写入并读回，加上 Capacitor 适配器，了解每篇指南都会用到的概念，并找到常见错误的解决办法。"
+keywords: [strata storage, capacitor storage, indexeddb, sqlite, encryption, cross-platform storage]
+last_update:
+  date: 2026-12-21
+
+---
+
+# 简介
+
+Strata Storage 是一个采用 MIT 许可证的免费 npm 包和 Capacitor 插件，让网页、iOS 和 Android 应用用同一套 set() 和 get() API 访问浏览器存储、SQLite、iOS Keychain 和 Android Keystore 加密。
+
+**获取 Strata Storage：** `npm install strata-storage` · [npm](https://www.npmjs.com/package/strata-storage) · [网站](https://stratastorage.aoneahsan.com) · [全部应用](/apps)
+
+Strata Storage 让浏览器应用和 Capacitor 应用用同样形式的 `set()` 和 `get()` 访问多个存储适配器。选哪个适配器仍然重要：浏览器、iOS 和 Android 的值存放在不同的地方，浏览器里读得到，并不能证明原生端也读得到。
+
+这些页面说明 npm 包 `strata-storage` 的 5.0.0 版。核心用 TypeScript 编写，没有运行时依赖。在浏览器里，它写入内存、localStorage、sessionStorage、IndexedDB、cookies 或 Cache API。在 Capacitor 应用里，它另外提供 Preferences、SQLite、文件系统和安全存储的原生适配器，其中安全存储就是 iOS Keychain 或 Android Keystore 加密。加密、压缩、过期时间（TTL）、按值查询和跨标签页变更事件都需要主动开启，下面各有一篇指南。
+
+它不做什么也同样重要。它不是数据库服务器，不在设备之间同步，也不保管用户的会话，会话由服务器保管。值留在写入它的那台设备和那个适配器里。这个包采用 MIT 许可证，免费使用。它由 [Ahsan Mahmood](https://aoneahsan.com/) 编写、Zaions 发布；[Strata Storage 网站](https://stratastorage.aoneahsan.com/)上有概览、对比和支持者许可证。
+
+## 从这里开始 {/* #start-here */}
+
+1. [安装这个包](./installation.md)：用 `npm install strata-storage` 或你自己的包管理器。
+2. [完成快速入门](./quick-start.md)：在浏览器里写一次、读一次。
+3. [选择适配器](./api/adapters/README.md)，决定每个值该放在哪里。
+4. 做 iOS 或 Android 应用时，[注册 Capacitor 适配器](./guides/platforms/capacitor.md)，并按[真机验证](./guides/platforms/device-verification.md)操作。
+5. 开发时把 [API 参考](./api/core/strata.md)开在旁边。
+
+## 浏览器里的第一次写入和读回 {/* #first-browser-round-trip */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage();
+await storage.set('draft', { title: 'First pass' }, { storage: 'indexedDB' });
+const draft = await storage.get<{ title: string }>('draft', {
+  storage: 'indexedDB',
+});
+```
+
+`defineStorage()` 会注册标准的浏览器适配器，并在首次使用时初始化。其中包括 memory、localStorage、sessionStorage、IndexedDB、cookies 和一个存放 JSON 值的 Cache 适配器。URL 适配器需要单独注册，用于可以分享的界面状态。
+
+## 一步一步设置项目 {/* #set-up-a-project-step-by-step */}
+
+下面五步会带你从一个空项目走到在你发布的每个平台上都读回了一个值。每一步都链接到完整说明它的页面，所以把这里当作路线，把那些页面当作细节。
+
+### 先检查你的工具链 {/* #check-your-toolchain-first */}
+
+Strata Storage 5.x 只以 ES 模块发布，没有 CommonJS 构建，工具链需要 Node 24.13 或更高版本。只有当 `moduleResolution` 为 `bundler` 或 `nodenext` 时，TypeScript 才会读取它的子路径导出（`strata-storage/react`、`strata-storage/capacitor` 等）。如果你的 `tsconfig.json` 里还写着 `node`，请在安装之前改掉，否则第一次导入框架绑定就会报找不到模块，而这与包本身毫无关系。
+
+核心没有运行时依赖。React、Vue、Angular、Capacitor 和 Firebase 是可选的 peer 依赖：只有导入对应的子路径时才需要安装。普通的浏览器应用除了这个包什么都不需要。
+
+### 安装这个包 {/* #install-the-package */}
+
+```bash
+npm install strata-storage
+```
+
+Yarn 和 pnpm 的用法一样。[安装页面](./installation.md)列出了框架绑定和 Capacitor 步骤，并给出一小段浏览器写入代码，让你在写真正的代码之前先确认安装成功。
+
+### 决定每个值放在哪里 {/* #decide-where-each-value-should-live */}
+
+这是最重要的决定，而且要逐个值来做，不是整个应用只做一次。主题选择很小，每次加载页面都要读，适合放在 `localStorage`。文档草稿或离线队列会越来越大，`indexedDB` 能给它空间。手机上不想放进普通浏览器存储的令牌，应该放进 `secure`，也就是 iOS Keychain 或 Android Keystore 加密。想随链接一起分享的状态，应该放进 `url` 适配器。
+
+你可以在每次调用时用 `{ storage: 'indexedDB' }` 指明适配器，也可以给整个实例设置偏好顺序，让 Strata 选第一个可用的。[适配器概览](./api/adapters/README.md)对比了全部十一个，写明每个能保存什么、做不到什么。
+
+### 创建一个实例并共享 {/* #create-one-instance-and-share-it */}
+
+```typescript
+// storage.ts
+import { defineStorage } from 'strata-storage';
+
+export const storage = defineStorage({
+  defaultStorages: ['indexedDB', 'localStorage', 'memory'],
+});
+```
+
+每个应用创建一个实例，在需要读写的地方导入它。`defineStorage()` 会注册标准的浏览器适配器，并在首次使用时初始化，所以启动时没有需要等待的设置调用。这个包还导出一个现成的 `storage` 单例，使用默认顺序（`localStorage`、`indexedDB`、`sessionStorage`，然后是 `memory`）；一旦需要别的顺序、加密或任何其他选项，就用你自己的实例。[配置](./configuration.md)列出了所有选项。
+
+### 在 Capacitor 应用中加上原生适配器 {/* #add-the-native-adapters-in-a-capacitor-app */}
+
+做网站可以跳过这一步。在 Capacitor 9 应用中（iOS 16 或更高版本，Android API 26 或更高版本），在同一个实例上注册原生适配器，并把插件复制到原生项目：
+
+```typescript
+import { registerCapacitorAdapters } from 'strata-storage/capacitor';
+import { storage } from './storage';
+
+await registerCapacitorAdapters(storage);
+await storage.set('onboarding', { done: true }, { storage: 'secure' });
+```
+
+```bash
+npx cap sync
+```
+
+如果忘了 `npx cap sync`，原生适配器在设备上什么都不做，而浏览器版本照常工作，这个错误就很容易被忽略。[Capacitor 指南](./guides/platforms/capacitor.md)说明注册方法，[iOS](./guides/platforms/ios.md) 和 [Android](./guides/platforms/android.md) 页面说明每个平台把什么存在哪里。
+
+### 在真机上证明它 {/* #prove-it-on-a-device */}
+
+浏览器测试只检验浏览器存储，别的都不检验。它无法告诉你 Keychain、Android Keystore 加密、SQLite 或原生文件系统有没有返回你的值。在你发布的每个平台上，写入一个值，读回来，彻底重启应用，再读一次。[真机验证指南](./guides/platforms/device-verification.md)把这个顺序做成了清单，每次发布前都可以照着再做一遍。
+
+## 你的第一个任务：重新加载后仍在的设置 {/* #your-first-task-settings-that-survive-a-reload */}
+
+下面是一个小而完整的任务，会用到 API 里你最常用的部分：保存一个设置对象，带后备值读取它，保存一份会过期的草稿，监听其他标签页的变化，以及按字段查找记录。每个调用都属于这个包当前的 API。
+
+### 保存并读取带类型的值 {/* #save-and-read-a-typed-value */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+type Settings = { theme: 'light' | 'dark'; fontSize: number };
+
+export const storage = defineStorage({ sync: { enabled: true } });
+
+await storage.set<Settings>('settings', { theme: 'dark', fontSize: 16 });
+
+const settings = (await storage.get<Settings>('settings')) ?? { theme: 'light', fontSize: 14 };
+```
+
+键不存在时，`get()` 返回 `null`，所以后备值就写在读取旁边。类型参数只是向 TypeScript 描述你的数据，不会检查实际存了什么。如果某个值可能来自旧版应用，请在读取后校验。
+
+### 把草稿保留一小时 {/* #keep-a-draft-for-one-hour */}
+
+```typescript
+await storage.set('draft', { body: 'Half-written note' }, { ttl: 60 * 60 * 1000 });
+
+const remaining = await storage.getTTL('draft'); // milliseconds left, or null
+await storage.extendTTL('draft', 30 * 60 * 1000); // give it 30 more minutes
+```
+
+`ttl` 是以毫秒为单位的时长。时间一到，即使定期清理还没有删除这条记录，读取也会返回 `null`。如果每次读取都应重新计时，例如“在我活跃期间记住我”这类值，就加上 `sliding: true`。[TTL 指南](./guides/features/ttl.md)也介绍了用 `expireAt` 指定绝对日期。
+
+### 设置变化时刷新其他标签页 {/* #refresh-other-tabs-when-settings-change */}
+
+```typescript
+const stop = storage.subscribe((change) => {
+  if (change.key === 'settings') applySettings(change.newValue);
+}, { storage: 'localStorage' });
+
+// later, when the view unmounts
+stop();
+```
+
+在实例上设置 `sync: { enabled: true }` 后，一个标签页中的写入会传到同源其他标签页的监听器。订阅时请指明适配器：`indexedDB`、`cookies` 和 `cache` 无法发出变更事件。这只是告诉视图该刷新了；它不会让两个标签页的写入具有原子性，也绝不会传到另一台设备。这里的 `applySettings` 代表你自己的函数。细节见[同步指南](./guides/features/sync.md)。
+
+### 按字段查找记录 {/* #find-records-by-a-field */}
+
+```typescript
+await storage.set('note:1', { type: 'note', pinned: true, title: 'Groceries' }, { storage: 'indexedDB' });
+await storage.set('note:2', { type: 'note', pinned: false, title: 'Ideas' }, { storage: 'indexedDB' });
+
+const pinned = await storage.query<{ title: string }>(
+  { type: 'note', pinned: true },
+  { storage: 'indexedDB' },
+);
+// [{ key: 'note:1', value: { type: 'note', pinned: true, title: 'Groceries' } }]
+```
+
+查询匹配的是你所存的值里的字段，直接写字段名，嵌套字段用点号。它不看记录的包装层，所以需要按种类挑选记录时，请在值里存一个 `type` 之类的字段。查询背后没有索引：它会读出记录再过滤，本地几百条没有问题，大型数据集就不合适。[查询指南](./guides/features/queries.md)列出了所有运算符。
+
+## 不同平台有什么不同 {/* #what-changes-by-platform */}
+
+| 运行环境 | 可用途径 | 验证边界 |
+|---|---|---|
+| 浏览器页面 | 通过 `defineStorage()` 使用标准网页适配器 | 测试所选浏览器、配额和重新加载后的表现 |
+| Capacitor iOS/Android | 注册 Preferences、Secure、SQLite 或 Filesystem 适配器 | 在设备上依次写入 → 读取 → 重启 → 读取 |
+| Node 或服务器进程 | 内存和明确支持的适配器 | 不要假定存在浏览器或原生后端 |
+
+原生 Secure 适配器使用 iOS Keychain 或 Android Keystore 加密。Strata 的公开选项不提供生物识别要求，也不保证密钥由硬件保护。原生适配器的读取路径仍然需要[真机验证](./guides/platforms/device-verification.md)。
+
+## 可选功能 {/* #optional-features */}
+
+- 加密和压缩需要一个配置了这两种转换的实例。加密写入还需要加密密码。开启之前，请先看[加密](./guides/features/encryption.md)和[压缩](./guides/features/compression.md)指南。
+- TTL 可以让已存的值过期。查询条件匹配解码后的值里的字段；包装层的元数据无法查询。见 [TTL](./guides/features/ttl.md) 和[查询参考](./api/features/query.md)。
+- 跨标签页通知有助于刷新浏览器视图，但不会让多个标签页的写入具有原子性。可选的 Firebase 集成需要自己的项目和设置，它不是自动的跨设备同步。
+
+## 每篇指南都会用到的概念 {/* #concepts-youll-meet-in-every-guide */}
+
+这些指南假定你了解几个概念。弄清楚之后，API 参考读起来很快。
+
+### 实例 {/* #the-instance */}
+
+实例就是你调用 `set()` 和 `get()` 的那个对象。它保存着已注册的适配器、偏好顺序和各种选项，例如加密或跨标签页同步。大多数应用只需要一个。只有应用的两个部分需要不同选项时，第二个实例才有意义，例如一个开启加密，用于少数敏感的键，另一个不加密，用于其他所有内容。
+
+### 适配器、注册和偏好顺序 {/* #adapters-registration-and-preference-order */}
+
+适配器是与某个真实存储打交道的代码。注册适配器会让实例可以使用它；`defaultStorages` 只设置调用没有指明存储时 Strata 的尝试顺序。这是两份不同的列表，而且区别很重要：不带 `storage` 选项的 `keys()`、`clear()`、`size()` 和 `subscribe()` 会覆盖所有已注册的适配器，不只是顺序中的第一个。在调用大范围的 `clear()` 之前，请阅读[存储选择](./configuration.md#storage-selection)。要彻底排除某个适配器，在 `adapters` 下把它设为 `false`。
+
+### 存储的记录 {/* #the-stored-record */}
+
+Strata 不会直接写入你的值。它会在外面包上一小条记录，里面有这个值，以及包用来管理它的信息，例如过期时间、标签或校验和。因此适配器能把自己的键与同源其他脚本写的键区分开：如果某个键存的值不是这种记录，就会被安静地跳过，不会被解析并报错。也正因如此，查询无法按过期时间这类包装层字段过滤。
+
+### 键前缀 {/* #the-key-prefix */}
+
+从 3.0 起，`localStorage` 和 `sessionStorage` 的键都写在 `strata:` 前缀之下，所以你称为 `theme` 的键会存为 `strata:theme`。2.x 写入的键会在被读取时移到带前缀的名称，而不是一次性全部移动。如果其他脚本必须直接读取原始键，例如在页面绘制之前运行的主题脚本，请把 `keyPrefix` 设为 `false`。[迁移页面](./migration.md)说明了升级过程。
+
+### 异步调用和同步调用 {/* #async-and-sync-calls */}
+
+每个操作都有异步形式，默认就用它。同步形式（`setSync()`、`getSync()`、`hasSync()`、`removeSync()`、`keysSync()`、`clearSync()`）是为首次渲染或无法等待的事件处理函数准备的，并且只能用于底层本来就同步的存储：memory、localStorage、sessionStorage、cookies 和 url。它们不能加密或压缩，所以同步读取加密的值会抛出错误，而不是返回错误的内容。
+
+### 转换：加密和压缩 {/* #transforms-encryption-and-compression */}
+
+加密通过 Web Crypto 使用 AES-GCM，密钥由密码经 PBKDF2 派生。压缩使用包内自带的小型 LZ 编解码器，只在超过字节阈值（默认 1,024 字节）时生效，因为短字符串压缩后往往反而变长。两者默认都关闭，只在异步调用中运行，也可以用 `{ encrypt: true }` 或 `{ compress: true }` 对单次调用生效。密码必须在运行时由你的应用提供。打包进浏览器 JavaScript 的密码什么都保护不了，因为任何人都能读到打包文件。见[加密指南](./guides/features/encryption.md)和[压缩指南](./guides/features/compression.md)。
+
+### 过期时间 {/* #expiry */}
+
+一个值可以带相对的 `ttl`、绝对的 `expireAt` 或滑动过期。过期的值会立即读作 `null`；清理程序默认每 60 秒运行一次，把过期的记录从存储中删除。`persist()` 会去掉某个键的过期时间，`getExpiring()` 会列出在你给定的时间范围内即将过期的键。
+
+### 变更事件 {/* #change-events */}
+
+有变化时，`subscribe()` 会用键、新值和旧值调用你的函数。在一个标签页内，它适用于能够报告变化的存储。要跨标签页，则需要 `sync: { enabled: true }`，它使用 BroadcastChannel 和 storage 事件。两种方式都不会传到另一台设备。可选的 Firebase 同步来自 `strata-storage/firebase`，会把值镜像到你自己的 Firebase 项目，项目和它的安全规则都由你负责。
+
+### 恢复 {/* #recovery */}
+
+四个需要主动开启的选项，保护那些绝不能悄悄损坏的值。`integrity` 会为每个值保存校验和，读取时不一致就抛出 `IntegrityError`。`durableWrites` 会把每次写入读回来核对，不一致就重试。`mirror` 会把写入复制到备份存储，并在读取时用它们修复主存储。`snapshot()`、`restore()`、`export()` 和 `import()` 把数据移出去再移回来。[恢复参考](./api/features/recovery.md)逐一做了说明。
+
+## 术语表 {/* #glossary */}
+
+- **适配器**：读写某个真实存储的代码，例如 `indexedDB` 或 `secure`。共有十一个：七个用于浏览器，四个是原生的。
+- **实例**：`defineStorage()` 返回的对象，保存着适配器和选项。通常每个应用一个。
+- **`defaultStorages`**：调用没有指明存储时的偏好顺序。它不限制注册哪些适配器。
+- **已注册的适配器**：实例可以使用的适配器。`clear()` 这类不带选项的大范围调用会覆盖全部。
+- **原生适配器**：`preferences`、`secure`、`sqlite` 或 `filesystem`，只在 Capacitor 应用中、执行 `registerCapacitorAdapters()` 和 `npx cap sync` 之后可用。
+- **安全存储**：`secure` 适配器，也就是 iOS Keychain 或 Android Keystore 加密。Strata 不会加上生物识别提示，也不承诺密钥由硬件保护。
+- **键前缀**：`strata:`，从 3.0 起加在 `localStorage` 和 `sessionStorage` 的键之前。
+- **存储的记录**：Strata 写在你的值外面的包装层，带有过期时间、标签和校验和。
+- **TTL**：存活时间，以毫秒为单位的时长，过了之后值就读作 `null`。
+- **滑动过期**：每次读取都会重新计时的 TTL。
+- **标签**：用 `{ tags: [...] }` 附加的标记，这样 `clear({ tags })` 就能删除一组值。`query()` 不读取标签。
+- **查询条件**：像 `{ age: { $gte: 18 } }` 这样的对象，与所存值的字段进行匹配。
+- **跨标签页同步**：把变更事件传给同源的其他标签页。它不是跨设备同步。
+- **同步调用**：像 `getSync()` 这样的非异步方法，只能用于 memory、localStorage、sessionStorage、cookies 和 url。
+- **完整性检查**：与值一起保存、并在读取时比对的校验和。
+
+## 故障排查对照表 {/* #troubleshooting-map */}
+
+找到与你看到的情况相符的一行，再打开链接的页面。[故障排查参考](./reference/troubleshooting.md)有完整列表。
+
+| 你看到的情况 | 可能的原因 | 去哪里看 |
+|---|---|---|
+| 原生适配器在设备上没有任何作用，浏览器版本却正常 | 插件没有进入原生项目 | 运行 `npx cap sync`，再看 [Capacitor 指南](./guides/platforms/capacitor.md) |
+| `Cannot find module 'strata-storage/react'` | `moduleResolution` 是 `node` | [安装](./installation.md) |
+| `Storage not initialized` | 手动创建的 `Strata` 实例没有适配器 | [故障排查](./reference/troubleshooting.md#storage-not-initialized) |
+| 在 Node 或服务器渲染中出现 `No available storage adapters` | 那里不存在浏览器存储 | 把 `'memory'` 加到 `defaultStorages`，见[配置](./configuration.md) |
+| `StorageError` 提示使用异步 API | 同步调用碰到了只支持异步的存储 | [概念：异步调用和同步调用](#async-and-sync-calls) |
+| `getSync()` 读取之前保存的值时抛出错误 | 写入时做了加密或压缩 | 用 `await storage.get()` 读取 |
+| `QuotaExceededError` | 浏览器存储已满 | [故障排查](./reference/troubleshooting.md#quotaexceedederror) |
+| 读取时出现 `EncryptionError` | 密码与写入时使用的不同 | [加密指南](./guides/features/encryption.md) |
+| 读取时出现 `IntegrityError` | 值与它的校验和不再一致 | [恢复参考](./api/features/recovery.md) |
+| 隐私窗口中的值消失了 | 无痕浏览关闭时会清空存储 | [故障排查](./reference/troubleshooting.md#privateincognito-mode) |
+| 过期的值仍在存储中 | 清理程序还没有运行；读取已经返回 `null` | [TTL 指南](./guides/features/ttl.md) |
+| 查询没有返回任何结果 | 条件用了 `value.` 前缀或包装层字段 | [查询指南](./guides/features/queries.md) |
+| 升级后 2.x 的旧键似乎不见了 | 它们在被读取时移到 `strata:` 前缀下 | [迁移](./migration.md) |
+
+## 热门指南 {/* #popular-guides */}
+
+- [测量存储操作](./examples/performance.md)：在你自己的应用中为读取、写入和本地查询计时。
+- [本地购物车](./examples/shopping-cart.md)：浏览器里的购物车，价格和结账交给服务器。
+- [加密示例](./examples/advanced/encryption.md)：只加密需要加密的键。
+- [离线支持](./examples/offline-support.md)：把写入排进 IndexedDB 队列，再用幂等键重放。
+- [登录状态](./examples/user-auth.md)：会话由服务器掌管时，浏览器可以保留什么。
+- [一个实例中使用多个适配器](./examples/multi-storage.md)：回退顺序和逐次调用指定适配器。
+- [存活时间](./guides/features/ttl.md)：相对、绝对和滑动过期。
+- [查询](./guides/features/queries.md)：按字段过滤解码后的值。
+- [迁移指南](./guides/features/migrations.md)和[迁移示例](./examples/migrations.md)：在不同的模式版本之间移动数据。
+- [iOS 平台指南](./guides/platforms/ios.md)：iOS 上的原生适配器。
+- [`Strata` 类](./api/core/strata.md)：所有方法和选项。
+- [故障排查](./reference/troubleshooting.md)：安装、原生、持久化和 TypeScript 错误。
+
+## 大家最先问的问题 {/* #questions-people-ask-first */}
+
+import DocsHomeFaq from '@site/src/components/DocsHomeFaq';
+
+<DocsHomeFaq />
