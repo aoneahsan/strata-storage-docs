@@ -27,6 +27,13 @@ TypeScript is on `~7.1.2`: this site uses no typescript-eslint or Capacitor CLI,
 
 The lockfile resolves `caniuse-lite` 1.0.30001829 across the Docusaurus/Autoprefixer graph; the older browser database emitted a production-build warning. Yarn still reports `YN0086` for missing peers inside Docusaurus 3.10.2 and its transitive Algolia autocomplete packages. The site's own React and MDX peers are installed; recheck upstream peer metadata with the next Docusaurus release rather than adding unused Algolia packages to this site.
 
+## Advisories left after the 2026-12-24 refresh
+
+`yarn up -R` moved every transitive package named by `yarn npm audit --all --recursive` to the newest version its parent allows. What
+remains is held by Docusaurus 3.10.2's own ranges or node-gyp's (`tar`): `css-what`, `domutils`, `parse5`, `qs`, `serialize-javascript`,
+`tinypool`, `uuid`, `websocket-driver`, `whatwg-encoding`. They run while building or in the local dev server; the published site is static
+files and serves none of them. Recheck on each Docusaurus release.
+
 ## Workaround — `NODE_OPTIONS=--no-experimental-webstorage` in `build`
 
 - **Why:** on Node 26, Docusaurus 3.10.2's SSG renderer (`@docusaurus/core/lib/ssg/ssgRenderer.js` → the `eval`
