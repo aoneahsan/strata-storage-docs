@@ -91,6 +91,7 @@ main p, main li:not([class]), .markdown :is(li, blockquote, dd, td), .footer__co
   .markdown :is(li, td) > a:only-child:not(.hash-link),
   main :is(h2, h3) > a:is(:first-child, [href^='#']) { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; }
   main .button, main :is(h2, h3) > a[href^='#'] { justify-content: center; }
+  main .button { max-width: 100%; white-space: normal; }
 }
 
 /* The full menu bar starts at 997px and is tight until 1200px: names stay whole, and the search box gives way. */

@@ -18,13 +18,14 @@ import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSlugger } from '@docusaurus/utils';
+import { RELEASED_LOCALES, SOURCE_LOCALE } from '../src/i18n/locales.ts';
 
 const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...parts: string[]): string => path.join(siteDir, ...parts);
 const config = readFileSync(at('docusaurus.config.ts'), 'utf8');
 const quoted = (name: string): string[] => [...(new RegExp(`const ${name} = \\[([^\\]]*)\\]`).exec(config)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
 const internal = new Set([...quoted('INTERNAL_FILES'), ...quoted('INTERNAL_DIRS')]);
-const released = [...(/RELEASED_LOCALES[^=]*= \[([^\]]*)\]/.exec(readFileSync(at('src/i18n/locales.ts'), 'utf8'))?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]).filter((code) => code !== 'en');
+const released = RELEASED_LOCALES.filter((code) => code !== SOURCE_LOCALE);
 /** Names, code and addresses that read the same in every language. */
 const same = JSON.parse(readFileSync(at('src/i18n/same-in.json'), 'utf8')) as { texts: string[]; patterns: string[]; locales: Record<string, string[]> };
 let language = '';

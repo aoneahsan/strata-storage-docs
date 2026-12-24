@@ -19,7 +19,7 @@ export type LocaleCode = (typeof LOCALES)[number]['code'];
 export const SOURCE_LOCALE = 'en';
 
 /** The languages the site is built in. One joins when `yarn i18n:check` finds nothing missing in `i18n/<code>`. */
-export const RELEASED_LOCALES: readonly LocaleCode[] = ['en'];
+export const RELEASED_LOCALES: readonly LocaleCode[] = LOCALES.map((row) => row.code);
 
 export const localeRow = (code: string): (typeof LOCALES)[number] => LOCALES.find((row) => row.code === code) ?? LOCALES[0];
 

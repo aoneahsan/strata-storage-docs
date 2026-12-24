@@ -28,8 +28,8 @@
 @media (min-width: 997px) { .track { grid-auto-columns: calc((100% - 1.8rem) / 3); } }
 
 .lead { max-width: 33em; }
-.views { display: inline-flex; margin-bottom: 1.25rem; padding: .2rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: var(--ifm-global-radius); background: var(--ifm-color-emphasis-100); }
-.views button { min-height: 2.75rem; padding-inline: 1rem; border: 0; border-radius: calc(var(--ifm-global-radius) - .1rem); background: transparent; color: var(--ifm-color-emphasis-800); font: inherit; font-weight: 600; cursor: pointer; }
+.views { display: inline-flex; max-width: 100%; margin-bottom: 1.25rem; padding: .2rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: var(--ifm-global-radius); background: var(--ifm-color-emphasis-100); }
+.views button { min-height: 2.75rem; padding-inline: clamp(.5rem, 3.6vw, 1rem); border: 0; border-radius: calc(var(--ifm-global-radius) - .1rem); background: transparent; color: var(--ifm-color-emphasis-800); font: inherit; font-weight: 600; cursor: pointer; }
 .views button[aria-pressed='true'] { background: var(--ifm-background-color); color: var(--ifm-font-color-base); box-shadow: var(--ifm-global-shadow-lw); }
 .cards { display: grid; gap: .9rem; margin: 0 0 1.5rem; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 .rows { margin: 0 0 1.5rem; padding: 0; list-style: none; border-top: 1px solid var(--ifm-color-emphasis-300); }
