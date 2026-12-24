@@ -254,8 +254,8 @@
       "body": "يبدأ خط 2.x بنواة بلا اعتماديات وقت التشغيل. وما زالت كذلك."
     },
     "2.5.0": {
-      "title": "defineStorage() وواجهة API المتزامنة",
-      "body": "مثيل واحد يمكن استيراده من أي مكان بلا Provider، إضافةً إلى getSync() وsetSync()."
+      "title": "defineStorage()‎ وواجهة API المتزامنة",
+      "body": "مثيل واحد يمكن استيراده من أي مكان بلا Provider، إضافةً إلى getSync()‎ وsetSync()."
     },
     "2.8.0": {
       "title": "متاح للجميع على GitHub بترخيص MIT",
@@ -345,7 +345,7 @@
   },
   "graph": {
     "website": "توثيق Strata Storage",
-    "websiteDescription": "توثيق Strata Storage، وهو تخزين مفتاح/قيمة في جهة العميل بواجهة واحدة من set() وget() فوق تخزين المتصفح ومحوّلات Capacitor على iOS وAndroid.",
+    "websiteDescription": "توثيق Strata Storage، وهو تخزين مفتاح/قيمة في جهة العميل بواجهة واحدة من set()‎ وget()‎ فوق تخزين المتصفح ومحوّلات Capacitor على iOS وAndroid.",
     "offer": "حزمة npm بترخيص MIT، مجانية للجميع.",
     "source": "مكتبة تخزين بلا اعتماديات وإضافة Capacitor، بواجهة API واحدة فوق localStorage وsessionStorage وIndexedDB وcookies وCache Storage وURL وSQLite وPreferences وiOS Keychain وتشفير Android Keystore، مع تشفير AES-GCM وضغط وTTL واستعلامات ومزامنة بين علامات التبويب، كلها اختيارية.",
     "platforms": "متصفحات الويب وiOS وAndroid (عبر Capacitor)"

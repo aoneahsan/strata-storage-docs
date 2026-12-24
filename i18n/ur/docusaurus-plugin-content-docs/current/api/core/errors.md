@@ -328,7 +328,7 @@ class SyncError extends StrataError {
 
 ## مددگار فنکشنز {#utility-functions}
 
-### isStrataError() {#isstrataerror}
+### isStrataError()‎ {#isstrataerror}
 
 Strata کے ایررز کے لیے ٹائپ گارڈ۔
 
@@ -338,7 +338,7 @@ function isStrataError(error: unknown): error is StrataError {
 }
 ```
 
-### isQuotaError() {#isquotaerror}
+### isQuotaError()‎ {#isquotaerror}
 
 کوٹے کے ایررز کے لیے ٹائپ گارڈ۔
 

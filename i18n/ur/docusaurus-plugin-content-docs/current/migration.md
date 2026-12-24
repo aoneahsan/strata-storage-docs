@@ -2,7 +2,7 @@
 title: "Strata Storage کی مائیگریشن گائیڈ"
 sidebar_position: 9
 topics: [migration, capacitor, web]
-description: "Strata Storage کے موجودہ سیٹ اپ پر آئیں: ویب پر defineStorage()، ضرورت پر Capacitor اڈاپٹرز، موجودہ کیز کا کیا ہوتا ہے، اور جانچ کیسے کریں۔"
+description: "Strata Storage کے موجودہ سیٹ اپ پر آئیں: ویب پر defineStorage()‎، ضرورت پر Capacitor اڈاپٹرز، موجودہ کیز کا کیا ہوتا ہے، اور جانچ کیسے کریں۔"
 ---
 
 # Strata Storage کی مائیگریشن گائیڈ

@@ -1,5 +1,5 @@
 ---
-description: "Strata کلاس کا حوالہ: defineStorage()، ڈیفالٹ storage سنگلٹن اور new Strata()، پھر ہر میتھڈ کے پیرامیٹرز، لوٹائی جانے والی ویلیوز اور حدود۔"
+description: "Strata کلاس کا حوالہ: defineStorage()‎، ڈیفالٹ storage سنگلٹن اور new Strata()‎، پھر ہر میتھڈ کے پیرامیٹرز، لوٹائی جانے والی ویلیوز اور حدود۔"
 ---
 
 # Strata کلاس API
@@ -50,7 +50,7 @@ await storage.initialize();
 
 ## میتھڈز {#methods}
 
-### initialize() {#initialize}
+### initialize()‎ {#initialize}
 
 ```typescript
 async initialize(): Promise<void>
@@ -65,7 +65,7 @@ const storage = registerWebAdapters(new Strata());
 await storage.initialize();
 ```
 
-### get() {#get}
+### get()‎ {#get}
 
 ```typescript
 async get<T = unknown>(key: string, options?: StorageOptions): Promise<T | null>
@@ -95,7 +95,7 @@ const data = await storage.get('data', {
 });
 ```
 
-### set() {#set}
+### set()‎ {#set}
 
 ```typescript
 async set<T = unknown>(
@@ -127,7 +127,7 @@ await storage.set('draft', { status: 'editing' }, {
 
 نیٹو `secure` اسٹوریج کے لیے Capacitor اڈاپٹرز رجسٹر ہونے چاہییں۔ انکرپشن اور کمپریشن کے لیے انسٹنس میں ان کی کنفیگریشن چاہیے؛ [نیٹو سیٹ اپ](../../guides/platforms/capacitor.md)، [انکرپشن](../features/encryption.md) اور [کمپریشن](../features/compression.md) کی گائیڈز دیکھیں۔
 
-### remove() {#remove}
+### remove()‎ {#remove}
 
 ```typescript
 async remove(key: string, options?: StorageOptions): Promise<void>
@@ -145,7 +145,7 @@ await storage.remove('tempData');
 await storage.remove('draft', { storage: 'indexedDB' });
 ```
 
-### has() {#has}
+### has()‎ {#has}
 
 ```typescript
 async has(key: string, options?: StorageOptions): Promise<boolean>
@@ -167,7 +167,7 @@ if (await storage.has('authToken')) {
 }
 ```
 
-### clear() {#clear}
+### clear()‎ {#clear}
 
 ```typescript
 async clear(options?: ClearOptions & StorageOptions): Promise<void>
@@ -193,7 +193,7 @@ await storage.clear({
 });
 ```
 
-### keys() {#keys}
+### keys()‎ {#keys}
 
 ```typescript
 async keys(
@@ -253,7 +253,7 @@ storage.clearSync();
 - انکرپٹ یا کمپریس کر کے رکھی ویلیو پر `getSync` ایرر دیتا ہے۔ اسے `await storage.get(...)` سے پڑھیں۔
 - سنکرونس API میں TTL، ٹیگز اور میٹا ڈیٹا چلتے ہیں۔
 
-### importRawSync() {#importrawsync}
+### importRawSync()‎ {#importrawsync}
 
 کسی اور کے لکھے ہوئے ایک `localStorage` / `sessionStorage` اندراج کو، جسے اس کی عین اصل کی سے بتایا گیا ہو، Strata کی ایک کی میں لے لیتا ہے اور اصل اندراج مٹا دیتا ہے۔ یہ اس ڈیٹا کو منتقل کرنے کا راستہ ہے جو اس لائبریری نے نہیں لکھا (براہِ راست `localStorage.setItem`، یا Strata سے پہلے کا zustand اسٹور)؛ پرانی کیز کی خودکار مائیگریشن ایسے ڈیٹا کو جان بوجھ کر نہیں لیتی۔ `3.1.0` میں شامل ہوا۔
 
@@ -272,7 +272,7 @@ storage.getSync<string>('app-theme', { storage: 'localStorage' });            //
 - صرف `localStorage` اور `sessionStorage` سے امپورٹ ہو سکتا ہے۔ کوئی اور اڈاپٹر `StorageError` دیتا ہے۔
 - اصل اندراج تبھی ہٹتا ہے جب نئی جگہ لکھنا کامیاب ہو جائے۔ `3.1.1` سے، جب `keyPrefix: false` کی وجہ سے دونوں کی اصل کی ایک ہی ہو، تو نیا لکھا ہوا ریپر برقرار رہتا ہے (ISSUE-14)۔
 
-### size() {#size}
+### size()‎ {#size}
 
 ```typescript
 async size(detailed?: boolean): Promise<SizeInfo>
@@ -295,7 +295,7 @@ const detailed = await storage.size(true);
 console.log('By storage:', detailed.byStorage);
 ```
 
-### query() {#query}
+### query()‎ {#query}
 
 ```typescript
 async query<T = unknown>(
@@ -334,7 +334,7 @@ const results = await storage.query({
 });
 ```
 
-### subscribe() {#subscribe}
+### subscribe()‎ {#subscribe}
 
 ```typescript
 subscribe(
@@ -380,7 +380,7 @@ storage.subscribe(cb, { storage: 'indexedDB' });
 بغیر دائرے والی شکل `NotSupportedError: Operation 'subscribe' is not supported by indexedDB adapter` کا **ایرر دیتی تھی**، کیونکہ جن اسٹوریجز کو سبسکرائب نہیں کیا جا سکتا وہ چھوڑی نہیں جاتی تھیں، اور `indexedDB` ہر ڈیفالٹ انسٹنس پر رجسٹر ہوتا ہے۔ ایرر اس کوڈ سے باہر نکل جاتا تھا جس نے سبسکرپشن بنائی تھی، اس لیے اکثر ایپ کا شروع ہونا ہی رک جاتا تھا۔ اس وقت کا حل دائرے کو `{ storage: 'localStorage' }` تک رکھنا تھا؛ وہ اب بھی چلتا ہے، اور ایک ہی اسٹوریج سے مطلب ہو تو زیادہ موزوں ہے۔
 :::
 
-### export() {#export}
+### export()‎ {#export}
 
 ```typescript
 async export(options?: ExportOptions): Promise<string>
@@ -407,7 +407,7 @@ const userData = await storage.export({
 });
 ```
 
-### import() {#import}
+### import()‎ {#import}
 
 ```typescript
 async import(data: string, options?: ImportOptions): Promise<void>
@@ -433,7 +433,7 @@ await storage.import(partialData, {
 });
 ```
 
-### snapshot() {#snapshot}
+### snapshot()‎ {#snapshot}
 
 ```typescript
 async snapshot(options?: ExportOptions): Promise<string>
@@ -450,7 +450,7 @@ const backup = await storage.snapshot();
 // Persist `backup` to a file, server, or another storage type.
 ```
 
-### restore() {#restore}
+### restore()‎ {#restore}
 
 ```typescript
 async restore(snapshot: string, options?: ImportOptions): Promise<void>
@@ -475,7 +475,7 @@ try {
 
 ریکوری کے تمام ٹولز (سالمیت، پکی لکھائی، مرر، خودکار بیک اپ) [ریکوری اور سالمیت](../features/recovery.md) میں دیکھیں۔
 
-### getTTL() {#getttl}
+### getTTL()‎ {#getttl}
 
 ```typescript
 async getTTL(key: string, options?: StorageOptions): Promise<number | null>
@@ -499,7 +499,7 @@ if (ttl && ttl < 60000) {
 }
 ```
 
-### extendTTL() {#extendttl}
+### extendTTL()‎ {#extendttl}
 
 ```typescript
 async extendTTL(
@@ -522,7 +522,7 @@ async extendTTL(
 await storage.extendTTL('session', 3600000);
 ```
 
-### persist() {#persist}
+### persist()‎ {#persist}
 
 ```typescript
 async persist(key: string, options?: StorageOptions): Promise<void>
@@ -539,7 +539,7 @@ async persist(key: string, options?: StorageOptions): Promise<void>
 await storage.persist('importantData');
 ```
 
-### getExpiring() {#getexpiring}
+### getExpiring()‎ {#getexpiring}
 
 ```typescript
 async getExpiring(
@@ -566,7 +566,7 @@ for (const item of expiring) {
 }
 ```
 
-### cleanupExpired() {#cleanupexpired}
+### cleanupExpired()‎ {#cleanupexpired}
 
 ```typescript
 async cleanupExpired(options?: StorageOptions): Promise<number>
@@ -586,7 +586,7 @@ const removed = await storage.cleanupExpired();
 console.log(`Cleaned up ${removed} expired items`);
 ```
 
-### generatePassword() {#generatepassword}
+### generatePassword()‎ {#generatepassword}
 
 ```typescript
 generatePassword(length?: number): string
@@ -605,7 +605,7 @@ generatePassword(length?: number): string
 const password = storage.generatePassword(16);
 ```
 
-### hash() {#hash}
+### hash()‎ {#hash}
 
 ```typescript
 async hash(data: string): Promise<string>
@@ -624,7 +624,7 @@ SHA-256 سے ڈیٹا کا ہیش بناتا ہے۔
 const hash = await storage.hash('sensitive-data');
 ```
 
-### getAvailableStorageTypes() {#getavailablestoragetypes}
+### getAvailableStorageTypes()‎ {#getavailablestoragetypes}
 
 ```typescript
 getAvailableStorageTypes(): StorageType[]
@@ -641,7 +641,7 @@ const types = storage.getAvailableStorageTypes();
 // ['indexedDB', 'localStorage', 'sessionStorage', 'memory']
 ```
 
-### getCapabilities() {#getcapabilities}
+### getCapabilities()‎ {#getcapabilities}
 
 ```typescript
 getCapabilities(storage?: StorageType): StorageCapabilities | Record<string, StorageCapabilities>
@@ -664,7 +664,7 @@ const indexedDBCaps = storage.getCapabilities('indexedDB');
 const allCaps = storage.getCapabilities();
 ```
 
-### close() {#close}
+### close()‎ {#close}
 
 ```typescript
 async close(): Promise<void>
@@ -682,7 +682,7 @@ await storage.close();
 
 یہ ماڈیول کی سطح کے ایکسپورٹ ہیں (کلاس کے سٹیٹک میتھڈ نہیں)۔
 
-### defineStorage() {#definestorage}
+### defineStorage()‎ {#definestorage}
 
 ```typescript
 function defineStorage(config?: StrataConfig): Strata
@@ -696,7 +696,7 @@ import { defineStorage } from 'strata-storage';
 const storage = defineStorage({ encryption: { enabled: true, password: '…' } });
 ```
 
-### registerWebAdapters() {#registerwebadapters}
+### registerWebAdapters()‎ {#registerwebadapters}
 
 ```typescript
 function registerWebAdapters(strata: Strata): Strata
@@ -704,7 +704,7 @@ function registerWebAdapters(strata: Strata): Strata
 
 memory، `localStorage`، `sessionStorage`، IndexedDB، cookies اور Cache API کے اڈاپٹرز موجودہ انسٹنس پر رجسٹر کرتا ہے اور وہی انسٹنس لوٹاتا ہے، تاکہ آگے کی کالز جوڑی جا سکیں۔ `defineStorage()` اندر سے اسی کو استعمال کرتا ہے؛ خود کنفیگر کیے ہوئے `new Strata(...)` میں ڈیفالٹ ویب سیٹ شامل کرنا ہو تو اسے براہِ راست کال کریں۔
 
-### ensureInitialized() {#ensureinitialized}
+### ensureInitialized()‎ {#ensureinitialized}
 
 ```typescript
 function ensureInitialized(): Promise<void>

@@ -1,5 +1,5 @@
 ---
-description: "React میں Strata Storage: createStrataHooks() کے ہکس provider کے بغیر، پرانا provider، فہرستوں اور آبجیکٹس کے لیے useStorage اور ہکس میں انکرپٹڈ ویلیوز۔"
+description: "React میں Strata Storage: createStrataHooks()‎ کے ہکس provider کے بغیر، پرانا provider، فہرستوں اور آبجیکٹس کے لیے useStorage اور ہکس میں انکرپٹڈ ویلیوز۔"
 ---
 
 # React فریم ورک کی مثالیں

@@ -2,7 +2,7 @@
 title: "دليل الترحيل في Strata Storage"
 sidebar_position: 9
 topics: [migration, capacitor, web]
-description: "الترقية إلى إعداد Strata Storage الحالي: ‏defineStorage() على الويب، وتسجيل اختياري لمحوّلات Capacitor، وما يحدث للمفاتيح الموجودة، وكيفية التحقق."
+description: "الترقية إلى إعداد Strata Storage الحالي: ‏defineStorage()‎ على الويب، وتسجيل اختياري لمحوّلات Capacitor، وما يحدث للمفاتيح الموجودة، وكيفية التحقق."
 ---
 
 # دليل الترحيل في Strata Storage

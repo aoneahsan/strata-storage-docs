@@ -164,7 +164,7 @@ const unsubscribe = storage.subscribe(
 );
 ```
 
-### unsubscribe() {#unsubscribe}
+### unsubscribe()‎ {#unsubscribe}
 
 الدالة التي تعيدها `subscribe` تلغي ذلك الاشتراك:
 

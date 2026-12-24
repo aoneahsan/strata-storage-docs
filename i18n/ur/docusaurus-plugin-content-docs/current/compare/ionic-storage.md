@@ -4,7 +4,7 @@ sidebar_label: "@ionic/storage سے"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
-description: "@ionic/storage سے Strata Storage پر آئیں: create() کے سوا ہر کال کا سیدھا بدل، موجودہ کیز کی کاپی، اور نیٹو اسٹورز اور انکرپشن کا موازنہ۔"
+description: "@ionic/storage سے Strata Storage پر آئیں: create()‎ کے سوا ہر کال کا سیدھا بدل، موجودہ کیز کی کاپی، اور نیٹو اسٹورز اور انکرپشن کا موازنہ۔"
 ---
 
 # @ionic/storage سے منتقلی

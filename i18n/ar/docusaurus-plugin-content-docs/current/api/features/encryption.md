@@ -1,5 +1,5 @@
 ---
-description: "واجهة التشفير في Strata Storage: ‏EncryptionManager وEncryptionConfig وEncryptedData، ومعها encrypt() وdecrypt() وgeneratePassword() بخياراتها."
+description: "واجهة التشفير في Strata Storage: ‏EncryptionManager وEncryptionConfig وEncryptedData، ومعها encrypt()‎ وdecrypt()‎ وgeneratePassword()‎ بخياراتها."
 ---
 
 # مرجع واجهة التشفير

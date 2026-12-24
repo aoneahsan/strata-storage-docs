@@ -362,14 +362,14 @@ const config: Config = {
         {
           title: 'Site',
           // Files written after the pages are built (feeds, sitemap, llms.txt) are invisible to the link checker, so
-          // they use `pathname://`, which links to the file as it is without routing.
+          // they use `pathname://`, which links to the file as it is without routing. The last two exist once, at the root.
           items: [
             { label: 'Release notes', to: BLOG_PATH },
             { label: 'Feed', to: '/feed' },
             { label: 'Sitemap', to: '/sitemap' },
             { label: 'feed.xml', href: `pathname://${BASE}feed.xml` },
-            { label: 'sitemap.xml', href: 'pathname:///sitemap.xml' },
-            { label: 'llms.txt', href: 'pathname:///llms.txt' },
+            { label: 'sitemap.xml', href: 'pathname:///sitemap.xml', autoAddBaseUrl: false },
+            { label: 'llms.txt', href: 'pathname:///llms.txt', autoAddBaseUrl: false },
           ],
         },
         {

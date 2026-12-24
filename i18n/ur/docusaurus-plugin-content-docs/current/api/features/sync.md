@@ -164,7 +164,7 @@ const unsubscribe = storage.subscribe(
 );
 ```
 
-### unsubscribe() {#unsubscribe}
+### unsubscribe()‎ {#unsubscribe}
 
 `subscribe` جو فنکشن لوٹاتا ہے، وہ اس سبسکرپشن کو ہٹا دیتا ہے:
 

@@ -1,5 +1,5 @@
 ---
-description: "مرجع فئة Strata: ‏defineStorage() ومثيل storage الافتراضي وnew Strata()، ثم كل دالة مع معاملاتها وقيمها المعادة وقيودها."
+description: "مرجع فئة Strata: ‏defineStorage()‎ ومثيل storage الافتراضي وnew Strata()‎، ثم كل دالة مع معاملاتها وقيمها المعادة وقيودها."
 ---
 
 # واجهة فئة Strata
@@ -50,7 +50,7 @@ await storage.initialize();
 
 ## الدوال {#methods}
 
-### initialize() {#initialize}
+### initialize()‎ {#initialize}
 
 ```typescript
 async initialize(): Promise<void>
@@ -65,7 +65,7 @@ const storage = registerWebAdapters(new Strata());
 await storage.initialize();
 ```
 
-### get() {#get}
+### get()‎ {#get}
 
 ```typescript
 async get<T = unknown>(key: string, options?: StorageOptions): Promise<T | null>
@@ -95,7 +95,7 @@ const data = await storage.get('data', {
 });
 ```
 
-### set() {#set}
+### set()‎ {#set}
 
 ```typescript
 async set<T = unknown>(
@@ -127,7 +127,7 @@ await storage.set('draft', { status: 'editing' }, {
 
 يحتاج تخزين `secure` الأصلي إلى تسجيل محوّلات Capacitor. ويحتاج التشفير والضغط إلى مثيل مضبوط لهما؛ التفاصيل في أدلة [الإعداد الأصلي](../../guides/platforms/capacitor.md) و[التشفير](../features/encryption.md) و[الضغط](../features/compression.md).
 
-### remove() {#remove}
+### remove()‎ {#remove}
 
 ```typescript
 async remove(key: string, options?: StorageOptions): Promise<void>
@@ -145,7 +145,7 @@ await storage.remove('tempData');
 await storage.remove('draft', { storage: 'indexedDB' });
 ```
 
-### has() {#has}
+### has()‎ {#has}
 
 ```typescript
 async has(key: string, options?: StorageOptions): Promise<boolean>
@@ -167,7 +167,7 @@ if (await storage.has('authToken')) {
 }
 ```
 
-### clear() {#clear}
+### clear()‎ {#clear}
 
 ```typescript
 async clear(options?: ClearOptions & StorageOptions): Promise<void>
@@ -193,7 +193,7 @@ await storage.clear({
 });
 ```
 
-### keys() {#keys}
+### keys()‎ {#keys}
 
 ```typescript
 async keys(
@@ -253,7 +253,7 @@ storage.clearSync();
 - ترمي `getSync` خطأ على قيمة مخزّنة مشفّرة أو مضغوطة. تُقرأ عبر `await storage.get(...)`.
 - تدعم الواجهة المتزامنة TTL والوسوم والبيانات الوصفية.
 
-### importRawSync() {#importrawsync}
+### importRawSync()‎ {#importrawsync}
 
 تتبنى إدخالًا خارجيًا واحدًا من `localStorage` / `sessionStorage`، محددًا بمفتاحه الفعلي الدقيق، في مفتاح Strata، وتحذف الأصل. وهي مسار الترحيل للبيانات التي كتبها شيء غير هذه المكتبة (استدعاء `localStorage.setItem` خام، أو مخزن zustand سابق لـ Strata)، والتي يتعمد الترحيل الضمني للمفاتيح القديمة ألا يتبناها. أُضيفت في `3.1.0`.
 
@@ -272,7 +272,7 @@ storage.getSync<string>('app-theme', { storage: 'localStorage' });            //
 - لا يمكن الاستيراد إلا من `localStorage` و`sessionStorage`. وأي محوّل آخر يرمي `StorageError`.
 - لا يُزال المصدر إلا بعد نجاح الكتابة في الوجهة. ومنذ `3.1.1`، عندما تجعل `keyPrefix: false` المصدر والوجهة المفتاح الفعلي نفسه، يبقى الغلاف المكتوب حديثًا (ISSUE-14).
 
-### size() {#size}
+### size()‎ {#size}
 
 ```typescript
 async size(detailed?: boolean): Promise<SizeInfo>
@@ -295,7 +295,7 @@ const detailed = await storage.size(true);
 console.log('By storage:', detailed.byStorage);
 ```
 
-### query() {#query}
+### query()‎ {#query}
 
 ```typescript
 async query<T = unknown>(
@@ -334,7 +334,7 @@ const results = await storage.query({
 });
 ```
 
-### subscribe() {#subscribe}
+### subscribe()‎ {#subscribe}
 
 ```typescript
 subscribe(
@@ -380,7 +380,7 @@ storage.subscribe(cb, { storage: 'indexedDB' });
 كانت الصيغة غير المحددة **ترمي** `NotSupportedError: Operation 'subscribe' is not supported by indexedDB adapter`، لأن التوزيع لم يكن يتخطى الأماكن التي لا تستطيع الاشتراك، و`indexedDB` مسجل على كل مثيل افتراضي. ولأن الخطأ كان ينتشر خارج الشيفرة التي أعدت الاشتراك، فكثيرًا ما كان يوقف إقلاع التطبيق معه. وكان الحل البديل هو التحديد بـ `{ storage: 'localStorage' }`؛ ولا يزال يعمل، وهو أدق عندما يهم مكان تخزين واحد فقط.
 :::
 
-### export() {#export}
+### export()‎ {#export}
 
 ```typescript
 async export(options?: ExportOptions): Promise<string>
@@ -407,7 +407,7 @@ const userData = await storage.export({
 });
 ```
 
-### import() {#import}
+### import()‎ {#import}
 
 ```typescript
 async import(data: string, options?: ImportOptions): Promise<void>
@@ -433,7 +433,7 @@ await storage.import(partialData, {
 });
 ```
 
-### snapshot() {#snapshot}
+### snapshot()‎ {#snapshot}
 
 ```typescript
 async snapshot(options?: ExportOptions): Promise<string>
@@ -450,7 +450,7 @@ const backup = await storage.snapshot();
 // Persist `backup` to a file, server, or another storage type.
 ```
 
-### restore() {#restore}
+### restore()‎ {#restore}
 
 ```typescript
 async restore(snapshot: string, options?: ImportOptions): Promise<void>
@@ -475,7 +475,7 @@ try {
 
 أدوات الاسترداد كلها (السلامة والكتابة المتينة والنسخ المرآتي والنسخ الاحتياطي التلقائي) في [الاسترداد والسلامة](../features/recovery.md).
 
-### getTTL() {#getttl}
+### getTTL()‎ {#getttl}
 
 ```typescript
 async getTTL(key: string, options?: StorageOptions): Promise<number | null>
@@ -499,7 +499,7 @@ if (ttl && ttl < 60000) {
 }
 ```
 
-### extendTTL() {#extendttl}
+### extendTTL()‎ {#extendttl}
 
 ```typescript
 async extendTTL(
@@ -522,7 +522,7 @@ async extendTTL(
 await storage.extendTTL('session', 3600000);
 ```
 
-### persist() {#persist}
+### persist()‎ {#persist}
 
 ```typescript
 async persist(key: string, options?: StorageOptions): Promise<void>
@@ -539,7 +539,7 @@ async persist(key: string, options?: StorageOptions): Promise<void>
 await storage.persist('importantData');
 ```
 
-### getExpiring() {#getexpiring}
+### getExpiring()‎ {#getexpiring}
 
 ```typescript
 async getExpiring(
@@ -566,7 +566,7 @@ for (const item of expiring) {
 }
 ```
 
-### cleanupExpired() {#cleanupexpired}
+### cleanupExpired()‎ {#cleanupexpired}
 
 ```typescript
 async cleanupExpired(options?: StorageOptions): Promise<number>
@@ -586,7 +586,7 @@ const removed = await storage.cleanupExpired();
 console.log(`Cleaned up ${removed} expired items`);
 ```
 
-### generatePassword() {#generatepassword}
+### generatePassword()‎ {#generatepassword}
 
 ```typescript
 generatePassword(length?: number): string
@@ -605,7 +605,7 @@ generatePassword(length?: number): string
 const password = storage.generatePassword(16);
 ```
 
-### hash() {#hash}
+### hash()‎ {#hash}
 
 ```typescript
 async hash(data: string): Promise<string>
@@ -624,7 +624,7 @@ async hash(data: string): Promise<string>
 const hash = await storage.hash('sensitive-data');
 ```
 
-### getAvailableStorageTypes() {#getavailablestoragetypes}
+### getAvailableStorageTypes()‎ {#getavailablestoragetypes}
 
 ```typescript
 getAvailableStorageTypes(): StorageType[]
@@ -641,7 +641,7 @@ const types = storage.getAvailableStorageTypes();
 // ['indexedDB', 'localStorage', 'sessionStorage', 'memory']
 ```
 
-### getCapabilities() {#getcapabilities}
+### getCapabilities()‎ {#getcapabilities}
 
 ```typescript
 getCapabilities(storage?: StorageType): StorageCapabilities | Record<string, StorageCapabilities>
@@ -664,7 +664,7 @@ const indexedDBCaps = storage.getCapabilities('indexedDB');
 const allCaps = storage.getCapabilities();
 ```
 
-### close() {#close}
+### close()‎ {#close}
 
 ```typescript
 async close(): Promise<void>
@@ -682,7 +682,7 @@ await storage.close();
 
 هذه صادرات على مستوى الوحدة (لا دوال ساكنة في الفئة).
 
-### defineStorage() {#definestorage}
+### defineStorage()‎ {#definestorage}
 
 ```typescript
 function defineStorage(config?: StrataConfig): Strata
@@ -696,7 +696,7 @@ import { defineStorage } from 'strata-storage';
 const storage = defineStorage({ encryption: { enabled: true, password: '…' } });
 ```
 
-### registerWebAdapters() {#registerwebadapters}
+### registerWebAdapters()‎ {#registerwebadapters}
 
 ```typescript
 function registerWebAdapters(strata: Strata): Strata
@@ -704,7 +704,7 @@ function registerWebAdapters(strata: Strata): Strata
 
 تسجل محوّلات memory و`localStorage` و`sessionStorage` وIndexedDB وcookies وCache API على مثيل قائم وتعيده ليتاح تسلسل الاستدعاءات. تستخدمها `defineStorage()` داخليًا؛ وتُستدعى مباشرة لإضافة مجموعة الويب الافتراضية إلى `new Strata(...)` مضبوط يدويًا.
 
-### ensureInitialized() {#ensureinitialized}
+### ensureInitialized()‎ {#ensureinitialized}
 
 ```typescript
 function ensureInitialized(): Promise<void>

@@ -1,7 +1,7 @@
 ---
 title: "مثال Ionic مع Capacitor"
 topics: [ionic, capacitor, angular]
-description: "تجهيز مثيل Strata Storage عندما تصبح منصة Ionic جاهزة: محوّلات الويب من defineStorage() والمحوّلات الأصلية من registerCapacitorAdapters()."
+description: "تجهيز مثيل Strata Storage عندما تصبح منصة Ionic جاهزة: محوّلات الويب من defineStorage()‎ والمحوّلات الأصلية من registerCapacitorAdapters()."
 ---
 
 # مثال تطبيق Ionic

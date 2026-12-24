@@ -4,7 +4,7 @@ sidebar_label: "من @ionic/storage"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
-description: "الانتقال من @ionic/storage إلى Strata Storage: الاستدعاءات متقابلة واحدًا لواحد ما عدا create()، ونسخ المفاتيح الموجودة، ومقارنة المخازن الأصلية والتشفير."
+description: "الانتقال من @ionic/storage إلى Strata Storage: الاستدعاءات متقابلة واحدًا لواحد ما عدا create()‎، ونسخ المفاتيح الموجودة، ومقارنة المخازن الأصلية والتشفير."
 ---
 
 # الانتقال من @ionic/storage

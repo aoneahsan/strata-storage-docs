@@ -328,7 +328,7 @@ class SyncError extends StrataError {
 
 ## الدوال المساعدة {#utility-functions}
 
-### isStrataError() {#isstrataerror}
+### isStrataError()‎ {#isstrataerror}
 
 حارس نوع لأخطاء Strata.
 
@@ -338,7 +338,7 @@ function isStrataError(error: unknown): error is StrataError {
 }
 ```
 
-### isQuotaError() {#isquotaerror}
+### isQuotaError()‎ {#isquotaerror}
 
 حارس نوع لأخطاء الحصة.
 

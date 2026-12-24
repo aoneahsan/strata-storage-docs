@@ -254,8 +254,8 @@
       "body": "2.x کا آغاز ایسے کور سے ہوتا ہے جس کا کوئی رن ٹائم انحصار نہیں۔ آج بھی نہیں ہے۔"
     },
     "2.5.0": {
-      "title": "defineStorage() اور سنکرونس API",
-      "body": "ایک انسٹنس جسے Provider کے بغیر کہیں بھی امپورٹ کیا جا سکے، ساتھ getSync() اور setSync()۔"
+      "title": "defineStorage()‎ اور سنکرونس API",
+      "body": "ایک انسٹنس جسے Provider کے بغیر کہیں بھی امپورٹ کیا جا سکے، ساتھ getSync()‎ اور setSync()‎۔"
     },
     "2.8.0": {
       "title": "MIT کے تحت GitHub پر سب کے لیے",
@@ -345,7 +345,7 @@
   },
   "graph": {
     "website": "Strata Storage ڈاکیومنٹیشن",
-    "websiteDescription": "Strata Storage کی ڈاکیومنٹیشن: کلائنٹ کی طرف کی/ویلیو اسٹوریج، براؤزر اسٹوریج اور iOS اور Android کے Capacitor اڈاپٹرز پر ایک ہی set() اور get() API کے ساتھ۔",
+    "websiteDescription": "Strata Storage کی ڈاکیومنٹیشن: کلائنٹ کی طرف کی/ویلیو اسٹوریج، براؤزر اسٹوریج اور iOS اور Android کے Capacitor اڈاپٹرز پر ایک ہی set()‎ اور get()‎ API کے ساتھ۔",
     "offer": "MIT لائسنس والا npm پیکیج، سب کے لیے مفت۔",
     "source": "بغیر انحصار والی اسٹوریج لائبریری اور Capacitor پلگ اِن، جس کا ایک ہی API localStorage، sessionStorage، IndexedDB، cookies، Cache Storage، URL، SQLite، Preferences، iOS Keychain اور Android Keystore کی انکرپشن پر چلتا ہے؛ AES-GCM انکرپشن، کمپریشن، TTL، کوئریز اور ٹیبز کے درمیان سنک ضرورت پر آن ہوتے ہیں۔",
     "platforms": "ویب براؤزر، iOS اور Android (Capacitor کے ذریعے)"

@@ -1,7 +1,7 @@
 ---
 title: "Ionic Capacitor کی مثال"
 topics: [ionic, capacitor, angular]
-description: "Ionic پلیٹ فارم تیار ہونے پر Strata Storage انسٹنس تیار کریں: ویب اڈاپٹرز defineStorage() سے اور نیٹو اڈاپٹرز registerCapacitorAdapters() سے۔"
+description: "Ionic پلیٹ فارم تیار ہونے پر Strata Storage انسٹنس تیار کریں: ویب اڈاپٹرز defineStorage()‎ سے اور نیٹو اڈاپٹرز registerCapacitorAdapters()‎ سے۔"
 ---
 
 # Ionic ایپ کی مثال

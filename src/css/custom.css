@@ -81,6 +81,10 @@ main p > a:not([class*='button'], [class*='card']) {
 main p, main li:not([class]), .markdown :is(li, blockquote, dd, td), .footer__copyright { max-inline-size: 33em; }
 .footer__copyright { margin-inline: auto; }
 
+main .button { max-width: 100%; white-space: normal; }
+/* Code reads left to right inside a right-to-left sentence, brackets included. */
+[dir='rtl'] :is(code, pre, kbd) { direction: ltr; unicode-bidi: isolate; }
+
 @media (pointer: coarse) {
   /* The menu bar hides these on a phone, so their `display` is left alone. */
   .navbar :is(.navbar__item, .navbar__link) { min-width: 2.75rem; min-height: 2.75rem; align-content: center; }
@@ -91,7 +95,6 @@ main p, main li:not([class]), .markdown :is(li, blockquote, dd, td), .footer__co
   .markdown :is(li, td) > a:only-child:not(.hash-link),
   main :is(h2, h3) > a:is(:first-child, [href^='#']) { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; }
   main .button, main :is(h2, h3) > a[href^='#'] { justify-content: center; }
-  main .button { max-width: 100%; white-space: normal; }
 }
 
 /* The full menu bar starts at 997px and is tight until 1200px: names stay whole, and the search box gives way. */

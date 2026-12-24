@@ -1,5 +1,5 @@
 ---
-description: "استخدام Strata Storage في React: خطافات بلا Provider من createStrataHooks()، والـ Provider التقليدي، وuseStorage للقوائم والكائنات، وقيم مشفّرة."
+description: "استخدام Strata Storage في React: خطافات بلا Provider من createStrataHooks()‎، والـ Provider التقليدي، وuseStorage للقوائم والكائنات، وقيم مشفّرة."
 ---
 
 # أمثلة إطار React
