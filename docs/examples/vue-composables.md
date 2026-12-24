@@ -12,7 +12,7 @@ A Vue composable can wrap one Strata instance for small browser state. This exam
 - [Usage and limits](#usage)
 
 <a id="composable"></a>
-## 🧩 Composable&nbsp;[#](#composable)
+## 🧩 Composable {#composable}
 
 ```typescript
 import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
@@ -70,7 +70,7 @@ export function useStoredValue<T>(key: string, initial: T) {
 ```
 
 <a id="usage"></a>
-## 🔄 Usage and limits&nbsp;[#](#usage)
+## 🔄 Usage and limits {#usage}
 
 Call `useStoredValue('draft-title', '')` from a component's `setup()` and replace the returned `value` through `save()`. `shallowRef` tracks replacement, not deep mutations of an object. Show a pending state until `ready` is true and a retry when `error` is set.
 

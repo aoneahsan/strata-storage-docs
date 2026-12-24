@@ -13,7 +13,7 @@ Storage speed depends on the adapter, browser or device, value size and the rest
 - [Query costs](#query)
 
 <a id="measure"></a>
-## ⏱️ Measure a bounded sample&nbsp;[#](#measure)
+## ⏱️ Measure a bounded sample {#measure}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -40,7 +40,7 @@ const readMilliseconds = performance.now() - readStarted;
 Run this in each target browser with representative values. `writeMilliseconds` and `readMilliseconds` are measurements from that run, not a package-wide speed claim. Clean up the sample keys when the measurement ends.
 
 <a id="path"></a>
-## 🗂️ Choose the storage path&nbsp;[#](#path)
+## 🗂️ Choose the storage path {#path}
 
 `memory` loses values on reload. `localStorage` writes synchronously in the browser. `indexedDB` is an async browser backend. Set the adapter explicitly when your data's persistence matters:
 
@@ -67,6 +67,6 @@ await compressedStorage.set('article', articleText, {
 Replace the sample `articleText` with your application's value. Compare a representative write and read with compression on and off before enabling it for a workload.
 
 <a id="query"></a>
-## 🔎 Query costs&nbsp;[#](#query)
+## 🔎 Query costs {#query}
 
 `storage.query()` scans selected adapter keys and decodes each value before matching. Strata doesn't expose IndexedDB indexes or SQL indexes through its key/value API. Use a server-side query for large or shared datasets; keep local queries bounded and measure them on the target device.

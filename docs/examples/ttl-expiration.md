@@ -13,7 +13,7 @@ A TTL gives a stored value an expiry time. Strata returns `null` after that time
 - [Inspect and change expiry](#inspect)
 
 <a id="expiry"></a>
-## ⏱️ Relative and absolute expiry&nbsp;[#](#expiry)
+## ⏱️ Relative and absolute expiry {#expiry}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -38,7 +38,7 @@ const preview = await storage.get<{ title: string }>('preview', options);
 `ttl` is a duration in milliseconds from the write. `expireAt` is a future `Date` or epoch-millisecond timestamp. A past `expireAt` doesn't create a future expiry; use a relative expression when the example should keep working next year.
 
 <a id="sliding"></a>
-## 🔄 Sliding expiry&nbsp;[#](#sliding)
+## 🔄 Sliding expiry {#sliding}
 
 ```typescript
 const slidingStorage = defineStorage({
@@ -60,7 +60,7 @@ const draft = await slidingStorage.get<string>('draft', {
 With `slidingTTL` and a configured `defaultTTL`, each successful read of an unexpired value refreshes its expiry. A per-write `sliding: true` flag alone does not supply the duration needed for a later read to extend it.
 
 <a id="inspect"></a>
-## 🔎 Inspect and change expiry&nbsp;[#](#inspect)
+## 🔎 Inspect and change expiry {#inspect}
 
 ```typescript
 const remainingMs = await storage.getTTL('preview', options);

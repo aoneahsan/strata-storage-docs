@@ -12,7 +12,7 @@ Strata Storage can hold pending writes. It doesn't supply a server, conflict pol
 - [Recovery boundaries](#boundaries)
 
 <a id="outbox"></a>
-## 🔄 Queue and replay&nbsp;[#](#outbox)
+## 🔄 Queue and replay {#outbox}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -65,7 +65,7 @@ async function replayDrafts(): Promise<void> {
 `/api/drafts` stands for your own authenticated endpoint. It must deduplicate `Idempotency-Key` and return 2xx only after it has accepted the write; a 4xx/5xx response leaves the local record queued. Call `replayDrafts()` on startup, resume and a possible reconnection. An `online` event is a hint, not proof that the request will succeed.
 
 <a id="boundaries"></a>
-## ⚠️ Recovery boundaries&nbsp;[#](#boundaries)
+## ⚠️ Recovery boundaries {#boundaries}
 
 Each operation has its own storage key, so replay doesn't replace a whole queue and erase writes added during the loop. Two tabs can still replay the same key, and a crash can happen after server success but before local removal. Server idempotency handles both cases. For concurrent edits of the same draft, define a revision and conflict policy on the server; this example does not resolve them.
 

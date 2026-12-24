@@ -13,7 +13,7 @@ description: "Handle Strata Storage failures: catch a failed write, try persiste
 - [Encryption failures](#encryption)
 
 <a id="write"></a>
-## ⚠️ Handle a failed write&nbsp;[#](#write)
+## ⚠️ Handle a failed write {#write}
 
 ```typescript
 import {
@@ -45,7 +45,7 @@ async function saveDraft(title: string): Promise<'saved' | 'retry'> {
 A `null` read isn't a write error, and a failed write shouldn't be presented as saved. Store a draft in memory only if losing it on reload is acceptable.
 
 <a id="fallback"></a>
-## 🗂️ Try persistent adapters in order&nbsp;[#](#fallback)
+## 🗂️ Try persistent adapters in order {#fallback}
 
 The `storage` option can list adapters by availability, but a write failure after selection is not a promise to retry the next backend. To handle write failures, attempt each adapter yourself:
 
@@ -69,7 +69,7 @@ async function saveWithFallback(value: string): Promise<StorageType> {
 Record the returned adapter if later reads must target the same place. A browser may deny both paths.
 
 <a id="encryption"></a>
-## 🔐 Encryption failures&nbsp;[#](#encryption)
+## 🔐 Encryption failures {#encryption}
 
 An encrypted read needs the same user-supplied password used for the write. Configure encryption on the instance before using `encrypt: true`; see the [encryption guide](../guides/features/encryption.md). `EncryptionError` lets you offer a password retry without treating the value as absent.
 

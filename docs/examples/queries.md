@@ -13,7 +13,7 @@ Strata Storage's `query()` reads values from the selected adapter and matches fi
 - [Limits](#limits)
 
 <a id="round-trip"></a>
-## 🔎 A browser round-trip&nbsp;[#](#round-trip)
+## 🔎 A browser round-trip {#round-trip}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -38,7 +38,7 @@ const active = await storage.query<{
 The object passed to `query()` names value fields directly. Use `status`, not `value.status`; the returned `key` is outside the value and isn't a condition field.
 
 <a id="operators"></a>
-## 🧭 Operators and result options&nbsp;[#](#operators)
+## 🧭 Operators and result options {#operators}
 
 ```typescript
 const adultsInTeam = await storage.query<{
@@ -62,6 +62,6 @@ Supported comparisons include `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`,
 `sort`, `skip` and `limit` shape the returned array after matching. `select` projects value fields. The result remains an array of `{ key, value }` records.
 
 <a id="limits"></a>
-## ⚠️ Limits&nbsp;[#](#limits)
+## ⚠️ Limits {#limits}
 
 `query()` scans selected adapter keys and decodes their values. The `indexedDB` and `sqlite` adapters don't expose database indexes through `StrataConfig`. For large or shared datasets, query and aggregate on your server; this client-side API is for bounded local data.

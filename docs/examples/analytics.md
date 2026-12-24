@@ -13,7 +13,7 @@ Strata Storage is a local key/value layer, not an analytics provider. You can us
 - [Query and clear local records](#query)
 
 <a id="record"></a>
-## 📝 Record an event&nbsp;[#](#record)
+## 📝 Record an event {#record}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -46,7 +46,7 @@ async function trackPageView(hasConsent: boolean): Promise<void> {
 The event stores a path, not the full URL with query parameters. The 7-day TTL bounds the local queue; an event that expires before delivery is lost. Choose retention from your product's privacy policy and operational needs.
 
 <a id="replay"></a>
-## 📤 Replay the outbox&nbsp;[#](#replay)
+## 📤 Replay the outbox {#replay}
 
 ```typescript
 async function sendPendingEvents(): Promise<void> {
@@ -76,7 +76,7 @@ async function sendPendingEvents(): Promise<void> {
 `/api/analytics` is your own endpoint. It must validate the event, enforce consent and deduplicate the operation ID before accepting it. A failed HTTP status leaves the event queued. Aggregate counts and charts on the server; a client-side scan of local events cannot represent all users.
 
 <a id="query"></a>
-## 🔎 Query and clear local records&nbsp;[#](#query)
+## 🔎 Query and clear local records {#query}
 
 ```typescript
 const docsViews = await storage.query<PageEvent>({

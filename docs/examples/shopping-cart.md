@@ -12,7 +12,7 @@ A cart in `localStorage` can survive a browser reload. It is a draft of the shop
 - [Limits](#limits)
 
 <a id="cart"></a>
-## 🛒 Save and read a cart&nbsp;[#](#cart)
+## 🛒 Save and read a cart {#cart}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -53,7 +53,7 @@ async function clearCart(): Promise<void> {
 `readCart()` returns an empty cart when the key is absent. Surface write failures to the shopper before saying an item was saved.
 
 <a id="limits"></a>
-## ⚠️ Limits&nbsp;[#](#limits)
+## ⚠️ Limits {#limits}
 
 A cart update is a read followed by a write, not an atomic transaction. Two tabs can race and overwrite each other's changes. If a shopper signs in or checks out, merge and validate the cart on your server with a conflict policy; don't treat `localStorage` as shared account state.
 

@@ -12,7 +12,7 @@ An Angular service can own one Strata instance and expose the operations your co
 - [Subscriptions and limits](#subscriptions)
 
 <a id="service"></a>
-## 🧩 Draft service&nbsp;[#](#service)
+## 🧩 Draft service {#service}
 
 ```typescript
 import { Injectable } from '@angular/core';
@@ -59,7 +59,7 @@ export class DraftStorageService {
 Inject `DraftStorageService` into a component, call its async methods and show a pending or failure state around writes. `load()` returns `null` for a missing draft. The service uses only public methods; it never reaches into a private `.storage` field from another class.
 
 <a id="subscriptions"></a>
-## 🔄 Subscriptions and limits&nbsp;[#](#subscriptions)
+## 🔄 Subscriptions and limits {#subscriptions}
 
 `subscribe()` returns an unsubscribe function. A component that registers a callback should call it when the component is destroyed. The `localStorage` adapter emits local writes and browser storage events from other tabs. The `indexedDB` adapter does not advertise change observation, so don't move this subscription to IndexedDB and assume it will fire.
 

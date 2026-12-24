@@ -10,7 +10,7 @@ description: "Install Strata Storage, then write, read and remove your first val
 Your first `set()` needs an available adapter. The `storage` instance in `strata-storage/default` registers the standard web adapters and initialises on first use. You don't construct or initialise it.
 
 <a id="install"></a>
-## 📦 Install&nbsp;[#](#install)
+## 📦 Install {#install}
 
 ```bash
 yarn add strata-storage
@@ -19,7 +19,7 @@ yarn add strata-storage
 The package is ESM-only and requires [Node 24.13 or later](https://github.com/aoneahsan/strata-storage/blob/main/package.json) in your toolchain. It has no runtime dependencies. React, Vue, Angular, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements.
 
 <a id="write-and-read-a-value"></a>
-## 🛠️ Write and read a value&nbsp;[#](#write-and-read-a-value)
+## 🛠️ Write and read a value {#write-and-read-a-value}
 
 ```typescript
 import { storage } from 'strata-storage/default';
@@ -38,7 +38,7 @@ The default preference order is `localStorage`, `indexedDB`, `sessionStorage`, t
 `get<T>()` returns `T | null` when you supply `T`; without it the result is `unknown | null`. The type parameter describes your data to TypeScript. It does not validate stored data at runtime.
 
 <a id="configure-one-instance-for-your-app"></a>
-## ⚙️ Configure one instance for your app&nbsp;[#](#configure-one-instance-for-your-app)
+## ⚙️ Configure one instance for your app {#configure-one-instance-for-your-app}
 
 Use `defineStorage()` when you need a different adapter preference or feature set. It registers the standard web adapters and initialises lazily, just like `storage`.
 
@@ -56,7 +56,7 @@ const theme = await appStorage.get<string>('theme');
 `defaultStorages` sets preference order; it does **not** limit which adapters are registered. To exclude an adapter, use `adapters: { <name>: false }` in the configuration. [Configuration](/configuration) explains adapter options and the `strata:` key prefix used by `localStorage` and `sessionStorage` since 3.0.
 
 <a id="choose-a-framework-or-native-guide"></a>
-## 📱 Choose a framework or native guide&nbsp;[#](#choose-a-framework-or-native-guide)
+## 📱 Choose a framework or native guide {#choose-a-framework-or-native-guide}
 
 The core API works without a provider. For a framework, create an instance with `defineStorage()` and bind it:
 
@@ -67,7 +67,7 @@ The core API works without a provider. For a framework, create an instance with 
 On iOS and Android, register the Capacitor adapters, run `yarn cap sync`, and verify reads and writes on a device. A browser test does not exercise Keychain, Android Keystore encryption, SQLite or the native filesystem. Follow the [device verification guide](/guides/platforms/device-verification).
 
 <a id="explore-feature-guides-and-limits"></a>
-## 🎛️ Explore feature guides and limits&nbsp;[#](#explore-feature-guides-and-limits)
+## 🎛️ Explore feature guides and limits {#explore-feature-guides-and-limits}
 
 - [Encryption](/guides/features/encryption) and [compression](/guides/features/compression) are opt-in and use the asynchronous API.
 - [Expiry](/api/features/ttl) supports absolute or sliding TTL.
@@ -76,6 +76,6 @@ On iOS and Android, register the Capacitor adapters, run `yarn cap sync`, and ve
 - If one browser app only needs `localStorage`, use it directly.
 
 <a id="api-reference"></a>
-## ➡️ API reference&nbsp;[#](#api-reference)
+## ➡️ API reference {#api-reference}
 
 Open the [API reference](/api/core/strata) for method and option contracts, or try the [basic usage examples](/examples/basic-usage) for another round-trip.

@@ -10,6 +10,7 @@
  *   links to a section work in every language.
  *
  * `docusaurus write-translations --locale en` runs first and leaves the English labels in `i18n/en`, removed at the end.
+ * `--labels=<folder>` reads a copy of them instead, so several languages can be checked at the same time.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -26,6 +27,10 @@ const released = [...(/RELEASED_LOCALES[^=]*= \[([^\]]*)\]/.exec(readFileSync(at
 /** Names, code and addresses that read the same in every language. */
 const same = JSON.parse(readFileSync(at('src/i18n/same-in.json'), 'utf8')) as { texts: string[]; patterns: string[] };
 const isSame = (text: string): boolean => !/\p{L}{2}/u.test(text) || same.texts.includes(text) || same.patterns.some((pattern) => new RegExp(`^(?:${pattern})$`).test(text));
+
+const args = process.argv.slice(2);
+const copied = args.find((arg) => arg.startsWith('--labels='))?.slice('--labels='.length);
+const labels = copied ? path.resolve(copied) : at('i18n/en');
 
 const problems: string[] = [];
 const sorted = (text: string, pattern: RegExp): string => [...text.matchAll(pattern)].map((m) => m[0]).sort().join(' ');
@@ -56,7 +61,7 @@ function checkTree(where: string, english: unknown, theirs: unknown): void {
 const json = (file: string): Record<string, unknown> => (existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>) : {});
 
 function checkLabels(code: string, file: string): void {
-  const english = json(at('i18n/en', file)) as Record<string, { message: string }>;
+  const english = json(path.join(labels, file)) as Record<string, { message: string }>;
   const theirs = json(at('i18n', code, file)) as Record<string, { message?: string }>;
   const themed = json(at('node_modules/@docusaurus/theme-translations/locales', code, 'theme-common.json')) as Record<string, string>;
   for (const [key, { message }] of Object.entries(english)) {
@@ -67,13 +72,14 @@ function checkLabels(code: string, file: string): void {
   for (const key of Object.keys(theirs)) if (!(key in english)) problems.push(`${file} ${key}: not in English`);
 }
 
-interface Page { front: Map<string, string>; headings: { line: number; level: number; text: string; id: string }[]; code: string[]; inline: string; links: string; rows: string }
+interface Page { front: Map<string, string>; prose: string[]; headings: { line: number; level: number; text: string; id: string }[]; code: string[]; inline: string; links: string; rows: string }
 
 /** A page as the parts a translation must keep. */
 function readPage(source: string): Page {
   const [, frontText = '', body = ''] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source) ?? ['', '', source];
   const front = new Map([...frontText.matchAll(/^(\w+):[ \t]*(.*)$/gm)].map(([, key, value]) => [key, value.replace(/^["']|["']$/g, '')]));
-  const page: Page = { front, headings: [], code: [], inline: '', links: '', rows: '' };
+  const page: Page = { front, prose: [], headings: [], code: [], inline: '', links: '', rows: '' };
+  const bodyStart = source.slice(0, source.length - body.length).split('\n').length - 1;
   const slugger = createSlugger();
   const prose: string[] = [];
   let fence: string | null = null;
@@ -87,12 +93,13 @@ function readPage(source: string): Page {
     if (mark) { fence = mark; page.code.push(`${text}\n`); return; }
     prose.push(text);
     const heading = /^(#{1,6})\s+(.*?)(?:\s*\{#([\w-]+)\})?\s*$/.exec(text);
-    if (!heading || line < source.length - body.length && line <= frontText.split('\n').length && frontText !== '') return;
+    if (!heading || line < bodyStart) return;
     const plain = heading[2].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '');
     page.headings.push({ line, level: heading[1].length, text: heading[2], id: heading[3] ?? slugger.slug(plain) });
   });
   const text = prose.join('\n').replace(/^---\n[\s\S]*?\n---\n/, '');
-  page.inline = [...text.matchAll(/`([^`\n]+)`/g)].map((m) => m[1]).sort().join('\n');
+  page.prose = text.split('\n').map((line) => line.trim());
+  page.inline = [...new Set([...text.matchAll(/`([^`\n]+)`/g)].map((m) => m[1]))].sort().join('\n');
   page.links = [...text.matchAll(/\]\(([^)\s]+)/g), ...text.matchAll(/(?:href|to)="([^"]+)"/g)].map((m) => m[1]).sort().join('\n');
   page.rows = [...text.matchAll(/^\|.*$/gm)].map((m) => (m[0].match(/(?<!\\)\|/g) ?? []).length).join(' ');
   return page;
@@ -119,6 +126,8 @@ function checkPage(name: string, english: Page, theirs: Page): void {
   else english.code.forEach((block, index) => { if (block !== theirs.code[index]) problems.push(`${name}: code block ${index + 1} changed`); });
   if (english.inline !== theirs.inline) problems.push(`${name}: code in the text differs (${firstDifference(english.inline, theirs.inline)})`);
   if (english.links !== theirs.links) problems.push(`${name}: links differ (${firstDifference(english.links, theirs.links)})`);
+  const untouched = english.prose.filter((line) => theirs.prose.includes(line) && (line.replace(/`[^`]*`|\]\([^)]*\)|<[^>]+>|https?:\S+/g, ' ').match(/\p{L}{3,}/gu) ?? []).length > 5);
+  if (untouched.length > 0) problems.push(`${name}: ${untouched.length} line(s) still English, "${untouched[0].slice(0, 70)}"`);
   if (english.rows !== theirs.rows) problems.push(`${name}: tables differ`);
 }
 
@@ -128,7 +137,7 @@ const hash = (text: string): string => createHash('sha256').update(text).digest(
 
 function check(code: string, accept: boolean): void {
   checkTree('words.json', json(at('src/words/en.json')), json(at('i18n', code, 'words.json')));
-  for (const file of (readdirSync(at('i18n/en'), { recursive: true }) as string[]).filter((name) => name.endsWith('.json'))) checkLabels(code, file);
+  for (const file of (readdirSync(labels, { recursive: true }) as string[]).filter((name) => name.endsWith('.json'))) checkLabels(code, file);
   const sourcesFile = at('i18n', code, 'sources.json');
   const sources = json(sourcesFile) as Record<string, string>;
   const now: Record<string, string> = {};
@@ -142,7 +151,7 @@ function check(code: string, accept: boolean): void {
       const [english, translated] = [readPage(source), readPage(theirs)];
       const before = problems.length;
       checkPage(page, english, translated);
-      now[page] = hash(source);
+      now[page] = accept && problems.length > before ? '' : hash(source);
       if (accept && problems.length === before) {
         const lines = theirs.split('\n');
         translated.headings.forEach(({ line, level, text }, index) => { if (level > 1) lines[line] = `${'#'.repeat(level)} ${text} {#${english.headings[index].id}}`; });
@@ -153,19 +162,18 @@ function check(code: string, accept: boolean): void {
       if (!existsSync(at(dir, name))) problems.push(`${dir}/${name}: not in English`);
     }
   }
-  if (accept) writeFileSync(sourcesFile, `${JSON.stringify(now, null, 2)}\n`);
+  if (accept) writeFileSync(sourcesFile, `${JSON.stringify(Object.fromEntries(Object.entries(now).filter(([, value]) => value !== '')), null, 2)}\n`);
 }
 
-const args = process.argv.slice(2);
 const codes = args.filter((arg) => !arg.startsWith('--'));
 for (const code of codes.length > 0 ? codes : released) {
   const before = problems.length;
   check(code, args.includes('--accept'));
   for (let index = before; index < problems.length; index += 1) problems[index] = `${code}: ${problems[index]}`;
 }
-rmSync(at('i18n/en'), { recursive: true, force: true });
+if (!copied) rmSync(labels, { recursive: true, force: true });
 if (problems.length > 0) {
-  process.stderr.write(`i18n: ${problems.length} problem(s)\n${problems.slice(0, 120).join('\n')}\n`);
+  process.stderr.write(`i18n: ${problems.length} problem(s)\n${problems.slice(0, copied ? undefined : 120).join('\n')}\n`);
   process.exit(1);
 }
 process.stdout.write(`i18n: ${(codes.length > 0 ? codes : released).join(', ') || 'English only'}: nothing missing\n`);

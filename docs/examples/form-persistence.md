@@ -13,7 +13,7 @@ A local draft can restore small text fields after a reload. It doesn't submit th
 - [Recovery boundary](#boundary)
 
 <a id="draft"></a>
-## 📝 Draft operations&nbsp;[#](#draft)
+## 📝 Draft operations {#draft}
 
 ```typescript
 import { defineStorage } from 'strata-storage';
@@ -43,7 +43,7 @@ async function discardDraft(): Promise<void> {
 Call `loadDraft()` before filling the form fields. `null` means there is no saved draft. Await `saveDraft()` before telling the user that the draft is saved.
 
 <a id="schedule"></a>
-## ⏱️ Schedule a save&nbsp;[#](#schedule)
+## ⏱️ Schedule a save {#schedule}
 
 ```typescript
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -68,6 +68,6 @@ function stopDraftAutoSave(): void {
 Call `scheduleDraftSave()` after a field changes and `stopDraftAutoSave()` when the form view closes. The queued Promise serializes writes so an older save doesn't finish after a newer one. A write can still fail; keep the form visible and show a retry instead of claiming success.
 
 <a id="boundary"></a>
-## ⚠️ Recovery boundary&nbsp;[#](#boundary)
+## ⚠️ Recovery boundary {#boundary}
 
 `localStorage` quota and availability vary by browser. Test restore after reload and after a failed write. Form submission is confirmed by your server, and a file upload needs its own server-issued upload ID and retry protocol; a stored progress percentage cannot resume bytes by itself.
