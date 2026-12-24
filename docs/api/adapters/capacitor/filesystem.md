@@ -172,11 +172,9 @@ Files are placed in `Context.getFilesDir()`, the app-internal private storage
 area. No filesystem permissions are required (no `READ_EXTERNAL_STORAGE` or
 `WRITE_EXTERNAL_STORAGE`).
 
-`androidx.security:security-crypto 1.1.0` (stable) is required for v2.6.0 —
-this dependency is used by the Secure adapter, not the Filesystem adapter, but
-both live in the same Gradle build. The Filesystem adapter itself stores values
-as plain JSON without additional OS-level encryption. For sensitive data, use the
-[Secure adapter](./secure.md) instead.
+The Filesystem adapter stores values as plain JSON, with no encryption of its
+own. For sensitive data, use the [Secure adapter](./secure.md), which encrypts
+each entry with a key held in the Android Keystore.
 
 ## Use Cases
 

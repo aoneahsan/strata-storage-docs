@@ -248,7 +248,7 @@ const config: Config = {
             '@id': `${SITE_URL}/#software`,
             name: 'Strata Storage',
             description:
-              'Zero-dependency storage library and Capacitor plugin with one API across localStorage, sessionStorage, IndexedDB, cookies, Cache Storage, the URL, SQLite, Preferences and Keychain/EncryptedSharedPreferences, with opt-in AES-GCM encryption, compression, TTL, queries and cross-tab sync.',
+              'Zero-dependency storage library and Capacitor plugin with one API across localStorage, sessionStorage, IndexedDB, cookies, Cache Storage, the URL, SQLite, Preferences, the iOS Keychain and Android Keystore encryption, with opt-in AES-GCM encryption, compression, TTL, queries and cross-tab sync.',
             codeRepository: GITHUB_URL,
             programmingLanguage: ['TypeScript', 'Swift', 'Java'],
             runtimePlatform: ['Web', 'Android', 'iOS', 'Capacitor'],

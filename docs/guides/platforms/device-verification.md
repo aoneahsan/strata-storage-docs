@@ -4,15 +4,13 @@ topics: [capacitor, ios, android, testing]
 description: "Verify Strata Storage's native adapters on an installed iOS or Android app: host app setup on Capacitor 9, syncing, and the write, read and restart checks."
 ---
 
-# Device Verification Guide — Native Storage (v2.6.0)
+# Check native storage on a device
 
 > **Audience:** The package author (or a contributor who has Xcode and Android Studio available).
 >
 > **Purpose:** The quality gates (typecheck + build + lint) cover the JS/TS layer but cannot reach the native bridge. Every change to the iOS Swift or Android Java code must be verified by hand on a simulator or real device. This guide gives you the exact steps and the expected results so nothing is skipped.
 >
-> **v2.6.0 scope:** SQLite multi-store isolation, value round-trip shape, `size(true)` response, the new Filesystem backend, and `androidx.security 1.1.0` on Android.
-
-For the current 5.x release, use a Capacitor 9 host with Android API 26 or newer, compile SDK 37, or iOS 16 or newer. The storage operations in this matrix still apply; the native setup below uses the current platform floors.
+> **Covers 5.x:** a Capacitor 9 host with Android API 26 or newer and compile SDK 37, or iOS 16 or newer.
 
 ---
 
@@ -24,7 +22,7 @@ For the current 5.x release, use a Capacitor 9 host with Android API 26 or newer
    - [3.1 Preferences (UserDefaults / SharedPreferences)](#31-preferences-userdefaults--sharedpreferences)
    - [3.2 Secure (Keychain / Android Keystore)](#32-secure-keychain--android-keystore)
    - [3.3 SQLite](#33-sqlite)
-   - [3.4 Filesystem (new in v2.6.0)](#34-filesystem-new-in-v260)
+   - [3.4 Filesystem](#34-filesystem)
    - [3.5 `isAvailable` per storage type](#35-isavailable-per-storage-type)
 4. [Expected-vs-actual checklist](#4-expected-vs-actual-checklist)
 5. [Troubleshooting](#5-troubleshooting)
@@ -253,11 +251,24 @@ console.log('PASS secure persistence');
 | `get` after `remove` | Returns `null` |
 | `get` after app restart | Returns the exact secret string (Keychain / Android Keystore survived the restart) |
 
+#### 3.2b Android: upgrading from 4.x
+
+Version 4.x kept secure values in Jetpack's `EncryptedSharedPreferences`. 5.x keeps them in its own file, encrypted with keys from the Android Keystore, and moves each old value the first time it is read.
+
+1. Install a build of the host app that uses `strata-storage@4.0.1` and write `secure_token` with the snippet above.
+2. Install a build that uses 5.x over it. Do not uninstall in between, because that deletes the data.
+3. Read `secure_token`. It must return the same secret.
+4. Force-stop the app, open it again and read once more. The value now comes from the new file.
+
+#### 3.2c Android: after a restore
+
+A backup can bring back the encrypted file but never its key. Read a secure value on the restored install: `get()` must reject with `StorageReadError` (`code: 'STORAGE_READ_FAILED'`). A `null` here would mean "nothing stored", which is not true.
+
 ---
 
 ### 3.3 SQLite
 
-SQLite receives the most changes in v2.6.0. There are four things to verify: (a) the full `StorageValue` wrapper survives a round-trip, (b) TTL expiry returns null after the deadline, (c) two adapter instances with different `database`/`table` do not share data, and (d) `size(true)` returns the `detailed` breakdown.
+There are four things to verify: (a) the full `StorageValue` wrapper survives a round-trip, (b) TTL expiry returns null after the deadline, (c) two adapter instances with different `database`/`table` do not share data, and (d) `size(true)` returns the `detailed` breakdown.
 
 #### 3.3a Value round-trip with tags, TTL, and metadata
 
@@ -302,7 +313,7 @@ async function testSqliteRoundTrip() {
 }
 ```
 
-**What is being verified:** Before v2.6.0 the native `get` handler returned the raw column bytes rather than the full `StorageValue<T>` object. The JS adapter does `result.value as StorageValue<T>` — if native sends back only the inner value, all the shape checks above fail.
+**What is being verified:** the native `get` handler returns the full `StorageValue<T>` object, not the raw column bytes. The JS adapter does `result.value as StorageValue<T>` — if native sends back only the inner value, all the shape checks above fail.
 
 #### 3.3b TTL expiry
 
@@ -335,7 +346,7 @@ async function testSqliteTtl() {
 }
 ```
 
-#### 3.3c Multi-store isolation (new in v2.6.0)
+#### 3.3c Multi-store isolation
 
 This is the core of the multi-store contract: two `SqliteAdapter` instances with different `database` or `table` parameters must map to separate physical tables and never bleed data into each other.
 
@@ -380,7 +391,7 @@ async function testSqliteMultiStore() {
 }
 ```
 
-**What is being verified:** Before v2.6.0 the `database` and `table` parameters were passed through the JS adapter but the native handler ignored them, mapping every adapter to the same `strata_storage.db / storage` table. Both stores would return whichever value was written last. After the fix, `alpha.db` and `beta.db` are distinct files on disk.
+**What is being verified:** the native handler uses the `database` and `table` it is given, so `alpha.db` and `beta.db` are distinct files on disk. If it ignored them, both stores would return whichever value was written last.
 
 #### 3.3d `size(true)` shape
 
@@ -403,7 +414,7 @@ async function testSqliteDetailedSize() {
   console.assert(typeof info.count === 'number', 'FAIL sqlite size: count not a number');
   console.assert(info.count >= 2, 'FAIL sqlite size: count below 2 after seeding');
 
-  // v2.6.0 contract — these must be populated when detailed=true
+  // These must be populated when detailed=true
   console.assert(info.detailed !== undefined, 'FAIL sqlite size: detailed undefined');
   console.assert(typeof info.detailed?.keys === 'number', 'FAIL sqlite size: detailed.keys not a number');
   console.assert(typeof info.detailed?.values === 'number', 'FAIL sqlite size: detailed.values not a number');
@@ -436,7 +447,7 @@ Exact byte values will vary by device and row content; what matters is that all 
 
 ---
 
-### 3.4 Filesystem (new in v2.6.0)
+### 3.4 Filesystem
 
 **Native backing:** one JSON file per key, written under a dedicated subdirectory of the app's sandboxed storage:
 
@@ -560,6 +571,8 @@ Print or copy this table. Tick each cell as you work through the test matrix on 
 | **Secure — set / get** | ☐ | ☐ | ☐ | ☐ |
 | **Secure — remove** | ☐ | ☐ | ☐ | ☐ |
 | **Secure — persistence across restart** | ☐ | ☐ | ☐ | ☐ |
+| **Secure — a value written by 4.x reads after the upgrade** | — | — | ☐ | ☐ |
+| **Secure — after a restore, `get` throws and does not return null** | — | — | ☐ | ☐ |
 | **SQLite — value round-trip (wrapper shape)** | ☐ | ☐ | ☐ | ☐ |
 | **SQLite — TTL expiry returns null** | ☐ | ☐ | ☐ | ☐ |
 | **SQLite — multi-store isolation** | ☐ | ☐ | ☐ | ☐ |
@@ -570,7 +583,6 @@ Print or copy this table. Tick each cell as you work through the test matrix on 
 | **Filesystem — size** | ☐ | ☐ | ☐ | ☐ |
 | **Filesystem — clear** | ☐ | ☐ | ☐ | ☐ |
 | **Filesystem — file visible in Documents dir** | ☐ | ☐ | ☐ | ☐ |
-| **Android: androidx.security 1.1.0 Gradle sync** | — | — | ☐ | ☐ |
 
 ---
 
@@ -580,9 +592,9 @@ Print or copy this table. Tick each cell as you work through the test matrix on 
 
 The JavaScript layer receives `undefined` from all native calls when the `CAP_PLUGIN` macro in `StrataStoragePlugin.m` is missing a method or the file was not compiled into the native target. Check:
 
-1. Open `ios/Plugin/StrataStoragePlugin.m` and confirm the method you are calling appears in the `CAP_PLUGIN(StrataStoragePlugin, "StrataStorage", ...)` block. The full list for v2.6.0 should be:
+1. Open `ios/Plugin/StrataStoragePlugin.m` and confirm the method you are calling appears in the `CAP_PLUGIN(StrataStoragePlugin, "StrataStorage", ...)` block. The full list should be:
    ```
-   isAvailable, get, set, remove, clear, keys, size, query,
+   isAvailable, get, set, remove, clear, keys, size, query, cleanupExpired,
    getUserDefaults, setUserDefaults, getKeychain, setKeychain
    ```
    Filesystem operations go through the generic `get/set/remove/clear/keys/size` methods with `storage: 'filesystem'` — they do not require separate CAP_PLUGIN entries.
@@ -610,24 +622,17 @@ android {
 }
 ```
 
-### Android: Gradle sync error `Could not resolve androidx.security:security-crypto:1.1.0`
+### Android: `StorageReadError` for a key that is "not on this device"
 
-Ensure the `google()` repository is listed in `android/build.gradle` (project-level):
+The app's data came back from a backup, and Android never backs up the key that encrypted it. Those values cannot be read again. Clear the secure store and have the person sign in once more:
 
-```groovy
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
+```typescript
+await storage.clear({ storage: 'secure' });
 ```
-
-Then run **File > Sync Project with Gradle Files**.
 
 ### SQLite multi-store: both stores return the same value
 
-The native `get`/`set`/`clear`/`keys` handlers receive `database` and `table` from the JS options object. If both stores still collide after the v2.6.0 update, log the raw Capacitor call options in the native handler to confirm the parameters arrive. On Android this is `call.getString("database")` in the Java handler; on iOS it is `call.getString("database")` in the Swift handler. A `nil` return means the JS adapter is not passing the parameter.
+The native `get`/`set`/`clear`/`keys` handlers receive `database` and `table` from the JS options object. If both stores still collide, log the raw Capacitor call options in the native handler to confirm the parameters arrive. On Android this is `call.getString("database")` in the Java handler; on iOS it is `call.getString("database")` in the Swift handler. A `nil` return means the JS adapter is not passing the parameter.
 
 ### Filesystem: `isAvailable()` returns `false`
 
@@ -637,6 +642,3 @@ The `FilesystemAdapter.isAvailable()` calls `StrataStorage.isAvailable({ storage
 
 Clean derived data — in Xcode go to **Product > Clean Build Folder** (⇧⌘K), delete `~/Library/Developer/Xcode/DerivedData`, then rebuild. If the class is still not found, confirm `StrataStoragePlugin.swift` is included in the target's **Compile Sources** build phase.
 
----
-
-*Last updated: 2026-05-27 — covers strata-storage v2.6.0 native changes.*
