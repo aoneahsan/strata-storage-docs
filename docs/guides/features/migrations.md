@@ -335,7 +335,7 @@ try {
 }
 ```
 
-> Strata also ships opt-in disaster-recovery features (`snapshot()` / `restore()`) at the `Strata` level — see the disaster-recovery guide.
+> Strata also ships opt-in disaster-recovery features (`snapshot()` / `restore()`) at the `Strata` level — see the [recovery reference](../../api/features/recovery.md).
 
 ### 3. Re-wrap Transformed Values
 

@@ -399,13 +399,13 @@ class CachedQuery {
 1. **No Joins**: Cannot join data across keys
 2. **No Aggregation**: No sum, avg, count operations
 3. **Memory Constraints**: Large result sets can impact performance
-4. **Adapter Support**: Not all adapters support all query features
+4. **No Indexes**: Every query reads and decodes every record in the store
 
 ## Best Practices
 
 1. **Use Key Prefixes**: Filter by key pattern when possible
 2. **Limit Results**: Always use limits for large datasets
-3. **Index Fields**: Create indexes for frequently queried fields
+3. **Read by Key**: Use `get()` when you already know the key
 4. **Cache Results**: Cache query results when appropriate
 5. **Test Performance**: Profile queries with large datasets
 

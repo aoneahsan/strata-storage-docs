@@ -27,7 +27,6 @@ const storage = defineStorage({
   sync: {
     enabled: true,
     storages: ['localStorage', 'indexedDB'], // Storages to keep in sync (optional)
-    interval: 0 // Polling interval in ms; 0 = event-driven only (optional)
   }
 });
 
@@ -39,7 +38,6 @@ const storage = defineStorage({
 interface SyncConfig {
   enabled?: boolean; // Enable/disable sync
   storages?: StorageType[]; // Which storages participate in sync
-  interval?: number; // Polling interval in ms (default: 0 = event-driven)
   conflictResolution?: 'latest' | 'merge' | ((conflicts: unknown[]) => unknown);
   // How to resolve concurrent writes (default: 'latest')
 }

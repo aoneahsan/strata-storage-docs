@@ -163,17 +163,10 @@ await storage.set('highly_sensitive', data, {
 - Requires HTTPS in production
 - SubtleCrypto not available in insecure contexts
 
-### iOS Platform
+### iOS and Android
 
-- Can combine with Keychain for key storage
-- Hardware encryption available
-- Biometric protection possible
-
-### Android Platform
-
-- Android Keystore integration
-- Hardware-backed keys on supported devices
-- Fingerprint/PIN protection
+- Encryption runs in the app's WebView with the same Web Crypto code as in a browser.
+- To keep a value in iOS Keychain or under a key in the Android Keystore, use the `secure` adapter. It is a separate feature, and Strata adds no biometric prompt to either.
 
 ## Error Handling
 

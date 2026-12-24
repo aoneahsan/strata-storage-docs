@@ -46,7 +46,7 @@ const storage = defineStorage({
 });
 ```
 
-`sync` accepts `enabled`, `storages`, `interval` and `conflictResolution` (`'latest'`, `'merge'`, or a callback). There is no per-call `syncEnabled` option or top-level `onLog` hook. If a key must stay local, put it in a storage type outside the configured sync list or use a separate instance.
+`sync` accepts `enabled`, `storages` and `conflictResolution` (`'latest'`, `'merge'`, or a callback). There is no per-call `syncEnabled` option or top-level `onLog` hook. If a key must stay local, put it in a storage type outside the configured sync list or use a separate instance.
 
 ## Limits
 

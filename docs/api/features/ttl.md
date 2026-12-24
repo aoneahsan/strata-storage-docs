@@ -132,7 +132,7 @@ await storage.set('secure-temp', sensitiveData, {
 
 1. **Batch Size**: Adjust `batchSize` based on your data volume
 2. **Check Interval**: Balance between timely cleanup and performance
-3. **Storage Type**: Some adapters handle TTL more efficiently
+3. **Store Size**: The sweep reads every record, so a large store takes longer
 4. **Memory Usage**: Expired items consume memory until cleaned
 
 ## Best Practices
@@ -250,13 +250,13 @@ await storage.set('user-session', session, {
 1. Check if auto-cleanup is enabled
 2. Verify TTL values are in milliseconds
 3. Ensure cleanup interval is reasonable
-4. Check if storage adapter supports TTL
+4. Read the key: an expired value returns `null` even when the sweep hasn't run
 
 ### Performance Issues
 
 1. Increase cleanup interval
 2. Reduce batch size
-3. Consider using different storage adapter
+3. Keep large, short-lived data in its own instance
 
 ### Memory Usage
 

@@ -28,16 +28,16 @@ function intro(siteUrl: string): string {
  * Every `.md`/`.mdx` file under a folder, sorted so the output is the same on every build.
  *
  * @param dir - the folder to walk
- * @param skip - file names to leave out
+ * @param skip - names to leave out of this folder; the folders inside it keep everything
  * @returns absolute file paths
  */
-async function collect(dir: string, skip: ReadonlySet<string>): Promise<string[]> {
+async function collect(dir: string, skip: ReadonlySet<string> = new Set()): Promise<string[]> {
   const entries = (await readdir(dir, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name));
   const out: string[] = [];
   for (const entry of entries) {
     if (entry.name.startsWith('_') || skip.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...(await collect(full, skip)));
+    if (entry.isDirectory()) out.push(...(await collect(full)));
     else if (/\.mdx?$/.test(entry.name)) out.push(full);
   }
   return out;

@@ -93,13 +93,13 @@ function readPage(source: string): Page {
     }
     if (mark) { fence = mark; page.code.push(`${text}\n`); return; }
     prose.push(text);
-    const heading = /^(#{1,6})\s+(.*?)(?:\s*\{#([\w-]+)\})?\s*$/.exec(text);
+    const heading = /^(#{1,6})\s+(.*?)(?:\s*\{(?:\/\* )?#([\w-]+)(?: \*\/)?\})?\s*$/.exec(text);
     if (!heading || line < bodyStart) return;
     const plain = heading[2].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '');
     page.headings.push({ line, level: heading[1].length, text: heading[2], id: heading[3] ?? slugger.slug(plain) });
   });
   const text = prose.join('\n').replace(/^---\n[\s\S]*?\n---\n/, '');
-  page.prose = text.split('\n').map((line) => line.replace(/\s*\{#[\w-]+\}\s*$/, '').trim());
+  page.prose = text.split('\n').map((line) => line.replace(/\s*\{(?:\/\* )?#[\w-]+(?: \*\/)?\}\s*$/, '').trim());
   page.inline = [...new Set([...text.matchAll(/`([^`\n]+)`/g)].map((m) => m[1]))].sort().join('\n');
   page.links = [...text.matchAll(/\]\(([^)\s]+)/g), ...text.matchAll(/(?:href|to)="([^"]+)"/g)].map((m) => m[1]).sort().join('\n');
   page.rows = [...text.matchAll(/^\|.*$/gm)].map((m) => (m[0].match(/(?<!\\)\|/g) ?? []).length).join(' ');
@@ -133,7 +133,7 @@ function checkPage(name: string, english: Page, theirs: Page): void {
 }
 
 const pagesIn = (dir: string): string[] => (readdirSync(at(dir), { recursive: true }) as string[])
-  .filter((name) => /\.mdx?$/.test(name) && !name.split(path.sep).some((part) => internal.has(part) || part.startsWith('_'))).sort();
+  .filter((name) => /\.mdx?$/.test(name) && !internal.has(name.split(path.sep)[0]) && !name.split(path.sep).some((part) => part.startsWith('_'))).sort();
 const hash = (text: string): string => createHash('sha256').update(text).digest('hex').slice(0, 16);
 
 function check(code: string, accept: boolean): void {
@@ -156,7 +156,7 @@ function check(code: string, accept: boolean): void {
       now[page] = accept && problems.length > before ? '' : hash(source);
       if (accept && problems.length === before) {
         const lines = theirs.split('\n');
-        translated.headings.forEach(({ line, level, text }, index) => { if (level > 1) lines[line] = `${'#'.repeat(level)} ${text} {#${english.headings[index].id}}`; });
+        translated.headings.forEach(({ line, level, text }, index) => { if (level > 1) lines[line] = `${'#'.repeat(level)} ${text} ${name.endsWith('.mdx') ? `{/* #${english.headings[index].id} */}` : `{#${english.headings[index].id}}`}`; });
         writeFileSync(file, lines.join('\n'));
       } else if (!accept && sources[page] !== now[page]) problems.push(`${page}: ${sources[page] ? 'the English changed after this translation' : 'not accepted yet (--accept)'}`);
     }

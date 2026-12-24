@@ -196,7 +196,6 @@ compression: {
 sync: {
   enabled: true,                // Enable cross-tab sync
   storages: ['localStorage'],   // Storages to sync (cross-tab fallback is localStorage-only)
-  interval: 5000,               // Optional periodic sync interval (ms)
   conflictResolution: 'latest'  // 'latest' | 'merge' | custom function
 }
 ```
@@ -227,8 +226,7 @@ const devConfig = {
   encryption: { enabled: false }, // Disable for debugging
   compression: { enabled: false },
   sync: {
-    enabled: true,
-    interval: 0 // 0 = event-driven (no polling)
+    enabled: true
   }
 };
 ```
