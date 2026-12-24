@@ -56,7 +56,7 @@ export default function ProductPage({ page }: { readonly page: { product: Ecosys
         <div className={styles.next}>
           {product.docsUrl ? <OwnLink className="button button--secondary" href={product.docsUrl}>{words.docs}</OwnLink> : null}
           <Link to="/ecosystem/">{words.allProducts}</Link>
-          <Link to={productPath(next.id)}>{words.next(next.name)}</Link>
+          <Link to={productPath(next.id)}>{words.nextProduct(next.name)}</Link>
         </div>
       </div></main>
     </Layout>

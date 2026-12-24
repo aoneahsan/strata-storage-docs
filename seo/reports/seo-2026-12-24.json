@@ -5,8 +5,8 @@
  "runs": {
   "docs-build": {
    "verdict": "GATE SEO: NOT FINISHED (0 open, 0 waived, 6 not run, 10 waiting on consoles)",
-   "pages": 117,
-   "of": 117,
+   "pages": 145,
+   "of": 145,
    "results": [
     {
      "id": "SEO-01",
