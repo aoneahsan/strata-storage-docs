@@ -83,7 +83,7 @@ main p, main li:not([class]), .markdown :is(li, blockquote, dd, td), .footer__co
 
 @media (pointer: coarse) {
   /* The menu bar hides these on a phone, so their `display` is left alone. */
-  .navbar :is(.navbar__item, .navbar__link) { min-height: 2.75rem; align-content: center; }
+  .navbar :is(.navbar__item, .navbar__link) { min-width: 2.75rem; min-height: 2.75rem; align-content: center; }
   :is(.menu__link, .menu__caret, .navbar__search-input, .theme-doc-toc-mobile > button) { min-height: 2.75rem; }
   .navbar__toggle { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
   .navbar button[class*='toggleButton'] { width: 2.75rem; height: 2.75rem; }
