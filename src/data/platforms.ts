@@ -19,9 +19,9 @@ export interface Platform {
 }
 
 export const PLATFORMS: readonly Platform[] = [
-  {id: 'npm', name: 'npm', href: 'https://www.npmjs.com/package/strata-storage', title: 'npm install strata-storage', text: 'One key/value API over browser and Capacitor storage adapters. Add it to your web or Capacitor app.', cta: 'View on npm', primary: true, verified: '2026-11-20'},
-  {id: 'web', name: 'Strata Storage website', href: 'https://stratastorage.aoneahsan.com', title: 'The website', text: 'What it does, the adapters it ships, and how to support the project.', cta: 'Open the website', verified: '2026-11-20'},
-  {id: 'docs', name: 'Documentation', href: 'https://stratastorage-docs.aoneahsan.com', title: 'These docs', text: 'Installation, the API reference, every adapter, and a page written for AI agents.', cta: 'Read the docs', verified: '2026-11-20'},
+  {id: 'npm', name: 'npm', href: 'https://www.npmjs.com/package/strata-storage', title: 'npm install strata-storage', text: 'One key/value API over browser and Capacitor storage adapters. Add it to your web or Capacitor app.', cta: 'View on npm', primary: true, verified: '2026-12-24'},
+  {id: 'web', name: 'Strata Storage website', href: 'https://stratastorage.aoneahsan.com', title: 'The website', text: 'What it does, the adapters it ships, and how to support the project.', cta: 'Open the website', verified: '2026-12-24'},
+  {id: 'docs', name: 'Documentation', href: 'https://stratastorage-docs.aoneahsan.com', title: 'These docs', text: 'Installation, the API reference, every adapter, and a page written for AI agents.', cta: 'Read the docs', verified: '2026-12-24'},
 ];
 
 export const APPS_PAGE = {
