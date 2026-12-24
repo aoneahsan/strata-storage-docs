@@ -38,8 +38,9 @@ const sorted = (text: string, pattern: RegExp): string => [...text.matchAll(patt
 const PLACEHOLDER = /\{\w+\}/g;
 const TAG = /<\/?\w+>/g;
 const NUMBER = /\d+(?:\.\d+)*/g;
-/** Every number in a text, with a decimal comma read as a point: 0,1 in French is 0.1. */
-const numbers = (text: string): string => sorted(text.replace(/(\d),(\d)/g, '$1.$2'), NUMBER);
+/** Every number in a text, whatever the language groups it with: 1,684 is 1.684 in Brazil and 1 684 in France, and 0,1 is 0.1. */
+const numbers = (text: string): string =>
+  sorted(text.replace(/(?<=\d)[,.\u00a0\u202f](?=\d{3}(?!\d))/g, '').replace(/(\d),(\d)/g, '$1.$2'), NUMBER);
 
 function checkText(where: string, english: string, theirs: unknown): void {
   if (typeof theirs !== 'string' || theirs.trim() === '') return void problems.push(`${where}: missing`);

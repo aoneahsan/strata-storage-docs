@@ -1,0 +1,278 @@
+---
+slug: /
+sidebar_position: 1
+sidebar_label: "Introduction"
+title: "Documentation Strata Storage pour le web et Capacitor"
+description: "Mettez en place Strata Storage, faites un premier aller-retour, ajoutez les adaptateurs Capacitor, apprenez les notions clés et réglez une erreur courante."
+keywords: [strata storage, capacitor storage, indexeddb, sqlite, encryption, cross-platform storage]
+last_update:
+  date: 2026-12-21
+
+---
+
+# Introduction
+
+Strata Storage est un paquet npm et un plugin Capacitor gratuit, sous licence MIT, qui donne aux applications web, iOS et Android une seule API set() et get() sur le stockage du navigateur, SQLite, le Keychain d’iOS et le chiffrement d’Android Keystore.
+
+**Obtenir Strata Storage :** `npm install strata-storage` · [npm](https://www.npmjs.com/package/strata-storage) · [site web](https://stratastorage.aoneahsan.com) · [toutes les applications](/apps)
+
+Strata Storage donne aux applications web et Capacitor une seule forme `set()` et `get()` sur plusieurs adaptateurs de stockage. L’adaptateur compte toujours : les valeurs du navigateur, d’iOS et d’Android vivent à des endroits différents, et une lecture dans le navigateur ne prouve pas une lecture native.
+
+Ces pages documentent la version 5.0.0 du paquet npm `strata-storage`. Le cœur est en TypeScript, sans dépendance d’exécution. Dans un navigateur, il écrit en mémoire, dans localStorage, sessionStorage, IndexedDB, les cookies ou l’API Cache. Dans une application Capacitor, il ajoute des adaptateurs natifs pour Preferences, SQLite, le système de fichiers et le stockage sécurisé, c’est-à-dire le Keychain d’iOS ou le chiffrement d’Android Keystore. Le chiffrement, la compression, l’expiration (TTL), les requêtes sur les valeurs et les événements de changement entre onglets s’activent à la demande, et chacun a son guide ci-dessous.
+
+Ce qu’il ne fait pas compte tout autant. Ce n’est pas un serveur de base de données, il ne synchronise pas entre appareils et il ne détient pas les sessions de vos utilisateurs ; elles restent au serveur. Une valeur reste sur l’appareil et dans l’adaptateur qui l’a écrite. Le paquet est gratuit, sous licence MIT. Il est écrit par [Ahsan Mahmood](https://aoneahsan.com/) et publié par Zaions, et le [site de Strata Storage](https://stratastorage.aoneahsan.com/) contient la présentation, les comparaisons et la licence de soutien.
+
+## Commencer ici {/* #start-here */}
+
+1. [Installez le paquet](./installation.md) avec `npm install strata-storage` ou votre gestionnaire de paquets.
+2. [Suivez le démarrage rapide](./quick-start.md) : une écriture et une lecture dans un navigateur.
+3. [Choisissez un adaptateur](./api/adapters/README.md) selon l’endroit où chaque valeur doit vivre.
+4. Pour une application iOS ou Android, [enregistrez les adaptateurs Capacitor](./guides/platforms/capacitor.md) et suivez la [vérification sur appareil](./guides/platforms/device-verification.md).
+5. Gardez la [référence de l’API](./api/core/strata.md) ouverte pendant que vous développez.
+
+## Premier aller-retour dans le navigateur {/* #first-browser-round-trip */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage();
+await storage.set('draft', { title: 'First pass' }, { storage: 'indexedDB' });
+const draft = await storage.get<{ title: string }>('draft', {
+  storage: 'indexedDB',
+});
+```
+
+`defineStorage()` enregistre les adaptateurs navigateur standards et s’initialise à la première utilisation. La mémoire, localStorage, sessionStorage, IndexedDB, les cookies et un adaptateur Cache pour valeurs JSON sont compris. L’adaptateur URL s’enregistre à part, pour l’état d’interface à partager.
+
+## Mettre en place un projet, étape par étape {/* #set-up-a-project-step-by-step */}
+
+Les cinq étapes ci-dessous vont d’un projet vide à une valeur relue sur chaque plateforme que vous livrez. Chacune renvoie à la page qui la traite en entier : voyez ici l’itinéraire, et là-bas le détail.
+
+### Vérifier d’abord votre outillage {/* #check-your-toolchain-first */}
+
+Strata Storage 5.x est publié uniquement en modules ES, sans version CommonJS, et attend Node 24.13 ou plus récent dans votre outillage. TypeScript ne lit ses exports par sous-chemin (`strata-storage/react`, `strata-storage/capacitor` et les autres) que si `moduleResolution` vaut `bundler` ou `nodenext`. Si votre `tsconfig.json` indique encore `node`, changez-le avant l’installation, sinon le premier import de framework échouera avec une erreur de module introuvable qui n’a rien à voir avec le paquet lui-même.
+
+Le cœur n’a pas de dépendance d’exécution. React, Vue, Angular, Capacitor et Firebase sont des dépendances peer facultatives : vous n’en installez une que si vous importez le sous-chemin correspondant. Une application navigateur simple n’a besoin que du paquet.
+
+### Installer le paquet {/* #install-the-package */}
+
+```bash
+npm install strata-storage
+```
+
+Yarn et pnpm fonctionnent de la même façon. La [page d’installation](./installation.md) liste les bindings de frameworks et l’étape Capacitor, et montre une courte écriture à lancer dans le navigateur pour confirmer l’installation avant d’écrire du vrai code.
+
+### Décider où chaque valeur doit vivre {/* #decide-where-each-value-should-live */}
+
+C’est la décision qui compte le plus, et elle se prend valeur par valeur, pas une fois pour toute l’application. Un choix de thème est petit et lu à chaque chargement de page : `localStorage` lui convient. Un brouillon ou une file hors ligne peut grossir : `indexedDB` lui laisse de la place. Un jeton que vous préférez garder hors du stockage ordinaire du navigateur sur un téléphone va dans `secure`, c’est-à-dire le Keychain d’iOS ou le chiffrement d’Android Keystore. Un état qui doit survivre à un lien partagé va dans l’adaptateur `url`.
+
+Vous pouvez nommer l’adaptateur à chaque appel avec `{ storage: 'indexedDB' }`, ou fixer un ordre de préférence pour toute l’instance et laisser Strata prendre le premier disponible. La [vue d’ensemble des adaptateurs](./api/adapters/README.md) compare les onze, avec ce que chacun garde et ce qu’il ne sait pas faire.
+
+### Créer une instance et la partager {/* #create-one-instance-and-share-it */}
+
+```typescript
+// storage.ts
+import { defineStorage } from 'strata-storage';
+
+export const storage = defineStorage({
+  defaultStorages: ['indexedDB', 'localStorage', 'memory'],
+});
+```
+
+Créez une instance par application et importez-la partout où vous lisez ou écrivez. `defineStorage()` enregistre les adaptateurs navigateur standards et s’initialise à la première utilisation : il n’y a donc pas d’appel à attendre au démarrage. Le paquet exporte aussi un singleton `storage` prêt à l’emploi, avec l’ordre par défaut (`localStorage`, `indexedDB`, `sessionStorage`, puis `memory`) ; utilisez votre propre instance dès qu’il vous faut un autre ordre, le chiffrement ou une autre option. La page [Configuration](./configuration.md) liste toutes les options.
+
+### Ajouter les adaptateurs natifs dans une application Capacitor {/* #add-the-native-adapters-in-a-capacitor-app */}
+
+Sautez cette étape pour un site web. Dans une application Capacitor 9 (iOS 16 ou plus récent, API Android 26 ou plus récente), enregistrez les adaptateurs natifs sur la même instance et copiez le plugin dans les projets natifs :
+
+```typescript
+import { registerCapacitorAdapters } from 'strata-storage/capacitor';
+import { storage } from './storage';
+
+await registerCapacitorAdapters(storage);
+await storage.set('onboarding', { done: true }, { storage: 'secure' });
+```
+
+```bash
+npx cap sync
+```
+
+Si vous oubliez `npx cap sync`, les adaptateurs natifs ne font rien sur l’appareil alors que la version navigateur continue de marcher : l’erreur passe facilement inaperçue. Le [guide Capacitor](./guides/platforms/capacitor.md) décrit l’enregistrement, et les pages [iOS](./guides/platforms/ios.md) et [Android](./guides/platforms/android.md) disent où chaque plateforme stocke quoi.
+
+### Le prouver sur un appareil {/* #prove-it-on-a-device */}
+
+Un test dans le navigateur fait travailler le stockage du navigateur et rien d’autre. Il ne peut pas dire si le Keychain, le chiffrement d’Android Keystore, SQLite ou le système de fichiers natif a renvoyé votre valeur. Sur chaque plateforme que vous livrez, écrivez une valeur, relisez-la, redémarrez complètement l’application et relisez-la encore. Le [guide de vérification sur appareil](./guides/platforms/device-verification.md) présente cette suite sous forme de liste à répéter avant chaque version.
+
+## Votre première tâche : des réglages qui survivent à un rechargement {/* #your-first-task-settings-that-survive-a-reload */}
+
+Voici un petit travail complet qui touche aux parties de l’API que vous utiliserez le plus : enregistrer un objet de réglages, le lire avec un repli, garder un brouillon qui expire, écouter les changements d’un autre onglet et retrouver des enregistrements par un champ. Chaque appel fait partie de l’API actuelle du paquet.
+
+### Enregistrer et lire une valeur typée {/* #save-and-read-a-typed-value */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+type Settings = { theme: 'light' | 'dark'; fontSize: number };
+
+export const storage = defineStorage({ sync: { enabled: true } });
+
+await storage.set<Settings>('settings', { theme: 'dark', fontSize: 16 });
+
+const settings = (await storage.get<Settings>('settings')) ?? { theme: 'light', fontSize: 14 };
+```
+
+`get()` renvoie `null` pour une clé qui n’existe pas : le repli se place donc juste à côté de la lecture. Le paramètre de type décrit vos données à TypeScript ; il ne vérifie pas ce qui est réellement stocké. Si une valeur peut venir d’une ancienne version de votre application, validez-la après la lecture.
+
+### Garder un brouillon pendant une heure {/* #keep-a-draft-for-one-hour */}
+
+```typescript
+await storage.set('draft', { body: 'Half-written note' }, { ttl: 60 * 60 * 1000 });
+
+const remaining = await storage.getTTL('draft'); // milliseconds left, or null
+await storage.extendTTL('draft', 30 * 60 * 1000); // give it 30 more minutes
+```
+
+`ttl` est une durée en millisecondes. Une fois passée, une lecture renvoie `null`, même avant que le balayage périodique retire l’enregistrement. Ajoutez `sliding: true` quand chaque lecture doit relancer le compteur, comme pour une valeur « se souvenir de moi tant que je suis actif ». Le [guide du TTL](./guides/features/ttl.md) décrit aussi les dates absolues avec `expireAt`.
+
+### Rafraîchir les autres onglets quand les réglages changent {/* #refresh-other-tabs-when-settings-change */}
+
+```typescript
+const stop = storage.subscribe((change) => {
+  if (change.key === 'settings') applySettings(change.newValue);
+}, { storage: 'localStorage' });
+
+// later, when the view unmounts
+stop();
+```
+
+Avec `sync: { enabled: true }` sur l’instance, une écriture dans un onglet atteint les abonnés des autres onglets de la même origine. Nommez l’adaptateur quand vous vous abonnez : `indexedDB`, `cookies` et `cache` ne peuvent pas émettre d’événements de changement. Cela indique à une vue de se rafraîchir ; cela ne rend pas atomiques les écritures de deux onglets et n’atteint jamais un autre appareil. Ici, `applySettings` représente votre propre fonction. Le [guide de la synchronisation](./guides/features/sync.md) donne les détails.
+
+### Retrouver des enregistrements par un champ {/* #find-records-by-a-field */}
+
+```typescript
+await storage.set('note:1', { type: 'note', pinned: true, title: 'Groceries' }, { storage: 'indexedDB' });
+await storage.set('note:2', { type: 'note', pinned: false, title: 'Ideas' }, { storage: 'indexedDB' });
+
+const pinned = await storage.query<{ title: string }>(
+  { type: 'note', pinned: true },
+  { storage: 'indexedDB' },
+);
+// [{ key: 'note:1', value: { type: 'note', pinned: true, title: 'Groceries' } }]
+```
+
+Une requête compare les champs de la valeur que vous avez stockée, par leur simple nom, avec la notation à points pour les champs imbriqués. Elle ne regarde pas l’enveloppe de l’enregistrement : stockez donc un champ comme `type` dans la valeur quand vous devez choisir un genre d’enregistrement. Il n’y a pas d’index derrière une requête : elle lit les enregistrements et les filtre, ce qui va bien pour quelques centaines d’éléments locaux et mal pour un grand volume de données. Le [guide des requêtes](./guides/features/queries.md) liste tous les opérateurs.
+
+## Ce qui change selon la plateforme {/* #what-changes-by-platform */}
+
+| Environnement | Voie disponible | Ce qu’il faut vérifier |
+|---|---|---|
+| Page du navigateur | Adaptateurs web standards avec `defineStorage()` | Testez le navigateur choisi, le quota et le rechargement |
+| Capacitor iOS/Android | Enregistrez les adaptateurs Preferences, Secure, SQLite ou Filesystem | Faites écriture → lecture → redémarrage → lecture sur un appareil |
+| Node ou processus serveur | La mémoire et les adaptateurs explicitement pris en charge | Ne supposez pas qu’un stockage de navigateur ou natif existe |
+
+L’adaptateur natif Secure utilise le Keychain d’iOS ou le chiffrement d’Android Keystore. Strata n’expose pas d’exigence biométrique et ne garantit pas de clés matérielles dans ses options publiques. Les lectures des adaptateurs natifs demandent toujours une [vérification sur appareil](./guides/platforms/device-verification.md).
+
+## Fonctionnalités facultatives {/* #optional-features */}
+
+- Le chiffrement et la compression demandent une instance configurée pour ces transformations. Une écriture chiffrée demande aussi un mot de passe. Suivez les guides du [chiffrement](./guides/features/encryption.md) et de la [compression](./guides/features/compression.md) avant de les activer.
+- Le TTL peut faire expirer des valeurs stockées. Les conditions de requête comparent les champs de la valeur décodée ; les métadonnées de l’enveloppe ne sont pas interrogeables. Voir le [TTL](./guides/features/ttl.md) et la [référence des requêtes](./api/features/query.md).
+- Les notifications entre onglets aident à rafraîchir des vues dans le navigateur. Elles ne rendent pas atomiques les écritures de plusieurs onglets. L’intégration Firebase facultative demande son propre projet et sa mise en place ; ce n’est pas une synchronisation automatique entre appareils.
+
+## Les notions présentes dans chaque guide {/* #concepts-youll-meet-in-every-guide */}
+
+Les guides s’appuient sur une poignée d’idées. Une fois qu’elles sont claires, la référence de l’API se lit vite.
+
+### L’instance {/* #the-instance */}
+
+Une instance est l’objet sur lequel vous appelez `set()` et `get()`. Elle contient les adaptateurs enregistrés, l’ordre de préférence et les options, comme le chiffrement ou la synchronisation entre onglets. La plupart des applications n’en ont besoin que d’une. Une seconde n’a de sens que si deux parties de l’application demandent des options différentes, par exemple une avec chiffrement pour quelques clés sensibles et une sans pour tout le reste.
+
+### Adaptateurs, enregistrement et ordre de préférence {/* #adapters-registration-and-preference-order */}
+
+Un adaptateur est le code qui parle à un vrai stockage. L’enregistrer le rend disponible pour l’instance ; `defaultStorages` ne fixe que l’ordre que Strata essaie quand un appel ne nomme pas de stockage. Ces deux listes diffèrent, et la différence compte : `keys()`, `clear()`, `size()` et `subscribe()` sans option `storage` couvrent tous les adaptateurs enregistrés, pas seulement le premier de l’ordre. Lisez le [choix du stockage](./configuration.md#storage-selection) avant d’appeler un `clear()` large. Pour écarter complètement un adaptateur, mettez-le à `false` sous `adapters`.
+
+### L’enregistrement stocké {/* #the-stored-record */}
+
+Strata n’écrit pas votre valeur nue. Il écrit autour d’elle un petit enregistrement qui porte la valeur et ce dont le paquet a besoin pour la gérer, comme une heure d’expiration, des étiquettes ou une somme de contrôle. C’est ainsi qu’un adaptateur distingue ses propres clés de celles qu’un autre script a écrites sur la même origine : une clé dont la valeur stockée n’est pas un de ces enregistrements est ignorée en silence, sans être analysée ni signalée comme erreur. C’est aussi pourquoi une requête ne peut pas filtrer sur les champs de l’enveloppe, comme l’heure d’expiration.
+
+### Le préfixe des clés {/* #the-key-prefix */}
+
+Depuis 3.0, les clés de `localStorage` et `sessionStorage` sont écrites sous le préfixe `strata:` : une clé que vous appelez `theme` est donc stockée sous `strata:theme`. Les clés écrites par 2.x passent au nom préfixé quand elles sont lues, pas en un seul balayage. Si un autre script doit lire la clé brute, comme un script de thème exécuté avant l’affichage de la page, mettez `keyPrefix` à `false`. La [page de migration](./migration.md) explique la mise à niveau.
+
+### Appels asynchrones et synchrones {/* #async-and-sync-calls */}
+
+Chaque opération a une forme asynchrone, et c’est celle à utiliser par défaut. Les formes synchrones (`setSync()`, `getSync()`, `hasSync()`, `removeSync()`, `keysSync()`, `clearSync()`) existent pour un premier rendu ou un gestionnaire d’événement qui ne peut pas attendre, et ne marchent que sur les stockages synchrones par nature : memory, localStorage, sessionStorage, cookies et url. Elles ne peuvent ni chiffrer ni compresser : une lecture synchrone d’une valeur chiffrée lève donc une erreur au lieu de renvoyer quelque chose de faux.
+
+### Transformations : chiffrement et compression {/* #transforms-encryption-and-compression */}
+
+Le chiffrement est en AES-GCM avec Web Crypto, et la clé est dérivée d’un mot de passe par PBKDF2. La compression est un petit codec LZ fourni dans le paquet, qui ne s’applique qu’au-delà d’un seuil en octets (1 024 octets par défaut), car une chaîne courte grossit souvent quand on la compresse. Les deux sont désactivés tant que vous ne les activez pas, ne marchent que dans les appels asynchrones, et peuvent s’appliquer par appel avec `{ encrypt: true }` ou `{ compress: true }`. Le mot de passe doit venir de votre application à l’exécution. Un mot de passe intégré au JavaScript du navigateur ne protège rien, car tout le monde peut lire le bundle. Voir le [guide du chiffrement](./guides/features/encryption.md) et le [guide de la compression](./guides/features/compression.md).
+
+### Expiration {/* #expiry */}
+
+Une valeur peut porter un `ttl` relatif, un `expireAt` absolu ou une expiration glissante. Une valeur expirée se lit tout de suite comme `null` ; un balayage, toutes les 60 secondes par défaut, retire du stockage les enregistrements expirés. `persist()` retire l’expiration d’une clé, et `getExpiring()` liste les clés qui vont expirer dans la fenêtre de temps que vous donnez.
+
+### Événements de changement {/* #change-events */}
+
+`subscribe()` appelle votre fonction avec la clé, la nouvelle valeur et l’ancienne quand quelque chose change. Dans un même onglet, cela marche sur les stockages qui savent signaler les changements. Entre onglets, il faut `sync: { enabled: true }`, qui utilise BroadcastChannel et les événements storage. Aucune des deux formes n’atteint un autre appareil. La synchronisation Firebase facultative, dans `strata-storage/firebase`, recopie des valeurs dans votre propre projet Firebase ; ce projet et ses règles de sécurité sont à vous de les apporter.
+
+### Récupération {/* #recovery */}
+
+Quatre options à la demande protègent les valeurs qui ne doivent pas s’abîmer en silence. `integrity` stocke une somme de contrôle avec chaque valeur et lève une `IntegrityError` quand une lecture ne correspond pas. `durableWrites` relit chaque écriture et réessaie en cas de différence. `mirror` recopie les écritures dans des stockages de secours et répare le principal à partir d’eux à la lecture. `snapshot()`, `restore()`, `export()` et `import()` sortent les données et les remettent en place. La [référence de la récupération](./api/features/recovery.md) décrit chacune.
+
+## Glossaire {/* #glossary */}
+
+- **Adaptateur** : le code qui lit et écrit un vrai stockage, comme `indexedDB` ou `secure`. Il y en a onze : sept pour le navigateur et quatre natifs.
+- **Instance** : l’objet renvoyé par `defineStorage()`, qui contient les adaptateurs et les options. Une par application est le cas habituel.
+- **`defaultStorages`** : l’ordre de préférence pour les appels qui ne nomment pas de stockage. Il ne limite pas les adaptateurs enregistrés.
+- **Adaptateur enregistré** : un adaptateur que l’instance peut utiliser. Les appels larges comme `clear()` sans options les couvrent tous.
+- **Adaptateur natif** : `preferences`, `secure`, `sqlite` ou `filesystem`, disponible seulement dans une application Capacitor après `registerCapacitorAdapters()` et `npx cap sync`.
+- **Stockage sécurisé** : l’adaptateur `secure`, c’est-à-dire le Keychain d’iOS ou le chiffrement d’Android Keystore. Strata n’ajoute pas de demande biométrique et ne promet pas de clés matérielles.
+- **Préfixe de clé** : `strata:`, placé devant les clés de `localStorage` et `sessionStorage` depuis 3.0.
+- **Enregistrement stocké** : l’enveloppe que Strata écrit autour de votre valeur, avec expiration, étiquettes et sommes de contrôle.
+- **TTL** : durée de vie (time to live), en millisecondes, après laquelle une valeur se lit comme `null`.
+- **Expiration glissante** : un TTL qui repart à chaque lecture.
+- **Étiquette** : un libellé attaché avec `{ tags: [...] }`, pour que `clear({ tags })` puisse retirer un groupe de valeurs. `query()` ne lit pas les étiquettes.
+- **Condition de requête** : un objet comme `{ age: { $gte: 18 } }`, comparé aux champs de la valeur stockée.
+- **Synchronisation entre onglets** : des événements de changement envoyés aux autres onglets de la même origine. Ce n’est pas une synchronisation entre appareils.
+- **Appel synchrone** : une méthode non asynchrone comme `getSync()`, utilisable seulement sur memory, localStorage, sessionStorage, cookies et url.
+- **Contrôle d’intégrité** : une somme de contrôle stockée avec une valeur et comparée à la lecture.
+
+## Carte de dépannage {/* #troubleshooting-map */}
+
+Trouvez la ligne qui correspond à ce que vous voyez, puis ouvrez la page liée. La [référence du dépannage](./reference/troubleshooting.md) contient la liste complète.
+
+| Ce que vous voyez | Cause probable | Où lire |
+|---|---|---|
+| Les adaptateurs natifs ne font rien sur l’appareil, mais la version navigateur marche | Le plugin n’est jamais arrivé dans les projets natifs | Lancez `npx cap sync`, puis le [guide Capacitor](./guides/platforms/capacitor.md) |
+| `Cannot find module 'strata-storage/react'` | `moduleResolution` vaut `node` | [Installation](./installation.md) |
+| `Storage not initialized` | Une instance `Strata` construite à la main sans adaptateurs | [Dépannage](./reference/troubleshooting.md#storage-not-initialized) |
+| `No available storage adapters` dans Node ou au rendu serveur | Les stockages du navigateur n’y existent pas | Ajoutez `'memory'` à `defaultStorages`, voir [Configuration](./configuration.md) |
+| Une `StorageError` vous dit d’utiliser l’API asynchrone | Un appel synchrone a visé un stockage uniquement asynchrone | [Notions : appels asynchrones et synchrones](#async-and-sync-calls) |
+| `getSync()` lève une erreur sur une valeur enregistrée plus tôt | Elle a été écrite chiffrée ou compressée | Lisez-la avec `await storage.get()` |
+| `QuotaExceededError` | Le stockage du navigateur est plein | [Dépannage](./reference/troubleshooting.md#quotaexceedederror) |
+| `EncryptionError` à la lecture | Un mot de passe différent de celui de l’écriture | [Guide du chiffrement](./guides/features/encryption.md) |
+| `IntegrityError` à la lecture | La valeur ne correspond plus à sa somme de contrôle | [Référence de la récupération](./api/features/recovery.md) |
+| Des valeurs disparaissent dans une fenêtre privée | La navigation privée efface le stockage à la fermeture | [Dépannage](./reference/troubleshooting.md#privateincognito-mode) |
+| Une valeur expirée est encore dans le stockage | Le balayage n’est pas encore passé ; les lectures renvoient déjà `null` | [Guide du TTL](./guides/features/ttl.md) |
+| Une requête ne renvoie rien | La condition utilise un préfixe `value.` ou un champ de l’enveloppe | [Guide des requêtes](./guides/features/queries.md) |
+| D’anciennes clés 2.x semblent manquer après une mise à niveau | Elles passent sous le préfixe `strata:` à la lecture | [Migration](./migration.md) |
+
+## Guides les plus lus {/* #popular-guides */}
+
+- [Mesurer le travail de stockage](./examples/performance.md) : chronométrez lectures, écritures et requêtes locales dans votre application.
+- [Panier d’achat local](./examples/shopping-cart.md) : un panier dans le navigateur, avec les prix et le paiement laissés au serveur.
+- [Exemples de chiffrement](./examples/advanced/encryption.md) : ne chiffrez que les clés qui en ont besoin.
+- [Prise en charge hors ligne](./examples/offline-support.md) : mettez les écritures en file dans IndexedDB et renvoyez-les avec une clé d’idempotence.
+- [État de connexion](./examples/user-auth.md) : ce que le navigateur peut garder pendant que le serveur détient la session.
+- [Plusieurs adaptateurs dans une instance](./examples/multi-storage.md) : chaînes de repli et adaptateurs par appel.
+- [Durée de vie](./guides/features/ttl.md) : expiration relative, absolue et glissante.
+- [Requêtes](./guides/features/queries.md) : filtrez les valeurs décodées par champ.
+- [Guide des migrations](./guides/features/migrations.md) et [exemples de migration](./examples/migrations.md) : faites passer les données d’une version de schéma à l’autre.
+- [Guide de la plateforme iOS](./guides/platforms/ios.md) : les adaptateurs natifs sur iOS.
+- [La classe `Strata`](./api/core/strata.md) : toutes les méthodes et options.
+- [Dépannage](./reference/troubleshooting.md) : erreurs d’installation, natives, de persistance et TypeScript.
+
+## Les premières questions que l’on pose {/* #questions-people-ask-first */}
+
+import DocsHomeFaq from '@site/src/components/DocsHomeFaq';
+
+<DocsHomeFaq />
