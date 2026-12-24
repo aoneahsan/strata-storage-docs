@@ -39,7 +39,7 @@ function step(track: HTMLElement | null, by: 1 | -1): void {
 export default function MoreFromZaions(): React.ReactElement {
   const words = ecosystemWords();
   const band = useRef<HTMLElement>(null);
-  const track = useRef<HTMLUListElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const held = useRef({ pointer: false, focus: false });
   const [at, setAt] = useState(0);
   const [stopped, setStopped] = useState(false);
@@ -75,11 +75,11 @@ export default function MoreFromZaions(): React.ReactElement {
             <button type="button" aria-label={stopped ? words.play : words.pause} onClick={() => setStopped(!stopped)}><Icon name={stopped ? 'play' : 'pause'} /></button>
           </div>
         </div>
-        <ul className={styles.track} ref={track} tabIndex={0} aria-label={words.products} aria-live={stopped ? 'polite' : 'off'} onScroll={(event) => setAt(positionOf(event.currentTarget))}>
+        <div role="group" className={styles.track} ref={track} tabIndex={0} aria-label={words.products} aria-live={stopped ? 'polite' : 'off'} onScroll={(event) => setAt(positionOf(event.currentTarget))}>
           {MAIN_PRODUCTS.map((product, index) => (
-            <li key={product.id} className={styles.card} role="group" aria-roledescription={words.slide} aria-label={words.position(index + 1, total)}><Card product={product} /></li>
+            <div key={product.id} className={styles.card} role="group" aria-roledescription={words.slide} aria-label={words.position(index + 1, total)}><Card product={product} /></div>
           ))}
-        </ul>
+        </div>
         <p className={styles.more}><Link to="/ecosystem/">{words.all(ECOSYSTEM.length)}</Link></p>
       </div>
     </section>
