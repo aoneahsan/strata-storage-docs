@@ -47,7 +47,7 @@ export async function moveFromIdbKeyval(): Promise<void> {
 
 ## What you take on
 
-You're trading 805 bytes for a larger package; the table below has both measurements. Features such as [TTL](../guides/features/ttl.md) and [encryption](../guides/features/encryption.md) are off until you ask for them, so a plain `set()` behaves as it did.
+You're trading 830 bytes for a larger package; the table below has both measurements. Features such as [TTL](../guides/features/ttl.md) and [encryption](../guides/features/encryption.md) are off until you ask for them, so a plain `set()` behaves as it did.
 
 Delete the old database with idb-keyval's `clear()` in a later release, after you've read real keys back.
 

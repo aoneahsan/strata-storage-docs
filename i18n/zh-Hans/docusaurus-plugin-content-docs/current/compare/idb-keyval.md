@@ -47,7 +47,7 @@ export async function moveFromIdbKeyval(): Promise<void> {
 
 ## 你要承担什么 {#what-you-take-on}
 
-你是用 805 字节换一个更大的包；下表有两者的测量值。[TTL](../guides/features/ttl.md) 和[加密](../guides/features/encryption.md)等功能在你开启之前都是关闭的，所以普通的 `set()` 与以前表现一样。
+你是用 830 字节换一个更大的包；下表有两者的测量值。[TTL](../guides/features/ttl.md) 和[加密](../guides/features/encryption.md)等功能在你开启之前都是关闭的，所以普通的 `set()` 与以前表现一样。
 
 读回真实的键之后，在以后的版本中用 idb-keyval 的 `clear()` 删除旧数据库。
 

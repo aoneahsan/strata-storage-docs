@@ -1,0 +1,307 @@
+{
+  "ecosystem.title": {
+    "message": "Другие продукты Zaions"
+  },
+  "ecosystem.intro": {
+    "message": "Другие приложения и пакеты, которые создаёт Ahsan Mahmood и публикует Zaions."
+  },
+  "ecosystem.all": {
+    "message": "Посмотреть все продукты ({count})"
+  },
+  "ecosystem.visit": {
+    "message": "Открыть {name}"
+  },
+  "ecosystem.newTab": {
+    "message": "откроется в новой вкладке"
+  },
+  "ecosystem.details": {
+    "message": "Подробнее"
+  },
+  "ecosystem.detailsAbout": {
+    "message": "о продукте {name}"
+  },
+  "ecosystem.carousel": {
+    "message": "карусель"
+  },
+  "ecosystem.slide": {
+    "message": "слайд"
+  },
+  "ecosystem.products": {
+    "message": "Продукты"
+  },
+  "ecosystem.previous": {
+    "message": "Предыдущий продукт"
+  },
+  "ecosystem.next": {
+    "message": "Следующий продукт"
+  },
+  "ecosystem.play": {
+    "message": "Запустить"
+  },
+  "ecosystem.pause": {
+    "message": "Пауза"
+  },
+  "ecosystem.position": {
+    "message": "{at} из {total}"
+  },
+  "ecosystem.view": {
+    "message": "Вид"
+  },
+  "ecosystem.view.grid": {
+    "message": "Карточки"
+  },
+  "ecosystem.view.list": {
+    "message": "Список"
+  },
+  "ecosystem.view.table": {
+    "message": "Таблица"
+  },
+  "ecosystem.column.product": {
+    "message": "Продукт"
+  },
+  "ecosystem.column.does": {
+    "message": "Что делает"
+  },
+  "ecosystem.column.runsOn": {
+    "message": "Где работает"
+  },
+  "ecosystem.column.links": {
+    "message": "Ссылки"
+  },
+  "ecosystem.runsOn": {
+    "message": "Где работает: {platforms}"
+  },
+  "ecosystem.start": {
+    "message": "С чего начать"
+  },
+  "ecosystem.know": {
+    "message": "Что стоит знать сначала"
+  },
+  "ecosystem.docs": {
+    "message": "Читать документацию продукта"
+  },
+  "ecosystem.allProducts": {
+    "message": "Все продукты"
+  },
+  "ecosystem.nextProduct": {
+    "message": "Дальше: {name}"
+  },
+  "ecosystem.platform.web": {
+    "message": "Веб"
+  },
+  "ecosystem.platform.extension": {
+    "message": "Расширение для браузера"
+  },
+  "ecosystem.platform.desktop": {
+    "message": "Компьютер"
+  },
+  "docs.feed.item.published": {
+    "message": "Опубликовано {published_date}"
+  },
+  "docs.feed.title": {
+    "message": "Лента"
+  },
+  "docs.feed.meta.title": {
+    "message": "Лента заметок о релизах (RSS и Atom)"
+  },
+  "docs.feed.meta.description": {
+    "message": "Все заметки о релизах Strata Storage, сначала новые: что изменилось в каждой версии, и ссылки RSS и Atom, чтобы новые релизы сами приходили в вашу читалку."
+  },
+  "docs.feed.intro": {
+    "message": "Все заметки о релизах Strata Storage, сначала новые."
+  },
+  "docs.feed.rss.heading": {
+    "message": "Подписаться по RSS"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS — это простой список новых записей, который программа для чтения лент проверяет за вас. Скопируйте ссылку ниже в свою, и новые записи будут появляться там сами."
+  },
+  "docs.feed.rss.link_label": {
+    "message": "Ссылка RSS"
+  },
+  "docs.feed.copy": {
+    "message": "Скопировать ссылку"
+  },
+  "docs.feed.copied": {
+    "message": "Скопировано"
+  },
+  "docs.feed.copy_failed": {
+    "message": "Не удалось скопировать. Выделите ссылку и скопируйте её вручную."
+  },
+  "docs.feed.atom.label": {
+    "message": "Лента Atom"
+  },
+  "docs.feed.atom.hint": {
+    "message": "Те же записи в формате Atom."
+  },
+  "docs.feed.item.read": {
+    "message": "Читать запись"
+  },
+  "docs.feed.empty.title": {
+    "message": "Записей пока нет"
+  },
+  "docs.feed.empty.body": {
+    "message": "Первая появится здесь и в вашей программе для чтения лент, когда её опубликуют."
+  },
+  "docs.language.current": {
+    "message": "Язык: {language}"
+  },
+  "docs.language.label": {
+    "message": "Язык"
+  },
+  "docs.licence.title": {
+    "message": "Эта лицензия не активна."
+  },
+  "docs.licence.body": {
+    "message": "Эта документация относится к сборке White Label, лицензия которой не распространяется на этот сайт. Сам пакет продолжает работать."
+  },
+  "docs.licence.action": {
+    "message": "Проверить лицензию"
+  },
+  "docs.sitemap.title": {
+    "message": "Карта сайта"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "Карта всех страниц документации"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Все страницы документации Strata Storage в одном месте, по группам и с поиском: установка, API, руководства, примеры, сравнения, справка и заметки о релизах."
+  },
+  "docs.sitemap.intro": {
+    "message": "Все страницы документации Strata Storage, по группам и с поиском."
+  },
+  "docs.sitemap.files.label": {
+    "message": "Файлы"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "Тот же список в формате, который читают поисковые системы."
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "Новые заметки о релизах для вашей программы чтения лент."
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "Лента RSS"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "Те же записи, что и в feed.xml, по адресу заметок о релизах."
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Лента Atom"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "Те же записи в формате Atom."
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "Краткое текстовое изложение документации со ссылкой на каждую страницу."
+  },
+  "docs.sitemap.search.label": {
+    "message": "Поиск по страницам"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "Например, «sqlite» или «шифрование»"
+  },
+  "docs.sitemap.search.count": {
+    "message": "{count} страница|{count} страницы|{count} страниц|{count} страницы"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "Запросу «{query}» соответствует {count} страница|Запросу «{query}» соответствуют {count} страницы|Запросу «{query}» соответствуют {count} страниц|Запросу «{query}» соответствуют {count} страницы"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "Документация"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "Заметки о релизах"
+  },
+  "docs.sitemap.group.about": {
+    "message": "Кто это делает"
+  },
+  "docs.sitemap.about.title": {
+    "message": "О разработчике"
+  },
+  "docs.sitemap.about.description": {
+    "message": "Ahsan Mahmood, его замысел Strata Storage и все релизы с датами."
+  },
+  "docs.sitemap.ecosystem.title": {
+    "message": "Продукты Zaions"
+  },
+  "docs.sitemap.ecosystem.description": {
+    "message": "Другие приложения и пакеты, которые создаёт Ahsan Mahmood."
+  },
+  "docs.sitemap.empty.title": {
+    "message": "По запросу «{query}» страниц нет"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "Попробуйте слово короче или очистите поиск, чтобы увидеть все страницы."
+  },
+  "docs.sitemap.empty.action": {
+    "message": "Очистить поиск"
+  },
+  "docs.legalNotice.body": {
+    "message": "Пользуясь документацией Strata Storage, вы соглашаетесь с документами: {privacy} и {terms}. Мы считаем просмотры страниц, чтобы понять, какие руководства полезны."
+  },
+  "docs.legalNotice.privacy": {
+    "message": "Политика конфиденциальности"
+  },
+  "docs.legalNotice.terms": {
+    "message": "Условия использования"
+  },
+  "docs.legalNotice.okay": {
+    "message": "Хорошо"
+  },
+  "docs.release.version": {
+    "message": "Требуемая версия"
+  },
+  "docs.release.block": {
+    "message": "Требуется обновление."
+  },
+  "docs.release.notice": {
+    "message": "При следующем запуске понадобится обновление."
+  },
+  "docs.release.action": {
+    "message": "Обновить"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Ничего не найдено"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Посмотреть все результаты вне раздела «{context}»"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Посмотреть все результаты в разделе «{context}»"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Посмотреть все результаты"
+  },
+  "theme.SearchBar.label": {
+    "message": "Поиск",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Результаты поиска по запросу «{query}»",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Поиск по документации",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "Везде"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "Найден {count} документ|Найдено {count} документа|Найдено {count} документов|Найдено {count} документа",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "Документов не найдено",
+    "description": "The paragraph for empty search result"
+  }
+}

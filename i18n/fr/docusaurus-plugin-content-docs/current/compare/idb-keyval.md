@@ -47,7 +47,7 @@ export async function moveFromIdbKeyval(): Promise<void> {
 
 ## Ce que vous ajoutez {#what-you-take-on}
 
-Vous échangez 805 octets contre un paquet plus gros ; le tableau ci-dessous donne les deux mesures. Des fonctionnalités comme le [TTL](../guides/features/ttl.md) et le [chiffrement](../guides/features/encryption.md) restent désactivées tant que vous ne les demandez pas, donc un simple `set()` se comporte comme avant.
+Vous échangez 830 octets contre un paquet plus gros ; le tableau ci-dessous donne les deux mesures. Des fonctionnalités comme le [TTL](../guides/features/ttl.md) et le [chiffrement](../guides/features/encryption.md) restent désactivées tant que vous ne les demandez pas, donc un simple `set()` se comporte comme avant.
 
 Supprimez l’ancienne base avec le `clear()` d’idb-keyval dans une version ultérieure, après avoir relu de vraies clés.
 

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Заметки о релизах Strata Storage",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Все заметки о релизах Strata Storage, сначала новые: что изменилось в каждой версии, какие исправления в неё вошли и какие шаги миграции нужны до обновления.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Последние релизы",
+    "description": "The label for the left sidebar"
+  }
+}

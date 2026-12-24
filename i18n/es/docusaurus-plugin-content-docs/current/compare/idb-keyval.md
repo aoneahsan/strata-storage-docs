@@ -47,7 +47,7 @@ export async function moveFromIdbKeyval(): Promise<void> {
 
 ## Lo que asumes {#what-you-take-on}
 
-Cambias 805 bytes por un paquete más grande; la tabla de abajo tiene ambas mediciones. Funciones como el [TTL](../guides/features/ttl.md) y el [cifrado](../guides/features/encryption.md) están apagadas hasta que las pides, así que un `set()` simple se comporta como antes.
+Cambias 830 bytes por un paquete más grande; la tabla de abajo tiene ambas mediciones. Funciones como el [TTL](../guides/features/ttl.md) y el [cifrado](../guides/features/encryption.md) están apagadas hasta que las pides, así que un `set()` simple se comporta como antes.
 
 Borra la base de datos anterior con el `clear()` de idb-keyval en una versión posterior, después de haber vuelto a leer claves reales.
 
