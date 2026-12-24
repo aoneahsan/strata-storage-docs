@@ -48,6 +48,14 @@ files and serves none of them. Recheck on each Docusaurus release.
 - **Re-check when:** Docusaurus is upgraded, or Node's web storage leaves experimental status.
 - **Remove:** drop the prefix from `build`, run `yarn build`, and confirm no `ExperimentalWarning` line.
 
+## Workaround — Yarn patch on `@easyops-cn/docusaurus-search-local` (search page landmark and label)
+
+- **Why:** version 0.55.3 draws the search results page with no `main` landmark and names the search field "Search" in English in
+  every language. The patch in `.yarn/patches/` makes the container a `main` and names the field with the page's translated title.
+- **Re-check when:** the search plugin publishes a release.
+- **Remove:** put the plain version back in `package.json`, delete the patch file, build, and open `/search/` and `/ur/search/`:
+  one `main`, and a field named in the page's language.
+
 ## Workaround — Yarn patch on `lunr-languages` (Hindi search)
 
 - **Why:** `lunr-languages` 1.24.0 (through `@easyops-cn/docusaurus-search-local` 0.55.3) splits Hindi with a Thai word cutter that

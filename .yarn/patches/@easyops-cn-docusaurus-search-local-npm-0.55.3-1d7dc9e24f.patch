@@ -1,0 +1,31 @@
+diff --git a/dist/client/client/theme/SearchPage/SearchPage.jsx b/dist/client/client/theme/SearchPage/SearchPage.jsx
+index 2efb8b4817b76bfc13f70ad68d289ee4f2a6bfbf..6f23314c73cb9cba52768ad81a16227c3337d24a 100644
+--- a/dist/client/client/theme/SearchPage/SearchPage.jsx
++++ b/dist/client/client/theme/SearchPage/SearchPage.jsx
+@@ -86,7 +86,7 @@ function SearchPageContent() {
+         <title>{pageTitle}</title>
+       </Head>
+ 
+-      <div className="container margin-vert--lg">
++      <main className="container margin-vert--lg">
+         <h1>{pageTitle}</h1>
+ 
+         <div className="row">
+@@ -95,7 +95,7 @@ function SearchPageContent() {
+             "col--9": Array.isArray(searchContextByPaths),
+             "col--12": !Array.isArray(searchContextByPaths),
+         })}>
+-            <input type="search" name="q" className={styles.searchQueryInput} aria-label="Search" onChange={handleSearchInputChange} value={searchQuery} autoComplete="off" autoFocus/>
++            <input type="search" name="q" className={styles.searchQueryInput} aria-label={pageTitle} onChange={handleSearchInputChange} value={searchQuery} autoComplete="off" autoFocus/>
+           </div>
+           {Array.isArray(searchContextByPaths) ? (<div className={clsx("col", "col--3", "padding-left--none", styles.searchContextColumn)}>
+               <select name="search-context" className={styles.searchContextInput} id="context-selector" value={searchContext} onChange={(e) => updateSearchContext(e.target.value)}>
+@@ -141,7 +141,7 @@ function SearchPageContent() {
+           {searchResults &&
+             searchResults.map((item) => (<SearchResultItem key={item.document.i} searchResult={item}/>))}
+         </section>
+-      </div>
++      </main>
+     </React.Fragment>);
+ }
+ function SearchResultItem({ searchResult: { document, type, page, tokens, metadata }, }) {

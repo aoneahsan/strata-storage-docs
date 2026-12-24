@@ -23,7 +23,7 @@
     "@docusaurus/plugin-content-docs": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@docusaurus/theme-common": "3.10.2",
-    "@easyops-cn/docusaurus-search-local": "^0.55.3",
+    "@easyops-cn/docusaurus-search-local": "patch:@easyops-cn/docusaurus-search-local@npm%3A0.55.3#~/.yarn/patches/@easyops-cn-docusaurus-search-local-npm-0.55.3-1d7dc9e24f.patch",
     "@fontsource-variable/noto-nastaliq-urdu": "^5.3.1",
     "@fontsource-variable/noto-sans-arabic": "^5.3.1",
     "@fontsource-variable/noto-sans-devanagari": "^5.3.2",

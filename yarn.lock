@@ -2809,7 +2809,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@easyops-cn/docusaurus-search-local@npm:^0.55.3":
+"@easyops-cn/docusaurus-search-local@npm:0.55.3":
   version: 0.55.3
   resolution: "@easyops-cn/docusaurus-search-local@npm:0.55.3"
   dependencies:
@@ -2839,6 +2839,39 @@ __metadata:
     open-ask-ai:
       optional: true
   checksum: 10c0/1b12d64ad6b83dec0810518ef20d643af524bd17a23e83c55c33ae9837f4f30f474c49398b93522d063bd2039762ea76475aec81e81ab0a8254ae3fe65f16313
+  languageName: node
+  linkType: hard
+
+"@easyops-cn/docusaurus-search-local@patch:@easyops-cn/docusaurus-search-local@npm%3A0.55.3#~/.yarn/patches/@easyops-cn-docusaurus-search-local-npm-0.55.3-1d7dc9e24f.patch":
+  version: 0.55.3
+  resolution: "@easyops-cn/docusaurus-search-local@patch:@easyops-cn/docusaurus-search-local@npm%3A0.55.3#~/.yarn/patches/@easyops-cn-docusaurus-search-local-npm-0.55.3-1d7dc9e24f.patch::version=0.55.3&hash=30a624"
+  dependencies:
+    "@docusaurus/plugin-content-docs": "npm:^2 || ^3"
+    "@docusaurus/theme-translations": "npm:^2 || ^3"
+    "@docusaurus/utils": "npm:^2 || ^3"
+    "@docusaurus/utils-common": "npm:^2 || ^3"
+    "@docusaurus/utils-validation": "npm:^2 || ^3"
+    "@easyops-cn/autocomplete.js": "npm:^0.38.1"
+    "@node-rs/jieba": "npm:^1.6.0"
+    cheerio: "npm:^1.0.0"
+    clsx: "npm:^2.1.1"
+    comlink: "npm:^4.4.2"
+    debug: "npm:^4.2.0"
+    fs-extra: "npm:^10.0.0"
+    klaw-sync: "npm:^6.0.0"
+    lunr: "npm:^2.3.9"
+    lunr-languages: "npm:^1.4.0"
+    mark.js: "npm:^8.11.1"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    "@docusaurus/theme-common": ^2 || ^3
+    open-ask-ai: ^0.7.3
+    react: ^16.14.0 || ^17 || ^18 || ^19
+    react-dom: ^16.14.0 || 17 || ^18 || ^19
+  peerDependenciesMeta:
+    open-ask-ai:
+      optional: true
+  checksum: 10c0/51c99103e02b037af29b50271fa367e83d584dae84564c0859cf106316a6f627353aa2efb43abf391aa59f4e3c6bf016a071528e5ac48c1c9d0aea22942b79d7
   languageName: node
   linkType: hard
 
@@ -12689,7 +12722,7 @@ __metadata:
     "@docusaurus/preset-classic": "npm:3.10.2"
     "@docusaurus/theme-common": "npm:3.10.2"
     "@docusaurus/types": "npm:3.10.2"
-    "@easyops-cn/docusaurus-search-local": "npm:^0.55.3"
+    "@easyops-cn/docusaurus-search-local": "patch:@easyops-cn/docusaurus-search-local@npm%3A0.55.3#~/.yarn/patches/@easyops-cn-docusaurus-search-local-npm-0.55.3-1d7dc9e24f.patch"
     "@fontsource-variable/noto-nastaliq-urdu": "npm:^5.3.1"
     "@fontsource-variable/noto-sans-arabic": "npm:^5.3.1"
     "@fontsource-variable/noto-sans-devanagari": "npm:^5.3.2"

@@ -1,5 +1,4 @@
-import { themes } from 'prism-react-renderer';
-import { lightCode } from './plugins/light-code';
+import { darkCode, lightCode } from './plugins/code-colours';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { readFileSync } from 'node:fs';
@@ -388,7 +387,7 @@ const config: Config = {
     },
     prism: {
       theme: lightCode,
-      darkTheme: themes.dracula,
+      darkTheme: darkCode,
       additionalLanguages: ['swift', 'kotlin', 'java', 'bash', 'json'],
     },
   } satisfies Preset.ThemeConfig,
