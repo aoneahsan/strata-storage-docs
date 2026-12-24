@@ -38,6 +38,8 @@ const sorted = (text: string, pattern: RegExp): string => [...text.matchAll(patt
 const PLACEHOLDER = /\{\w+\}/g;
 const TAG = /<\/?\w+>/g;
 const NUMBER = /\d+(?:\.\d+)*/g;
+/** Every number in a text, with a decimal comma read as a point: 0,1 in French is 0.1. */
+const numbers = (text: string): string => sorted(text.replace(/(\d),(\d)/g, '$1.$2'), NUMBER);
 
 function checkText(where: string, english: string, theirs: unknown): void {
   if (typeof theirs !== 'string' || theirs.trim() === '') return void problems.push(`${where}: missing`);
@@ -48,7 +50,7 @@ function checkText(where: string, english: string, theirs: unknown): void {
     const [a, b] = english.includes('|') ? [unique(english), unique(theirs)] : [sorted(english, pattern), sorted(theirs, pattern)];
     if (a !== b) problems.push(`${where}: ${name} differ (${a || 'none'} → ${b || 'none'})`);
   }
-  if (!english.includes('|') && sorted(english, NUMBER) !== sorted(theirs, NUMBER)) problems.push(`${where}: numbers differ (${sorted(english, NUMBER)} → ${sorted(theirs, NUMBER)})`);
+  if (!english.includes('|') && numbers(english) !== numbers(theirs)) problems.push(`${where}: numbers differ (${numbers(english)} → ${numbers(theirs)})`);
 }
 
 function checkTree(where: string, english: unknown, theirs: unknown): void {
