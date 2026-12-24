@@ -11,15 +11,21 @@ const READABLE: Record<string, string> = {
 
 const {github, dracula} = themes;
 
-const recolour = (theme: PrismTheme, colours: Record<string, string>): PrismTheme => ({
-  ...theme,
-  styles: theme.styles.map((rule) => {
-    const color = rule.style.color && colours[rule.style.color.toLowerCase()];
-    return color ? {...rule, style: {...rule.style, color}} : rule;
-  }),
-});
+/** Swaps a theme's colours, and stops the build when one it names is no longer in the theme. */
+function recolour(theme: PrismTheme, colours: Record<string, string>): PrismTheme {
+  const used = new Set<string>();
+  const styles = theme.styles.map((rule) => {
+    const from = rule.style.color?.toLowerCase() ?? '';
+    if (!colours[from]) return rule;
+    used.add(from);
+    return {...rule, style: {...rule.style, color: colours[from]}};
+  });
+  const missing = Object.keys(colours).filter((colour) => !used.has(colour));
+  if (missing.length > 0) throw new Error(`Code theme no longer has ${missing.join(', ')}: check its colours for contrast again`);
+  return {...theme, styles};
+}
 
 /** GitHub's light theme with every colour readable (WCAG 1.4.3). */
 export const lightCode: PrismTheme = recolour(github, READABLE);
 /** Dracula with its comments, the one colour under 4.5:1 on its background, lifted from 3.0 to 5.1. */
-export const darkCode: PrismTheme = recolour(dracula, {'#6272a4': '#8d9ac6'});
+export const darkCode: PrismTheme = recolour(dracula, {'rgb(98, 114, 164)': '#8d9ac6'});

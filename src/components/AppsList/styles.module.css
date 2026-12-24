@@ -5,4 +5,10 @@
 .card :global(.button) { align-self: flex-start; margin-top: auto; }
 .kicker { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ifm-color-primary); }
 .title { margin: 0; font-size: 1.35rem; }
-.here { margin-top: auto; font-weight: 700; color: var(--ifm-color-primary-darker); }
+.here { margin-top: auto; font-weight: 700; color: var(--ifm-color-primary); }
+
+/* On a phone the first card's button is in view when the page opens, in every language. */
+@media (max-width: 30rem) {
+  .grid { margin-top: .75rem; }
+  .card { gap: .55rem; padding: 1.1rem; }
+}

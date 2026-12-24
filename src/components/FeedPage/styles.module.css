@@ -162,7 +162,7 @@
 
 .button:focus-visible,
 .buttonOutline:focus-visible {
-  outline: 3px solid var(--ifm-color-primary-darkest);
+  outline: 3px solid var(--ifm-color-primary);
   outline-offset: 2px;
 }
 
