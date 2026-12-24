@@ -3,7 +3,7 @@
 > A storage library and Capacitor plugin with one async API over browser storage
 > (memory, localStorage, sessionStorage, IndexedDB, cookies, the Cache API, the URL)
 > and native adapters in Capacitor apps (Preferences, SQLite, Filesystem, and secure
-> storage through the iOS Keychain or Android EncryptedSharedPreferences). The core is
+> storage through the iOS Keychain or Android Keystore encryption). The core is
 > TypeScript with no runtime dependencies. MIT-licensed and free.
 
 Opt-in features: AES-GCM encryption through Web Crypto, compression, TTL expiry, field
@@ -12,7 +12,7 @@ snapshots. What it does not do: it is not a database server, it does not sync be
 devices on its own (Firebase is an optional integration with its own setup), and it
 does not hold sessions or decide authorization; the server does.
 
-Version: 4.0.1 (Node >= 24.13).
+Version: 5.0.0 (Node >= 24.13).
 Install: `npm install strata-storage` (or `yarn add strata-storage`).
 Package: https://www.npmjs.com/package/strata-storage
 Docs: https://stratastorage-docs.aoneahsan.com/
