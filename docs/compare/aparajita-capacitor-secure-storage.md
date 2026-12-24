@@ -4,7 +4,7 @@ sidebar_label: From @aparajita/capacitor-secure-storage
 description: Replace SecureStorage calls with Strata Storage's secure adapter and copy JSON values across, and when iCloud Keychain sync means you should stay.
 topics: [migration, compare]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-24
 ---
 
 # Moving from @aparajita/capacitor-secure-storage
@@ -54,26 +54,26 @@ Check the moved values on [each device](../guides/platforms/device-verification.
 
 ## What the README and npm entry say
 
-Checked 20 Dec 2026 against the plugin's README and its npm entry. Where a row says "Not stated on the pages we checked", those pages didn't mention it either way. [Check @aparajita/capacitor-secure-storage yourself](https://github.com/aparajita/capacitor-secure-storage), or see the [side-by-side page](https://stratastorage.aoneahsan.com/compare/aparajita-capacitor-secure-storage).
+Checked 24 Dec 2026 against the plugin's README and its npm entry. Where a row says "Not stated on the pages we checked", those pages didn't mention it either way. [Check @aparajita/capacitor-secure-storage yourself](https://github.com/aparajita/capacitor-secure-storage), or see the [side-by-side page](https://stratastorage.aoneahsan.com/compare/aparajita-capacitor-secure-storage).
 
 | Store or capability | @aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|---|
-| localStorage | Partly. On the web data is stored unencrypted in localStorage for debugging only; the README says not to use it on the web in production ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| localStorage | Partly. On the web data is stored unencrypted in localStorage for debugging only; the README says not to use it on the web in production ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 24 Dec 2026) | Yes |
 | IndexedDB | Not stated on the pages we checked | Yes |
 | sessionStorage | Not stated on the pages we checked | Yes |
 | Cookies | Not stated on the pages we checked | Yes |
 | URL parameters as a store | Not stated on the pages we checked | Yes |
-| iOS Keychain | Yes ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 20 Dec 2026) | Yes |
-| Android secure storage (Keystore-backed) | Yes ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 20 Dec 2026) | Yes |
+| iOS Keychain | Yes ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 24 Dec 2026) | Yes |
+| Android secure storage (Keystore-backed) | Yes ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 24 Dec 2026) | Yes |
 | Native preferences (UserDefaults / SharedPreferences) | Not stated on the pages we checked | Yes |
-| Web and native stores behind one API | Partly. One API for the secure store only ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 20 Dec 2026) | Yes |
-| No runtime dependencies | No. Depends on @capacitor/app, @capacitor/ios, @capacitor/core, @capacitor/android and @capacitor/keyboard ([source](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest), 20 Dec 2026) | Yes |
+| Web and native stores behind one API | Partly. One API for the secure store only ([source](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md), 24 Dec 2026) | Yes |
+| No runtime dependencies | Yes. @capacitor/core is a peer dependency since 9.0.0 ([source](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest), 24 Dec 2026) | Yes |
 
 | Package fact | @aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 8.0.1 | 4.0.1 |
-| Bundle size | 3,535 bytes gzipped, 8,954 minified, version 8.0.1, 7 Nov 2026. JavaScript side only; the native code is not counted by bundlephobia ([source](https://bundlephobia.com/api/size?package=@aparajita/capacitor-secure-storage)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 684,135, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@aparajita/capacitor-secure-storage)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| npm version | 9.0.0 | 5.0.0 |
+| Bundle size | 1,684 bytes gzipped, 5,023 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| Weekly downloads | 677,217, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@aparajita/capacitor-secure-storage)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
-Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
+We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.

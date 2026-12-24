@@ -4,7 +4,7 @@ sidebar_label: From @capacitor/preferences
 description: Replace Capacitor Preferences calls with Strata Storage's preferences adapter, stop stringifying values, and copy existing keys on the device.
 topics: [migration, compare]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-24
 ---
 
 # Moving from @capacitor/preferences
@@ -59,20 +59,20 @@ A browser run exercises `localStorage`, not the native path. Install a build hol
 
 ## What the Capacitor docs say
 
-Read on the Capacitor docs page and the npm registry, 20 Dec 2026. They don't cover IndexedDB, sessionStorage, cookies, the URL, the iOS Keychain or Android secure storage, so those rows are left out. [Check @capacitor/preferences yourself](https://capacitorjs.com/docs/apis/preferences) for yourself, or see the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-preferences).
+Read on the Capacitor docs page and the npm registry, 24 Dec 2026. They don't cover IndexedDB, sessionStorage, cookies, the URL, the iOS Keychain or Android secure storage, so those rows are left out. [Check @capacitor/preferences yourself](https://capacitorjs.com/docs/apis/preferences), or see the [side-by-side page](https://stratastorage.aoneahsan.com/compare/capacitor-preferences).
 
 | Store or capability | @capacitor/preferences | Strata Storage |
 |---|---|---|
-| localStorage | Partly. Used as the fallback when running as a PWA, not chosen directly ([source](https://capacitorjs.com/docs/apis/preferences), 20 Dec 2026) | Yes |
-| Native preferences (UserDefaults / SharedPreferences) | Yes ([source](https://capacitorjs.com/docs/apis/preferences), 20 Dec 2026) | Yes |
-| Web and native stores behind one API | Partly. One API over one store per platform, string values only; the page says it is not meant to be used as a local database ([source](https://capacitorjs.com/docs/apis/preferences), 20 Dec 2026) | Yes |
-| No runtime dependencies | Yes. @capacitor/core is a peer dependency ([source](https://registry.npmjs.org/@capacitor/preferences/latest), 20 Dec 2026) | Yes |
+| localStorage | Partly. Used as the fallback when running as a PWA, not chosen directly ([source](https://capacitorjs.com/docs/apis/preferences), 24 Dec 2026) | Yes |
+| Native preferences (UserDefaults / SharedPreferences) | Yes ([source](https://capacitorjs.com/docs/apis/preferences), 24 Dec 2026) | Yes |
+| Web and native stores behind one API | Partly. One API over one store per platform, string values only; the page says it is not meant to be used as a local database ([source](https://capacitorjs.com/docs/apis/preferences), 24 Dec 2026) | Yes |
+| No runtime dependencies | Yes. @capacitor/core is a peer dependency ([source](https://registry.npmjs.org/@capacitor/preferences/latest), 24 Dec 2026) | Yes |
 
 | Package fact | @capacitor/preferences | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@capacitor/preferences/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 9.0.2 | 4.0.1 |
-| Bundle size | 264 bytes gzipped, 354 minified, version 8.0.1, 7 Nov 2026. JavaScript side only; the native code is not counted by bundlephobia ([source](https://bundlephobia.com/api/size?package=@capacitor/preferences)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 1,871,036, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@capacitor/preferences)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| npm version | 9.0.3 | 5.0.0 |
+| Bundle size | 807 bytes gzipped, 1,641 minified, version 9.0.3, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| Weekly downloads | 1,887,294, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@capacitor/preferences)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
-Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
+We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.

@@ -4,7 +4,7 @@ sidebar_label: From localForage
 description: Swap localForage's getItem and setItem for Strata Storage calls, copy existing IndexedDB values across, and check them before clearing the old store.
 topics: [migration, compare]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-24
 ---
 
 # Moving from localForage
@@ -53,20 +53,20 @@ Adding native stores is a separate step: see [Capacitor setup](../migration.md#c
 
 ## What localForage's pages say
 
-Read on 20 Dec 2026, from localForage's README and its npm entry. Neither says anything about sessionStorage, cookies, the URL, the iOS Keychain, Android secure storage or native preferences, so those rows are left out; Strata has an adapter for each. That silence isn't proof the library can't do them. [Check localForage yourself](https://github.com/localForage/localForage) to confirm, or compare on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/localforage).
+Read on 24 Dec 2026, from localForage's README and its npm entry. Neither says anything about sessionStorage, cookies, the URL, the iOS Keychain, Android secure storage or native preferences, so those rows are left out; Strata has an adapter for each. That silence isn't proof the library can't do them. [Check localForage yourself](https://github.com/localForage/localForage) to confirm, or compare on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/localforage).
 
 | Store or capability | localForage | Strata Storage |
 |---|---|---|
-| localStorage | Yes ([source](https://github.com/localForage/localForage/blob/master/README.md), 20 Dec 2026) | Yes |
-| IndexedDB | Yes ([source](https://github.com/localForage/localForage/blob/master/README.md), 20 Dec 2026) | Yes |
-| Web and native stores behind one API | No. The README says it is designed to run in the browser; no native store is described ([source](https://github.com/localForage/localForage/blob/master/README.md), 20 Dec 2026) | Yes |
-| No runtime dependencies | No. Depends on lie ([source](https://registry.npmjs.org/localforage/latest), 20 Dec 2026) | Yes |
+| localStorage | Yes ([source](https://github.com/localForage/localForage/blob/master/README.md), 24 Dec 2026) | Yes |
+| IndexedDB | Yes ([source](https://github.com/localForage/localForage/blob/master/README.md), 24 Dec 2026) | Yes |
+| Web and native stores behind one API | No. The README says it is designed to run in the browser; no native store is described ([source](https://github.com/localForage/localForage/blob/master/README.md), 24 Dec 2026) | Yes |
+| No runtime dependencies | No. Depends on lie ([source](https://registry.npmjs.org/localforage/latest), 24 Dec 2026) | Yes |
 
 | Package fact | localForage | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/localforage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 1.10.0 | 4.0.1 |
-| Bundle size | 8,680 bytes gzipped, 28,346 minified, version 1.10.0, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=localforage)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 10,749,037, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/localforage)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| npm version | 1.10.0 | 5.0.0 |
+| Bundle size | 9,904 bytes gzipped, 30,559 minified, version 1.10.0, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| Weekly downloads | 10,120,037, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/localforage)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
-Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
+We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.

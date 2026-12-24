@@ -4,7 +4,7 @@ sidebar_label: From unstorage
 description: Swap unstorage's getItem and setItem for Strata Storage calls in client code, map drivers to adapters, and when server drivers mean you should stay.
 topics: [migration, compare]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-24
 ---
 
 # Moving from unstorage
@@ -53,26 +53,26 @@ Set a `base` on the old driver if you used one, or you'll list keys outside your
 
 ## unstorage's drivers, as documented
 
-We read the drivers list, the guide and the npm entry on 20 Dec 2026. Four rows aren't covered by those pages and say so; that's a gap in what's written, not a verdict. [Check unstorage yourself](https://unstorage.unjs.io), or see both on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/unstorage).
+We read the drivers list, the guide and the npm entry on 24 Dec 2026. Four rows aren't covered by those pages and say so; that's a gap in what's written, not a verdict. [Check unstorage yourself](https://unstorage.unjs.io), or see both on the [side-by-side page](https://stratastorage.aoneahsan.com/compare/unstorage).
 
 | Store or capability | unstorage | Strata Storage |
 |---|---|---|
-| localStorage | Yes ([source](https://unstorage.unjs.io/drivers), 20 Dec 2026) | Yes |
-| IndexedDB | Yes. Through idb-keyval ([source](https://unstorage.unjs.io/drivers), 20 Dec 2026) | Yes |
-| sessionStorage | Yes ([source](https://unstorage.unjs.io/drivers), 20 Dec 2026) | Yes |
+| localStorage | Yes ([source](https://unstorage.unjs.io/drivers), 24 Dec 2026) | Yes |
+| IndexedDB | Yes. Through idb-keyval ([source](https://unstorage.unjs.io/drivers), 24 Dec 2026) | Yes |
+| sessionStorage | Yes ([source](https://unstorage.unjs.io/drivers), 24 Dec 2026) | Yes |
 | Cookies | Not stated on the pages we checked | Yes |
 | URL parameters as a store | Not stated on the pages we checked | Yes |
 | iOS Keychain | Not stated on the pages we checked | Yes |
 | Android secure storage (Keystore-backed) | Not stated on the pages we checked | Yes |
-| Native preferences (UserDefaults / SharedPreferences) | Yes. Requires installing @capacitor/preferences separately ([source](https://unstorage.unjs.io/drivers/capacitor-preferences), 20 Dec 2026) | Yes |
-| Web and native stores behind one API | Yes. Drivers are mounted on one storage instance; the native driver covers preferences only ([source](https://unstorage.unjs.io/guide), 20 Dec 2026) | Yes |
-| No runtime dependencies | Yes. No dependencies field; each driver's backend package is installed by you ([source](https://registry.npmjs.org/unstorage/latest), 20 Dec 2026) | Yes |
+| Native preferences (UserDefaults / SharedPreferences) | Yes. Requires installing @capacitor/preferences separately ([source](https://unstorage.unjs.io/drivers/capacitor-preferences), 24 Dec 2026) | Yes |
+| Web and native stores behind one API | Yes. Drivers are mounted on one storage instance; the native driver covers preferences only ([source](https://unstorage.unjs.io/guide), 24 Dec 2026) | Yes |
+| No runtime dependencies | Yes. No dependencies field; each driver's backend package is installed by you ([source](https://registry.npmjs.org/unstorage/latest), 24 Dec 2026) | Yes |
 
 | Package fact | unstorage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/unstorage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 2.0.0-beta.0. The registry's latest tag resolved to 2.0.0-beta.0 on 2026-12-20 | 4.0.1 |
-| Bundle size | 5,453 bytes gzipped, 18,024 minified, version 2.0.0-beta.0, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=unstorage)) | 21,468 bytes gzipped, 79,645 minified, version 3.1.4, 7 Nov 2026 ([source](https://bundlephobia.com/api/size?package=strata-storage)) |
-| Weekly downloads | 29,823,813, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/unstorage)) | 523, 13 Dec 2026 to 19 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
+| npm version | 2.0.0-beta.0. The registry's latest tag resolved to 2.0.0-beta.0 on 24 Dec 2026 | 5.0.0 |
+| Bundle size | 5,594 bytes gzipped, 18,101 minified, version 2.0.0-beta.0, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| Weekly downloads | 30,061,634, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/unstorage)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
-Bundlephobia would not answer on 20 Dec 2026, so the bundle sizes are the ones it gave on 7 Nov 2026, for the versions named in that row.
+We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
