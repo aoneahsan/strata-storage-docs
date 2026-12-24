@@ -4,3 +4,4 @@
 @font-face { font-family: 'Docs Latin'; font-weight: 400; src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial'), local('Noto Sans'), local('Liberation Sans'), local('DejaVu Sans'); unicode-range: U+21-7E, U+A1-2FF; }
 @font-face { font-family: 'Docs Latin'; font-weight: 600 900; src: local('Segoe UI Bold'), local('Roboto Bold'), local('Helvetica Neue Bold'), local('Arial Bold'), local('Noto Sans Bold'), local('Liberation Sans Bold'), local('DejaVu Sans Bold'); unicode-range: U+21-7E, U+A1-2FF; }
 :root { --ifm-font-family-base: 'Docs Latin', 'Noto Nastaliq Urdu Variable', serif; --ifm-line-height-base: 2.2; --ifm-heading-line-height: 2; --ifm-leading: 1rem; }
+.menu__link { line-height: 2; padding-block: .1rem; }

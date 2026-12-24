@@ -82,8 +82,12 @@ main p, main li:not([class]), .markdown :is(li, blockquote, dd, td), .footer__co
 .footer__copyright { margin-inline: auto; }
 
 main .button { max-width: 100%; white-space: normal; }
-/* Code reads left to right inside a right-to-left sentence, brackets included. */
+/* Code reads left to right inside a right-to-left page, brackets included. The build mirrors every rule for Arabic and
+   Urdu, this one too unless it is told not to. */
+/*rtl:begin:ignore*/
 [dir='rtl'] :is(code, pre, kbd) { direction: ltr; unicode-bidi: isolate; }
+[dir='rtl'] pre { text-align: left; }
+/*rtl:end:ignore*/
 
 @media (pointer: coarse) {
   /* The menu bar hides these on a phone, so their `display` is left alone. */

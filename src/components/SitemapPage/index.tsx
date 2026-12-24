@@ -181,7 +181,7 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
           <ul className={styles.fileList}>
             {files.map((file) => (
               <li key={file.path}>
-                <Link to={`pathname://${file.path}`} target="_self" className={styles.fileLink}>
+                <Link to={`pathname://${file.path}`} autoAddBaseUrl={false} target="_self" className={styles.fileLink}>
                   {file.label}
                 </Link>
                 <span className={styles.fileHint}>{file.hint}</span>
