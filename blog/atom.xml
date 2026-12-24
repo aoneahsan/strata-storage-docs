@@ -2,12 +2,51 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://stratastorage-docs.aoneahsan.com/blog/</id>
     <title>Strata Storage release notes</title>
-    <updated>2026-12-03T00:00:00.000Z</updated>
+    <updated>2026-12-24T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/blog/"/>
     <subtitle>Every Strata Storage release, newest first.</subtitle>
     <icon>https://stratastorage-docs.aoneahsan.com/img/favicon.svg</icon>
     <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-0/"/>
+        <updated>2026-12-24T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Five fixes for cases where Strata carried on quietly while data was unreachable or unencrypted. Four change what your code sees, so it is a major release.]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-500">What changed in Strata Storage 5.0.0?<a href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-0/#what-changed-in-strata-storage-500" class="hash-link" aria-label="Direct link to What changed in Strata Storage 5.0.0?" title="Direct link to What changed in Strata Storage 5.0.0?" translate="no">​</a></h2>
+<p>Five fixes for cases where Strata carried on quietly while data was unreachable or unencrypted. Four of them change what your code sees, so this is a major release.</p>
+<!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking">Breaking<a href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-0/#breaking" class="hash-link" aria-label="Direct link to Breaking" title="Direct link to Breaking" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>A failed read throws.</strong> <code>get()</code> on the four native stores, <code>localStorage</code>, <code>sessionStorage</code> and the Cache API used to answer <code>null</code> both when nothing was stored and when the read failed. A failure now rejects with the new <code>StorageReadError</code> (<code>code: 'STORAGE_READ_FAILED'</code>); <code>null</code> means nothing is stored. If you treat <code>null</code> as "signed out", you no longer sign people out over a locked key store.</li>
+<li class=""><strong><code>secure</code> never falls back to an unencrypted store.</strong> With <code>defaultStorages: ['secure', 'localStorage']</code> and no native adapters registered, 4.x wrote the value to <code>localStorage</code>. 5.0 throws. Set <code>allowInsecureFallback: 'web'</code> to permit it in browsers only, or <code>true</code> to permit it everywhere. Any other store in the list that nothing registered is still skipped, with one console warning.</li>
+<li class=""><strong>The ready-made <code>storage</code> moved to <code>strata-storage/default</code>,</strong> with <code>ensureInitialized</code> and the default export. Importing <code>strata-storage</code> no longer builds an instance. Taking one small export from it now costs 0.3 kB gzipped, down from 20.4 kB. An app that calls <code>defineStorage()</code> still carries the web adapters, and grows by 0.9 kB.</li>
+<li class=""><strong><code>strata-storage/capacitor</code> imports <code>@capacitor/core</code> itself.</strong> It used to look for the plugin on <code>window.Capacitor</code>, which works only after the app has loaded <code>@capacitor/core</code>. Before that, every native store reported itself unavailable, for good.</li>
+<li class=""><strong>The plugin's browser version no longer offers <code>secure</code>.</strong> It kept those values in plain IndexedDB.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">Changed<a href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-0/#changed" class="hash-link" aria-label="Direct link to Changed" title="Direct link to Changed" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Android encryption uses keys held in the Android Keystore</strong> (AES-256-GCM for entries, HMAC-SHA256 for their names) in place of Jetpack's deprecated <code>EncryptedSharedPreferences</code>. Values written by 4.x move to the new file the first time each is read; the old copy goes only after the new one is on disk. The Gradle deprecation note is gone. If your own native code opens the old file directly, read those values through Strata instead.</li>
+<li class="">Native errors carry their cause in the message.</li>
+<li class="">Development dependencies and the demo app are on current releases.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">Fixed<a href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-0/#fixed" class="hash-link" aria-label="Direct link to Fixed" title="Direct link to Fixed" translate="no">​</a></h3>
+<ul>
+<li class="">A tab whose IndexedDB connection or Cache was closed by another tab reopens it on the next call. It used to fail until the page reloaded.</li>
+<li class="">iOS: the storage classes no longer mark methods <code>@objc</code> that Objective-C cannot represent, which the Swift compiler rejects. The iOS sources in this release have not been compiled; if your build reports an error, please open an issue.</li>
+<li class="">Android and iOS report a damaged SQLite row or file instead of treating it as missing.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deprecated">Deprecated<a href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-0/#deprecated" class="hash-link" aria-label="Direct link to Deprecated" title="Direct link to Deprecated" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>4.x is closed and gets no more releases.</strong> Use 5.x. Follow the <a href="https://stratastorage-docs.aoneahsan.com/migration/#from-4x-to-50" target="_blank" rel="noopener noreferrer" class="">migration steps</a>.</li>
+</ul>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
+<p>Read the <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">full changelog</a> for the release record.</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Strata Storage 4.0.1]]></title>
         <id>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-4-0-1/</id>
