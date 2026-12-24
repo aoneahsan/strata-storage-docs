@@ -22,6 +22,9 @@
     "paths": {
       "@site/*": [
         "./*"
+      ],
+      "@words": [
+        "./src/words/en.json"
       ]
     }
   },

@@ -1,0 +1,21 @@
+.box { position: relative; display: inline-flex; }
+.button { min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid transparent; border-radius: var(--ifm-button-border-radius); color: inherit; }
+.button svg { width: 1.3rem; height: 1.3rem; }
+.button:hover, .button[aria-expanded='true'] { background: var(--ifm-color-emphasis-200); }
+.footer { margin-block-end: .75rem; }
+.footer .button { padding-inline: .7rem; border-color: currentColor; font-weight: 600; }
+.footer .button svg { width: 1.15rem; height: 1.15rem; }
+.footer .button:hover, .footer .button[aria-expanded='true'] { background: rgb(255 255 255 / 12%); }
+
+.list { position: absolute; z-index: var(--ifm-z-index-dropdown); min-width: 13rem; max-height: min(32rem, 70dvh); overflow-y: auto; margin: 0; padding: .35rem; list-style: none; text-align: start; border: 1px solid var(--ifm-toc-border-color); border-radius: var(--ifm-global-radius); background: var(--ifm-background-surface-color); box-shadow: var(--ifm-global-shadow-md); }
+.list[hidden] { display: none; }
+.header .list { inset-block-start: calc(100% + .4rem); inset-inline-end: 0; }
+/* The right-to-left build turns this shift around by itself. */
+.footer .list { inset-block-end: calc(100% + .4rem); inset-inline-start: 50%; transform: translateX(-50%); }
+.list li { max-inline-size: none; }
+.list a { display: flex; align-items: center; min-height: 2.75rem; padding: .35rem .75rem; border-inline-start: 3px solid transparent; color: var(--ifm-font-color-base); }
+.list a:hover { background: var(--ifm-color-emphasis-200); text-decoration: none; }
+.list a[aria-current] { border-inline-start-color: var(--ifm-color-primary); font-weight: 700; }
+
+/* Below 997px the search button is taken out of the row and drawn over its end; the globe stops before it. */
+@media (max-width: 996px) { .header { margin-inline-end: 2.9rem; } }

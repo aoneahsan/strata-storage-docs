@@ -1,0 +1,3 @@
+/* Nastaliq slopes below the line, so every line needs about twice its size. */
+@import '@fontsource-variable/noto-nastaliq-urdu/wght.css';
+:root { --ifm-font-family-base: 'Noto Nastaliq Urdu Variable', serif; --ifm-line-height-base: 2.2; --ifm-heading-line-height: 2; --ifm-leading: 1rem; }

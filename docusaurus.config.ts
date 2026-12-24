@@ -5,7 +5,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 import { readFileSync } from 'node:fs';
 import llmsFull from './plugins/llms-full';
 import sitePages, { withLastmod } from './plugins/site-pages';
-import releaseWorker from './plugins/release-worker';
+import words, { readWords } from './plugins/words';
+import { LOCALES, RELEASED_LOCALES, SOURCE_LOCALE } from './src/i18n/locales';
 import compareLinkPolicy from './plugins/compare-link-policy';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
 import removedPaths from './plugins/seo-removed-paths.json';
@@ -37,6 +38,15 @@ const CATEGORY_ROOTS = {
   '/category/examples': '/examples',
   '/category/reference': '/reference',
 };
+
+/** Docusaurus builds one language at a time and names it here; `yarn start` without `--locale` is English. */
+const LOCALE = process.env.DOCUSAURUS_CURRENT_LOCALE ?? SOURCE_LOCALE;
+const BASE = LOCALE === SOURCE_LOCALE ? '/' : `/${LOCALE}/`;
+const WORDS = readWords(__dirname, LOCALE);
+/** The search's word splitting per language, always with English for the code terms. Urdu has none of its own: Arabic's letters cover it. */
+const SEARCH_LANGUAGE: Readonly<Record<string, string>> = { 'zh-Hans': 'zh', hi: 'hi', es: 'es', ar: 'ar', fr: 'fr', 'pt-BR': 'pt', ru: 'ru', ja: 'ja', ur: 'ar' };
+/** Scripts the reader's device may not carry get their own font, in that language's pages only. */
+const SCRIPT_FONTS = ['zh-Hans', 'hi', 'ar', 'ja', 'ur'];
 
 // Page counting. The ID comes from a git-ignored `.env` (see `.env.example`); without one nothing is counted.
 try {
@@ -71,9 +81,11 @@ const config: Config = {
   trailingSlash: true,
 
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
-    localeConfigs: { en: { htmlLang: 'en-US' } },
+    defaultLocale: SOURCE_LOCALE,
+    // A language in progress is built on its own: `DOCS_LANGUAGE=ar yarn docusaurus build --locale ar`.
+    locales: [...new Set([...RELEASED_LOCALES, ...(process.env.DOCS_LANGUAGE ? [process.env.DOCS_LANGUAGE] : [])])],
+    localeConfigs: Object.fromEntries(LOCALES.map(({ code, name, dir }) =>
+      [code, { label: name, direction: dir, htmlLang: code === SOURCE_LOCALE ? 'en-US' : code }])),
   },
 
   markdown: {
@@ -136,12 +148,12 @@ const config: Config = {
             title: 'Strata Storage release notes',
             description: 'Every Strata Storage release, newest first.',
             copyright: 'Made by the Strata Storage team.',
-            language: 'en-US',
+            language: LOCALE === SOURCE_LOCALE ? 'en-US' : LOCALE,
           },
         },
         pages: { path: 'src/pages' },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', ...(SCRIPT_FONTS.includes(LOCALE) ? [`./src/css/scripts/${LOCALE}.css`] : [])],
         },
         sitemap: {
           // Every URL carries a truthful lastmod and nothing else: search engines ignore changefreq and priority.
@@ -163,9 +175,10 @@ const config: Config = {
   plugins: [
     reactApart,
     noGlobalHighlighter,
-    sitePages({ blogPath: BLOG_PATH }), llmsFull({ skipFiles: [...INTERNAL_FILES, ...INTERNAL_DIRS] }), releaseWorker({ version: DOCS_VERSION }),
+    words, sitePages({ blogPath: BLOG_PATH }), llmsFull({ skipFiles: [...INTERNAL_FILES, ...INTERNAL_DIRS] }),
     // Retired tag and author pages keep working links (SA-P31/P32); plugins/seo-contract.ts checks every one.
-    ['@docusaurus/plugin-client-redirects', { redirects: removedPaths.redirects }],
+    // They were English pages, so only the English build writes them.
+    ...(LOCALE === SOURCE_LOCALE ? [['@docusaurus/plugin-client-redirects', { redirects: removedPaths.redirects }] as [string, object]] : []),
   ],
 
   themes: [
@@ -173,7 +186,7 @@ const config: Config = {
       '@easyops-cn/docusaurus-search-local',
       {
         hashed: true,
-        language: ['en'],
+        language: LOCALE === SOURCE_LOCALE ? ['en'] : ['en', SEARCH_LANGUAGE[LOCALE]],
         indexDocs: true,
         indexBlog: true,
         indexPages: false,
@@ -222,12 +235,11 @@ const config: Config = {
             '@type': 'WebSite',
             '@id': `${SITE_URL}/#website`,
             url: `${SITE_URL}/`,
-            name: 'Strata Storage Documentation',
-            description:
-              'Documentation for Strata Storage, client-side key-value storage with one set() and get() API across browser storage and Capacitor adapters on iOS and Android.',
+            name: WORDS.graph.website,
+            description: WORDS.graph.websiteDescription,
             publisher: { '@id': 'https://zaions.com/#organization' },
             creator: { '@id': 'https://aoneahsan.com/#person' },
-            inLanguage: 'en',
+            inLanguage: RELEASED_LOCALES.length > 1 ? [...RELEASED_LOCALES] : SOURCE_LOCALE,
           },
           {
             '@type': 'SoftwareApplication',
@@ -235,11 +247,11 @@ const config: Config = {
             name: 'Strata Storage',
             url: `${MARKETING_URL}/`,
             applicationCategory: 'DeveloperApplication',
-            operatingSystem: 'Web browsers, iOS and Android (through Capacitor)',
+            operatingSystem: WORDS.graph.platforms,
             downloadUrl: NPM_URL,
             license: 'https://opensource.org/license/mit',
             isAccessibleForFree: true,
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: NPM_URL, description: 'MIT-licensed npm package, free for everyone.' },
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: NPM_URL, description: WORDS.graph.offer },
             author: { '@id': 'https://aoneahsan.com/#person' },
             publisher: { '@id': 'https://zaions.com/#organization' },
           },
@@ -247,8 +259,7 @@ const config: Config = {
             '@type': 'SoftwareSourceCode',
             '@id': `${SITE_URL}/#software`,
             name: 'Strata Storage',
-            description:
-              'Zero-dependency storage library and Capacitor plugin with one API across localStorage, sessionStorage, IndexedDB, cookies, Cache Storage, the URL, SQLite, Preferences, the iOS Keychain and Android Keystore encryption, with opt-in AES-GCM encryption, compression, TTL, queries and cross-tab sync.',
+            description: WORDS.graph.source,
             codeRepository: GITHUB_URL,
             programmingLanguage: ['TypeScript', 'Swift', 'Java'],
             runtimePlatform: ['Web', 'Android', 'iOS', 'Capacitor'],
@@ -308,10 +319,11 @@ const config: Config = {
           label: 'Get Strata Storage',
           position: 'right',
           items: [
-            ...OTHER_PLATFORMS.map((platform) => ({ label: platform.name, href: platform.href })),
+            ...OTHER_PLATFORMS.map((platform) => ({ label: WORDS.platforms[platform.id].name, href: platform.href })),
             { label: 'All apps', to: '/apps' },
           ],
         },
+        { type: 'custom-language', position: 'right' },
       ],
     },
     footer: {
@@ -320,7 +332,7 @@ const config: Config = {
         {
           title: 'Get Strata Storage',
           items: [
-            ...OTHER_PLATFORMS.map((platform) => ({ label: platform.name, href: platform.href })),
+            ...OTHER_PLATFORMS.map((platform) => ({ label: WORDS.platforms[platform.id].name, href: platform.href })),
             { label: 'All apps', to: '/apps' },
           ],
         },
@@ -353,7 +365,7 @@ const config: Config = {
             { label: 'Release notes', to: BLOG_PATH },
             { label: 'Feed', to: '/feed' },
             { label: 'Sitemap', to: '/sitemap' },
-            { label: 'feed.xml', href: 'pathname:///feed.xml' },
+            { label: 'feed.xml', href: `pathname://${BASE}feed.xml` },
             { label: 'sitemap.xml', href: 'pathname:///sitemap.xml' },
             { label: 'llms.txt', href: 'pathname:///llms.txt' },
           ],

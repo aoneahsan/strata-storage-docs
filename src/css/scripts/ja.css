@@ -1,0 +1,3 @@
+@import '@fontsource-variable/noto-sans-jp/wght.css';
+:root { --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', 'Noto Sans JP Variable', sans-serif; --ifm-line-height-base: 1.8; --ifm-heading-line-height: 1.4; line-break: strict; }
+:is(h1, h2, h3, h4) { word-break: auto-phrase; }

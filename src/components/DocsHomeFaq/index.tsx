@@ -1,6 +1,7 @@
 import React from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
+import WORDS from '@words';
 import { HOME_FAQ } from '@site/src/data/docs-home';
 
 /**
@@ -11,10 +12,10 @@ export default function DocsHomeFaq(): React.ReactElement {
   const graph = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: HOME_FAQ.map(({ question, answer }) => ({
+    mainEntity: HOME_FAQ.map(({ id }) => ({
       '@type': 'Question',
-      name: question,
-      acceptedAnswer: { '@type': 'Answer', text: answer },
+      name: WORDS.faq[id].question,
+      acceptedAnswer: { '@type': 'Answer', text: WORDS.faq[id].answer },
     })),
   };
   return (
@@ -22,12 +23,10 @@ export default function DocsHomeFaq(): React.ReactElement {
       <Head>
         <script type="application/ld+json">{JSON.stringify(graph)}</script>
       </Head>
-      {HOME_FAQ.map(({ question, answer, href, link }) => (
-        <section key={question}>
-          <h3>{question}</h3>
-          <p>
-            {answer} <Link to={href}>{link}</Link>.
-          </p>
+      {HOME_FAQ.map(({ id, href }) => (
+        <section key={id}>
+          <h3>{WORDS.faq[id].question}</h3>
+          <p>{WORDS.faq[id].answer} <Link to={href}>{WORDS.faq[id].link}</Link></p>
         </section>
       ))}
     </>

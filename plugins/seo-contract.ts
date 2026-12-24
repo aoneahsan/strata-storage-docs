@@ -15,7 +15,9 @@ import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const PAGE_EXCEPTIONS = new Set(['404.html', 'search/index.html']);
+const PAGE_EXCEPTIONS = /^(?:[a-z]{2}(?:-[A-Za-z]+)?\/)?(?:404\.html|search\/index\.html)$/;
+/** The home's sections by the id every language keeps. */
+const HOME_SECTIONS = ['start-here', 'popular-guides', 'questions-people-ask-first'];
 /** Strata Storage's page on the builder's portfolio, linked do-follow from the footer of every page. */
 const PROJECT_PAGE_URL = 'https://aoneahsan.com/projects/com.aoneahsan.stratastorage';
 const SIBLING_HOST = /^https:\/\/(?:[a-z0-9-]+\.)*(?:aoneahsan\.com|zaions\.com|trizlink\.com)\b/;
@@ -70,7 +72,7 @@ function jsonLdTypes(html: string): string[] {
  * @returns the problems found, empty when the page passes
  */
 export function pageProblems(html: string, file: string, siteUrl: string): string[] {
-  if (PAGE_EXCEPTIONS.has(file) || isRedirectPage(html)) return [];
+  if (PAGE_EXCEPTIONS.test(file) || isRedirectPage(html)) return [];
   const problems: string[] = [];
   const titles = count(html, /<title[\s>]/g);
   const descriptions = count(html, /<meta[^>]+name=["']?description["']?[\s>/]/g);
@@ -113,22 +115,23 @@ const servedFile = (outDir: string, route: string): string => path.join(outDir, 
  * Checks the docs home against the docs standard: words, the standard sections, FAQPage, a last-updated date
  * and body links to the website, the install page and the npm package.
  */
-export function homeProblems(html: string, marketingUrl: string): string[] {
+export function homeProblems(html: string, marketingUrl: string, base = ''): string[] {
   const problems: string[] = [];
-  const words = visibleWords(html);
+  // Words are counted by their spaces and Latin letters, so only in English.
+  const words = base === '' ? visibleWords(html) : 500;
   if (words < 500) problems.push(`shows ${words} words (at least 500)`);
-  for (const heading of ['Start here', 'Popular guides', 'Questions people ask first']) {
-    if (!new RegExp(`<h2[^>]*>${heading}`).test(html)) problems.push(`no "${heading}" section`);
+  for (const section of HOME_SECTIONS) {
+    if (!new RegExp(`<h2[^>]*id=["']?${section}["'\\s>]`).test(html)) problems.push(`no "${section}" section`);
   }
   if (!jsonLdTypes(html).includes('FAQPage')) problems.push('no FAQPage JSON-LD');
-  if (!/Last updated|<time/i.test(html)) problems.push('no last-updated date');
+  if (!/<time/i.test(html)) problems.push('no last-updated date');
   const article = html.split('<article')[1] ?? '';
-  const links = [`${marketingUrl}/`, 'https://www.npmjs.com/package/strata-storage', '/installation/'];
+  const links = [`${marketingUrl}/`, 'https://www.npmjs.com/package/strata-storage', `${base}/installation/`];
   for (const link of links) if (!article.includes(`href=${link}`) && !article.includes(`href="${link}"`)) problems.push(`no body link to ${link}`);
-  const guides = (html.split(/<h2[^>]*>Popular guides/)[1] ?? '').split('<h2')[0] ?? '';
+  const guides = (html.split(/<h2[^>]*id=["']?popular-guides/)[1] ?? '').split('<h2')[0] ?? '';
   const guideLinks = count(guides, /<a /g);
   if (guideLinks < 8 || guideLinks > 14) problems.push(`Popular guides lists ${guideLinks} links (8 to 12 guides)`);
-  return problems.map((problem) => `/ (home): ${problem}`);
+  return problems.map((problem) => `${base}/ (home): ${problem}`);
 }
 
 /**
@@ -142,7 +145,7 @@ export function checkBuild({outDir, siteUrl, marketingUrl, redirects}: {
   const problems: string[] = [];
   for (const file of htmlFiles(outDir)) {
     const relative = file.split(path.sep).join('/');
-    if (!relative.endsWith('index.html') && !PAGE_EXCEPTIONS.has(relative)) {
+    if (!relative.endsWith('index.html') && !PAGE_EXCEPTIONS.test(relative)) {
       problems.push(`${relative}: a page outside <route>/index.html is a 404 for its slashed address`);
     }
     if (/^(tags|blog\/tags|blog\/authors)\/(?!index\.html$)/.test(relative) && !isRedirectPage(readFileSync(path.join(outDir, file), 'utf8'))) {
@@ -164,7 +167,14 @@ export function checkBuild({outDir, siteUrl, marketingUrl, redirects}: {
       if (!existsSync(file) || !isRedirectPage(readFileSync(file, 'utf8'))) problems.push(`redirect ${source} → ${to} was not written`);
     }
   }
-  problems.push(...homeProblems(readFileSync(path.join(outDir, 'index.html'), 'utf8'), marketingUrl));
+  const languages = readdirSync(outDir).filter((name) => existsSync(path.join(outDir, name, 'search', 'index.html')));
+  for (const base of ['', ...languages.map((name) => `/${name}`)]) {
+    const home = readFileSync(path.join(outDir, base, 'index.html'), 'utf8');
+    problems.push(...homeProblems(home, marketingUrl, base));
+    // Each language's pages name every language, themselves included, and x-default.
+    const alternates = count(home, /<link[^>]+rel=["']?alternate["']?[^>]+hreflang=/gi);
+    if (languages.length > 0 && alternates !== languages.length + 2) problems.push(`${base}/ names ${alternates} languages, not ${languages.length + 2}`);
+  }
   const llms = readFileSync(path.join(outDir, 'llms.txt'), 'utf8');
   const version = (JSON.parse(readFileSync(path.join(outDir, '..', 'node_modules', 'strata-storage', 'package.json'), 'utf8')) as {version: string}).version;
   if (!llms.includes(`Version: ${version}`)) problems.push(`llms.txt does not name the installed package version ${version}`);

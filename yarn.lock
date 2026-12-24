@@ -2870,6 +2870,41 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/noto-nastaliq-urdu@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/noto-nastaliq-urdu@npm:5.3.1"
+  checksum: 10c0/eedb2fa57c7225a30c3495540fbe0474f5557ee1b79616f7c1af9cea0766d79ac004c6bbb62c4153d87032833921ca3f46f94f646d527358ffe2462587ead16c
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/noto-sans-arabic@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/noto-sans-arabic@npm:5.3.1"
+  checksum: 10c0/53ad80d26b517ff66e03bcca2e3bfea7537899bda05b118e2e211b4f72d8c5c80ef7afd9bd6855c6bbf98ebf7427feecc850a6188bf2c9d07132b8eb49b4197e
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/noto-sans-devanagari@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/noto-sans-devanagari@npm:5.3.2"
+  checksum: 10c0/b122580d8699e2473973bc3c658d3c77e5ca4083f738cccd7164d562e044267db962427295906f781fde9d733f05bfc78fce19a8a239e5514b22c12a41133a28
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/noto-sans-jp@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/noto-sans-jp@npm:5.3.2"
+  checksum: 10c0/2e0f29d9ef63f44e23cf74bae2fd478b7a8cb3f3143568c269ac9fc58587dbfc9a18b8b1870f68d8ad8233bf903ea6d7acc58efe8b274e9794eb3c315ae68500
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/noto-sans-sc@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/noto-sans-sc@npm:5.3.2"
+  checksum: 10c0/8d98156af2bc86d8f20680a97d37d6c4dbc879a558b6b03e497d92fd6d1e219bb57dbb71a6ecdd4b2607f8d7ec99b0f2cb9c0af1e79e252d1ea6f18cc3c76711
+  languageName: node
+  linkType: hard
+
 "@hapi/hoek@npm:^9.0.0, @hapi/hoek@npm:^9.3.0":
   version: 9.3.0
   resolution: "@hapi/hoek@npm:9.3.0"
@@ -12648,6 +12683,11 @@ __metadata:
     "@docusaurus/theme-common": "npm:3.10.2"
     "@docusaurus/types": "npm:3.10.2"
     "@easyops-cn/docusaurus-search-local": "npm:^0.55.3"
+    "@fontsource-variable/noto-nastaliq-urdu": "npm:^5.3.1"
+    "@fontsource-variable/noto-sans-arabic": "npm:^5.3.1"
+    "@fontsource-variable/noto-sans-devanagari": "npm:^5.3.2"
+    "@fontsource-variable/noto-sans-jp": "npm:^5.3.2"
+    "@fontsource-variable/noto-sans-sc": "npm:^5.3.2"
     "@mdx-js/react": "npm:^3.1.1"
     "@types/node": "npm:^26.6.12"
     "@types/react": "npm:^19.3.4"

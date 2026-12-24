@@ -1,0 +1,4 @@
+{
+  "texts": ["Strata Storage", "strata-storage", "npm", "GitHub", "API", "Ahsan Mahmood", "zaions.com", "Zaions", "RSS", "Swift", "React", "Vue", "Angular", "Capacitor", "Firebase", "feed.xml", "sitemap.xml", "llms.txt"],
+  "patterns": ["https?://\\S+", "[\\w.@/-]+\\.(?:com|xml|txt|json)(?:/\\S*)?", "\\{\\w+\\}(?: - \\{\\w+\\})?", "\\d+(?:\\.\\d+)+"]
+}

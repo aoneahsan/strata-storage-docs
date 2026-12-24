@@ -1,9 +1,13 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { LINES, productPath, visitNameOf, type EcosystemProduct } from '@site/src/data/ecosystem';
+import WORDS from '@words';
+import { productPath, visitNameOf, type EcosystemProduct } from '@site/src/data/ecosystem';
 import { ecosystemWords, platformNames } from './words';
 import styles from './styles.module.css';
+
+/** The product's one line, in the page's language. */
+export const lineOf = ({ id }: EcosystemProduct): string => WORDS.products[id as keyof typeof WORDS.products].line;
 
 type ProductProps = { readonly product: EcosystemProduct };
 
@@ -30,7 +34,7 @@ export function Card({ product }: ProductProps): React.ReactElement {
   return (
     <>
       <div className={styles.cardHead}><Mark product={product} /><strong>{product.name}</strong></div>
-      <p>{LINES[product.id]}</p>
+      <p>{lineOf(product)}</p>
       <p className={styles.platforms}>{platformNames(product.platforms)}</p>
       <Actions product={product} />
     </>

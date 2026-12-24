@@ -11,6 +11,11 @@ TypeScript is on `~7.1.2`: this site uses no typescript-eslint or Capacitor CLI,
 | `@docusaurus/preset-classic` | 3.10.2 | dependencies |
 | `@docusaurus/theme-common` | 3.10.2 | dependencies |
 | `@easyops-cn/docusaurus-search-local` | ^0.55.3 | dependencies |
+| `@fontsource-variable/noto-nastaliq-urdu` | ^5.3.1 | dependencies; letters for one language, loaded only there |
+| `@fontsource-variable/noto-sans-arabic` | ^5.3.1 | dependencies; letters for one language, loaded only there |
+| `@fontsource-variable/noto-sans-devanagari` | ^5.3.2 | dependencies; letters for one language, loaded only there |
+| `@fontsource-variable/noto-sans-jp` | ^5.3.2 | dependencies; letters for one language, loaded only there |
+| `@fontsource-variable/noto-sans-sc` | ^5.3.2 | dependencies; letters for one language, loaded only there |
 | `@mdx-js/react` | ^3.1.1 | dependencies |
 | `clsx` | ^2.1.1 | dependencies |
 | `prism-react-renderer` | ^2.4.1 | dependencies |

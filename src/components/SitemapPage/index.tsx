@@ -1,8 +1,10 @@
-import { ECOSYSTEM, LINES, productPath } from '@site/src/data/ecosystem';
+import { ECOSYSTEM, productPath } from '@site/src/data/ecosystem';
+import { lineOf } from '@site/src/components/Ecosystem/parts';
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from '@docusaurus/Link';
 import { interpolate } from '@docusaurus/Interpolate';
 import { usePluralForm, useQueryString } from '@docusaurus/theme-common';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import type { SitePage, SitePagesData } from '@site/plugins/site-pages';
 import { feedWords } from '@site/src/components/FeedPage/words';
@@ -57,7 +59,7 @@ function cardOf(page: SitePage): Card {
  */
 function categoryIcon(key: string): GroupIconName {
   const pathname = key.replace(/\/$/, '');
-  return pathname === '/category/api-reference' || pathname === '/api' ? 'api' : 'docs';
+  return /(?:^|\/)(?:category\/api-reference|api)$/.test(pathname) ? 'api' : 'docs';
 }
 
 /**
@@ -104,6 +106,7 @@ function SitemapCard({ card }: { readonly card: Card }): ReactNode {
 export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
   const words = sitemapWords();
   const feed = feedWords();
+  const feedFile = useBaseUrl('/feed.xml');
   const { selectMessage } = usePluralForm();
   const [query, setQuery] = useQueryString(QUERY_PARAM);
   const [text, setText] = useState(query);
@@ -117,7 +120,7 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
 
   const files: readonly MachineFile[] = [
     { path: '/sitemap.xml', ...words.sitemapXml },
-    { path: '/feed.xml', ...words.feedXml },
+    { path: feedFile, ...words.feedXml },
     { path: `${site.blog.permalink.replace(/\/$/, '')}/rss.xml`, ...words.rss },
     { path: `${site.blog.permalink.replace(/\/$/, '')}/atom.xml`, ...words.atom },
     { path: '/llms.txt', ...words.llms },
@@ -140,7 +143,7 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
       cards: [
         { permalink: '/about-developer/', ...words.aboutDeveloper, tags: [] },
         { permalink: '/ecosystem/', ...words.ecosystem, tags: [] },
-        ...ECOSYSTEM.map((product) => ({ permalink: productPath(product.id), title: product.name, description: LINES[product.id], tags: [] })),
+        ...ECOSYSTEM.map((product) => ({ permalink: productPath(product.id), title: product.name, description: lineOf(product), tags: [] })),
       ].map(cardOf),
     },
   ];

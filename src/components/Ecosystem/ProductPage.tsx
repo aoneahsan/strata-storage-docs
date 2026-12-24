@@ -3,27 +3,29 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import { LINES, productAfter, productPath, visitNameOf, type EcosystemProduct } from '@site/src/data/ecosystem';
-import type { ProductPage as ProductWords } from '@site/src/data/ecosystem-pages';
+import WORDS from '@words';
+import { useSite } from '@site/src/i18n/useSite';
+import { productAfter, productPath, visitNameOf, type EcosystemProduct } from '@site/src/data/ecosystem';
 import { Mark, OwnLink } from './parts';
 import { ecosystemWords, platformNames } from './words';
 import styles from './styles.module.css';
 
 const SITE = 'https://stratastorage-docs.aoneahsan.com';
+type ProductWords = (typeof WORDS.products)['lifewell'];
 const PERSON = 'https://aoneahsan.com/#person';
 
 /** The page about the product (or, for his portfolio, about the person) and its crumbs. */
-function graph(product: EcosystemProduct, page: ProductWords): object {
-  const url = `${SITE}${productPath(product.id)}`;
+function graph(product: EcosystemProduct, page: ProductWords, { lang, at }: ReturnType<typeof useSite>): object {
+  const url = at(productPath(product.id));
   const about = product.visitName ? PERSON : `${product.url}/#app`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': product.visitName ? 'ProfilePage' : 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': about }, mainEntity: { '@id': about }, breadcrumb: { '@id': `${url}#breadcrumb` } },
-      ...(product.visitName ? [] : [{ '@type': 'SoftwareApplication', '@id': about, name: product.name, url: product.url, description: LINES[product.id], applicationCategory: product.platforms.includes('npm') ? 'DeveloperApplication' : 'WebApplication', operatingSystem: platformNames(product.platforms), author: { '@id': PERSON } }]),
+      { '@type': product.visitName ? 'ProfilePage' : 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': about }, mainEntity: { '@id': about }, breadcrumb: { '@id': `${url}#breadcrumb` } },
+      ...(product.visitName ? [] : [{ '@type': 'SoftwareApplication', '@id': about, name: product.name, url: product.url, description: page.line, applicationCategory: product.platforms.includes('npm') ? 'DeveloperApplication' : 'WebApplication', operatingSystem: platformNames(product.platforms), author: { '@id': PERSON } }]),
       {
         '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
-        itemListElement: [['Strata Storage docs', `${SITE}/`], ['Products from Zaions', `${SITE}/ecosystem/`], [product.name, url]]
+        itemListElement: [[WORDS.about.docs, at('/')], [WORDS.ecosystem.title, at('/ecosystem/')], [product.name, url]]
           .map(([name, item], index) => ({ '@type': 'ListItem', position: index + 1, name, item })),
       },
     ],
@@ -34,12 +36,13 @@ function graph(product: EcosystemProduct, page: ProductWords): object {
 export default function ProductPage({ page }: { readonly page: { product: EcosystemProduct; words: ProductWords } }): React.ReactElement {
   const { product, words: text } = page;
   const words = ecosystemWords();
+  const site = useSite();
   const next = productAfter(product);
   return (
     <Layout title={text.title} description={text.description}>
       <Head>
         <title>{text.title}</title>
-        <script type="application/ld+json">{JSON.stringify(graph(product, text))}</script>
+        <script type="application/ld+json">{JSON.stringify(graph(product, text, site))}</script>
       </Head>
       <main className="container margin-vert--lg"><div className={styles.product}>
         <div className={styles.productHead}>

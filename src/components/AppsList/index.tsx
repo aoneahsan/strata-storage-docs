@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
+import WORDS from '@words';
 import { CURRENT_SURFACE, PLATFORMS } from '@site/src/data/platforms';
 import styles from './styles.module.css';
 
@@ -10,14 +11,14 @@ const APP = 'https://stratastorage.aoneahsan.com/#software';
 const SURFACES = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Where Strata Storage is released',
+  name: WORDS.apps.listName,
   numberOfItems: PLATFORMS.length,
-  itemListElement: PLATFORMS.map(({ id, name, href }, index) => ({
+  itemListElement: PLATFORMS.map(({ id, href }, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     item: id === 'npm'
       ? { '@type': 'SoftwareApplication', '@id': APP, name: 'Strata Storage on npm', url: href, installUrl: href, downloadUrl: href }
-      : { '@type': 'WebSite', '@id': `${href}/#website`, name, url: `${href}/`, about: { '@id': APP } },
+      : { '@type': 'WebSite', '@id': `${href}/#website`, name: WORDS.platforms[id].name, url: `${href}/`, about: { '@id': APP } },
   })),
 };
 
@@ -27,15 +28,16 @@ export default function AppsList(): ReactNode {
     <div className={styles.grid}>
       <Head><script type="application/ld+json">{JSON.stringify(SURFACES)}</script></Head>
       {PLATFORMS.map((platform) => {
+        const words = WORDS.platforms[platform.id];
         const current = platform.id === CURRENT_SURFACE;
         return (
           <article key={platform.id} className={styles.card}>
-            <span className={styles.kicker}>{platform.name}</span>
-            <Heading as="h2" className={styles.title}>{platform.title}</Heading>
-            <p>{platform.text}</p>
+            <span className={styles.kicker}>{words.name}</span>
+            <Heading as="h2" className={styles.title}>{words.title}</Heading>
+            <p>{words.text}</p>
             {current
-              ? <span className={styles.here}>You're reading it</span>
-              : <Link className={platform.primary ? 'button button--primary' : 'button button--secondary'} href={platform.href}>{platform.cta}</Link>}
+              ? <span className={styles.here}>{WORDS.apps.here}</span>
+              : <Link className={platform.primary ? 'button button--primary' : 'button button--secondary'} href={platform.href}>{words.cta}</Link>}
           </article>
         );
       })}

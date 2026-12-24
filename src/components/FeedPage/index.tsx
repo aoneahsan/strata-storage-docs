@@ -43,6 +43,7 @@ function useDateFormat(): Intl.DateTimeFormat {
  * permission), the link is selected so it can be copied by hand, and the page says so.
  */
 function CopyFeedLink({ url, words }: { readonly url: string; readonly words: Words }): ReactNode {
+  const file = useBaseUrl(FEED_FILE);
   const linkRef = useRef<HTMLAnchorElement>(null);
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
@@ -73,7 +74,7 @@ function CopyFeedLink({ url, words }: { readonly url: string; readonly words: Wo
         {words.rssLinkLabel}
       </span>
       <div className={styles.copyLine}>
-        <Link ref={linkRef} to={`pathname://${FEED_FILE}`} target="_self" className={styles.url}>
+        <Link ref={linkRef} to={`pathname://${file}`} target="_self" className={styles.url}>
           {url}
         </Link>
         <button type="button" className={styles.button} onClick={copy}>

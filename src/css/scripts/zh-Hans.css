@@ -1,0 +1,2 @@
+@import '@fontsource-variable/noto-sans-sc/wght.css';
+:root { --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', 'Noto Sans SC Variable', sans-serif; --ifm-line-height-base: 1.8; --ifm-heading-line-height: 1.4; }

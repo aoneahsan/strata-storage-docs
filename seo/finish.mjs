@@ -6,7 +6,7 @@
  *
  * It only adds. A tag, JSON-LD type or file the build already makes is left as it is, except that the app node
  * takes its description and missing fields from the facts file. Visible words are never added here: they belong
- * in the product's own pages. The same file in every Zaions site, version 1.1.5.
+ * in the product's own pages. The same file in every Zaions site, version 1.1.6 (sites in several languages).
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -25,6 +25,11 @@ const image = facts.images?.og ? absolute(facts.images.og, home) : undefined;
 const author = { '@type': 'Person', '@id': 'https://aoneahsan.com/#person', name: facts.author.name, url: facts.author.url, sameAs: facts.author.sameAs };
 const publisher = { '@type': 'Organization', '@id': 'https://zaions.com/#organization', name: facts.publisher.name, url: facts.publisher.url, logo: facts.publisher.logo };
 const APP = ['SoftwareApplication', 'WebApplication', 'MobileApplication', 'VideoGame', 'Game'];
+
+/** A page's language folder (`/ar`), or '' for the source language, and its path without it. 1.1.6 */
+const localePrefix = new Set((site.locales ?? facts.locales ?? ['en']).slice(1).map((l) => l.toLowerCase()));
+const folderOf = (path) => { const first = path.split('/')[1] ?? ''; return localePrefix.has(first.toLowerCase()) ? `/${first}` : ''; };
+const sourcePath = (path) => path.slice(folderOf(path).length) || '/';
 
 const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const unescape = (text) => text.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&quot;/g, '"').replace(/&#x27;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -45,7 +50,8 @@ function firstDates() {
   } catch { return out; }
   for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.json'))) {
     const doc = JSON.parse(readFileSync(join(root, file), 'utf8'));
-    if (doc?.permalink && doc?.source) out.set(doc.permalink.replace(/\/$/, '') || '/', born.get(doc.source.replace('@site/', '')));
+    /* The list left behind is the last language built; a translation is as old as the page it translates. */
+    if (doc?.permalink && doc?.source) out.set(sourcePath(doc.permalink).replace(/\/$/, '') || '/', born.get(doc.source.replace('@site/', '').replace(/^i18n\/[^/]+\/docusaurus-plugin-content-docs\/current\//, 'docs/')));
   }
   return out;
 }
@@ -73,7 +79,7 @@ function complete(node, page) {
   if (types.includes('Product') && !node.image && image) node.image = image;
   if (kind === 'docs' && types.some((t) => ['Article', 'TechArticle', 'NewsArticle'].includes(t))) {
     const modified = changed.get(page.canonical) ?? facts.lastReviewed;
-    if (!node.datePublished) node.datePublished = born.get(page.path) ?? site.publishedOn ?? node.dateModified ?? modified;
+    if (!node.datePublished) node.datePublished = born.get(sourcePath(page.path)) ?? site.publishedOn ?? node.dateModified ?? modified;
     if (!node.dateModified || node.dateModified < modified) node.dateModified = modified;
     if (!node.author) node.author = author;
   }
@@ -92,9 +98,10 @@ function complete(node, page) {
 }
 
 function trail(page) {
-  const steps = page.path.split('/').filter(Boolean);
-  const items = [{ name: facts.name, item: `${origin}/` }];
-  steps.forEach((_, i) => { const p = byPath.get(`/${steps.slice(0, i + 1).join('/')}`); if (p?.heading) items.push({ name: p.heading, item: p.canonical }); });
+  const base = folderOf(page.path);
+  const steps = sourcePath(page.path).split('/').filter(Boolean);
+  const items = [{ name: facts.name, item: byPath.get(base || '/')?.canonical ?? `${origin}/` }];
+  steps.forEach((_, i) => { const p = byPath.get(`${base}/${steps.slice(0, i + 1).join('/')}`); if (p?.heading) items.push({ name: p.heading, item: p.canonical }); });
   return items.length > 1 ? { '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) } : null;
 }
 
@@ -105,7 +112,7 @@ function questions(html) {
   const flat = html.replace(/<a\b[^>]*hash-link[^>]*>[\s\S]*?<\/a>/gi, '').replace(/<(script|style|svg|nav|footer)\b[\s\S]*?<\/\1>/gi, '');
   /* Every heading that reads like a questions section is tried in order; the first that holds questions wins. A page can
      open a section called "Questions worth asking back." that holds none before its real "Questions." (1.1.1). */
-  for (const open of [...flat.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].filter((m) => FAQ_HEADING.test(words(m[2])))) {
+  for (const open of [...flat.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].filter((m) => FAQ_HEADING.test(words(m[2])) || FAQ_HEADING.test((m[0].match(/\bid=["']?([^"'\s>]+)/) ?? ['', ''])[1].replace(/-/g, ' ')))) {
     const found = sectionQuestions(flat, open);
     if (found.length) return { '@type': 'FAQPage', mainEntity: found.map((q) => ({ '@type': 'Question', name: q.name, acceptedAnswer: { '@type': 'Answer', text: q.text } })) };
   }
@@ -121,14 +128,13 @@ function sectionQuestions(flat, open) {
   const found = [
     ...section.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi),
     ...section.matchAll(/<h[2-5]\b[^>]*>([\s\S]*?)<\/h[2-5]>([\s\S]*?)(?=<h[1-5]\b|$)/gi),
-    ...section.matchAll(/<(?:p|dt)\b[^>]*>\s*(?:<strong>)?([^<]*\?)(?:<\/strong>)?\s*(?:<\/p>|<\/dt>|<br\s*\/?>)([\s\S]*?)(?=<(?:p|dt)\b[^>]*>\s*(?:<strong>)?[^<]*\?|$)/gi),
-  ].map((m) => ({ name: words(m[1]), text: words(m[2]).replace(/[ \t\r\n]+([,.?!;:)])/g, '$1') })).filter((q) => q.name.endsWith('?') && q.text);
+    ...section.matchAll(/<(?:p|dt)\b[^>]*>\s*(?:<strong>)?([^<]*[?？؟])(?:<\/strong>)?\s*(?:<\/p>|<\/dt>|<br\s*\/?>)([\s\S]*?)(?=<(?:p|dt)\b[^>]*>\s*(?:<strong>)?[^<]*[?？؟]|$)/gi),
+  ].map((m) => ({ name: words(m[1]), text: words(m[2]).replace(/[ \t\r\n]+([,.?!;:)])/g, '$1') })).filter((q) => /[?？؟]$/.test(q.name) && q.text);
   return found.filter((q, i) => found.findIndex((o) => o.name === q.name) === i);
 }
 
 const count = { pages: 0, files: 0 };
-const lost = join(folder, '404.html');
-if (existsSync(lost)) {
+for (const lost of ['', ...readdirSync(folder).filter((name) => localePrefix.has(name.toLowerCase()))].map((name) => join(folder, name, '404.html')).filter((file) => existsSync(file))) {
   const html = readFileSync(lost, 'utf8');
   const bare = html.replace(/<meta\b[^>]*name=["']?robots["'\s][^>]*>/gi, '').replace(/<\/head>/i, '<meta name="robots" content="noindex"></head>');
   const robots = html.match(/<meta\b[^>]*name=["']?robots["'\s][^>]*>/gi) ?? [];
@@ -152,11 +158,11 @@ for (const page of pages) {
   if (lacks(/rel=["']?apple-touch-icon/i) && file(site.touchIcon)) add.push(`<link rel="apple-touch-icon" href="${site.touchIcon}">`);
   if (lacks(/rel=["']?manifest/i) && file(site.touchIcon)) add.push('<link rel="manifest" href="/site.webmanifest">');
   if (lacks(/href=["']?\/llms\.txt/i)) add.push('<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt">');
-  if (page.path !== '/' && !has('BreadcrumbList')) { const t = trail(page); if (t) add.push(script(t)); }
+  if (sourcePath(page.path) !== '/' && !has('BreadcrumbList')) { const t = trail(page); if (t) add.push(script(t)); }
   if (!has('FAQPage')) { const asked = questions(html); if (asked) add.push(script(asked)); }
   if (kind === 'docs' && html.includes('theme-doc-markdown') && !/"@type":\s*"(Tech|News)?Article"|"BlogPosting"|"HowTo"/.test(html)) {
     const modified = changed.get(page.canonical) ?? facts.lastReviewed;
-    add.push(script({ '@type': 'TechArticle', headline: page.heading, url: page.canonical, inLanguage: (html.match(/<html[^>]*\blang=["']?([\w-]+)/i) ?? [])[1] ?? 'en', image, datePublished: born.get(page.path) ?? site.publishedOn ?? modified, dateModified: modified, author, publisher }));
+    add.push(script({ '@type': 'TechArticle', headline: page.heading, url: page.canonical, inLanguage: (html.match(/<html[^>]*\blang=["']?([\w-]+)/i) ?? [])[1] ?? 'en', image, datePublished: born.get(sourcePath(page.path)) ?? site.publishedOn ?? modified, dateModified: modified, author, publisher }));
   }
   /* Tags go in the head; JSON-LD goes before </body>, so a large FAQ never pushes the <h1> past 50 KB. A replacer
      function keeps "$'" or "$&" in an answer as text (1.1.5). */
@@ -200,8 +206,7 @@ function markdown(page) {
     .replace(/<li\b[^>]*>/gi, '\n- ').replace(/<\/t[dh]>/gi, ' | ').replace(/<\/(p|div|tr|ul|ol|table|section|dt|dd|summary|details)>|<br\s*\/?>/gi, '\n');
   return unescape(text.replace(/<(?!!)[^>]+>/g, ' ')).replace(/[ \t\u200b]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
-const prefix = new Set((site.locales ?? facts.locales ?? ['en']).slice(1).map((l) => l.toLowerCase()));
-const own = pages.filter((p) => !prefix.has(p.path.split('/')[1]?.toLowerCase())).sort((a, b) => Number(b.path === homePath) - Number(a.path === homePath) || a.path.localeCompare(b.path));
+const own = pages.filter((p) => !folderOf(p.path)).sort((a, b) => Number(b.path === homePath) - Number(a.path === homePath) || a.path.localeCompare(b.path));
 const pagesText = (list) => list.map((p) => `# ${p.heading}\n\nSource: ${p.canonical}\n\n${markdown(p)}`).join('\n\n---\n\n').slice(0, 900000);
 const readable = own.filter((p) => !/^\/(tags|search|sitemap|feed)/.test(p.path));
 const full = join(folder, 'llms-full.txt');

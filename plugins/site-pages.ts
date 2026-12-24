@@ -5,7 +5,7 @@
  * - `allContentLoaded` reads what the docs and blog plugins loaded (each page's title, description and tags, the
  *   sidebar's order, the posts), writes it once as JSON and adds both routes. Docusaurus prerenders them, so every
  *   card and post is in the built HTML before any script runs.
- * - The same step adds `/ecosystem/<id>/`, one page per sibling product, from `src/data/ecosystem-pages.ts`.
+ * - The same step adds `/ecosystem/<id>/`, one page per sibling product, from the language's word file.
  * - `postBuild` copies the blog's RSS feed to `/feed.xml` with its own self link, so the two never disagree.
  * - `withLastmod` gives every sitemap URL a date; the sitemap plugin's `createSitemapItems` calls it.
  */
@@ -19,7 +19,8 @@ import type { AllContent, LoadContext, Plugin, PluginModule } from '@docusaurus/
 import ecosystemRoster from '../src/data/ecosystem-roster.json';
 import { ABOUT_DEVELOPER_UPDATED } from '../src/data/about-developer';
 import { ECOSYSTEM, productPath } from '../src/data/ecosystem';
-import { PRODUCT_PAGES } from '../src/data/ecosystem-pages';
+import { LOCALES } from '../src/i18n/locales';
+import { readWords } from './words';
 
 /**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
@@ -317,7 +318,9 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
   blogPath: string,
   categoryRoots: Readonly<Record<string, string>> = {}
 ): Item[] {
-  const pathnameOf = (url: string): string => new URL(url).pathname.replace(/\/+$/, '') || '/';
+  const prefix = new RegExp(`^/(?:${LOCALES.map(({ code }) => code).join('|')})(?=/|$)`);
+  // A translated page is dated by the same rules as the English one, so the language in front is left out.
+  const pathnameOf = (url: string): string => new URL(url).pathname.replace(prefix, '').replace(/\/+$/, '') || '/';
   const dated = items.flatMap((item) =>
     item.lastmod ? [{ path: pathnameOf(item.url), lastmod: item.lastmod }] : []
   );
@@ -378,9 +381,10 @@ export default function sitePages({ blogPath }: SitePagesOptions): PluginModule 
           modules: { site },
         });
         // One page per sibling product; each carries only its own words.
+        const { products } = readWords(context.siteDir, context.i18n.currentLocale);
         for (const product of ECOSYSTEM) {
-          const words = PRODUCT_PAGES[product.id];
-          if (!words) throw new Error(`site-pages: ${product.id} has no page in src/data/ecosystem-pages.ts`);
+          const words = products[product.id as keyof typeof products];
+          if (!words) throw new Error(`site-pages: ${product.id} has no page in the word file`);
           const page = await actions.createData(`ecosystem-${product.id}.json`, JSON.stringify({ product, words }));
           actions.addRoute({
             path: `${base}${productPath(product.id)}`,

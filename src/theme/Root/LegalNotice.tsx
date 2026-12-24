@@ -25,7 +25,7 @@ export default function LegalNotice(): React.ReactNode {
   const [showing, setShowing] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   // The search page is a task in hand; the line waits for the next page.
-  const waits = pathname.startsWith('/search');
+  const waits = /^(?:\/[a-z]{2}(?:-[A-Za-z]+)?)?\/search(?:\/|$)/.test(pathname);
 
   useEffect(() => {
     if (waits) return;

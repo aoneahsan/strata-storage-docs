@@ -1,0 +1,2 @@
+@import '@fontsource-variable/noto-sans-devanagari/wght.css';
+:root { --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Devanagari Variable', sans-serif; --ifm-line-height-base: 1.75; --ifm-heading-line-height: 1.4; }

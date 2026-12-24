@@ -41,3 +41,6 @@ keystore.properties
 # Custom patterns required in every project (global standard)
 *.ignore.*
 project-record-ignore/
+
+# English labels, extracted for the translation check and removed after it.
+/i18n/en

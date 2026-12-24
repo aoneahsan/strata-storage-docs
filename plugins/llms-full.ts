@@ -98,6 +98,8 @@ export default function llmsFull({ skipFiles }: LlmsFullOptions): PluginModule {
     return {
       name: 'llms-full',
       async postBuild({ outDir, siteConfig }) {
+        // One file for the whole site, in English, at the root.
+        if (context.i18n.currentLocale !== context.i18n.defaultLocale) return;
         const docsDir = path.join(context.siteDir, 'docs');
         const siteUrl = siteConfig.url.replace(/\/$/, '');
         const parts = [intro(siteUrl)];
