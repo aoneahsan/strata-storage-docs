@@ -1,0 +1,278 @@
+---
+slug: /
+sidebar_position: 1
+sidebar_label: "مقدمة"
+title: "توثيق Strata Storage للويب وCapacitor"
+description: "إعداد Strata Storage، وأول كتابة ثم قراءة في المتصفح، وإضافة محوّلات Capacitor، والمفاهيم التي تستخدمها كل الأدلة، وحل الأخطاء الشائعة."
+keywords: [strata storage, capacitor storage, indexeddb, sqlite, encryption, cross-platform storage]
+last_update:
+  date: 2026-12-21
+
+---
+
+# مقدمة
+
+Strata Storage حزمة npm مجانية بترخيص MIT وإضافة Capacitor، تمنح تطبيقات الويب وiOS وAndroid واجهة واحدة من set() وget() فوق تخزين المتصفح وSQLite وiOS Keychain وتشفير Android Keystore.
+
+**الحصول على Strata Storage:** ‏`npm install strata-storage` · [npm](https://www.npmjs.com/package/strata-storage) · [الموقع](https://stratastorage.aoneahsan.com) · [كل التطبيقات](/apps)
+
+يمنح Strata Storage تطبيقات المتصفح وCapacitor شكلًا واحدًا لاستدعاءات `set()` و`get()` فوق عدة محوّلات تخزين. ويبقى المحوّل مهمًا: فقيم المتصفح وiOS وAndroid تعيش في أماكن مختلفة، ولا يمكن لقراءة في المتصفح أن تثبت قراءة أصلية.
+
+توثّق هذه الصفحات الإصدار 5.0.0 من حزمة npm ‏`strata-storage`. النواة مكتوبة بـ TypeScript وبلا اعتماديات وقت التشغيل. تكتب في المتصفح إلى الذاكرة أو localStorage أو sessionStorage أو IndexedDB أو ملفات تعريف الارتباط أو Cache API. وتضيف داخل تطبيق Capacitor محوّلات أصلية لـ Preferences وSQLite ونظام الملفات والتخزين الآمن، وهو iOS Keychain أو تشفير Android Keystore. والتشفير والضغط ومدة الصلاحية (TTL) والاستعلام في القيم وأحداث التغيير بين علامات التبويب ميزات اختيارية، ولكل منها دليل أدناه.
+
+وما لا تفعله الحزمة لا يقل أهمية. فهي ليست خادم قاعدة بيانات، ولا تزامن بين الأجهزة، ولا تحفظ جلسات المستخدمين؛ فهذه يحفظها الخادم. تبقى القيمة على الجهاز وفي المحوّل الذي كتبها. الحزمة مجانية وبترخيص MIT. يكتبها [Ahsan Mahmood](https://aoneahsan.com/) وتنشرها Zaions، وفي [موقع Strata Storage](https://stratastorage.aoneahsan.com/) النظرة العامة والمقارنات وترخيص الداعم.
+
+## نقطة البداية {/* #start-here */}
+
+1. [تثبيت الحزمة](./installation.md) بـ `npm install strata-storage` أو بمدير الحزم المستخدم.
+2. [اتباع البدء السريع](./quick-start.md): كتابة واحدة وقراءة واحدة في متصفح.
+3. [اختيار محوّل](./api/adapters/README.md) لتحديد مكان كل قيمة.
+4. لتطبيق iOS أو Android، [تسجيل محوّلات Capacitor](./guides/platforms/capacitor.md) واتباع [التحقق على الجهاز](./guides/platforms/device-verification.md).
+5. إبقاء [مرجع API](./api/core/strata.md) مفتوحًا أثناء العمل.
+
+## أول كتابة ثم قراءة في المتصفح {/* #first-browser-round-trip */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage();
+await storage.set('draft', { title: 'First pass' }, { storage: 'indexedDB' });
+const draft = await storage.get<{ title: string }>('draft', {
+  storage: 'indexedDB',
+});
+```
+
+تسجل `defineStorage()` محوّلات المتصفح القياسية وتتهيأ عند أول استخدام. وهي تشمل الذاكرة وlocalStorage وsessionStorage وIndexedDB وملفات تعريف الارتباط ومحوّل Cache لقيم JSON. أما محوّل URL فيُسجَّل على حدة لحالة الواجهة القابلة للمشاركة.
+
+## إعداد مشروع خطوة بخطوة {/* #set-up-a-project-step-by-step */}
+
+تنقل الخطوات الخمس أدناه مشروعًا فارغًا إلى قيمة قُرئت من جديد على كل منصة يُنشر عليها التطبيق. وفي كل خطوة رابط إلى الصفحة التي تشرحها كاملة، فهذه الخطوات هي الطريق وتلك الصفحات هي التفاصيل.
+
+### فحص أدوات البناء أولًا {/* #check-your-toolchain-first */}
+
+يُنشر Strata Storage 5.x بصيغة ES modules فقط، بلا بناء CommonJS، ويتوقع Node 24.13 أو أحدث في أدوات البناء. ولا يقرأ TypeScript مسارات التصدير الفرعية (`strata-storage/react` و`strata-storage/capacitor` والبقية) إلا عندما تكون `moduleResolution` هي `bundler` أو `nodenext`. وإذا كان `tsconfig.json` لا يزال يقول `node`، فينبغي تغييره قبل التثبيت، وإلا فشل أول استيراد لإطار عمل بخطأ وحدة مفقودة لا علاقة له بالحزمة نفسها.
+
+النواة بلا اعتماديات وقت التشغيل. وReact وVue وAngular وCapacitor وFirebase اعتماديات نظيرة اختيارية: لا تُثبَّت إحداها إلا عند استيراد المسار الفرعي المقابل لها. ولا يحتاج تطبيق متصفح عادي إلى شيء غير الحزمة.
+
+### تثبيت الحزمة {/* #install-the-package */}
+
+```bash
+npm install strata-storage
+```
+
+يعمل Yarn وpnpm بالطريقة نفسها. وفي [صفحة التثبيت](./installation.md) روابط أطر العمل وخطوة Capacitor، وكتابة قصيرة في المتصفح يمكن تشغيلها للتأكد من التثبيت قبل كتابة أي شيفرة حقيقية.
+
+### تحديد مكان كل قيمة {/* #decide-where-each-value-should-live */}
+
+هذا هو القرار الأهم، ويُتخذ لكل قيمة، لا مرة واحدة للتطبيق كله. اختيار السمة قيمة صغيرة تُقرأ مع كل تحميل للصفحة، فيناسبها `localStorage`. ومسودة مستند أو طابور دون اتصال قد يكبران، فيمنحهما `indexedDB` المساحة. والرمز الذي يُراد إبعاده عن تخزين المتصفح العادي على الهاتف مكانه `secure`، وهو iOS Keychain أو تشفير Android Keystore. والحالة التي ينبغي أن تبقى مع رابط مشترك مكانها محوّل `url`.
+
+يمكن تسمية المحوّل في كل استدعاء بـ `{ storage: 'indexedDB' }`، أو ضبط ترتيب تفضيل على مستوى المثيل ليختار Strata أول محوّل متاح. وتقارن [نظرة عامة على المحوّلات](./api/adapters/README.md) المحوّلات الأحد عشر كلها، وما يحفظه كل منها وما لا يستطيعه.
+
+### إنشاء مثيل واحد ومشاركته {/* #create-one-instance-and-share-it */}
+
+```typescript
+// storage.ts
+import { defineStorage } from 'strata-storage';
+
+export const storage = defineStorage({
+  defaultStorages: ['indexedDB', 'localStorage', 'memory'],
+});
+```
+
+يُنشأ مثيل واحد لكل تطبيق ويُستورد حيثما تكون القراءة أو الكتابة. تسجل `defineStorage()` محوّلات المتصفح القياسية وتتهيأ عند أول استخدام، فلا يوجد استدعاء إعداد يُنتظر عند البدء. وتصدّر الحزمة أيضًا مثيلًا جاهزًا مشتركًا هو `storage` بالترتيب الافتراضي (`localStorage` ثم `indexedDB` ثم `sessionStorage` ثم `memory`)؛ ويُستخدم مثيل خاص بمجرد الحاجة إلى ترتيب مختلف أو تشفير أو أي خيار آخر. وتسرد صفحة [الإعدادات](./configuration.md) كل الخيارات.
+
+### إضافة المحوّلات الأصلية في تطبيق Capacitor {/* #add-the-native-adapters-in-a-capacitor-app */}
+
+تُتخطى هذه الخطوة في موقع ويب. وفي تطبيق Capacitor 9 ‏(iOS 16 أو أحدث، وAndroid API 26 أو أحدث)، تُسجَّل المحوّلات الأصلية على المثيل نفسه وتُنسخ الإضافة إلى المشاريع الأصلية:
+
+```typescript
+import { registerCapacitorAdapters } from 'strata-storage/capacitor';
+import { storage } from './storage';
+
+await registerCapacitorAdapters(storage);
+await storage.set('onboarding', { done: true }, { storage: 'secure' });
+```
+
+```bash
+npx cap sync
+```
+
+إذا نُسي `npx cap sync` فلن تفعل المحوّلات الأصلية شيئًا على الجهاز بينما تظل نسخة المتصفح تعمل، فيسهل ألا يُلاحظ الخطأ. يشرح [دليل Capacitor](./guides/platforms/capacitor.md) التسجيل، وتشرح صفحتا [iOS](./guides/platforms/ios.md) و[Android](./guides/platforms/android.md) ما تخزّنه كل منصة وأين.
+
+### الإثبات على جهاز {/* #prove-it-on-a-device */}
+
+لا يختبر اختبار المتصفح إلا تخزين المتصفح. ولا يستطيع أن يبيّن هل أعاد Keychain أو تشفير Android Keystore أو SQLite أو نظام الملفات الأصلي القيمة. على كل منصة يُنشر عليها التطبيق، تُكتب قيمة وتُقرأ، ثم يُعاد تشغيل التطبيق بالكامل وتُقرأ من جديد. ويعرض [دليل التحقق على الجهاز](./guides/platforms/device-verification.md) هذا التسلسل كقائمة فحص يمكن تكرارها قبل كل إصدار.
+
+## المهمة الأولى: إعدادات تبقى بعد إعادة التحميل {/* #your-first-task-settings-that-survive-a-reload */}
+
+هذه مهمة صغيرة وكاملة تمر على أكثر أجزاء الواجهة استخدامًا: حفظ كائن إعدادات، وقراءته مع قيمة بديلة، والاحتفاظ بمسودة تنتهي صلاحيتها، والاستماع إلى التغييرات من علامة تبويب أخرى، والعثور على السجلات بحقل. وكل استدعاء هنا جزء من واجهة الحزمة الحالية.
+
+### حفظ قيمة محددة النوع وقراءتها {/* #save-and-read-a-typed-value */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+type Settings = { theme: 'light' | 'dark'; fontSize: number };
+
+export const storage = defineStorage({ sync: { enabled: true } });
+
+await storage.set<Settings>('settings', { theme: 'dark', fontSize: 16 });
+
+const settings = (await storage.get<Settings>('settings')) ?? { theme: 'light', fontSize: 14 };
+```
+
+تعيد `get()` القيمة `null` لمفتاح غير موجود، فتأتي القيمة البديلة بجوار القراءة مباشرة. ويصف معامل النوع البيانات لـ TypeScript؛ ولا يفحص المخزَّن فعلًا. وإذا كان يمكن أن تأتي القيمة من إصدار أقدم من التطبيق، فينبغي التحقق منها بعد القراءة.
+
+### الاحتفاظ بمسودة لساعة واحدة {/* #keep-a-draft-for-one-hour */}
+
+```typescript
+await storage.set('draft', { body: 'Half-written note' }, { ttl: 60 * 60 * 1000 });
+
+const remaining = await storage.getTTL('draft'); // milliseconds left, or null
+await storage.extendTTL('draft', 30 * 60 * 1000); // give it 30 more minutes
+```
+
+`ttl` مدة بالمللي ثانية. وبعد انقضائها تعيد القراءة `null` حتى قبل أن يزيل المسح الدوري السجل. ويُضاف `sliding: true` عندما ينبغي أن تعيد كل قراءة بدء العد، كما في قيمة من نوع «تذكّرني ما دمت نشطًا». ويشمل [دليل TTL](./guides/features/ttl.md) التواريخ المطلقة بـ `expireAt` أيضًا.
+
+### تحديث علامات التبويب الأخرى عند تغيّر الإعدادات {/* #refresh-other-tabs-when-settings-change */}
+
+```typescript
+const stop = storage.subscribe((change) => {
+  if (change.key === 'settings') applySettings(change.newValue);
+}, { storage: 'localStorage' });
+
+// later, when the view unmounts
+stop();
+```
+
+مع `sync: { enabled: true }` على المثيل، تصل الكتابة في علامة تبويب إلى المستمعين في العلامات الأخرى على الأصل نفسه. وينبغي تسمية المحوّل عند الاشتراك: فلا تستطيع `indexedDB` و`cookies` و`cache` إرسال أحداث التغيير. يخبر ذلك العرض بأن يحدّث نفسه؛ ولا يجعل الكتابة من علامتي تبويب ذرية، ولا يصل أبدًا إلى جهاز آخر. وتمثل `applySettings` هنا دالة من شيفرة التطبيق. والتفاصيل في [دليل المزامنة](./guides/features/sync.md).
+
+### العثور على السجلات بحقل {/* #find-records-by-a-field */}
+
+```typescript
+await storage.set('note:1', { type: 'note', pinned: true, title: 'Groceries' }, { storage: 'indexedDB' });
+await storage.set('note:2', { type: 'note', pinned: false, title: 'Ideas' }, { storage: 'indexedDB' });
+
+const pinned = await storage.query<{ title: string }>(
+  { type: 'note', pinned: true },
+  { storage: 'indexedDB' },
+);
+// [{ key: 'note:1', value: { type: 'note', pinned: true, title: 'Groceries' } }]
+```
+
+يطابق الاستعلام حقول القيمة المخزّنة بأسماء الحقول المجردة، وبالنقاط للحقول المتداخلة. ولا ينظر في غلاف السجل، فيُخزَّن حقل مثل `type` داخل القيمة عند الحاجة إلى اختيار سجلات من نوع واحد. ولا فهرس وراء الاستعلام: فهو يقرأ السجلات ويصفّيها، وهذا جيد لبضع مئات من العناصر المحلية وخاطئ لمجموعة بيانات كبيرة. ويسرد [دليل الاستعلام](./guides/features/queries.md) كل المعاملات.
+
+## ما يختلف من منصة إلى أخرى {/* #what-changes-by-platform */}
+
+| بيئة التشغيل | المسار المتاح | حدود التحقق |
+|---|---|---|
+| صفحة المتصفح | محوّلات الويب القياسية عبر `defineStorage()` | اختبار المتصفح المختار والحصة والسلوك عند إعادة التحميل |
+| Capacitor على iOS/Android | تسجيل محوّلات Preferences أو Secure أو SQLite أو Filesystem | تنفيذ كتابة ← قراءة ← إعادة تشغيل ← قراءة على جهاز |
+| عملية Node أو خادم | الذاكرة والمحوّلات المدعومة صراحةً | عدم افتراض وجود تخزين متصفح أو تخزين أصلي |
+
+يستخدم محوّل Secure الأصلي iOS Keychain أو تشفير Android Keystore. ولا يتيح Strata اشتراط المصادقة الحيوية ولا يضمن مفاتيح مدعومة بالعتاد عبر خياراته العامة. ولا تزال مسارات القراءة في المحوّلات الأصلية تتطلب [التحقق على الجهاز](./guides/platforms/device-verification.md).
+
+## ميزات اختيارية {/* #optional-features */}
+
+- يحتاج التشفير والضغط إلى مثيل مضبوط لهما. وتحتاج الكتابة المشفّرة أيضًا إلى كلمة مرور للتشفير. ينبغي اتباع دليلي [التشفير](./guides/features/encryption.md) و[الضغط](./guides/features/compression.md) قبل تفعيلهما.
+- تستطيع TTL إنهاء صلاحية القيم المخزّنة. وتطابق شروط الاستعلام حقول القيمة بعد فك ترميزها؛ ولا يمكن الاستعلام عن بيانات الغلاف الوصفية. التفاصيل في [TTL](./guides/features/ttl.md) و[مرجع الاستعلام](./api/features/query.md).
+- تساعد الإشعارات بين علامات التبويب في تحديث العرض في المتصفح. ولا تجعل الكتابة من عدة علامات ذرية. ويتطلب تكامل Firebase الاختياري مشروعًا وإعدادًا خاصين به؛ وهو ليس مزامنة تلقائية بين الأجهزة.
+
+## مفاهيم تتكرر في كل دليل {/* #concepts-youll-meet-in-every-guide */}
+
+تفترض الأدلة معرفة بضع أفكار. وبعد أن تتضح، يسهل المرور على مرجع API.
+
+### المثيل {/* #the-instance */}
+
+المثيل هو الكائن الذي تُستدعى عليه `set()` و`get()`. وهو يحمل المحوّلات المسجلة وترتيب التفضيل والخيارات، مثل التشفير أو المزامنة بين علامات التبويب. ويكفي معظم التطبيقات مثيل واحد. ولا معنى لمثيل ثانٍ إلا عندما يحتاج جزءان من التطبيق إلى خيارات مختلفة، مثل واحد مع التشفير لبضعة مفاتيح حساسة وآخر من دونه لكل ما عداها.
+
+### المحوّلات والتسجيل وترتيب التفضيل {/* #adapters-registration-and-preference-order */}
+
+المحوّل هو الشيفرة التي تتعامل مع مخزن حقيقي واحد. وتسجيله يجعله متاحًا للمثيل؛ أما `defaultStorages` فلا تحدد إلا الترتيب الذي يجربه Strata عندما لا يسمّي الاستدعاء مخزنًا. والقائمتان مختلفتان، والفرق مهم: فاستدعاءات `keys()` و`clear()` و`size()` و`subscribe()` بلا خيار `storage` تشمل كل محوّل مسجل، لا الأول في الترتيب فقط. ينبغي قراءة [اختيار مكان التخزين](./configuration.md#storage-selection) قبل استدعاء `clear()` واسعة. ولاستبعاد محوّل كليًا، يُضبط على `false` تحت `adapters`.
+
+### السجل المخزّن {/* #the-stored-record */}
+
+لا يكتب Strata القيمة مجردة. بل يكتب حولها سجلًا صغيرًا يحمل القيمة وما تحتاجه الحزمة لإدارتها، مثل موعد الانتهاء أو الوسوم أو المجموع الاختباري. ولهذا يستطيع المحوّل تمييز مفاتيحه من مفاتيح كتبها سكربت آخر على الأصل نفسه: فالمفتاح الذي لا تكون قيمته المخزّنة أحد هذه السجلات يُتخطى بهدوء بدل تحليله والإبلاغ عنه كخطأ. ولهذا أيضًا لا يستطيع الاستعلام التصفية بحقول الغلاف مثل موعد الانتهاء.
+
+### بادئة المفتاح {/* #the-key-prefix */}
+
+منذ 3.0 تُكتب مفاتيح `localStorage` و`sessionStorage` تحت البادئة `strata:`، فالمفتاح `theme` يُخزَّن باسم `strata:theme`. وتنتقل المفاتيح التي كتبها 2.x إلى الاسم ذي البادئة عند قراءتها، لا في مسح جماعي واحد. وإذا وجب أن يقرأ سكربت آخر المفتاح الخام، مثل سكربت سمة يعمل قبل رسم الصفحة، تُضبط `keyPrefix` على `false`. وتشرح [صفحة الترحيل](./migration.md) الترقية.
+
+### الاستدعاءات غير المتزامنة والمتزامنة {/* #async-and-sync-calls */}
+
+لكل عملية صيغة غير متزامنة، وهي التي تُستخدم افتراضيًا. أما الصيغ المتزامنة (`setSync()` و`getSync()` و`hasSync()` و`removeSync()` و`keysSync()` و`clearSync()`) فوُجدت لأول تصيير أو لمعالج حدث لا يستطيع الانتظار، ولا تعمل إلا على المخازن المتزامنة في أصلها: الذاكرة وlocalStorage وsessionStorage وملفات تعريف الارتباط وurl. ولا تستطيع التشفير ولا الضغط، فالقراءة المتزامنة لقيمة مشفّرة ترمي خطأ بدل أن تعيد شيئًا خاطئًا.
+
+### التحويلات: التشفير والضغط {/* #transforms-encryption-and-compression */}
+
+التشفير هو AES-GCM عبر Web Crypto، بمفتاح مشتق من كلمة مرور بخوارزمية PBKDF2. والضغط ترميز LZ صغير مرفق بالحزمة ولا يُطبَّق إلا فوق عتبة بالبايت (1,024 بايت افتراضيًا)، لأن النص القصير كثيرًا ما يكبر عند ضغطه. وكلاهما متوقف حتى تفعيله، وكلاهما يعمل في الاستدعاءات غير المتزامنة فقط، ويمكن تطبيقهما لكل استدعاء بـ `{ encrypt: true }` أو `{ compress: true }`. ويجب أن تأتي كلمة المرور من التطبيق وقت التشغيل. فكلمة المرور المضمّنة في JavaScript المتصفح لا تحمي شيئًا، لأن أي شخص يستطيع قراءة الحزمة. التفاصيل في [دليل التشفير](./guides/features/encryption.md) و[دليل الضغط](./guides/features/compression.md).
+
+### مدة الصلاحية {/* #expiry */}
+
+يمكن أن تحمل القيمة `ttl` نسبية أو `expireAt` مطلقة أو صلاحية منزلقة. وتُقرأ القيمة المنتهية `null` فورًا؛ ويزيل مسح دوري، كل 60 ثانية افتراضيًا، السجلات المنتهية من التخزين. وتزيل `persist()` مدة الصلاحية من مفتاح، وتسرد `getExpiring()` المفاتيح التي ستنتهي خلال نافذة زمنية محددة.
+
+### أحداث التغيير {/* #change-events */}
+
+تستدعي `subscribe()` الدالة الممررة إليها بالمفتاح والقيمة الجديدة والقيمة القديمة عندما يتغير شيء. وداخل علامة تبويب واحدة تعمل على المخازن التي تستطيع الإبلاغ عن التغييرات. وبين علامات التبويب تحتاج إلى `sync: { enabled: true }`، الذي يستخدم BroadcastChannel وأحداث التخزين. ولا تصل أي من الصيغتين إلى جهاز آخر. أما مزامنة Firebase الاختيارية، من `strata-storage/firebase`، فتنسخ القيم إلى مشروع Firebase يوفره صاحب التطبيق مع قواعد الأمان الخاصة به.
+
+### الاسترداد {/* #recovery */}
+
+تحرس أربعة خيارات اختيارية القيم التي لا يصح أن تفسد بصمت. يخزّن `integrity` مجموعًا اختباريًا مع كل قيمة ويرمي `IntegrityError` عندما لا تطابقه القراءة. ويعيد `durableWrites` قراءة كل كتابة ويحاول من جديد عند الاختلاف. وينسخ `mirror` الكتابات إلى مخازن احتياطية ويصلح منها المخزن الأساسي عند القراءة. وتنقل `snapshot()` و`restore()` و`export()` و`import()` البيانات إلى الخارج وتعيدها. ويشرح [مرجع الاسترداد](./api/features/recovery.md) كلًا منها.
+
+## مسرد المصطلحات {/* #glossary */}
+
+- **المحوّل**: الشيفرة التي تقرأ من مخزن حقيقي واحد وتكتب فيه، مثل `indexedDB` أو `secure`. وعددها أحد عشر: سبعة للمتصفح وأربعة أصلية.
+- **المثيل**: الكائن الذي تعيده `defineStorage()`، ويحمل المحوّلات والخيارات. والعدد المعتاد واحد لكل تطبيق.
+- **`defaultStorages`**: ترتيب التفضيل للاستدعاءات التي لا تسمّي مخزنًا. ولا يحد من المحوّلات المسجلة.
+- **المحوّل المسجل**: محوّل يستطيع المثيل استخدامه. وتشمل الاستدعاءات الواسعة، مثل `clear()` بلا خيارات، المحوّلات المسجلة كلها.
+- **المحوّل الأصلي**: ‏`preferences` أو `secure` أو `sqlite` أو `filesystem`، ولا يتاح إلا داخل تطبيق Capacitor بعد `registerCapacitorAdapters()` و`npx cap sync`.
+- **التخزين الآمن**: محوّل `secure`، وهو iOS Keychain أو تشفير Android Keystore. ولا يضيف Strata نافذة مصادقة حيوية ولا يعد بمفاتيح مدعومة بالعتاد.
+- **بادئة المفتاح**: ‏`strata:`، وتوضع قبل مفاتيح `localStorage` و`sessionStorage` منذ 3.0.
+- **السجل المخزّن**: الغلاف الذي يكتبه Strata حول القيمة، ويحمل مدة الصلاحية والوسوم والمجاميع الاختبارية.
+- **TTL**: مدة الصلاحية، وهي مدة بالمللي ثانية تُقرأ القيمة بعدها `null`.
+- **الصلاحية المنزلقة**: ‏TTL تبدأ من جديد عند كل قراءة.
+- **الوسم**: تسمية تُرفق بـ `{ tags: [...] }`، فتستطيع `clear({ tags })` إزالة مجموعة قيم. ولا تقرأ `query()` الوسوم.
+- **شرط الاستعلام**: كائن مثل `{ age: { $gte: 18 } }` يُطابَق على حقول القيمة المخزّنة.
+- **المزامنة بين علامات التبويب**: أحداث تغيير تصل إلى علامات التبويب الأخرى على الأصل نفسه. وهي ليست مزامنة بين الأجهزة.
+- **الاستدعاء المتزامن**: دالة لا تُنتظر مثل `getSync()`، وتُستخدم فقط على الذاكرة وlocalStorage وsessionStorage وملفات تعريف الارتباط وurl.
+- **فحص السلامة**: مجموع اختباري يُخزَّن مع القيمة ويُقارن عند القراءة.
+
+## خريطة استكشاف الأخطاء {/* #troubleshooting-map */}
+
+يُبحث عن السطر الذي يطابق المشكلة، ثم تُفتح الصفحة المرتبطة به. والقائمة الكاملة في [مرجع استكشاف الأخطاء](./reference/troubleshooting.md).
+
+| ما يظهر | السبب المرجح | أين يُقرأ |
+|---|---|---|
+| لا تفعل المحوّلات الأصلية شيئًا على الجهاز، لكن نسخة المتصفح تعمل | لم تصل الإضافة إلى المشاريع الأصلية | تشغيل `npx cap sync`، ثم [دليل Capacitor](./guides/platforms/capacitor.md) |
+| `Cannot find module 'strata-storage/react'` | قيمة `moduleResolution` هي `node` | [التثبيت](./installation.md) |
+| `Storage not initialized` | مثيل `Strata` منشأ يدويًا بلا محوّلات | [استكشاف الأخطاء وإصلاحها](./reference/troubleshooting.md#storage-not-initialized) |
+| `No available storage adapters` في Node أو عند التصيير على الخادم | لا وجود لمخازن المتصفح هناك | إضافة `'memory'` إلى `defaultStorages`، انظر [الإعدادات](./configuration.md) |
+| يطلب `StorageError` استخدام الواجهة غير المتزامنة | وصل استدعاء متزامن إلى مخزن غير متزامن فقط | [المفاهيم: الاستدعاءات غير المتزامنة والمتزامنة](#async-and-sync-calls) |
+| ترمي `getSync()` خطأ على قيمة حُفظت سابقًا | كُتبت مشفّرة أو مضغوطة | قراءتها بـ `await storage.get()` |
+| `QuotaExceededError` | مخزن المتصفح ممتلئ | [استكشاف الأخطاء وإصلاحها](./reference/troubleshooting.md#quotaexceedederror) |
+| `EncryptionError` عند القراءة | كلمة مرور تختلف عن المستخدمة في الكتابة | [دليل التشفير](./guides/features/encryption.md) |
+| `IntegrityError` عند القراءة | لم تعد القيمة تطابق مجموعها الاختباري | [مرجع الاسترداد](./api/features/recovery.md) |
+| تختفي القيم في نافذة خاصة | يمسح التصفح الخاص التخزين عند إغلاقه | [استكشاف الأخطاء وإصلاحها](./reference/troubleshooting.md#privateincognito-mode) |
+| لا تزال قيمة منتهية موجودة في التخزين | لم يعمل المسح بعد؛ والقراءة تعيد `null` من الآن | [دليل TTL](./guides/features/ttl.md) |
+| لا يعيد الاستعلام شيئًا | يستخدم الشرط البادئة `value.` أو حقلًا من الغلاف | [دليل الاستعلام](./guides/features/queries.md) |
+| تبدو مفاتيح 2.x القديمة مفقودة بعد الترقية | تنتقل إلى البادئة `strata:` عند قراءتها | [الترحيل](./migration.md) |
+
+## أدلة كثيرة القراءة {/* #popular-guides */}
+
+- [قياس عمل التخزين](./examples/performance.md): قياس زمن القراءة والكتابة والاستعلام المحلي داخل التطبيق نفسه.
+- [عربة تسوق محلية](./examples/shopping-cart.md): عربة في المتصفح، مع ترك الأسعار والدفع للخادم.
+- [أمثلة التشفير](./examples/advanced/encryption.md): تشفير المفاتيح التي تحتاج إلى ذلك فقط.
+- [دعم العمل دون اتصال](./examples/offline-support.md): وضع الكتابات في طابور على IndexedDB وإعادة إرسالها بمفتاح عدم تكرار.
+- [حالة تسجيل الدخول](./examples/user-auth.md): ما يجوز أن يحتفظ به المتصفح بينما يملك الخادم الجلسة.
+- [عدة محوّلات في مثيل واحد](./examples/multi-storage.md): سلاسل البدائل الاحتياطية ومحوّل لكل استدعاء.
+- [مدة الصلاحية](./guides/features/ttl.md): صلاحية نسبية ومطلقة ومنزلقة.
+- [الاستعلامات](./guides/features/queries.md): تصفية القيم بعد فك ترميزها حسب الحقل.
+- [دليل الترحيل](./guides/features/migrations.md) و[أمثلة الترحيل](./examples/migrations.md): نقل البيانات بين إصدارات المخطط.
+- [دليل منصة iOS](./guides/platforms/ios.md): المحوّلات الأصلية على iOS.
+- [فئة `Strata`](./api/core/strata.md): كل دالة وكل خيار.
+- [استكشاف الأخطاء وإصلاحها](./reference/troubleshooting.md): أخطاء التثبيت والأصلي والدوام وTypeScript.
+
+## أسئلة تُطرح أولًا {/* #questions-people-ask-first */}
+
+import DocsHomeFaq from '@site/src/components/DocsHomeFaq';
+
+<DocsHomeFaq />
