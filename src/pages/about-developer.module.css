@@ -1,11 +1,11 @@
 .kicker { margin-bottom: .25rem; color: var(--ifm-color-primary); font: 700 .8rem var(--ifm-font-family-monospace); letter-spacing: .06em; text-transform: uppercase; }
-.lead { max-width: 68ch; }
+.lead { max-width: 33em; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
 .journey { margin: 0 0 2.5rem; padding: 0; list-style: none; border-top: 3px solid var(--ifm-color-primary); }
 .journey > li { padding: 1rem 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); }
 .journey h3 { margin: .2rem 0 .35rem; }
-.journey p { max-width: 68ch; margin-bottom: 0; }
-.meta { color: var(--ifm-color-emphasis-700); font-family: var(--ifm-font-family-monospace); font-size: .85rem; }
+.journey p { max-width: 33em; margin-bottom: 0; }
+.meta { color: var(--ifm-color-emphasis-700); font-family: var(--ifm-font-family-monospace); font-size: 1rem; }
 .meta strong { color: var(--ifm-color-primary); }
-.links { max-width: 68ch; }
+.links { max-width: 33em; }
 .links a { display: inline-flex; min-height: 2.75rem; align-items: center; }

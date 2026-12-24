@@ -76,3 +76,40 @@ main p > a:not([class*='button'], [class*='card']) {
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.2em;
 }
+
+/* Every device: prose stops before 80 characters a line, and on a touch screen every control is a 44px target. */
+main p, main li:not([class]), .markdown :is(li, blockquote, dd, td), .footer__copyright { max-inline-size: 33em; }
+.footer__copyright { margin-inline: auto; }
+
+@media (pointer: coarse) {
+  /* The menu bar hides these on a phone, so their `display` is left alone. */
+  .navbar :is(.navbar__item, .navbar__link) { min-height: 2.75rem; align-content: center; }
+  :is(.menu__link, .menu__caret, .navbar__search-input, .theme-doc-toc-mobile > button) { min-height: 2.75rem; }
+  .navbar__toggle { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
+  .navbar button[class*='toggleButton'] { width: 2.75rem; height: 2.75rem; }
+  :is(.navbar__brand, .dropdown > .navbar__link, .breadcrumbs__link, .footer__link-item, .table-of-contents__link, .theme-edit-this-page, main .button, [class*='sidebarItemLink'], .text--right > a, a[class*='url_']),
+  .markdown :is(li, td) > a:only-child:not(.hash-link),
+  main :is(h2, h3) > a:is(:first-child, [href^='#']) { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; }
+  main .button, main :is(h2, h3) > a[href^='#'] { justify-content: center; }
+}
+
+/* The full menu bar starts at 997px and is tight until 1200px: names stay whole, and the search box gives way. */
+@media (min-width: 997px) {
+  .navbar__brand { flex: none; }
+  .navbar__link { white-space: nowrap; }
+  .navbar__items > .navbar__item { padding-inline: .45rem; }
+  .navbar__search-input { width: 6.5rem; }
+  .navbar__search kbd { display: none; }
+}
+@media (min-width: 1200px) {
+  .navbar__items > .navbar__item { padding-inline: var(--ifm-navbar-item-padding-horizontal); }
+  .navbar__search-input { width: 12.5rem; }
+  .navbar__search kbd { display: inline-block; }
+}
+
+/* The first-visit line. The wrapper lets every press through to the page; only the bar itself takes them. */
+.legal-notice { position: fixed; z-index: 79; inset: auto 0 0; display: grid; justify-items: center; padding: 0 .5rem calc(.5rem + env(safe-area-inset-bottom)); pointer-events: none; }
+.legal-notice-bar { width: min(36rem, 100%); display: flex; align-items: center; gap: .9rem; padding: .7rem .8rem .7rem 1rem; border: 1px solid var(--ifm-color-emphasis-300); border-left: 4px solid var(--ifm-color-primary); border-radius: var(--ifm-global-radius); background: var(--ifm-background-surface-color); color: var(--ifm-font-color-base); box-shadow: var(--ifm-global-shadow-md); pointer-events: auto; }
+.legal-notice-bar p { flex: 1; min-width: 0; margin: 0; font-size: 1rem; line-height: 1.45; }
+.legal-notice-bar a { text-decoration: underline; text-underline-offset: .2em; }
+.legal-notice-bar .button { flex: none; min-height: 2.75rem; }

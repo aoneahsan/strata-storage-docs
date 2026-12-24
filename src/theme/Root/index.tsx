@@ -4,6 +4,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useLocation } from '@docusaurus/router';
 import { defineStorage } from 'strata-storage';
 import LicenceCheck from '@site/src/components/LicenceCheck';
+import LegalNotice from './LegalNotice';
 
 type Release = { version: string; severity: 'normal' | 'urgent'; reason: string; updateUrl: string };
 type Notice = { version: string; reason: string; startId: string };
@@ -200,5 +201,5 @@ function DocsReleaseGate() {
 }
 
 export default function Root({ children }: { children: React.ReactNode }): React.ReactNode {
-  return <>{children}<DocsReleaseGate /><LicenceCheck /></>;
+  return <>{children}<LegalNotice /><DocsReleaseGate /><LicenceCheck /></>;
 }

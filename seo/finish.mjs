@@ -23,7 +23,7 @@ const home = (facts.sites.product ?? site).origin.replace(/\/$/, '');
 const image = facts.images?.og ? absolute(facts.images.og, home) : undefined;
 
 const author = { '@type': 'Person', '@id': 'https://aoneahsan.com/#person', name: facts.author.name, url: facts.author.url, sameAs: facts.author.sameAs };
-const publisher = { '@type': 'Organization', '@id': 'https://zaions.com/#org', name: facts.publisher.name, url: facts.publisher.url, logo: facts.publisher.logo };
+const publisher = { '@type': 'Organization', '@id': 'https://zaions.com/#organization', name: facts.publisher.name, url: facts.publisher.url, logo: facts.publisher.logo };
 const APP = ['SoftwareApplication', 'WebApplication', 'MobileApplication', 'VideoGame', 'Game'];
 
 const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
