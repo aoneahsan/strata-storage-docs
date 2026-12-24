@@ -101,13 +101,13 @@ pod install
 cd ../..
 ```
 
-プロジェクトが CocoaPods ではなく Swift Package Manager を使っているなら、Xcode で `ios/App/App.xcworkspace` を開き、**File > Packages > Resolve Package Versions** に進んで、解決が終わるまで待ちます。
+プロジェクトが CocoaPods ではなく Swift Package Manager を使っているなら、Xcode で `ios/App/App.xcodeproj` を開き、**File > Packages > Resolve Package Versions** に進んで、解決が終わるまで待ちます。
 
-開くのはワークスペースです。`.xcodeproj` を直接開かないでください。
+CocoaPods の場合、開くのはワークスペースです。`.xcodeproj` は開かないでください。
 
 ```bash
 npx cap open ios
-# or: open ios/App/App.xcworkspace
+# or, with CocoaPods: open ios/App/App.xcworkspace
 ```
 
 Xcode のツールバーでシミュレーターまたは接続した端末を選び、**Run**（⌘R）を押します。

@@ -14,7 +14,7 @@ Strata Storage 4.0.1 refreshes the development and Android demo toolchains for C
 
 <!-- truncate -->
 
-Android library builds now fail on lint errors. The demo release shrinks resources so its lint report completes. Runtime dependencies remain zero. The Capacitor 9 peer range is unchanged. If your app uses Capacitor 8, stay on the 3.x release line.
+Android library builds now fail on lint errors. The demo release shrinks resources so its lint report completes. Runtime dependencies remain zero. The Capacitor 9 peer range is unchanged. If your app uses Capacitor 8, it can stay on 3.x, which gets no more releases.
 
 Upgrade a Capacitor 9 app with:
 

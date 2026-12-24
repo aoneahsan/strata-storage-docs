@@ -1,7 +1,7 @@
 ---
 title: "Strata Storage の変更履歴"
 topics: [releases, capacitor]
-description: "Strata Storage のすべてのリリースをバージョンと日付で：4.0 の Capacitor 9 とネイティブプラットフォームの要件から、パッケージの最初のリリースまで。"
+description: "Strata Storage のすべてのリリースをバージョンと日付で：読み取りの失敗が null ではなくエラーになった 5.0 から、最初のリリースまで。"
 ---
 
 # 変更履歴
@@ -51,7 +51,7 @@ Strata Storage の主な変更は、すべてこのファイルに記録しま�
 
 ### 変更 {#changed-2}
 
-- ネイティブのプラグインは、Capacitor 9、Android API 26 以降、iOS 16 以降に対応しています。Capacitor 8 のアプリは、3.x のリリースを使い続けられます。
+- ネイティブのプラグインは、Capacitor 9、Android API 26 以降、iOS 16 以降に対応しています。Capacitor 8 のアプリは、3.x のまま使えますが、3.x に新しいリリースはありません。
 - Android は、利用側の R8 ルールをアプリに提供します。プラグインのビルドは Android Gradle Plugin 9.4.1 を使い、API 37 でコンパイルします。
 - 開発用の依存を、今サポートされている安定版に更新しました。lint のパーサーが TypeScript 7 に対応するまで、TypeScript は 6.0.3 のままです。
 

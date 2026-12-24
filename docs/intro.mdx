@@ -79,7 +79,7 @@ export const storage = defineStorage({
 });
 ```
 
-Make one instance per app and import it wherever you read or write. `defineStorage()` registers the standard browser adapters and initialises on first use, so there's no setup call to await at start-up. The package also exports a ready-made `storage` singleton with the default order (`localStorage`, `indexedDB`, `sessionStorage`, then `memory`); use your own instance as soon as you need a different order, encryption or any other option. [Configuration](./configuration.md) lists every option.
+Make one instance per app and import it wherever you read or write. `defineStorage()` registers the standard browser adapters and initialises on first use, so there's no setup call to await at start-up. `strata-storage/default` also exports a ready-made `storage` singleton with the default order (`localStorage`, `indexedDB`, `sessionStorage`, then `memory`); use your own instance as soon as you need a different order, encryption or any other option. [Configuration](./configuration.md) lists every option.
 
 ### Add the native adapters in a Capacitor app
 

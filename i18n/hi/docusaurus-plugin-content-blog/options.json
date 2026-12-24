@@ -4,7 +4,7 @@
     "description": "The title for the blog used in SEO"
   },
   "description": {
-    "message": "Strata Storage के सभी रिलीज़ नोट्स, सबसे नए पहले: हर संस्करण में क्या बदला, उसमें कौन-से सुधार हैं, और अपडेट से पहले माइग्रेशन के कौन-से कदम चाहिए।",
+    "message": "Strata Storage के सभी रिलीज़ नोट्स, सबसे नए पहले: हर वर्शन में क्या बदला, उसमें कौन-से सुधार हैं, और अपडेट से पहले माइग्रेशन के कौन-से कदम चाहिए।",
     "description": "The description for the blog used in SEO"
   },
   "sidebar.title": {

@@ -325,7 +325,7 @@ Unchanged: `cookies` (already `strata_`), `indexedDB` and `cache` (named stores)
 
 ## Shared storage areas and key ownership {#key-ownership}
 
-`localStorage`, `sessionStorage` and cookies are shared with every other script on the origin, and the
+`localStorage`, `sessionStorage` and cookies are shared with every other script on the origin.
 `localStorage` and `sessionStorage` use the `strata:` prefix by default since 3.0.0. **Since 2.9.0 an adapter identifies its own data by shape**
 — a key is its own only when the stored value is a `StorageValue` envelope — so `keys()`, the TTL sweep
 and `clear()` never touch data this library did not write.

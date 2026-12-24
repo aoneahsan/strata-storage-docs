@@ -79,7 +79,7 @@ export const storage = defineStorage({
 });
 ```
 
-アプリごとにインスタンスを 1 つ作り、読み書きする場所でインポートします。`defineStorage()` は標準のブラウザー用アダプターを登録し、最初に使うときに初期化するので、起動時に await する準備の呼び出しはありません。パッケージは、既定の順番（`localStorage`、`indexedDB`、`sessionStorage`、`memory`）のすぐ使える `storage` もエクスポートしています。別の順番、暗号化、そのほかのオプションが必要になったら、自分のインスタンスを使ってください。すべてのオプションは[設定](./configuration.md)にあります。
+アプリごとにインスタンスを 1 つ作り、読み書きする場所でインポートします。`defineStorage()` は標準のブラウザー用アダプターを登録し、最初に使うときに初期化するので、起動時に await する準備の呼び出しはありません。`strata-storage/default` は、既定の順番（`localStorage`、`indexedDB`、`sessionStorage`、`memory`）のすぐ使える `storage` もエクスポートしています。別の順番、暗号化、そのほかのオプションが必要になったら、自分のインスタンスを使ってください。すべてのオプションは[設定](./configuration.md)にあります。
 
 ### Capacitor アプリにネイティブのアダプターを加える {/* #add-the-native-adapters-in-a-capacitor-app */}
 

@@ -367,8 +367,8 @@ try {
     await storage.set('data', value); // Retry
   } else if (error instanceof EncryptionError) {
     // Handle encryption error
-    console.error('Encryption failed, storing unencrypted');
-    await storage.set('data', value, { encrypt: false });
+    // The value isn't saved. Don't retry with encrypt: false.
+    console.error('Encryption failed, value not saved:', error.message);
   } else if (error instanceof StrataError) {
     // Handle any other Strata error
     console.error('Storage error:', error.message);
@@ -385,10 +385,10 @@ try {
 async function saveWithFallback(key: string, value: unknown) {
   const storageTypes: StorageType[] = ['indexedDB', 'localStorage', 'memory'];
   
-  for (const storage of storageTypes) {
+  for (const target of storageTypes) {
     try {
-      await storage.set(key, value, { storage });
-      return storage;
+      await storage.set(key, value, { storage: target });
+      return target;
     } catch (error) {
       if (error instanceof AdapterNotAvailableError) {
         continue; // Try next storage

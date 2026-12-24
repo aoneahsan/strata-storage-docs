@@ -105,7 +105,7 @@
     "message": "रिलीज़ नोट्स की फ़ीड (RSS और Atom)"
   },
   "docs.feed.meta.description": {
-    "message": "Strata Storage के सभी रिलीज़ नोट्स, सबसे नए पहले: हर संस्करण में क्या बदला, और RSS व Atom लिंक ताकि नई रिलीज़ आपके फ़ीड रीडर तक पहुँचें।"
+    "message": "Strata Storage के सभी रिलीज़ नोट्स, सबसे नए पहले: हर वर्शन में क्या बदला, और RSS व Atom लिंक ताकि नई रिलीज़ आपके फ़ीड रीडर तक पहुँचें।"
   },
   "docs.feed.intro": {
     "message": "Strata Storage के सभी रिलीज़ नोट्स, सबसे नए पहले।"
@@ -258,7 +258,7 @@
     "message": "ठीक है"
   },
   "docs.release.version": {
-    "message": "ज़रूरी संस्करण"
+    "message": "ज़रूरी वर्शन"
   },
   "docs.release.block": {
     "message": "अभी अपडेट ज़रूरी है।"

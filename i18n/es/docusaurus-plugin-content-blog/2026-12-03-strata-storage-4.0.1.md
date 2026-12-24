@@ -14,7 +14,7 @@ Strata Storage 4.0.1 actualiza las herramientas de desarrollo y de la demo de An
 
 <!-- truncate -->
 
-La compilación de la biblioteca de Android ahora falla si hay errores de lint. La versión de publicación de la demo reduce los recursos para que termine su informe de lint. Sigue sin haber dependencias de ejecución. El rango peer de Capacitor 9 no cambia. Si tu app usa Capacitor 8, quédate en la línea 3.x.
+La compilación de la biblioteca de Android ahora falla si hay errores de lint. La versión de publicación de la demo reduce los recursos para que termine su informe de lint. Sigue sin haber dependencias de ejecución. El rango peer de Capacitor 9 no cambia. Si tu app usa Capacitor 8, puede quedarse en 3.x, que ya no recibe versiones.
 
 Actualiza una app de Capacitor 9 con:
 

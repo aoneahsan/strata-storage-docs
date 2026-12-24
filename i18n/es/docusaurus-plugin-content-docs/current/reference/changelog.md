@@ -1,7 +1,7 @@
 ---
 title: "Registro de cambios de Strata Storage"
 topics: [releases, capacitor]
-description: "Todas las versiones de Strata Storage por número y fecha, desde los requisitos de Capacitor 9 y las plataformas nativas en 4.0 hasta la primera versión."
+description: "Todas las versiones de Strata Storage por número y fecha, desde la 5.0, donde una lectura fallida lanza un error en vez de devolver null, hasta la primera."
 ---
 
 # Registro de cambios
@@ -51,7 +51,7 @@ La API de almacenamiento, los formatos de datos, el rango peer de Capacitor 9 y 
 
 ### Cambiado {#changed-2}
 
-- El plugin nativo está hecho para Capacitor 9, la API 26 de Android o una más reciente e iOS 16 o posterior. Las apps con Capacitor 8 pueden seguir usando la línea 3.x.
+- El plugin nativo está hecho para Capacitor 9, la API 26 de Android o una más reciente e iOS 16 o posterior. Las apps con Capacitor 8 pueden quedarse en 3.x, que ya no recibe versiones.
 - Android proporciona las reglas de R8 a las apps anfitrionas. El plugin se compila con Android Gradle Plugin 9.4.1 y la API 37.
 - Las dependencias de desarrollo se actualizaron a las versiones estables admitidas actuales. TypeScript sigue en 6.0.3 mientras el analizador de lint no admita TypeScript 7.
 

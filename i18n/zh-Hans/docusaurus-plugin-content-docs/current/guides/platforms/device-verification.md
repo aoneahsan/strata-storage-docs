@@ -101,13 +101,13 @@ pod install
 cd ../..
 ```
 
-如果项目使用 Swift Package Manager 而不是 CocoaPods，请在 Xcode 中打开 `ios/App/App.xcworkspace`，进入 **File > Packages > Resolve Package Versions**，等待解析完成。
+如果项目使用 Swift Package Manager 而不是 CocoaPods，请在 Xcode 中打开 `ios/App/App.xcodeproj`，进入 **File > Packages > Resolve Package Versions**，等待解析完成。
 
-请打开 workspace，绝不要直接打开 `.xcodeproj`：
+使用 CocoaPods 时，请打开 workspace，绝不要打开 `.xcodeproj`：
 
 ```bash
 npx cap open ios
-# or: open ios/App/App.xcworkspace
+# or, with CocoaPods: open ios/App/App.xcworkspace
 ```
 
 在 Xcode 工具栏中选择模拟器或已连接的设备，然后按 **Run**（⌘R）。

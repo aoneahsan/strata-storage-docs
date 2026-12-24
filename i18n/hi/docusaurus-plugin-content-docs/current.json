@@ -8,11 +8,11 @@
     "description": "The label for category 'Guides' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.Guides.link.generated-index.title": {
-    "message": "सुविधा, प्लेटफ़ॉर्म और पैटर्न के हिसाब से गाइड",
+    "message": "सुविधा, प्लैटफ़ॉर्म और पैटर्न के हिसाब से गाइड",
     "description": "The generated-index page title for category 'Guides' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.Guides.link.generated-index.description": {
-    "message": "काम के हिसाब से Strata Storage गाइड: ज़रूरत पर चालू होने वाली हर सुविधा, वेब, Capacitor, iOS, Android और Firebase प्लेटफ़ॉर्म, और कैशिंग व सेशन स्टेट के पैटर्न।",
+    "message": "काम के हिसाब से Strata Storage गाइड: ज़रूरत पर चालू होने वाली हर सुविधा, वेब, Capacitor, iOS, Android और Firebase प्लैटफ़ॉर्म, और कैशिंग व सेशन स्टेट के पैटर्न।",
     "description": "The generated-index page description for category 'Guides' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.guides-features": {
@@ -20,7 +20,7 @@
     "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.Platforms": {
-    "message": "प्लेटफ़ॉर्म",
+    "message": "प्लैटफ़ॉर्म",
     "description": "The label for category 'Platforms' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.Patterns": {

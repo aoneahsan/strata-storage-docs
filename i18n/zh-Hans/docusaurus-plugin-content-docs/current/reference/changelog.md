@@ -1,7 +1,7 @@
 ---
 title: "Strata Storage 更新日志"
 topics: [releases, capacitor]
-description: "Strata Storage 的每个版本，按版本号和日期排列：从 4.0 的 Capacitor 9 和原生平台要求，一直到这个包的首次发布。"
+description: "Strata Storage 的每个版本，按版本号和日期排列：从 5.0（读取失败会抛出错误，不再返回 null）一直到首次发布。"
 ---
 
 # 更新日志
@@ -51,7 +51,7 @@ Strata Storage 的所有重要变更都会记录在这个文件中。
 
 ### 变更 {#changed-2}
 
-- 原生插件面向 Capacitor 9、Android API 26 或更高版本，以及 iOS 16 或更高版本。Capacitor 8 应用可以继续使用 3.x 系列。
+- 原生插件面向 Capacitor 9、Android API 26 或更高版本，以及 iOS 16 或更高版本。Capacitor 8 应用可以留在 3.x，但它不再发布新版本。
 - Android 会向宿主应用提供 R8 规则。插件构建使用 Android Gradle Plugin 9.4.1，并以 API 37 编译。
 - 开发依赖已更新到当前受支持的稳定版本。在 lint 解析器支持 TypeScript 7 之前，TypeScript 保持在 6.0.3。
 

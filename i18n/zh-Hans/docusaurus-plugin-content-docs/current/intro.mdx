@@ -79,7 +79,7 @@ export const storage = defineStorage({
 });
 ```
 
-每个应用创建一个实例，在需要读写的地方导入它。`defineStorage()` 会注册标准的浏览器适配器，并在首次使用时初始化，所以启动时没有需要等待的设置调用。这个包还导出一个现成的 `storage` 单例，使用默认顺序（`localStorage`、`indexedDB`、`sessionStorage`，然后是 `memory`）；一旦需要别的顺序、加密或任何其他选项，就用你自己的实例。[配置](./configuration.md)列出了所有选项。
+每个应用创建一个实例，在需要读写的地方导入它。`defineStorage()` 会注册标准的浏览器适配器，并在首次使用时初始化，所以启动时没有需要等待的设置调用。`strata-storage/default` 还导出一个现成的 `storage` 单例，使用默认顺序（`localStorage`、`indexedDB`、`sessionStorage`，然后是 `memory`）；一旦需要别的顺序、加密或任何其他选项，就用你自己的实例。[配置](./configuration.md)列出了所有选项。
 
 ### 在 Capacitor 应用中加上原生适配器 {/* #add-the-native-adapters-in-a-capacitor-app */}
 

@@ -14,7 +14,7 @@ O Strata Storage 4.0.1 atualiza as ferramentas de desenvolvimento e da demonstra
 
 <!-- truncate -->
 
-Os builds da biblioteca Android agora falham quando há erros de lint. A versão de produção da demonstração reduz os recursos, para que o relatório de lint termine. As dependências de execução continuam em zero. A faixa peer do Capacitor 9 não muda. Se o seu app usa o Capacitor 8, fique na linha 3.x.
+Os builds da biblioteca Android agora falham quando há erros de lint. A versão de produção da demonstração reduz os recursos, para que o relatório de lint termine. As dependências de execução continuam em zero. A faixa peer do Capacitor 9 não muda. Se o seu app usa o Capacitor 8, ele pode ficar na 3.x, que não recebe mais versões.
 
 Atualize um app no Capacitor 9 com:
 

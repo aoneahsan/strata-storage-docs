@@ -14,7 +14,7 @@ Strata Storage 4.0.1 met à jour l’outillage de développement et de la démon
 
 <!-- truncate -->
 
-La compilation de la bibliothèque Android échoue maintenant en cas d’erreur de lint. La version de production de la démonstration réduit ses ressources pour que son rapport de lint se termine. Il n’y a toujours aucune dépendance d’exécution. La plage peer Capacitor 9 ne change pas. Si votre application utilise Capacitor 8, restez sur la ligne 3.x.
+La compilation de la bibliothèque Android échoue maintenant en cas d’erreur de lint. La version de production de la démonstration réduit ses ressources pour que son rapport de lint se termine. Il n’y a toujours aucune dépendance d’exécution. La plage peer Capacitor 9 ne change pas. Si votre application utilise Capacitor 8, elle peut rester en 3.x, qui ne reçoit plus de version.
 
 Mettez à jour une application Capacitor 9 avec :
 

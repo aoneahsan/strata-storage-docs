@@ -101,13 +101,13 @@ pod install
 cd ../..
 ```
 
-If the project uses Swift Package Manager instead of CocoaPods, open `ios/App/App.xcworkspace` in Xcode, navigate to **File > Packages > Resolve Package Versions**, and wait for resolution to finish.
+If the project uses Swift Package Manager instead of CocoaPods, open `ios/App/App.xcodeproj` in Xcode, navigate to **File > Packages > Resolve Package Versions**, and wait for resolution to finish.
 
-Open the workspace — never the `.xcodeproj` directly:
+With CocoaPods, open the workspace, never the `.xcodeproj`:
 
 ```bash
 npx cap open ios
-# or: open ios/App/App.xcworkspace
+# or, with CocoaPods: open ios/App/App.xcworkspace
 ```
 
 Select a simulator or connected device in the Xcode toolbar, then press **Run** (⌘R).

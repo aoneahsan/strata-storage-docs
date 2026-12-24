@@ -79,7 +79,7 @@ export const storage = defineStorage({
 });
 ```
 
-Crie uma instância por app e importe-a onde quer que leia ou grave. `defineStorage()` registra os adaptadores padrão do navegador e se inicializa no primeiro uso; não há chamada de configuração para esperar na inicialização. O pacote também exporta um singleton `storage` pronto, com a ordem padrão (`localStorage`, `indexedDB`, `sessionStorage` e depois `memory`); use a sua própria instância assim que precisar de outra ordem, de criptografia ou de qualquer outra opção. A [configuração](./configuration.md) lista todas elas.
+Crie uma instância por app e importe-a onde quer que leia ou grave. `defineStorage()` registra os adaptadores padrão do navegador e se inicializa no primeiro uso; não há chamada de configuração para esperar na inicialização. `strata-storage/default` também exporta um singleton `storage` pronto, com a ordem padrão (`localStorage`, `indexedDB`, `sessionStorage` e depois `memory`); use a sua própria instância assim que precisar de outra ordem, de criptografia ou de qualquer outra opção. A [configuração](./configuration.md) lista todas elas.
 
 ### Adicione os adaptadores nativos em um app Capacitor {/* #add-the-native-adapters-in-a-capacitor-app */}
 
