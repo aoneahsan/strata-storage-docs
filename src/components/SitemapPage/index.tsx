@@ -1,3 +1,4 @@
+import { ECOSYSTEM, LINES, productPath } from '@site/src/data/ecosystem';
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from '@docusaurus/Link';
 import { interpolate } from '@docusaurus/Interpolate';
@@ -139,6 +140,7 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
       cards: [
         { permalink: '/about-developer/', ...words.aboutDeveloper, tags: [] },
         { permalink: '/ecosystem/', ...words.ecosystem, tags: [] },
+        ...ECOSYSTEM.map((product) => ({ permalink: productPath(product.id), title: product.name, description: LINES[product.id], tags: [] })),
       ].map(cardOf),
     },
   ];

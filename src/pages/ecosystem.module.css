@@ -1,8 +1,0 @@
-.lead { max-width: 68ch; margin-bottom: 2rem; }
-.list { display: grid; gap: 0 2.5rem; margin: 0 0 2.5rem; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-.row { min-width: 0; padding: 1.25rem 0; border-top: 1px solid var(--ifm-color-emphasis-200); }
-.row > p { margin-bottom: .5rem; }
-.row ul { margin: 0 0 .75rem; padding-inline-start: 1.1rem; color: var(--ifm-color-emphasis-700); font-size: .9rem; }
-.name { margin-bottom: .35rem; font-size: 1.1rem; }
-.links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; }
-.links a { display: inline-flex; min-height: 2.75rem; align-items: center; }

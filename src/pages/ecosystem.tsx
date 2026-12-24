@@ -1,32 +1,47 @@
 import React from 'react';
+import { useHistory, useLocation } from '@docusaurus/router';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import { DEVELOPER_IDS, ECOSYSTEM, ECOSYSTEM_CHECKED, LINES, type EcosystemProduct } from '@site/src/data/ecosystem';
-import styles from './ecosystem.module.css';
+import { ECOSYSTEM, ECOSYSTEM_CHECKED, LINES } from '@site/src/data/ecosystem';
+import { Actions, Card, Mark } from '@site/src/components/Ecosystem/parts';
+import { ecosystemWords, platformNames } from '@site/src/components/Ecosystem/words';
+import styles from '@site/src/components/Ecosystem/styles.module.css';
 
+const VIEWS = ['grid', 'list', 'table'] as const;
+type View = (typeof VIEWS)[number];
 const checkedOn = new Date(`${ECOSYSTEM_CHECKED}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-/** One product: what it is, what it does, and its own site and docs. Ours, so the links are followed. */
-function Product({ product }: { product: EcosystemProduct }): React.ReactElement {
-  return (
-    <li className={styles.row}>
-      <Heading as="h3" id={product.id} className={styles.name}>{product.name}</Heading>
-      <p>{LINES[product.id]}</p>
-      <ul>{product.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
-      <p className={styles.links}>
-        <a href={product.url} target="_blank" rel="noopener">Visit {product.visitName ?? product.name}</a>
-        {product.docsUrl ? <a href={product.docsUrl} target="_blank" rel="noopener">{product.name} docs</a> : null}
-      </p>
-    </li>
-  );
+function Products({ view }: { readonly view: View }): React.ReactElement {
+  const words = ecosystemWords();
+  if (view === 'list') {
+    return <ul className={styles.rows}>{ECOSYSTEM.map((product) => (
+      <li key={product.id}><Mark product={product} /><div><strong>{product.name}</strong><p>{LINES[product.id]}</p></div><p className={styles.platforms}>{platformNames(product.platforms)}</p><Actions product={product} /></li>
+    ))}</ul>;
+  }
+  if (view === 'table') {
+    return (
+      <div className={styles.tableWrap} tabIndex={0} role="region" aria-label={words.products}><table>
+        <thead><tr>{words.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+        <tbody>{ECOSYSTEM.map((product) => (
+          <tr key={product.id}><th scope="row">{product.name}</th><td>{LINES[product.id]}</td><td>{platformNames(product.platforms)}</td><td><Actions product={product} /></td></tr>
+        ))}</tbody>
+      </table></div>
+    );
+  }
+  return <ul className={styles.cards}>{ECOSYSTEM.map((product) => <li key={product.id} className={styles.card}><Card product={product} /></li>)}</ul>;
 }
 
-/** /ecosystem/: every other product from the same developer, the ones for developers first. */
+/** /ecosystem/: every other product from the same developer, as cards, a list or a table; `?view=` keeps the choice. */
 export default function EcosystemPage(): React.ReactElement {
-  const tools = ECOSYSTEM.filter((product) => DEVELOPER_IDS.includes(product.id));
-  const apps = ECOSYSTEM.filter((product) => !DEVELOPER_IDS.includes(product.id));
+  const words = ecosystemWords();
+  const { pathname, search } = useLocation();
+  const history = useHistory();
+  // The built HTML has no query, so the asked-for view is read only once the page is running.
+  const asked = useIsBrowser() ? new URLSearchParams(search).get('view') : null;
+  const view = VIEWS.find((name) => name === asked) ?? 'grid';
   return (
-    <Layout title="Products from Zaions" description="The other products Ahsan Mahmood builds besides Strata Storage: Capacitor packages and developer tools first, then the apps, each with its site and docs.">
+    <Layout title="Products from Zaions" description="The other products Ahsan Mahmood builds besides Strata Storage: Capacitor packages, developer tools and apps, each with where it runs and how to start.">
       <main className="container margin-vert--lg">
         <Heading as="h1">Products from Zaions</Heading>
         <p className={styles.lead}>
@@ -34,10 +49,10 @@ export default function EcosystemPage(): React.ReactElement {
           Manager are the two you could install next to it in a Capacitor app; the rest are tools and apps in their
           own right.
         </p>
-        <Heading as="h2" id="developer-tools">Packages and developer tools</Heading>
-        <ul className={styles.list}>{tools.map((product) => <Product key={product.id} product={product} />)}</ul>
-        <Heading as="h2" id="apps">Apps, and the developer’s own site</Heading>
-        <ul className={styles.list}>{apps.map((product) => <Product key={product.id} product={product} />)}</ul>
+        <div className={styles.views} role="group" aria-label={words.view}>
+          {VIEWS.map((name) => <button type="button" key={name} aria-pressed={name === view} onClick={() => history.replace({ pathname, search: name === 'grid' ? '' : `?view=${name}` })}>{words.views[name]}</button>)}
+        </div>
+        <Products view={view} />
         <p>Checked on {checkedOn}.</p>
       </main>
     </Layout>

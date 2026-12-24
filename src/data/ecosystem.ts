@@ -5,7 +5,8 @@ import roster from './ecosystem-roster.json';
  * (`ecosystem-roster.json` names the source commit). The lines are written for someone reading storage docs,
  * from roster facts only, and differ from the marketing site's lines for the same products.
  */
-export interface EcosystemProduct { id: string; name: string; visitName?: string; category: string; url: string; docsUrl: string | null; facts: string[] }
+export type Platform = 'web' | 'android' | 'extension' | 'npm' | 'windows' | 'macos' | 'linux' | 'desktop' | 'flutter' | 'wordpress';
+export interface EcosystemProduct { id: string; name: string; visitName?: string; url: string; docsUrl: string | null; platforms: Platform[]; main: boolean }
 
 /** This product never shows itself. */
 const CURRENT = 'strata-storage';
@@ -39,8 +40,8 @@ export const LINES: Record<string, string> = {
 
 export const ECOSYSTEM: EcosystemProduct[] = (roster.products as EcosystemProduct[]).filter((product) => product.id !== CURRENT);
 
-/** The main products in the band above the footer, in the owner's order (2026-12-19); `/ecosystem/` lists them all. */
-export const ECOSYSTEM_BAND: EcosystemProduct[] = ECOSYSTEM.filter((product) => roster.main.includes(product.id));
+/** The main products in the carousel above the footer, in the owner's order (2026-12-19); `/ecosystem/` lists them all. */
+export const MAIN_PRODUCTS: EcosystemProduct[] = ECOSYSTEM.filter((product) => product.main);
 export const ECOSYSTEM_CHECKED: string = roster.vendoredOn;
-/** The npm and developer products, shown first on `/ecosystem/` because this site's readers are developers. */
-export const DEVELOPER_IDS = ['native-update', 'capacitor-auth-manager', 'ztools', 'trizlink', 'windowsweep', 'macleanup', 'linux-cleanup'];
+export const productPath = (id: string): string => `/ecosystem/${id}/`;
+export const visitNameOf = (product: EcosystemProduct): string => product.visitName ?? product.name;

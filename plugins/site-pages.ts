@@ -5,6 +5,7 @@
  * - `allContentLoaded` reads what the docs and blog plugins loaded (each page's title, description and tags, the
  *   sidebar's order, the posts), writes it once as JSON and adds both routes. Docusaurus prerenders them, so every
  *   card and post is in the built HTML before any script runs.
+ * - The same step adds `/ecosystem/<id>/`, one page per sibling product, from `src/data/ecosystem-pages.ts`.
  * - `postBuild` copies the blog's RSS feed to `/feed.xml` with its own self link, so the two never disagree.
  * - `withLastmod` gives every sitemap URL a date; the sitemap plugin's `createSitemapItems` calls it.
  */
@@ -17,6 +18,8 @@ import type { LoadedContent as DocsContent } from '@docusaurus/plugin-content-do
 import type { AllContent, LoadContext, Plugin, PluginModule } from '@docusaurus/types';
 import ecosystemRoster from '../src/data/ecosystem-roster.json';
 import { ABOUT_DEVELOPER_UPDATED } from '../src/data/about-developer';
+import { ECOSYSTEM, productPath } from '../src/data/ecosystem';
+import { PRODUCT_PAGES } from '../src/data/ecosystem-pages';
 
 /**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
@@ -327,7 +330,7 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
   return items.map((item) => {
     const pathname = pathnameOf(item.url);
     // The roster's own day: the page file does not change when a product joins the list.
-    if (pathname === '/ecosystem') return { ...item, lastmod: ecosystemRoster.vendoredOn };
+    if (pathname === '/ecosystem' || pathname.startsWith('/ecosystem/')) return { ...item, lastmod: ecosystemRoster.vendoredOn };
     // A page file git dates by its last commit; its words carry their own written date instead.
     if (pathname === '/about-developer') return { ...item, lastmod: ABOUT_DEVELOPER_UPDATED };
     if (item.lastmod) return item;
@@ -374,6 +377,18 @@ export default function sitePages({ blogPath }: SitePagesOptions): PluginModule 
           exact: true,
           modules: { site },
         });
+        // One page per sibling product; each carries only its own words.
+        for (const product of ECOSYSTEM) {
+          const words = PRODUCT_PAGES[product.id];
+          if (!words) throw new Error(`site-pages: ${product.id} has no page in src/data/ecosystem-pages.ts`);
+          const page = await actions.createData(`ecosystem-${product.id}.json`, JSON.stringify({ product, words }));
+          actions.addRoute({
+            path: `${base}${productPath(product.id)}`,
+            component: '@site/src/components/Ecosystem/ProductPage',
+            exact: true,
+            modules: { page: generatedModule(context.generatedFilesDir, page) },
+          });
+        }
       },
 
       async postBuild({ outDir, siteConfig }) {
