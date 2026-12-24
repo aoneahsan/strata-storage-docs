@@ -66,6 +66,65 @@
         </author>
     </entry>
     <entry>
+        <title type="html"><![CDATA[Strata Storage 4.0.0]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-4-0-0/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-4-0-0/"/>
+        <updated>2026-12-01T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 4.0.0 moves the native plugin to Capacitor 9 and needs Android API 26 or iOS 16. The last version for Capacitor 8 apps is 3.1.7.]]></summary>
+        <content type="html"><![CDATA[<p>The native plugin moves to <a class="" href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/">Capacitor 9</a>. It needs Android API 26 or newer, or iOS 16 or newer.</p>
+<!-- -->
+<p>The Android plugin now supplies its own R8 rules to your app, and compiles against API 37. If your app is still on
+Capacitor 8, the last version for it is 3.1.7. New fixes go to the newest major version only.</p>
+<p>Written on 24 December 2026 from the changelog. For the current version, see the <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">changelog</a>.</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.7]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-3-1-7/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-3-1-7/"/>
+        <updated>2026-11-20T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.7 changes documentation only: the README opens with a table of the places you can find the package. Your code needs no change.]]></summary>
+        <content type="html"><![CDATA[<p>Documentation only. The README opens with a table of <a class="" href="https://stratastorage-docs.aoneahsan.com/apps/">the places you can find Strata Storage</a>: npm, the website and the docs.</p>
+<!-- -->
+<p>Written on 24 December 2026 from the changelog. For the current version, see the <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">changelog</a>.</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.6]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-3-1-6/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-3-1-6/"/>
+        <updated>2026-11-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.6 leaves encryption, compression and sync code out of your bundle until you turn them on, about 11 kB minified. The API is unchanged.]]></summary>
+        <content type="html"><![CDATA[<p>Stores that leave <a class="" href="https://stratastorage-docs.aoneahsan.com/guides/features/encryption/">encryption</a>, <a class="" href="https://stratastorage-docs.aoneahsan.com/guides/features/compression/">compression</a> and <a class="" href="https://stratastorage-docs.aoneahsan.com/guides/features/sync/">sync</a> off no longer carry the code for them.</p>
+<!-- -->
+<p><code>Strata</code> now loads those three managers during <code>initialize()</code>, and only when your configuration turns the feature on. That is
+about 11 kB of minified code. In one app that uses the package, the first load fell by 3.3 kB gzipped. The API and the
+behaviour at run time are unchanged, and all three managers are still exported.</p>
+<p>Written on 24 December 2026 from the changelog. For the current version, see the <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">changelog</a>.</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 3.1.5]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-3-1-5/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-3-1-5/"/>
+        <updated>2026-11-16T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Strata Storage 3.1.5 is a maintenance release: the README states the right Node version for your project, and the build tools are current. No API change.]]></summary>
+        <content type="html"><![CDATA[<p>A maintenance release. The API and the code you run are unchanged.</p>
+<!-- -->
+<p>The README's Node line is corrected: your project needs <a class="" href="https://stratastorage-docs.aoneahsan.com/installation/">Node 24.13 or newer</a>. The Node version we build the package with is a
+separate number, and the old sentence mixed the two. Build, lint and test tools moved to their latest stable versions.</p>
+<p>Written on 24 December 2026 from the changelog. For the current version, see the <a class="" href="https://stratastorage-docs.aoneahsan.com/reference/changelog/">changelog</a>.</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[Strata Storage 3.1.4]]></title>
         <id>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-3-1-4/</id>
         <link href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-3-1-4/"/>
