@@ -1,0 +1,46 @@
+{
+  "title": {
+    "message": "Strata Storage",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Strata Storage のロゴ",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Documentation": {
+    "message": "ドキュメント",
+    "description": "Navbar item with label Documentation"
+  },
+  "item.label.Quick Start": {
+    "message": "クイックスタート",
+    "description": "Navbar item with label Quick Start"
+  },
+  "item.label.API": {
+    "message": "API",
+    "description": "Navbar item with label API"
+  },
+  "item.label.Releases": {
+    "message": "リリース",
+    "description": "Navbar item with label Releases"
+  },
+  "item.label.For AI": {
+    "message": "AI 向け",
+    "description": "Navbar item with label For AI"
+  },
+  "item.label.Get Strata Storage": {
+    "message": "Strata Storage を入手",
+    "description": "Navbar item with label Get Strata Storage"
+  },
+  "item.label.npm": {
+    "message": "npm",
+    "description": "Navbar item with label npm"
+  },
+  "item.label.Strata Storage website": {
+    "message": "Strata Storage のウェブサイト",
+    "description": "Navbar item with label Strata Storage website"
+  },
+  "item.label.All apps": {
+    "message": "すべてのアプリ",
+    "description": "Navbar item with label All apps"
+  }
+}

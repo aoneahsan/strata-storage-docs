@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "ملاحظات إصدار Strata Storage",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "كل ملاحظات إصدار Strata Storage من الأحدث إلى الأقدم: ما تغيّر في كل إصدار، والإصلاحات التي يحملها، وخطوات الترحيل اللازمة قبل التحديث.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "أحدث الإصدارات",
+    "description": "The label for the left sidebar"
+  }
+}

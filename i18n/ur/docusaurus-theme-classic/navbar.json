@@ -1,0 +1,46 @@
+{
+  "title": {
+    "message": "Strata Storage",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Strata Storage کا لوگو",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Documentation": {
+    "message": "ڈاکیومنٹیشن",
+    "description": "Navbar item with label Documentation"
+  },
+  "item.label.Quick Start": {
+    "message": "فوری آغاز",
+    "description": "Navbar item with label Quick Start"
+  },
+  "item.label.API": {
+    "message": "API",
+    "description": "Navbar item with label API"
+  },
+  "item.label.Releases": {
+    "message": "ریلیزز",
+    "description": "Navbar item with label Releases"
+  },
+  "item.label.For AI": {
+    "message": "AI کے لیے",
+    "description": "Navbar item with label For AI"
+  },
+  "item.label.Get Strata Storage": {
+    "message": "Strata Storage حاصل کریں",
+    "description": "Navbar item with label Get Strata Storage"
+  },
+  "item.label.npm": {
+    "message": "npm",
+    "description": "Navbar item with label npm"
+  },
+  "item.label.Strata Storage website": {
+    "message": "Strata Storage کی ویب سائٹ",
+    "description": "Navbar item with label Strata Storage website"
+  },
+  "item.label.All apps": {
+    "message": "تمام ایپس",
+    "description": "Navbar item with label All apps"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "version.label": {
+    "message": "次期版",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Guides": {
+    "message": "ガイド",
+    "description": "The label for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guides.link.generated-index.title": {
+    "message": "機能、プラットフォーム、パターン別のガイド",
+    "description": "The generated-index page title for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guides.link.generated-index.description": {
+    "message": "作業から引ける Strata Storage のガイド：自分でオンにする各機能、ウェブ、Capacitor、iOS、Android、Firebase の各プラットフォーム、キャッシュとセッション状態のパターン。",
+    "description": "The generated-index page description for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.guides-features": {
+    "message": "機能",
+    "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Platforms": {
+    "message": "プラットフォーム",
+    "description": "The label for category 'Platforms' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Patterns": {
+    "message": "パターン",
+    "description": "The label for category 'Patterns' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Advanced": {
+    "message": "応用",
+    "description": "The label for category 'Advanced' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples": {
+    "message": "サンプル",
+    "description": "The label for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples.link.generated-index.title": {
+    "message": "よくあるストレージ作業のコードサンプル",
+    "description": "The generated-index page title for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples.link.generated-index.description": {
+    "message": "コピーして使える Strata Storage のサンプル：CRUD、React、Vue、Angular の連携、暗号化、TTL、タブ間の同期、オフラインキュー、カート、フォーム、Capacitor アプリ。",
+    "description": "The generated-index page description for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.advanced": {
+    "message": "応用",
+    "description": "The label for category 'advanced' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.basic": {
+    "message": "基本",
+    "description": "The label for category 'basic' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.frameworks": {
+    "message": "フレームワーク",
+    "description": "The label for category 'frameworks' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference": {
+    "message": "API リファレンス",
+    "description": "The label for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference.link.generated-index.title": {
+    "message": "API リファレンス：コア、アダプター、機能",
+    "description": "The generated-index page title for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference.link.generated-index.description": {
+    "message": "Strata Storage の API リファレンスをモジュール別に：Strata クラス、型とエラー、ウェブの 7 個と Capacitor の 4 個のアダプター、自分でオンにする各機能のオプション。",
+    "description": "The generated-index page description for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Core": {
+    "message": "コア",
+    "description": "The label for category 'Core' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Adapters": {
+    "message": "アダプター",
+    "description": "The label for category 'Adapters' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.capacitor": {
+    "message": "Capacitor",
+    "description": "The label for category 'capacitor' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.web": {
+    "message": "ウェブ",
+    "description": "The label for category 'web' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.api-features": {
+    "message": "機能",
+    "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Moving to Strata Storage": {
+    "message": "Strata Storage への移行",
+    "description": "The label for category 'Moving to Strata Storage' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.White-label & licensing": {
+    "message": "ホワイトラベルとライセンス",
+    "description": "The label for category 'White-label & licensing' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference": {
+    "message": "リファレンス",
+    "description": "The label for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference.link.generated-index.title": {
+    "message": "変更履歴、よくある質問、トラブルシューティング",
+    "description": "The generated-index page title for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference.link.generated-index.description": {
+    "message": "Strata Storage のリファレンスページ：全リリースの変更履歴、最初によく聞かれる質問への回答、症状別のトラブルシューティング。",
+    "description": "The generated-index page description for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.link.Strata Storage website": {
+    "message": "Strata Storage のウェブサイト",
+    "description": "The label for link 'Strata Storage website' in sidebar 'tutorialSidebar', linking to 'https://stratastorage.aoneahsan.com/'"
+  },
+  "sidebar.tutorialSidebar.link.strata-storage on npm": {
+    "message": "npm の strata-storage",
+    "description": "The label for link 'strata-storage on npm' in sidebar 'tutorialSidebar', linking to 'https://www.npmjs.com/package/strata-storage'"
+  }
+}

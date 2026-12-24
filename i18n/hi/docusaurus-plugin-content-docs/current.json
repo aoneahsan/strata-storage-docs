@@ -1,0 +1,118 @@
+{
+  "version.label": {
+    "message": "अगला",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Guides": {
+    "message": "गाइड",
+    "description": "The label for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guides.link.generated-index.title": {
+    "message": "सुविधा, प्लेटफ़ॉर्म और पैटर्न के हिसाब से गाइड",
+    "description": "The generated-index page title for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guides.link.generated-index.description": {
+    "message": "काम के हिसाब से Strata Storage गाइड: ज़रूरत पर चालू होने वाली हर सुविधा, वेब, Capacitor, iOS, Android और Firebase प्लेटफ़ॉर्म, और कैशिंग व सेशन स्टेट के पैटर्न।",
+    "description": "The generated-index page description for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.guides-features": {
+    "message": "सुविधाएँ",
+    "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Platforms": {
+    "message": "प्लेटफ़ॉर्म",
+    "description": "The label for category 'Platforms' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Patterns": {
+    "message": "पैटर्न",
+    "description": "The label for category 'Patterns' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Advanced": {
+    "message": "एडवांस्ड",
+    "description": "The label for category 'Advanced' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples": {
+    "message": "उदाहरण",
+    "description": "The label for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples.link.generated-index.title": {
+    "message": "स्टोरेज के आम कामों के कोड उदाहरण",
+    "description": "The generated-index page title for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples.link.generated-index.description": {
+    "message": "कॉपी करने लायक Strata Storage उदाहरण: CRUD, React, Vue और Angular बाइंडिंग, एन्क्रिप्शन, TTL, टैब के बीच सिंक, ऑफ़लाइन कतारें, कार्ट, फ़ॉर्म और Capacitor ऐप।",
+    "description": "The generated-index page description for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.advanced": {
+    "message": "एडवांस्ड",
+    "description": "The label for category 'advanced' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.basic": {
+    "message": "बुनियादी",
+    "description": "The label for category 'basic' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.frameworks": {
+    "message": "फ़्रेमवर्क",
+    "description": "The label for category 'frameworks' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference": {
+    "message": "API रेफ़रेंस",
+    "description": "The label for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference.link.generated-index.title": {
+    "message": "API रेफ़रेंस: कोर, अडैप्टर और सुविधाएँ",
+    "description": "The generated-index page title for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference.link.generated-index.description": {
+    "message": "मॉड्यूल के हिसाब से Strata Storage API रेफ़रेंस: Strata क्लास, टाइप और एरर, सात वेब और चार Capacitor अडैप्टर, और ज़रूरत पर चालू होने वाली हर सुविधा के विकल्प।",
+    "description": "The generated-index page description for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Core": {
+    "message": "कोर",
+    "description": "The label for category 'Core' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Adapters": {
+    "message": "अडैप्टर",
+    "description": "The label for category 'Adapters' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.capacitor": {
+    "message": "Capacitor",
+    "description": "The label for category 'capacitor' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.web": {
+    "message": "वेब",
+    "description": "The label for category 'web' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.api-features": {
+    "message": "सुविधाएँ",
+    "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Moving to Strata Storage": {
+    "message": "Strata Storage पर आना",
+    "description": "The label for category 'Moving to Strata Storage' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.White-label & licensing": {
+    "message": "व्हाइट-लेबल और लाइसेंसिंग",
+    "description": "The label for category 'White-label & licensing' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference": {
+    "message": "रेफ़रेंस",
+    "description": "The label for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference.link.generated-index.title": {
+    "message": "चेंजलॉग, आम सवाल और समस्या-समाधान",
+    "description": "The generated-index page title for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference.link.generated-index.description": {
+    "message": "Strata Storage के रेफ़रेंस पेज: हर रिलीज़ का चेंजलॉग, सबसे पहले पूछे जाने वाले सवालों के जवाब, और लक्षण के हिसाब से समस्या-समाधान की सूची।",
+    "description": "The generated-index page description for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.link.Strata Storage website": {
+    "message": "Strata Storage की वेबसाइट",
+    "description": "The label for link 'Strata Storage website' in sidebar 'tutorialSidebar', linking to 'https://stratastorage.aoneahsan.com/'"
+  },
+  "sidebar.tutorialSidebar.link.strata-storage on npm": {
+    "message": "npm पर strata-storage",
+    "description": "The label for link 'strata-storage on npm' in sidebar 'tutorialSidebar', linking to 'https://www.npmjs.com/package/strata-storage'"
+  }
+}

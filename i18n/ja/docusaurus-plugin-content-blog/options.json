@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Strata Storage リリースノート",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Strata Storage のすべてのリリースノートを新しい順に：各バージョンの変更点、含まれる修正、更新前に必要な移行の手順。",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "最近のリリース",
+    "description": "The label for the left sidebar"
+  }
+}

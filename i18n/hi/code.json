@@ -1,0 +1,307 @@
+{
+  "ecosystem.title": {
+    "message": "Zaions के और प्रोडक्ट"
+  },
+  "ecosystem.intro": {
+    "message": "Ahsan Mahmood के दूसरे ऐप और पैकेज, जिन्हें Zaions प्रकाशित करता है।"
+  },
+  "ecosystem.all": {
+    "message": "सभी {count} प्रोडक्ट देखें"
+  },
+  "ecosystem.visit": {
+    "message": "{name} पर जाएँ"
+  },
+  "ecosystem.newTab": {
+    "message": "नए टैब में खुलता है"
+  },
+  "ecosystem.details": {
+    "message": "विवरण"
+  },
+  "ecosystem.detailsAbout": {
+    "message": "{name} के बारे में"
+  },
+  "ecosystem.carousel": {
+    "message": "कैरोसेल"
+  },
+  "ecosystem.slide": {
+    "message": "स्लाइड"
+  },
+  "ecosystem.products": {
+    "message": "प्रोडक्ट"
+  },
+  "ecosystem.previous": {
+    "message": "पिछला प्रोडक्ट"
+  },
+  "ecosystem.next": {
+    "message": "अगला प्रोडक्ट"
+  },
+  "ecosystem.play": {
+    "message": "चलाएँ"
+  },
+  "ecosystem.pause": {
+    "message": "रोकें"
+  },
+  "ecosystem.position": {
+    "message": "{total} में से {at}"
+  },
+  "ecosystem.view": {
+    "message": "दृश्य"
+  },
+  "ecosystem.view.grid": {
+    "message": "कार्ड"
+  },
+  "ecosystem.view.list": {
+    "message": "सूची"
+  },
+  "ecosystem.view.table": {
+    "message": "तालिका"
+  },
+  "ecosystem.column.product": {
+    "message": "प्रोडक्ट"
+  },
+  "ecosystem.column.does": {
+    "message": "क्या करता है"
+  },
+  "ecosystem.column.runsOn": {
+    "message": "कहाँ चलता है"
+  },
+  "ecosystem.column.links": {
+    "message": "लिंक"
+  },
+  "ecosystem.runsOn": {
+    "message": "कहाँ चलता है: {platforms}"
+  },
+  "ecosystem.start": {
+    "message": "शुरू कैसे करें"
+  },
+  "ecosystem.know": {
+    "message": "पहले जान लेने लायक"
+  },
+  "ecosystem.docs": {
+    "message": "इसके डॉक्स पढ़ें"
+  },
+  "ecosystem.allProducts": {
+    "message": "सभी प्रोडक्ट"
+  },
+  "ecosystem.nextProduct": {
+    "message": "अगला: {name}"
+  },
+  "ecosystem.platform.web": {
+    "message": "वेब"
+  },
+  "ecosystem.platform.extension": {
+    "message": "ब्राउज़र एक्सटेंशन"
+  },
+  "ecosystem.platform.desktop": {
+    "message": "डेस्कटॉप"
+  },
+  "docs.feed.item.published": {
+    "message": "{published_date} को प्रकाशित"
+  },
+  "docs.feed.title": {
+    "message": "फ़ीड"
+  },
+  "docs.feed.meta.title": {
+    "message": "रिलीज़ नोट्स की फ़ीड (RSS और Atom)"
+  },
+  "docs.feed.meta.description": {
+    "message": "Strata Storage के सभी रिलीज़ नोट्स, सबसे नए पहले: हर संस्करण में क्या बदला, और RSS व Atom लिंक ताकि नई रिलीज़ आपके फ़ीड रीडर तक पहुँचें।"
+  },
+  "docs.feed.intro": {
+    "message": "Strata Storage के सभी रिलीज़ नोट्स, सबसे नए पहले।"
+  },
+  "docs.feed.rss.heading": {
+    "message": "RSS से जुड़े रहें"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS नई पोस्ट की सादी सूची है, जिसे फ़ीड रीडर ऐप आपके लिए देखते रहते हैं। नीचे का लिंक अपने ऐप में कॉपी करें, और नई पोस्ट वहाँ अपने आप दिखेंगी।"
+  },
+  "docs.feed.rss.link_label": {
+    "message": "RSS लिंक"
+  },
+  "docs.feed.copy": {
+    "message": "लिंक कॉपी करें"
+  },
+  "docs.feed.copied": {
+    "message": "कॉपी हो गया"
+  },
+  "docs.feed.copy_failed": {
+    "message": "कॉपी नहीं हो सका। लिंक चुनकर ख़ुद कॉपी करें।"
+  },
+  "docs.feed.atom.label": {
+    "message": "Atom फ़ीड"
+  },
+  "docs.feed.atom.hint": {
+    "message": "वही पोस्ट Atom में।"
+  },
+  "docs.feed.item.read": {
+    "message": "पोस्ट पढ़ें"
+  },
+  "docs.feed.empty.title": {
+    "message": "अभी कोई पोस्ट नहीं"
+  },
+  "docs.feed.empty.body": {
+    "message": "पहली पोस्ट प्रकाशित होने पर यहाँ और आपके फ़ीड रीडर में दिखेगी।"
+  },
+  "docs.language.current": {
+    "message": "भाषा: {language}"
+  },
+  "docs.language.label": {
+    "message": "भाषा"
+  },
+  "docs.licence.title": {
+    "message": "यह लाइसेंस सक्रिय नहीं है।"
+  },
+  "docs.licence.body": {
+    "message": "ये डॉक्स एक व्हाइट-लेबल बिल्ड के हैं, जिसका लाइसेंस इस साइट को कवर नहीं करता। पैकेज ख़ुद काम करता रहता है।"
+  },
+  "docs.licence.action": {
+    "message": "लाइसेंस जाँचें"
+  },
+  "docs.sitemap.title": {
+    "message": "साइटमैप"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "डॉक्स के हर पेज का साइटमैप"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Strata Storage डॉक्स का हर पेज एक जगह, समूहों में और खोज के साथ: सेटअप, API, गाइड, उदाहरण, तुलनाएँ, रेफ़रेंस और रिलीज़ नोट्स।"
+  },
+  "docs.sitemap.intro": {
+    "message": "Strata Storage डॉक्स का हर पेज, समूहों में और खोज के साथ।"
+  },
+  "docs.sitemap.files.label": {
+    "message": "फ़ाइलें"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "वही सूची, उस फ़ॉर्मैट में जिसे सर्च इंजन पढ़ते हैं।"
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "नए रिलीज़ नोट्स, आपके फ़ीड रीडर ऐप के लिए।"
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "RSS फ़ीड"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "feed.xml वाली वही पोस्ट, रिलीज़ नोट्स के पते पर।"
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Atom फ़ीड"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "वही पोस्ट Atom में।"
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "डॉक्स का सादे टेक्स्ट में सार, हर पेज के लिंक के साथ।"
+  },
+  "docs.sitemap.search.label": {
+    "message": "पेज खोजें"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "“sqlite” या “एन्क्रिप्शन” आज़माएँ"
+  },
+  "docs.sitemap.search.count": {
+    "message": "{count} पेज|{count} पेज"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "“{query}” से {count} पेज मिलता है|“{query}” से {count} पेज मिलते हैं"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "डॉक्स"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "रिलीज़ नोट्स"
+  },
+  "docs.sitemap.group.about": {
+    "message": "इसे कौन बनाता है"
+  },
+  "docs.sitemap.about.title": {
+    "message": "डेवलपर के बारे में"
+  },
+  "docs.sitemap.about.description": {
+    "message": "Ahsan Mahmood, Strata Storage का उनका विचार और तारीख़ के साथ हर रिलीज़।"
+  },
+  "docs.sitemap.ecosystem.title": {
+    "message": "Zaions के प्रोडक्ट"
+  },
+  "docs.sitemap.ecosystem.description": {
+    "message": "Ahsan Mahmood के बनाए दूसरे ऐप और पैकेज।"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "“{query}” से कोई पेज नहीं मिला"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "छोटा शब्द आज़माएँ, या हर पेज देखने के लिए खोज साफ़ करें।"
+  },
+  "docs.sitemap.empty.action": {
+    "message": "खोज साफ़ करें"
+  },
+  "docs.legalNotice.body": {
+    "message": "Strata Storage डॉक्स इस्तेमाल करने का मतलब है कि आप {privacy} और {terms} से सहमत हैं। कौन-सी गाइड काम आती हैं, यह जानने के लिए हम पेज व्यू गिनते हैं।"
+  },
+  "docs.legalNotice.privacy": {
+    "message": "गोपनीयता नीति"
+  },
+  "docs.legalNotice.terms": {
+    "message": "सेवा की शर्तें"
+  },
+  "docs.legalNotice.okay": {
+    "message": "ठीक है"
+  },
+  "docs.release.version": {
+    "message": "ज़रूरी संस्करण"
+  },
+  "docs.release.block": {
+    "message": "अभी अपडेट ज़रूरी है।"
+  },
+  "docs.release.notice": {
+    "message": "अगली बार शुरू होने पर अपडेट ज़रूरी है।"
+  },
+  "docs.release.action": {
+    "message": "अपडेट करें"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "कोई नतीजा नहीं"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "“{context}” के बाहर के सभी नतीजे देखें"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "“{context}” के अंदर के सभी नतीजे देखें"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "सभी नतीजे देखें"
+  },
+  "theme.SearchBar.label": {
+    "message": "खोजें",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "“{query}” के लिए खोज के नतीजे",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "डॉक्यूमेंटेशन में खोजें",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "हर जगह"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "{count} दस्तावेज़ मिला|{count} दस्तावेज़ मिले",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "कोई दस्तावेज़ नहीं मिला",
+    "description": "The paragraph for empty search result"
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "ecosystem.title": {
+    "message": "Zaions کی مزید پروڈکٹس"
+  },
+  "ecosystem.intro": {
+    "message": "Ahsan Mahmood کی دوسری ایپس اور پیکیج، جنہیں Zaions شائع کرتا ہے۔"
+  },
+  "ecosystem.all": {
+    "message": "تمام {count} پروڈکٹس دیکھیں"
+  },
+  "ecosystem.visit": {
+    "message": "{name} پر جائیں"
+  },
+  "ecosystem.newTab": {
+    "message": "نئے ٹیب میں کھلتا ہے"
+  },
+  "ecosystem.details": {
+    "message": "تفصیل"
+  },
+  "ecosystem.detailsAbout": {
+    "message": "{name} کے بارے میں"
+  },
+  "ecosystem.carousel": {
+    "message": "کیروسل"
+  },
+  "ecosystem.slide": {
+    "message": "سلائیڈ"
+  },
+  "ecosystem.products": {
+    "message": "پروڈکٹس"
+  },
+  "ecosystem.previous": {
+    "message": "پچھلی پروڈکٹ"
+  },
+  "ecosystem.next": {
+    "message": "اگلی پروڈکٹ"
+  },
+  "ecosystem.play": {
+    "message": "چلائیں"
+  },
+  "ecosystem.pause": {
+    "message": "روکیں"
+  },
+  "ecosystem.position": {
+    "message": "{total} میں سے {at}"
+  },
+  "ecosystem.view": {
+    "message": "منظر"
+  },
+  "ecosystem.view.grid": {
+    "message": "کارڈز"
+  },
+  "ecosystem.view.list": {
+    "message": "فہرست"
+  },
+  "ecosystem.view.table": {
+    "message": "جدول"
+  },
+  "ecosystem.column.product": {
+    "message": "پروڈکٹ"
+  },
+  "ecosystem.column.does": {
+    "message": "کیا کرتی ہے"
+  },
+  "ecosystem.column.runsOn": {
+    "message": "کہاں چلتی ہے"
+  },
+  "ecosystem.column.links": {
+    "message": "لنکس"
+  },
+  "ecosystem.runsOn": {
+    "message": "کہاں چلتی ہے: {platforms}"
+  },
+  "ecosystem.start": {
+    "message": "شروع کیسے کریں"
+  },
+  "ecosystem.know": {
+    "message": "پہلے جان لینے کی بات"
+  },
+  "ecosystem.docs": {
+    "message": "اس کے ڈاکس پڑھیں"
+  },
+  "ecosystem.allProducts": {
+    "message": "تمام پروڈکٹس"
+  },
+  "ecosystem.nextProduct": {
+    "message": "اگلی: {name}"
+  },
+  "ecosystem.platform.web": {
+    "message": "ویب"
+  },
+  "ecosystem.platform.extension": {
+    "message": "براؤزر ایکسٹینشن"
+  },
+  "ecosystem.platform.desktop": {
+    "message": "ڈیسک ٹاپ"
+  },
+  "docs.feed.item.published": {
+    "message": "{published_date} کو شائع ہوا"
+  },
+  "docs.feed.title": {
+    "message": "فیڈ"
+  },
+  "docs.feed.meta.title": {
+    "message": "ریلیز نوٹس کی فیڈ (RSS اور Atom)"
+  },
+  "docs.feed.meta.description": {
+    "message": "Strata Storage کے تمام ریلیز نوٹس، سب سے نئے پہلے: ہر ورژن میں کیا بدلا، اور RSS اور Atom لنکس تاکہ نئی ریلیزز آپ کے فیڈ ریڈر تک پہنچیں۔"
+  },
+  "docs.feed.intro": {
+    "message": "Strata Storage کے تمام ریلیز نوٹس، سب سے نئے پہلے۔"
+  },
+  "docs.feed.rss.heading": {
+    "message": "RSS سے باخبر رہیں"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS نئی پوسٹس کی سادہ فہرست ہے، جسے فیڈ ریڈر ایپس آپ کے لیے دیکھتی رہتی ہیں۔ نیچے کا لنک اپنی ایپ میں کاپی کریں، اور نئی پوسٹس وہاں خود بخود نظر آئیں گی۔"
+  },
+  "docs.feed.rss.link_label": {
+    "message": "RSS لنک"
+  },
+  "docs.feed.copy": {
+    "message": "لنک کاپی کریں"
+  },
+  "docs.feed.copied": {
+    "message": "کاپی ہو گیا"
+  },
+  "docs.feed.copy_failed": {
+    "message": "کاپی نہیں ہو سکا۔ لنک منتخب کر کے خود کاپی کریں۔"
+  },
+  "docs.feed.atom.label": {
+    "message": "Atom فیڈ"
+  },
+  "docs.feed.atom.hint": {
+    "message": "وہی پوسٹس Atom میں۔"
+  },
+  "docs.feed.item.read": {
+    "message": "پوسٹ پڑھیں"
+  },
+  "docs.feed.empty.title": {
+    "message": "ابھی کوئی پوسٹ نہیں"
+  },
+  "docs.feed.empty.body": {
+    "message": "پہلی پوسٹ شائع ہونے پر یہاں اور آپ کے فیڈ ریڈر میں نظر آئے گی۔"
+  },
+  "docs.language.current": {
+    "message": "زبان: {language}"
+  },
+  "docs.language.label": {
+    "message": "زبان"
+  },
+  "docs.licence.title": {
+    "message": "یہ لائسنس فعال نہیں ہے۔"
+  },
+  "docs.licence.body": {
+    "message": "یہ ڈاکس ایک وائٹ لیبل بلڈ کے ہیں، جس کا لائسنس اس سائٹ کو کور نہیں کرتا۔ پیکیج خود کام کرتا رہتا ہے۔"
+  },
+  "docs.licence.action": {
+    "message": "لائسنس کی تصدیق"
+  },
+  "docs.sitemap.title": {
+    "message": "سائٹ میپ"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "ڈاکس کے ہر صفحے کا سائٹ میپ"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Strata Storage ڈاکس کا ہر صفحہ ایک جگہ، گروپوں میں اور تلاش کے ساتھ: سیٹ اپ، API، گائیڈز، مثالیں، موازنے، حوالہ اور ریلیز نوٹس۔"
+  },
+  "docs.sitemap.intro": {
+    "message": "Strata Storage ڈاکس کا ہر صفحہ، گروپوں میں اور تلاش کے ساتھ۔"
+  },
+  "docs.sitemap.files.label": {
+    "message": "فائلیں"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "وہی فہرست، اس فارمیٹ میں جسے سرچ انجن پڑھتے ہیں۔"
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "نئے ریلیز نوٹس، آپ کی فیڈ ریڈر ایپ کے لیے۔"
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "RSS فیڈ"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "feed.xml والی وہی پوسٹس، ریلیز نوٹس کے پتے پر۔"
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Atom فیڈ"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "وہی پوسٹس Atom میں۔"
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "ڈاکس کا سادہ متن میں خلاصہ، ہر صفحے کے لنک کے ساتھ۔"
+  },
+  "docs.sitemap.search.label": {
+    "message": "صفحات تلاش کریں"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "“sqlite” یا “انکرپشن” آزمائیں"
+  },
+  "docs.sitemap.search.count": {
+    "message": "{count} صفحہ|{count} صفحات"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "“{query}” سے {count} صفحہ ملتا ہے|“{query}” سے {count} صفحات ملتے ہیں"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "ڈاکس"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "ریلیز نوٹس"
+  },
+  "docs.sitemap.group.about": {
+    "message": "اسے کون بناتا ہے"
+  },
+  "docs.sitemap.about.title": {
+    "message": "ڈویلپر کے بارے میں"
+  },
+  "docs.sitemap.about.description": {
+    "message": "Ahsan Mahmood، Strata Storage کا ان کا خیال اور تاریخ کے ساتھ ہر ریلیز۔"
+  },
+  "docs.sitemap.ecosystem.title": {
+    "message": "Zaions کی پروڈکٹس"
+  },
+  "docs.sitemap.ecosystem.description": {
+    "message": "Ahsan Mahmood کی بنائی دوسری ایپس اور پیکیج۔"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "“{query}” سے کوئی صفحہ نہیں ملا"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "چھوٹا لفظ آزمائیں، یا ہر صفحہ دیکھنے کے لیے تلاش صاف کریں۔"
+  },
+  "docs.sitemap.empty.action": {
+    "message": "تلاش صاف کریں"
+  },
+  "docs.legalNotice.body": {
+    "message": "Strata Storage ڈاکس استعمال کرنے کا مطلب ہے کہ آپ {privacy} اور {terms} سے متفق ہیں۔ کون سی گائیڈز کام آتی ہیں، یہ جاننے کے لیے ہم صفحات کے ویوز گنتے ہیں۔"
+  },
+  "docs.legalNotice.privacy": {
+    "message": "پرائیویسی پالیسی"
+  },
+  "docs.legalNotice.terms": {
+    "message": "سروس کی شرائط"
+  },
+  "docs.legalNotice.okay": {
+    "message": "ٹھیک ہے"
+  },
+  "docs.release.version": {
+    "message": "ضروری ورژن"
+  },
+  "docs.release.block": {
+    "message": "ابھی اپ ڈیٹ ضروری ہے۔"
+  },
+  "docs.release.notice": {
+    "message": "اگلی بار شروع ہونے پر اپ ڈیٹ ضروری ہے۔"
+  },
+  "docs.release.action": {
+    "message": "اپ ڈیٹ کریں"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "کوئی نتیجہ نہیں"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "“{context}” کے باہر کے تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "“{context}” کے اندر کے تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.label": {
+    "message": "تلاش",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "“{query}” کے لیے تلاش کے نتائج",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "ڈاکیومنٹیشن میں تلاش کریں",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "ہر جگہ"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "{count} دستاویز ملی|{count} دستاویزات ملیں",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "کوئی دستاویز نہیں ملی",
+    "description": "The paragraph for empty search result"
+  }
+}

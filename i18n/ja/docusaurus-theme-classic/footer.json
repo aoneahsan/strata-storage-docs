@@ -1,0 +1,122 @@
+{
+  "link.title.Get Strata Storage": {
+    "message": "Strata Storage を入手",
+    "description": "The title of the footer links column with title=Get Strata Storage in the footer"
+  },
+  "link.title.Docs": {
+    "message": "ドキュメント",
+    "description": "The title of the footer links column with title=Docs in the footer"
+  },
+  "link.title.Support": {
+    "message": "サポート",
+    "description": "The title of the footer links column with title=Support in the footer"
+  },
+  "link.title.Site": {
+    "message": "サイト",
+    "description": "The title of the footer links column with title=Site in the footer"
+  },
+  "link.title.More": {
+    "message": "その他",
+    "description": "The title of the footer links column with title=More in the footer"
+  },
+  "link.item.label.npm": {
+    "message": "npm",
+    "description": "The label of footer link with label=npm linking to https://www.npmjs.com/package/strata-storage"
+  },
+  "link.item.label.Strata Storage website": {
+    "message": "Strata Storage のウェブサイト",
+    "description": "The label of footer link with label=Strata Storage website linking to https://stratastorage.aoneahsan.com/"
+  },
+  "link.item.label.All apps": {
+    "message": "すべてのアプリ",
+    "description": "The label of footer link with label=All apps linking to /apps"
+  },
+  "link.item.label.Introduction": {
+    "message": "はじめに",
+    "description": "The label of footer link with label=Introduction linking to /"
+  },
+  "link.item.label.Installation": {
+    "message": "インストール",
+    "description": "The label of footer link with label=Installation linking to /installation"
+  },
+  "link.item.label.Quick Start": {
+    "message": "クイックスタート",
+    "description": "The label of footer link with label=Quick Start linking to /quick-start"
+  },
+  "link.item.label.API Reference": {
+    "message": "API リファレンス",
+    "description": "The label of footer link with label=API Reference linking to /api"
+  },
+  "link.item.label.For AI Agents": {
+    "message": "AI エージェント向け",
+    "description": "The label of footer link with label=For AI Agents linking to /ai"
+  },
+  "link.item.label.White-label & licensing": {
+    "message": "ホワイトラベルとライセンス",
+    "description": "The label of footer link with label=White-label & licensing linking to /white-label/overview"
+  },
+  "link.item.label.Is it free? Supporter licence": {
+    "message": "無料ですか？ サポーターライセンス",
+    "description": "The label of footer link with label=Is it free? Supporter licence linking to https://stratastorage.aoneahsan.com/pricing"
+  },
+  "link.item.label.Contact / Support": {
+    "message": "お問い合わせ / サポート",
+    "description": "The label of footer link with label=Contact / Support linking to https://stratastorage.aoneahsan.com/contact"
+  },
+  "link.item.label.Email": {
+    "message": "メール",
+    "description": "The label of footer link with label=Email linking to mailto:aoneahsan@gmail.com"
+  },
+  "link.item.label.GitHub issues": {
+    "message": "GitHub の issue",
+    "description": "The label of footer link with label=GitHub issues linking to https://github.com/aoneahsan/strata-storage/issues"
+  },
+  "link.item.label.Release notes": {
+    "message": "リリースノート",
+    "description": "The label of footer link with label=Release notes linking to /blog"
+  },
+  "link.item.label.Feed": {
+    "message": "フィード",
+    "description": "The label of footer link with label=Feed linking to /feed"
+  },
+  "link.item.label.Sitemap": {
+    "message": "サイトマップ",
+    "description": "The label of footer link with label=Sitemap linking to /sitemap"
+  },
+  "link.item.label.feed.xml": {
+    "message": "feed.xml",
+    "description": "The label of footer link with label=feed.xml linking to pathname:///feed.xml"
+  },
+  "link.item.label.sitemap.xml": {
+    "message": "sitemap.xml",
+    "description": "The label of footer link with label=sitemap.xml linking to pathname:///sitemap.xml"
+  },
+  "link.item.label.llms.txt": {
+    "message": "llms.txt",
+    "description": "The label of footer link with label=llms.txt linking to pathname:///llms.txt"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/aoneahsan/strata-storage"
+  },
+  "link.item.label.More from Zaions": {
+    "message": "Zaions のその他の製品",
+    "description": "The label of footer link with label=More from Zaions linking to /ecosystem/"
+  },
+  "link.item.label.About the developer": {
+    "message": "開発者について",
+    "description": "The label of footer link with label=About the developer linking to /about-developer/"
+  },
+  "link.item.label.Ahsan Mahmood": {
+    "message": "Ahsan Mahmood",
+    "description": "The label of footer link with label=Ahsan Mahmood linking to https://aoneahsan.com/"
+  },
+  "link.item.label.The Strata Storage project page": {
+    "message": "Strata Storage のプロジェクトページ",
+    "description": "The label of footer link with label=The Strata Storage project page linking to https://aoneahsan.com/projects/com.aoneahsan.stratastorage"
+  },
+  "copyright": {
+    "message": "Strata Storage — Zaions チームが愛情を込めて開発 · © 2026 Strata Storage · Docusaurus で構築",
+    "description": "The footer copyright"
+  }
+}

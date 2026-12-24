@@ -1,0 +1,307 @@
+{
+  "ecosystem.title": {
+    "message": "المزيد من Zaions"
+  },
+  "ecosystem.intro": {
+    "message": "تطبيقات وحزم أخرى من Ahsan Mahmood، تنشرها Zaions."
+  },
+  "ecosystem.all": {
+    "message": "عرض كل المنتجات ({count})"
+  },
+  "ecosystem.visit": {
+    "message": "زيارة {name}"
+  },
+  "ecosystem.newTab": {
+    "message": "يفتح في علامة تبويب جديدة"
+  },
+  "ecosystem.details": {
+    "message": "التفاصيل"
+  },
+  "ecosystem.detailsAbout": {
+    "message": "عن {name}"
+  },
+  "ecosystem.carousel": {
+    "message": "عرض دوّار"
+  },
+  "ecosystem.slide": {
+    "message": "شريحة"
+  },
+  "ecosystem.products": {
+    "message": "المنتجات"
+  },
+  "ecosystem.previous": {
+    "message": "المنتج السابق"
+  },
+  "ecosystem.next": {
+    "message": "المنتج التالي"
+  },
+  "ecosystem.play": {
+    "message": "تشغيل"
+  },
+  "ecosystem.pause": {
+    "message": "إيقاف مؤقت"
+  },
+  "ecosystem.position": {
+    "message": "{at} من {total}"
+  },
+  "ecosystem.view": {
+    "message": "العرض"
+  },
+  "ecosystem.view.grid": {
+    "message": "بطاقات"
+  },
+  "ecosystem.view.list": {
+    "message": "قائمة"
+  },
+  "ecosystem.view.table": {
+    "message": "جدول"
+  },
+  "ecosystem.column.product": {
+    "message": "المنتج"
+  },
+  "ecosystem.column.does": {
+    "message": "ما الذي يفعله"
+  },
+  "ecosystem.column.runsOn": {
+    "message": "يعمل على"
+  },
+  "ecosystem.column.links": {
+    "message": "الروابط"
+  },
+  "ecosystem.runsOn": {
+    "message": "يعمل على: {platforms}"
+  },
+  "ecosystem.start": {
+    "message": "كيفية البدء"
+  },
+  "ecosystem.know": {
+    "message": "ما يحسن معرفته أولًا"
+  },
+  "ecosystem.docs": {
+    "message": "قراءة توثيقه"
+  },
+  "ecosystem.allProducts": {
+    "message": "كل المنتجات"
+  },
+  "ecosystem.nextProduct": {
+    "message": "التالي: {name}"
+  },
+  "ecosystem.platform.web": {
+    "message": "الويب"
+  },
+  "ecosystem.platform.extension": {
+    "message": "إضافة متصفح"
+  },
+  "ecosystem.platform.desktop": {
+    "message": "سطح المكتب"
+  },
+  "docs.feed.item.published": {
+    "message": "نُشر في {published_date}"
+  },
+  "docs.feed.title": {
+    "message": "الخلاصة"
+  },
+  "docs.feed.meta.title": {
+    "message": "خلاصة ملاحظات الإصدار (RSS وAtom)"
+  },
+  "docs.feed.meta.description": {
+    "message": "كل ملاحظات إصدار Strata Storage من الأحدث إلى الأقدم، مع ما تغيّر في كل إصدار وروابط RSS وAtom لتصل الإصدارات الجديدة إلى قارئ الخلاصات."
+  },
+  "docs.feed.intro": {
+    "message": "كل ملاحظات إصدار Strata Storage من الأحدث إلى الأقدم."
+  },
+  "docs.feed.rss.heading": {
+    "message": "المتابعة عبر RSS"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS قائمة بسيطة بالمنشورات الجديدة تتفقدها تطبيقات قراءة الخلاصات تلقائيًا. بعد نسخ الرابط أدناه إلى تطبيقك، تظهر المنشورات الجديدة هناك من تلقاء نفسها."
+  },
+  "docs.feed.rss.link_label": {
+    "message": "رابط RSS"
+  },
+  "docs.feed.copy": {
+    "message": "نسخ الرابط"
+  },
+  "docs.feed.copied": {
+    "message": "تم النسخ"
+  },
+  "docs.feed.copy_failed": {
+    "message": "تعذّر النسخ. يمكن تحديد الرابط ونسخه يدويًا."
+  },
+  "docs.feed.atom.label": {
+    "message": "خلاصة Atom"
+  },
+  "docs.feed.atom.hint": {
+    "message": "المنشورات نفسها بصيغة Atom."
+  },
+  "docs.feed.item.read": {
+    "message": "قراءة المنشور"
+  },
+  "docs.feed.empty.title": {
+    "message": "لا توجد منشورات بعد"
+  },
+  "docs.feed.empty.body": {
+    "message": "سيظهر المنشور الأول هنا وفي قارئ الخلاصات عند نشره."
+  },
+  "docs.language.current": {
+    "message": "اللغة: {language}"
+  },
+  "docs.language.label": {
+    "message": "اللغة"
+  },
+  "docs.licence.title": {
+    "message": "هذا الترخيص غير نشط."
+  },
+  "docs.licence.body": {
+    "message": "ينتمي هذا التوثيق إلى نسخة بعلامة بيضاء لا يشمل ترخيصها هذا الموقع. وتستمر الحزمة نفسها في العمل."
+  },
+  "docs.licence.action": {
+    "message": "التحقق من الترخيص"
+  },
+  "docs.sitemap.title": {
+    "message": "خريطة الموقع"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "خريطة بكل صفحات التوثيق"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "كل صفحات توثيق Strata Storage في مكان واحد، مجمّعة وقابلة للبحث: الإعداد وواجهة API والأدلة والأمثلة والمقارنات والمرجع وملاحظات الإصدار."
+  },
+  "docs.sitemap.intro": {
+    "message": "كل صفحات توثيق Strata Storage، مجمّعة وقابلة للبحث."
+  },
+  "docs.sitemap.files.label": {
+    "message": "الملفات"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "القائمة نفسها بالصيغة التي تقرؤها محركات البحث."
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "ملاحظات الإصدار الجديدة لتطبيق قراءة الخلاصات."
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "خلاصة RSS"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "المنشورات نفسها في feed.xml، على عنوان ملاحظات الإصدار."
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "خلاصة Atom"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "المنشورات نفسها بصيغة Atom."
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "ملخص نصي بسيط للتوثيق، مع رابط لكل صفحة."
+  },
+  "docs.sitemap.search.label": {
+    "message": "البحث في الصفحات"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "تجربة «sqlite» أو «التشفير»"
+  },
+  "docs.sitemap.search.count": {
+    "message": "لا صفحات|صفحة واحدة|صفحتان|{count} صفحات|{count} صفحة|{count} صفحة"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "لا صفحة تطابق «{query}»|صفحة واحدة تطابق «{query}»|صفحتان تطابقان «{query}»|{count} صفحات تطابق «{query}»|{count} صفحة تطابق «{query}»|{count} صفحة تطابق «{query}»"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "التوثيق"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "ملاحظات الإصدار"
+  },
+  "docs.sitemap.group.about": {
+    "message": "من يصنعها"
+  },
+  "docs.sitemap.about.title": {
+    "message": "عن المطوّر"
+  },
+  "docs.sitemap.about.description": {
+    "message": "Ahsan Mahmood وفكرته عن Strata Storage وكل إصدار مؤرخ."
+  },
+  "docs.sitemap.ecosystem.title": {
+    "message": "منتجات Zaions"
+  },
+  "docs.sitemap.ecosystem.description": {
+    "message": "التطبيقات والحزم الأخرى التي يبنيها Ahsan Mahmood."
+  },
+  "docs.sitemap.empty.title": {
+    "message": "لا صفحات تطابق «{query}»"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "يمكن تجربة كلمة أقصر، أو مسح البحث لعرض كل الصفحات."
+  },
+  "docs.sitemap.empty.action": {
+    "message": "مسح البحث"
+  },
+  "docs.legalNotice.body": {
+    "message": "استخدام توثيق Strata Storage يعني الموافقة على {privacy} و{terms}. نحصي مشاهدات الصفحات لمعرفة الأدلة المفيدة."
+  },
+  "docs.legalNotice.privacy": {
+    "message": "سياسة الخصوصية"
+  },
+  "docs.legalNotice.terms": {
+    "message": "شروط الخدمة"
+  },
+  "docs.legalNotice.okay": {
+    "message": "حسنًا"
+  },
+  "docs.release.version": {
+    "message": "الإصدار المطلوب"
+  },
+  "docs.release.block": {
+    "message": "التحديث مطلوب الآن."
+  },
+  "docs.release.notice": {
+    "message": "التحديث مطلوب عند البدء التالي."
+  },
+  "docs.release.action": {
+    "message": "تحديث"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "لا نتائج"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "عرض كل النتائج خارج «{context}»"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "عرض كل النتائج داخل «{context}»"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "عرض كل النتائج"
+  },
+  "theme.SearchBar.label": {
+    "message": "بحث",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "نتائج البحث عن «{query}»",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "البحث في التوثيق",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "كل الأماكن"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "لم يُعثر على مستندات|عُثر على مستند واحد|عُثر على مستندين|عُثر على {count} مستندات|عُثر على {count} مستندًا|عُثر على {count} مستند",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "لم يُعثر على مستندات",
+    "description": "The paragraph for empty search result"
+  }
+}

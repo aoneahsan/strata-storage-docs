@@ -1,0 +1,307 @@
+{
+  "ecosystem.title": {
+    "message": "Zaions のその他の製品"
+  },
+  "ecosystem.intro": {
+    "message": "Ahsan Mahmood が作り、Zaions が公開しているほかのアプリとパッケージ。"
+  },
+  "ecosystem.all": {
+    "message": "{count} 個の製品をすべて見る"
+  },
+  "ecosystem.visit": {
+    "message": "{name} を開く"
+  },
+  "ecosystem.newTab": {
+    "message": "新しいタブで開きます"
+  },
+  "ecosystem.details": {
+    "message": "詳細"
+  },
+  "ecosystem.detailsAbout": {
+    "message": "{name} について"
+  },
+  "ecosystem.carousel": {
+    "message": "カルーセル"
+  },
+  "ecosystem.slide": {
+    "message": "スライド"
+  },
+  "ecosystem.products": {
+    "message": "製品"
+  },
+  "ecosystem.previous": {
+    "message": "前の製品"
+  },
+  "ecosystem.next": {
+    "message": "次の製品"
+  },
+  "ecosystem.play": {
+    "message": "再生"
+  },
+  "ecosystem.pause": {
+    "message": "一時停止"
+  },
+  "ecosystem.position": {
+    "message": "{at} / {total}"
+  },
+  "ecosystem.view": {
+    "message": "表示"
+  },
+  "ecosystem.view.grid": {
+    "message": "カード"
+  },
+  "ecosystem.view.list": {
+    "message": "リスト"
+  },
+  "ecosystem.view.table": {
+    "message": "表"
+  },
+  "ecosystem.column.product": {
+    "message": "製品"
+  },
+  "ecosystem.column.does": {
+    "message": "できること"
+  },
+  "ecosystem.column.runsOn": {
+    "message": "動作環境"
+  },
+  "ecosystem.column.links": {
+    "message": "リンク"
+  },
+  "ecosystem.runsOn": {
+    "message": "動作環境：{platforms}"
+  },
+  "ecosystem.start": {
+    "message": "始め方"
+  },
+  "ecosystem.know": {
+    "message": "先に知っておきたいこと"
+  },
+  "ecosystem.docs": {
+    "message": "ドキュメントを読む"
+  },
+  "ecosystem.allProducts": {
+    "message": "すべての製品"
+  },
+  "ecosystem.nextProduct": {
+    "message": "次へ：{name}"
+  },
+  "ecosystem.platform.web": {
+    "message": "ウェブ"
+  },
+  "ecosystem.platform.extension": {
+    "message": "ブラウザー拡張機能"
+  },
+  "ecosystem.platform.desktop": {
+    "message": "デスクトップ"
+  },
+  "docs.feed.item.published": {
+    "message": "{published_date} 公開"
+  },
+  "docs.feed.title": {
+    "message": "フィード"
+  },
+  "docs.feed.meta.title": {
+    "message": "リリースノートのフィード（RSS と Atom）"
+  },
+  "docs.feed.meta.description": {
+    "message": "Strata Storage のすべてのリリースノートを新しい順に。各バージョンの変更点と、新しいリリースをフィードリーダーで受け取れる RSS と Atom のリンク。"
+  },
+  "docs.feed.intro": {
+    "message": "Strata Storage のすべてのリリースノートを新しい順に。"
+  },
+  "docs.feed.rss.heading": {
+    "message": "RSS で購読"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS は新しい記事の簡単な一覧で、フィードリーダーのアプリが代わりに確認します。下のリンクをアプリにコピーすると、新しい記事が自動で届きます。"
+  },
+  "docs.feed.rss.link_label": {
+    "message": "RSS のリンク"
+  },
+  "docs.feed.copy": {
+    "message": "リンクをコピー"
+  },
+  "docs.feed.copied": {
+    "message": "コピーしました"
+  },
+  "docs.feed.copy_failed": {
+    "message": "コピーできませんでした。リンクを選択して、手動でコピーしてください。"
+  },
+  "docs.feed.atom.label": {
+    "message": "Atom フィード"
+  },
+  "docs.feed.atom.hint": {
+    "message": "同じ記事を Atom で。"
+  },
+  "docs.feed.item.read": {
+    "message": "記事を読む"
+  },
+  "docs.feed.empty.title": {
+    "message": "まだ記事はありません"
+  },
+  "docs.feed.empty.body": {
+    "message": "最初の記事が公開されると、ここと、お使いのフィードリーダーに表示されます。"
+  },
+  "docs.language.current": {
+    "message": "言語：{language}"
+  },
+  "docs.language.label": {
+    "message": "言語"
+  },
+  "docs.licence.title": {
+    "message": "このライセンスは有効ではありません。"
+  },
+  "docs.licence.body": {
+    "message": "このドキュメントはホワイトラベル版のもので、そのライセンスはこのサイトを対象にしていません。パッケージ自体は引き続き動作します。"
+  },
+  "docs.licence.action": {
+    "message": "ライセンスを確認"
+  },
+  "docs.sitemap.title": {
+    "message": "サイトマップ"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "ドキュメント全ページのサイトマップ"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Strata Storage ドキュメントの全ページを 1 か所に。分類され、検索できます：セットアップ、API、ガイド、サンプル、比較、リファレンス、リリースノート。"
+  },
+  "docs.sitemap.intro": {
+    "message": "Strata Storage ドキュメントの全ページ。分類され、検索できます。"
+  },
+  "docs.sitemap.files.label": {
+    "message": "ファイル"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "同じ一覧を、検索エンジンが読む形式で。"
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "新しいリリースノートを、お使いのフィードリーダーへ。"
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "RSS フィード"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "feed.xml と同じ記事を、リリースノートのアドレスで。"
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Atom フィード"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "同じ記事を Atom で。"
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "ドキュメントのプレーンテキストの要約。全ページへのリンク付き。"
+  },
+  "docs.sitemap.search.label": {
+    "message": "ページを検索"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "「sqlite」や「暗号化」を試してください"
+  },
+  "docs.sitemap.search.count": {
+    "message": "{count} ページ"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "「{query}」に一致するページ：{count} 件"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "ドキュメント"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "リリースノート"
+  },
+  "docs.sitemap.group.about": {
+    "message": "作っている人"
+  },
+  "docs.sitemap.about.title": {
+    "message": "開発者について"
+  },
+  "docs.sitemap.about.description": {
+    "message": "Ahsan Mahmood と、Strata Storage の構想、日付付きの全リリース。"
+  },
+  "docs.sitemap.ecosystem.title": {
+    "message": "Zaions の製品"
+  },
+  "docs.sitemap.ecosystem.description": {
+    "message": "Ahsan Mahmood が作っているほかのアプリとパッケージ。"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "「{query}」に一致するページはありません"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "短い言葉で試すか、検索をクリアして全ページを表示してください。"
+  },
+  "docs.sitemap.empty.action": {
+    "message": "検索をクリア"
+  },
+  "docs.legalNotice.body": {
+    "message": "Strata Storage ドキュメントを利用すると、{privacy}と{terms}に同意したことになります。どのガイドが役立っているかを知るために、ページの閲覧数を数えています。"
+  },
+  "docs.legalNotice.privacy": {
+    "message": "プライバシーポリシー"
+  },
+  "docs.legalNotice.terms": {
+    "message": "利用規約"
+  },
+  "docs.legalNotice.okay": {
+    "message": "OK"
+  },
+  "docs.release.version": {
+    "message": "必要なバージョン"
+  },
+  "docs.release.block": {
+    "message": "今すぐ更新が必要です。"
+  },
+  "docs.release.notice": {
+    "message": "次回の起動時に更新が必要です。"
+  },
+  "docs.release.action": {
+    "message": "更新"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "結果はありません"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "「{context}」以外のすべての結果を見る"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "「{context}」内のすべての結果を見る"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "すべての結果を見る"
+  },
+  "theme.SearchBar.label": {
+    "message": "検索",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "「{query}」の検索結果",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "ドキュメントを検索",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "すべての場所"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "{count} 件のドキュメントが見つかりました",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "ドキュメントが見つかりませんでした",
+    "description": "The paragraph for empty search result"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Strata Storage ریلیز نوٹس",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Strata Storage کے تمام ریلیز نوٹس، سب سے نئے پہلے: ہر ورژن میں کیا بدلا، اس میں کون سی درستیاں ہیں، اور اپ ڈیٹ سے پہلے مائیگریشن کے کون سے قدم چاہییں۔",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "حالیہ ریلیزز",
+    "description": "The label for the left sidebar"
+  }
+}
