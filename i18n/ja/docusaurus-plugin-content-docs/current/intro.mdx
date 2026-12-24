@@ -1,0 +1,278 @@
+---
+slug: /
+sidebar_position: 1
+sidebar_label: "はじめに"
+title: "ウェブと Capacitor のための Strata Storage ドキュメント"
+description: "Strata Storage を準備し、ブラウザーで最初の保存と読み取りを行い、Capacitor アダプターを加え、どのガイドにも出てくる考え方と、よくあるエラーの直し方を知る。"
+keywords: [strata storage, capacitor storage, indexeddb, sqlite, encryption, cross-platform storage]
+last_update:
+  date: 2026-12-21
+
+---
+
+# はじめに
+
+Strata Storage は、無料の MIT ライセンスの npm パッケージで、Capacitor プラグインでもあります。ウェブ、iOS、Android のアプリが、ブラウザーのストレージ、SQLite、iOS Keychain、Android Keystore の暗号化を、同じ set() と get() の API で使えるようにします。
+
+**Strata Storage を入手：** `npm install strata-storage` · [npm](https://www.npmjs.com/package/strata-storage) · [ウェブサイト](https://stratastorage.aoneahsan.com) · [すべての公開先](/apps)
+
+Strata Storage を使うと、ブラウザーと Capacitor のアプリは、いくつものストレージアダプターを同じ形の `set()` と `get()` で扱えます。それでも、どのアダプターを使うかは大切です。ブラウザー、iOS、Android の値は別々の場所にあり、ブラウザーで読み取れても、ネイティブで読み取れる証明にはなりません。
+
+このドキュメントは、npm パッケージ `strata-storage` のバージョン 5.0.0 を説明しています。コアは TypeScript で書かれ、実行時の依存はありません。ブラウザーでは、メモリ、localStorage、sessionStorage、IndexedDB、Cookie、Cache API に書き込みます。Capacitor アプリの中では、Preferences、SQLite、ファイルシステム、安全なストレージ（iOS Keychain または Android Keystore の暗号化）のネイティブアダプターが加わります。暗号化、圧縮、期限（TTL）、値のクエリ、タブ間の変更イベントは自分でオンにする機能で、それぞれのガイドが下にあります。
+
+しないことも、同じくらい大切です。Strata Storage はデータベースサーバーではなく、端末間の同期もせず、ユーザーのセッションも保持しません。セッションはサーバーが管理します。値は、書き込んだ端末の、書き込んだアダプターに残ります。パッケージは MIT ライセンスで、無料です。[Ahsan Mahmood](https://aoneahsan.com/) が書き、Zaions が公開しています。概要、比較、サポーターライセンスは [Strata Storage のウェブサイト](https://stratastorage.aoneahsan.com/)にあります。
+
+## ここから始める {/* #start-here */}
+
+1. `npm install strata-storage`、またはお使いのパッケージマネージャーで[パッケージをインストール](./installation.md)します。
+2. [クイックスタートを実行](./quick-start.md)します。ブラウザーでの書き込みと読み取りを 1 回ずつです。
+3. それぞれの値をどこに置くか、[アダプターを選びます](./api/adapters/README.md)。
+4. iOS や Android のアプリなら、[Capacitor アダプターを登録](./guides/platforms/capacitor.md)し、[実機での検証](./guides/platforms/device-verification.md)に沿って確かめます。
+5. 作っている間は、[API リファレンス](./api/core/strata.md)を開いておくと便利です。
+
+## ブラウザーでの最初の保存と読み取り {/* #first-browser-round-trip */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+const storage = defineStorage();
+await storage.set('draft', { title: 'First pass' }, { storage: 'indexedDB' });
+const draft = await storage.get<{ title: string }>('draft', {
+  storage: 'indexedDB',
+});
+```
+
+`defineStorage()` は標準のブラウザー用アダプターを登録し、最初に使うときに初期化します。メモリ、localStorage、sessionStorage、IndexedDB、Cookie、JSON の値を扱う Cache アダプターが含まれます。URL アダプターは、共有できる UI の状態のためのもので、別に登録します。
+
+## プロジェクトを一歩ずつ準備する {/* #set-up-a-project-step-by-step */}
+
+下の 5 つの手順で、空のプロジェクトから、配布するすべてのプラットフォームで値を読み戻すところまで進みます。各手順から、詳しく説明したページにリンクしています。ここは道順、リンク先は詳細としてお読みください。
+
+### まずツールチェーンを確かめる {/* #check-your-toolchain-first */}
+
+Strata Storage 5.x は ES モジュールだけで公開され、CommonJS のビルドはありません。ツールチェーンには Node 24.13 以降が必要です。TypeScript がサブパスのエクスポート（`strata-storage/react`、`strata-storage/capacitor` など）を読めるのは、`moduleResolution` が `bundler` か `nodenext` のときだけです。`tsconfig.json` がまだ `node` なら、インストールの前に変えてください。そのままだと、最初のフレームワークのインポートが、パッケージ自体とは関係のない「モジュールが見つからない」エラーで失敗します。
+
+コアに実行時の依存はありません。React、Vue、Angular、Capacitor、Firebase は任意のピア依存で、対応するサブパスをインポートするときにだけインストールします。普通のブラウザーアプリに必要なのは、このパッケージだけです。
+
+### パッケージをインストールする {/* #install-the-package */}
+
+```bash
+npm install strata-storage
+```
+
+Yarn と pnpm でも同じです。[インストールのページ](./installation.md)に、フレームワーク連携と Capacitor の手順があります。実際のコードを書く前にインストールを確かめられる、ブラウザーでの短い書き込みの例も載せています。
+
+### それぞれの値の置き場所を決める {/* #decide-where-each-value-should-live */}
+
+いちばん大切な判断です。アプリに 1 つではなく、値ごとに自分で決めます。テーマの選択は小さく、ページを読み込むたびに読むので `localStorage` が向いています。書きかけの文書やオフラインの待ち行列は大きくなることがあるので、`indexedDB` なら余裕があります。スマートフォンで、普通のブラウザーのストレージに置きたくないトークンは `secure`（iOS Keychain または Android Keystore の暗号化）に置きます。共有したリンクの先でも残したい状態には、`url` アダプターを使います。
+
+呼び出しごとに `{ storage: 'indexedDB' }` でアダプターを指定することも、インスタンス全体の優先順を決めて、使える最初のものを Strata に選ばせることもできます。[アダプターの概要](./api/adapters/README.md)では、11 種類すべてについて、保存できるものとできないことを比べています。
+
+### インスタンスを 1 つ作って共有する {/* #create-one-instance-and-share-it */}
+
+```typescript
+// storage.ts
+import { defineStorage } from 'strata-storage';
+
+export const storage = defineStorage({
+  defaultStorages: ['indexedDB', 'localStorage', 'memory'],
+});
+```
+
+アプリごとにインスタンスを 1 つ作り、読み書きする場所でインポートします。`defineStorage()` は標準のブラウザー用アダプターを登録し、最初に使うときに初期化するので、起動時に await する準備の呼び出しはありません。パッケージは、既定の順番（`localStorage`、`indexedDB`、`sessionStorage`、`memory`）のすぐ使える `storage` もエクスポートしています。別の順番、暗号化、そのほかのオプションが必要になったら、自分のインスタンスを使ってください。すべてのオプションは[設定](./configuration.md)にあります。
+
+### Capacitor アプリにネイティブのアダプターを加える {/* #add-the-native-adapters-in-a-capacitor-app */}
+
+ウェブサイトなら、この手順は飛ばしてください。Capacitor 9 のアプリ（iOS 16 以降、Android API 26 以降）では、同じインスタンスにネイティブのアダプターを登録し、プラグインをネイティブプロジェクトにコピーします。
+
+```typescript
+import { registerCapacitorAdapters } from 'strata-storage/capacitor';
+import { storage } from './storage';
+
+await registerCapacitorAdapters(storage);
+await storage.set('onboarding', { done: true }, { storage: 'secure' });
+```
+
+```bash
+npx cap sync
+```
+
+`npx cap sync` を忘れると、端末ではネイティブのアダプターが何もしないのに、ブラウザーのビルドは動き続けるので、間違いに気づきにくくなります。登録については [Capacitor ガイド](./guides/platforms/capacitor.md)、各プラットフォームが何をどこに保存するかは [iOS](./guides/platforms/ios.md) と [Android](./guides/platforms/android.md) のページをご覧ください。
+
+### 端末で確かめる {/* #prove-it-on-a-device */}
+
+ブラウザーのテストで試されるのは、ブラウザーのストレージだけです。Keychain、Android Keystore の暗号化、SQLite、ネイティブのファイルシステムが値を返したかどうかは分かりません。配布するプラットフォームごとに、値を書き、読み戻し、アプリを完全に再起動して、もう一度読み取ってください。[実機での検証のガイド](./guides/platforms/device-verification.md)に、リリースのたびに繰り返せる確認表としてまとめてあります。
+
+## 最初の課題：再読み込みしても残る設定 {/* #your-first-task-settings-that-survive-a-reload */}
+
+API の中でもいちばんよく使う部分に触れる、小さくて完結した作業です。設定のオブジェクトを保存し、既定値付きで読み取り、期限のある下書きを置き、別のタブの変更を受け取り、フィールドでレコードを探します。どの呼び出しも、パッケージの今の API にあるものです。
+
+### 型の付いた値を保存して読み取る {/* #save-and-read-a-typed-value */}
+
+```typescript
+import { defineStorage } from 'strata-storage';
+
+type Settings = { theme: 'light' | 'dark'; fontSize: number };
+
+export const storage = defineStorage({ sync: { enabled: true } });
+
+await storage.set<Settings>('settings', { theme: 'dark', fontSize: 16 });
+
+const settings = (await storage.get<Settings>('settings')) ?? { theme: 'light', fontSize: 14 };
+```
+
+存在しないキーに対して `get()` は `null` を返すので、既定値は読み取りのすぐ隣に書きます。型引数は、データの形を TypeScript に伝えるもので、実際に保存されている内容は確かめません。古いバージョンのアプリの値が残っているかもしれないなら、読み取った後に検証してください。
+
+### 下書きを 1 時間だけ残す {/* #keep-a-draft-for-one-hour */}
+
+```typescript
+await storage.set('draft', { body: 'Half-written note' }, { ttl: 60 * 60 * 1000 });
+
+const remaining = await storage.getTTL('draft'); // milliseconds left, or null
+await storage.extendTTL('draft', 30 * 60 * 1000); // give it 30 more minutes
+```
+
+`ttl` は長さをミリ秒で表します。それを過ぎると、定期的な巡回がレコードを削除する前でも、読み取りは `null` を返します。「使っている間は覚えておく」値のように、読み取るたびに時間を数え直したいときは `sliding: true` を加えます。`expireAt` で絶対の日時を指定する方法も [TTL ガイド](./guides/features/ttl.md)にあります。
+
+### 設定が変わったらほかのタブを更新する {/* #refresh-other-tabs-when-settings-change */}
+
+```typescript
+const stop = storage.subscribe((change) => {
+  if (change.key === 'settings') applySettings(change.newValue);
+}, { storage: 'localStorage' });
+
+// later, when the view unmounts
+stop();
+```
+
+インスタンスに `sync: { enabled: true }` があれば、あるタブの書き込みが、同じオリジンのほかのタブのリスナーに届きます。`indexedDB`、`cookies`、`cache` は変更イベントを送れないので、購読するときにアダプターを指定してください。これは画面に更新を促すもので、2 つのタブの書き込みをアトミックにはせず、別の端末に届くこともありません。ここの `applySettings` は、自分で用意する関数を表します。詳しくは[同期のガイド](./guides/features/sync.md)をご覧ください。
+
+### フィールドでレコードを探す {/* #find-records-by-a-field */}
+
+```typescript
+await storage.set('note:1', { type: 'note', pinned: true, title: 'Groceries' }, { storage: 'indexedDB' });
+await storage.set('note:2', { type: 'note', pinned: false, title: 'Ideas' }, { storage: 'indexedDB' });
+
+const pinned = await storage.query<{ title: string }>(
+  { type: 'note', pinned: true },
+  { storage: 'indexedDB' },
+);
+// [{ key: 'note:1', value: { type: 'note', pinned: true, title: 'Groceries' } }]
+```
+
+クエリは、保存した値のフィールドを、フィールド名だけで照合します。入れ子のフィールドにはドット記法を使います。レコードのラッパーは見ないので、1 種類のレコードを選びたいなら、`type` のようなフィールドを値に持たせてください。クエリの裏にインデックスはありません。レコードを読んで絞り込むので、ローカルの数百件なら問題なく、大きなデータには向きません。すべての演算子は[クエリのガイド](./guides/features/queries.md)にあります。
+
+## プラットフォームによる違い {/* #what-changes-by-platform */}
+
+| 実行環境 | 使える経路 | 検証の範囲 |
+|---|---|---|
+| ブラウザーのページ | `defineStorage()` による標準のウェブアダプター | 選んだブラウザー、容量の枠、再読み込みの動作を試す |
+| Capacitor の iOS/Android | Preferences、Secure、SQLite、Filesystem のアダプターを登録 | 端末で、書き込み → 読み取り → 再起動 → 読み取りを実行 |
+| Node またはサーバーのプロセス | メモリと、明示して対応しているアダプター | ブラウザーやネイティブの保存先があると考えない |
+
+ネイティブの Secure アダプターは、iOS Keychain または Android Keystore の暗号化を使います。Strata の公開のオプションに、生体認証を必須にする項目はなく、ハードウェアで守られた鍵も保証しません。ネイティブのアダプターの読み取り経路には、これまでどおり[実機での検証](./guides/platforms/device-verification.md)が必要です。
+
+## 任意の機能 {/* #optional-features */}
+
+- 暗号化と圧縮には、その変換を設定したインスタンスが必要です。暗号化した書き込みには、暗号化のパスワードも要ります。オンにする前に、[暗号化](./guides/features/encryption.md)と[圧縮](./guides/features/compression.md)のガイドをお読みください。
+- TTL で、保存した値を期限切れにできます。クエリの条件は、復元した値のフィールドを照合し、ラッパーのメタデータは検索できません。[TTL](./guides/features/ttl.md) と[クエリのリファレンス](./api/features/query.md)をご覧ください。
+- タブ間の通知は、ブラウザーの画面の更新に役立ちます。複数のタブの書き込みをアトミックにはしません。任意の Firebase 連携には、自分のプロジェクトと準備が必要です。端末間の自動の同期ではありません。
+
+## どのガイドにも出てくる考え方 {/* #concepts-youll-meet-in-every-guide */}
+
+どのガイドも、いくつかの考え方を知っているものとして書いています。ここをつかんでおけば、API リファレンスも楽に読めます。
+
+### インスタンス {/* #the-instance */}
+
+インスタンスは、`set()` と `get()` を呼ぶ相手のオブジェクトです。登録済みのアダプター、優先順、暗号化やタブ間の同期などのオプションを持ちます。ほとんどのアプリでは 1 つで足ります。2 つ目が必要なのは、アプリの 2 つの部分に違うオプションが要るときだけです。たとえば、取り扱いに注意が要る少数のキーには暗号化付き、残りには暗号化なし、という場合です。
+
+### アダプター、登録、優先順 {/* #adapters-registration-and-preference-order */}
+
+アダプターは、実際の保存先 1 つとやり取りするコードです。アダプターを登録すると、インスタンスで使えるようになります。`defaultStorages` が決めるのは、保存先を指定しない呼び出しで Strata が試す順番だけです。この 2 つの一覧は別のもので、違いは大切です。`storage` オプションのない `keys()`、`clear()`、`size()`、`subscribe()` は、順番の先頭だけでなく、登録済みのすべてのアダプターを対象にします。広い範囲の `clear()` を呼ぶ前に、[保存先の選択](./configuration.md#storage-selection)をお読みください。アダプターを完全に外すには、`adapters` の下で `false` にします。
+
+### 保存されるレコード {/* #the-stored-record */}
+
+Strata は、値をそのままでは書き込みません。値と、管理に必要な期限、タグ、チェックサムなどを入れた、小さなレコードで包みます。そのため、アダプターは自分のキーと、同じオリジンでほかのスクリプトが書いたキーを見分けられます。保存された値がこのレコードでないキーは、解析してエラーにするのではなく、何も言わずに飛ばします。期限などのラッパーのフィールドで、クエリを絞り込めないのもこのためです。
+
+### キーの接頭辞 {/* #the-key-prefix */}
+
+3.0 から、`localStorage` と `sessionStorage` のキーは `strata:` の接頭辞の下に書かれます。`theme` と呼ぶキーは `strata:theme` として保存されます。2.x が書いたキーは、一括ではなく、読み取ったときに接頭辞付きの名前へ移ります。ページの描画前に動くテーマ用スクリプトのように、ほかのスクリプトが生のキーを読む必要があるなら、`keyPrefix` を `false` にしてください。更新については[移行のページ](./migration.md)で説明しています。
+
+### 非同期と同期の呼び出し {/* #async-and-sync-calls */}
+
+どの操作にも非同期の形があり、普段はこちらを使います。同期の形（`setSync()`、`getSync()`、`hasSync()`、`removeSync()`、`keysSync()`、`clearSync()`）は、待てない最初の描画やイベントハンドラーのためのもので、もともと同期で動く保存先、つまりメモリ、localStorage、sessionStorage、Cookie、url でだけ使えます。暗号化も圧縮もできないので、暗号化した値を同期で読むと、間違った値を返す代わりにエラーを投げます。
+
+### 変換：暗号化と圧縮 {/* #transforms-encryption-and-compression */}
+
+暗号化は Web Crypto による AES-GCM で、鍵は PBKDF2 でパスワードから導出します。圧縮は、パッケージに付属する小さな LZ コーデックで、バイト数のしきい値（既定は 1,024 バイト）を超えたときだけ働きます。短い文字列は、圧縮するとかえって大きくなることが多いからです。どちらもオンにするまではオフで、非同期の呼び出しでだけ動き、`{ encrypt: true }` や `{ compress: true }` で呼び出しごとに使えます。パスワードは、実行時にアプリから渡す必要があります。ブラウザーの JavaScript に入れて配ったパスワードは、誰でもバンドルを読めるので、何も守りません。[暗号化ガイド](./guides/features/encryption.md)と[圧縮ガイド](./guides/features/compression.md)をご覧ください。
+
+### 期限 {/* #expiry */}
+
+値には、相対的な `ttl`、絶対の `expireAt`、スライド式の期限を付けられます。期限切れの値は、すぐに `null` として読み取られます。ストレージからは、既定で 60 秒ごとの巡回が削除します。`persist()` はキーの期限を外し、`getExpiring()` は、指定した時間の範囲内に期限が切れるキーを一覧にします。
+
+### 変更イベント {/* #change-events */}
+
+何かが変わると、`subscribe()` は、キー、新しい値、古い値を渡して関数を呼びます。1 つのタブの中では、変更を知らせることのできる保存先で動きます。タブをまたぐには `sync: { enabled: true }` が必要で、BroadcastChannel とストレージイベントを使います。どちらの形も、別の端末には届きません。`strata-storage/firebase` の任意の Firebase 同期は、値を自分の Firebase プロジェクトに写します。プロジェクトとそのセキュリティルールは、自分で用意します。
+
+### 復旧 {/* #recovery */}
+
+気づかないうちに壊れては困る値を守る、自分でオンにするオプションが 4 つあります。`integrity` は、値ごとにチェックサムを保存し、読み取りで一致しなければ `IntegrityError` を投げます。`durableWrites` は、書き込みのたびに読み戻し、一致しなければ再試行します。`mirror` は、書き込みをバックアップ用の保存先にコピーし、読み取り時に、主となる保存先をそこから修復します。`snapshot()`、`restore()`、`export()`、`import()` は、データを取り出し、また戻します。それぞれの説明は[復旧のリファレンス](./api/features/recovery.md)にあります。
+
+## 用語集 {/* #glossary */}
+
+- **アダプター**：`indexedDB` や `secure` など、実際の保存先 1 つを読み書きするコード。11 種類あり、7 つがブラウザー用、4 つがネイティブ用です。
+- **インスタンス**：`defineStorage()` が返すオブジェクトで、アダプターとオプションを持ちます。普通はアプリに 1 つです。
+- **`defaultStorages`**：保存先を指定しない呼び出しの優先順。登録されるアダプターを制限するものではありません。
+- **登録済みのアダプター**：インスタンスが使えるアダプター。オプションなしの `clear()` のような広い範囲の呼び出しは、そのすべてを対象にします。
+- **ネイティブのアダプター**：`preferences`、`secure`、`sqlite`、`filesystem`。`registerCapacitorAdapters()` と `npx cap sync` の後、Capacitor アプリの中でだけ使えます。
+- **安全なストレージ**：`secure` アダプターのことで、iOS Keychain または Android Keystore の暗号化です。Strata が生体認証の画面を加えることはなく、ハードウェアで守られた鍵も約束しません。
+- **キーの接頭辞**：3.0 から `localStorage` と `sessionStorage` のキーの前に付く `strata:`。
+- **保存されるレコード**：Strata が値の外側に書くラッパーで、期限、タグ、チェックサムを持ちます。
+- **TTL**：time to live の略。この長さ（ミリ秒）を過ぎると、値は `null` として読み取られます。
+- **スライド式の期限**：読み取るたびに数え直す TTL。
+- **タグ**：`{ tags: [...] }` で付ける目印。`clear({ tags })` で、ひとまとまりの値を削除できます。`query()` はタグを読みません。
+- **クエリの条件**：保存した値のフィールドと照合する、`{ age: { $gte: 18 } }` のようなオブジェクト。
+- **タブ間の同期**：同じオリジンのほかのタブに届く変更イベント。端末間の同期ではありません。
+- **同期の呼び出し**：`getSync()` のような、非同期でないメソッド。メモリ、localStorage、sessionStorage、Cookie、url でだけ使えます。
+- **整合性チェック**：値と一緒に保存し、読み取り時に比べるチェックサム。
+
+## トラブルシューティングの早見表 {/* #troubleshooting-map */}
+
+起きていることに合う行を見つけて、リンク先のページを開いてください。完全な一覧は[トラブルシューティングのリファレンス](./reference/troubleshooting.md)にあります。
+
+| 起きていること | 考えられる原因 | 読む場所 |
+|---|---|---|
+| 端末ではネイティブのアダプターが何もしないが、ブラウザーのビルドは動く | プラグインがネイティブプロジェクトに届いていない | `npx cap sync` を実行し、[Capacitor ガイド](./guides/platforms/capacitor.md)へ |
+| `Cannot find module 'strata-storage/react'` | `moduleResolution` が `node` になっている | [インストール](./installation.md) |
+| `Storage not initialized` | 自分で作った `Strata` のインスタンスにアダプターがない | [トラブルシューティング](./reference/troubleshooting.md#storage-not-initialized) |
+| Node やサーバーレンダリングで `No available storage adapters` が出る | ブラウザーの保存先がそこにはない | `defaultStorages` に `'memory'` を加える（[設定](./configuration.md)を参照） |
+| `StorageError` が非同期の API を使うように求める | 同期の呼び出しが、非同期専用の保存先に届いた | [考え方：非同期と同期の呼び出し](#async-and-sync-calls) |
+| 前に保存した値に対して `getSync()` がエラーを投げる | 暗号化または圧縮して書き込まれている | `await storage.get()` で読み取る |
+| `QuotaExceededError` | ブラウザーの保存先がいっぱい | [トラブルシューティング](./reference/troubleshooting.md#quotaexceedederror) |
+| 読み取りで `EncryptionError` が出る | 書き込みに使ったものと違うパスワード | [暗号化ガイド](./guides/features/encryption.md) |
+| 読み取りで `IntegrityError` が出る | 値がチェックサムと一致しなくなっている | [復旧のリファレンス](./api/features/recovery.md) |
+| プライベートウィンドウで値が消える | プライベートブラウジングは、閉じるとストレージを消去する | [トラブルシューティング](./reference/troubleshooting.md#privateincognito-mode) |
+| 期限切れの値がまだストレージにある | 巡回がまだ実行されていない。読み取りはすでに `null` を返す | [TTL ガイド](./guides/features/ttl.md) |
+| クエリが何も返さない | 条件に `value.` の接頭辞かラッパーのフィールドを使っている | [クエリのガイド](./guides/features/queries.md) |
+| 更新の後、2.x の古いキーが見当たらない | 読み取ったときに `strata:` の接頭辞へ移る | [移行](./migration.md) |
+
+## よく読まれるガイド {/* #popular-guides */}
+
+- [ストレージの処理を測る](./examples/performance.md)：読み取り、書き込み、ローカルのクエリの時間を自分のアプリで測る。
+- [ローカルのショッピングカート](./examples/shopping-cart.md)：ブラウザーのカート。価格と購入手続きはサーバーに任せます。
+- [暗号化のサンプル](./examples/advanced/encryption.md)：必要なキーだけを暗号化する。
+- [オフライン対応](./examples/offline-support.md)：書き込みを IndexedDB にため、冪等性キーを付けて送り直す。
+- [ログインの状態](./examples/user-auth.md)：セッションはサーバーが持ち、ブラウザーには何を置けるか。
+- [1 つのインスタンスで複数のアダプター](./examples/multi-storage.md)：フォールバックの順番と、呼び出しごとのアダプター。
+- [TTL（有効期限）](./guides/features/ttl.md)：相対、絶対、スライド式の期限。
+- [クエリ](./guides/features/queries.md)：復元した値をフィールドで絞り込む。
+- [移行ガイド](./guides/features/migrations.md)と[移行のサンプル](./examples/migrations.md)：スキーマのバージョン間でデータを移す。
+- [iOS プラットフォームのガイド](./guides/platforms/ios.md)：iOS のネイティブアダプター。
+- [`Strata` クラス](./api/core/strata.md)：すべてのメソッドとオプション。
+- [トラブルシューティング](./reference/troubleshooting.md)：インストール、ネイティブ、データの残り方、TypeScript のエラー。
+
+## 最初によく聞かれる質問 {/* #questions-people-ask-first */}
+
+import DocsHomeFaq from '@site/src/components/DocsHomeFaq';
+
+<DocsHomeFaq />
