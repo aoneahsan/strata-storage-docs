@@ -238,7 +238,7 @@ class CompressionMonitor {
 // Debug compression
 const storage = defineStorage({
   compression: { enabled: true },
-  debug: { enabled: true, verbosity: 'verbose', logOperations: true }
+  debug: { enabled: true, verbosity: 'verbose' }
 });
 ```
 

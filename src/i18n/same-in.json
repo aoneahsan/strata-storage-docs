@@ -1,4 +1,5 @@
 {
-  "texts": ["Strata Storage", "strata-storage", "npm", "GitHub", "API", "Ahsan Mahmood", "zaions.com", "Zaions", "RSS", "Swift", "React", "Vue", "Angular", "Capacitor", "Firebase", "feed.xml", "sitemap.xml", "llms.txt"],
-  "patterns": ["https?://\\S+", "[\\w.@/-]+\\.(?:com|xml|txt|json)(?:/\\S*)?", "\\{\\w+\\}(?: - \\{\\w+\\})?", "\\d+(?:\\.\\d+)+"]
+  "texts": ["Strata Storage", "strata-storage", "npm", "GitHub", "API", "Ahsan Mahmood", "zaions.com", "Zaions", "RSS", "Swift", "React", "Vue", "Angular", "Capacitor", "Firebase", "feed.xml", "sitemap.xml", "llms.txt", "LinkedIn", "npm install strata-storage", "Capacitor 9", "capacitor", "CLI"],
+  "patterns": ["https?://\\S+", "[\\w.@/-]+\\.(?:com|xml|txt|json)(?:/\\S*)?", "\\{\\w+\\}(?: - \\{\\w+\\})?", "\\d+(?:\\.\\d+)+", "Strata Storage \\d+\\.\\d+\\.\\d+", "import .+ from '[^']+';", "\\| @?[\\w/-]+ \\| Strata Storage \\|", "#+ \"[^\"]+\""],
+  "locales": {"es": ["Web", "web", "frameworks"]}
 }

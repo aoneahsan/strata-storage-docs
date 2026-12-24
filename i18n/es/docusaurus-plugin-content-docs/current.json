@@ -1,0 +1,118 @@
+{
+  "version.label": {
+    "message": "Próxima",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Guides": {
+    "message": "Guías",
+    "description": "The label for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guides.link.generated-index.title": {
+    "message": "Guías por función, plataforma y patrón",
+    "description": "The generated-index page title for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guides.link.generated-index.description": {
+    "message": "Guías de Strata Storage por tarea: cada función opcional, las plataformas web, Capacitor, iOS, Android y Firebase, y patrones de caché y estado de sesión.",
+    "description": "The generated-index page description for category 'Guides' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.guides-features": {
+    "message": "Funciones",
+    "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Platforms": {
+    "message": "Plataformas",
+    "description": "The label for category 'Platforms' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Patterns": {
+    "message": "Patrones",
+    "description": "The label for category 'Patterns' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Advanced": {
+    "message": "Avanzado",
+    "description": "The label for category 'Advanced' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples": {
+    "message": "Ejemplos",
+    "description": "The label for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples.link.generated-index.title": {
+    "message": "Ejemplos de código para tareas comunes",
+    "description": "The generated-index page title for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Examples.link.generated-index.description": {
+    "message": "Ejemplos de Strata Storage para copiar: CRUD, React, Vue y Angular, cifrado, TTL, sincronización entre pestañas, colas sin conexión, carritos y formularios.",
+    "description": "The generated-index page description for category 'Examples' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.advanced": {
+    "message": "avanzado",
+    "description": "The label for category 'advanced' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.basic": {
+    "message": "básico",
+    "description": "The label for category 'basic' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.frameworks": {
+    "message": "frameworks",
+    "description": "The label for category 'frameworks' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference": {
+    "message": "Referencia de la API",
+    "description": "The label for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference.link.generated-index.title": {
+    "message": "Referencia de la API: núcleo, adaptadores y funciones",
+    "description": "The generated-index page title for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.API Reference.link.generated-index.description": {
+    "message": "La referencia de la API de Strata Storage por módulo: la clase Strata, tipos y errores, siete adaptadores web y cuatro de Capacitor, y cada función opcional.",
+    "description": "The generated-index page description for category 'API Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Core": {
+    "message": "Núcleo",
+    "description": "The label for category 'Core' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Adapters": {
+    "message": "Adaptadores",
+    "description": "The label for category 'Adapters' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.capacitor": {
+    "message": "capacitor",
+    "description": "The label for category 'capacitor' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.web": {
+    "message": "web",
+    "description": "The label for category 'web' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.api-features": {
+    "message": "Funciones",
+    "description": "The label for category 'Features' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Moving to Strata Storage": {
+    "message": "Pasar a Strata Storage",
+    "description": "The label for category 'Moving to Strata Storage' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.White-label & licensing": {
+    "message": "Marca blanca y licencias",
+    "description": "The label for category 'White-label & licensing' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference": {
+    "message": "Referencia",
+    "description": "The label for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference.link.generated-index.title": {
+    "message": "Registro de cambios, preguntas y solución de problemas",
+    "description": "The generated-index page title for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Reference.link.generated-index.description": {
+    "message": "Páginas de referencia de Strata Storage: el registro de cambios de cada versión, las preguntas más frecuentes y los problemas ordenados por síntoma.",
+    "description": "The generated-index page description for category 'Reference' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.link.Strata Storage website": {
+    "message": "Sitio web de Strata Storage",
+    "description": "The label for link 'Strata Storage website' in sidebar 'tutorialSidebar', linking to 'https://stratastorage.aoneahsan.com/'"
+  },
+  "sidebar.tutorialSidebar.link.strata-storage on npm": {
+    "message": "strata-storage en npm",
+    "description": "The label for link 'strata-storage on npm' in sidebar 'tutorialSidebar', linking to 'https://www.npmjs.com/package/strata-storage'"
+  }
+}

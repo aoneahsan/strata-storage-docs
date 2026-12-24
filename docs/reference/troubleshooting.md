@@ -145,24 +145,17 @@ storage.subscribe(cb, { storage: 'localStorage' });
 
 **Problem**: Browser storage quota exceeded.
 
-**Solution**:
+**Solution**: `localStorage` and `sessionStorage` hold about 5 MB per origin. Keep larger values in IndexedDB, and remove what has expired before you try again:
 
 ```typescript
 import { QuotaExceededError } from 'strata-storage';
 
 try {
-  await storage.set('data', largeData);
+  await storage.set('data', largeData, { storage: 'localStorage' });
 } catch (error) {
-  if (error instanceof QuotaExceededError) {
-    // Option 1: Clear old data
-    await storage.clear();
-
-    // Option 2: Use compression
-    await storage.set('data', largeData, { compress: true });
-
-    // Option 3: Switch to IndexedDB
-    await storage.set('data', largeData, { storage: 'indexedDB' });
-  }
+  if (!(error instanceof QuotaExceededError)) throw error;
+  await storage.cleanupExpired();
+  await storage.set('data', largeData, { storage: 'indexedDB' });
 }
 ```
 
@@ -219,7 +212,7 @@ if (available.includes('indexedDB')) {
 
 ```typescript
 const storage = defineStorage({
-  defaultStorage: 'memory' // Works in all modes
+  defaultStorages: ['localStorage', 'indexedDB', 'memory']
 });
 ```
 
@@ -239,52 +232,42 @@ const storage = defineStorage({
 
 **Problem**: Cannot access storage from different origin.
 
-**Solution**: Storage is origin-specific by design. Use postMessage for cross-origin:
+**Solution**: The browser keeps each origin's storage apart. Pass the value with `postMessage`, name the origin you send to, and check the origin of what you receive:
 
 ```typescript
-// In iframe
-window.parent.postMessage({ key: 'value' }, '*');
+// In the iframe
+window.parent.postMessage({ theme: 'dark' }, 'https://app.example.com');
 
-// In parent
-window.addEventListener('message', (event) => {
-  await storage.set(event.data.key, event.data.value);
+// In the parent
+window.addEventListener('message', async (event) => {
+  if (event.origin !== 'https://widget.example.com') return;
+  await storage.set('theme', event.data.theme);
 });
 ```
 
 ### iOS Issues
 
-#### Keychain Access Denied
+#### Keychain Read Fails After a Restart
 
-**Problem**: Cannot access Keychain storage on iOS.
+**Problem**: The `secure` adapter throws `StorageReadError` on iOS.
 
-**Solution**: Add usage description to `Info.plist`:
-
-```xml
-<key>NSFaceIDUsageDescription</key>
-<string>This app uses secure storage to protect your data</string>
-```
+**Solution**: Keychain items can't be read until the device has been unlocked once after a restart. If your app runs in the background, try again when it comes to the front. Don't treat the error as "nothing stored". Strata asks for no Face ID permission, so `Info.plist` needs no entry for it.
 
 #### Data Lost After App Update
 
 **Problem**: Data disappears after updating app.
 
-**Solution**: Don't use `.tmp` or `.cache` directories:
+**Solution**: Values kept in the WebView's own storage can be cleared by the system. In a native app, keep what must last in a native adapter:
 
 ```typescript
-// Use UserDefaults or Keychain for persistent data
 await storage.set('key', 'value', { storage: 'preferences' });
 ```
 
-#### SQLite Permission Denied
+#### SQLite Database Can't Be Opened
 
 **Problem**: Cannot create/access SQLite database.
 
-**Solution**: Ensure using correct directory:
-
-```typescript
-// Use documents directory, not tmp
-await storage.set('key', 'value', { storage: 'sqlite' });
-```
+**Solution**: Strata creates the database in the app's documents directory, so there is no path to set. Run `npx cap sync`, rebuild the app, and read the native message in the error.
 
 ### Android Issues
 
@@ -300,14 +283,11 @@ A `StorageReadError` saying the data was encrypted with a key that is "not on th
 
 **Problem**: Database is locked error.
 
-**Solution**: Ensure proper connection management:
+**Solution**: Create one instance and import it wherever you need it:
 
 ```typescript
-// Don't open multiple connections
-const storage = defineStorage(); // Reuse instance
-
-// Use throughout app
-await storage.set('key', 'value');
+// storage.ts
+export const storage = defineStorage();
 ```
 
 ## Performance Issues
@@ -316,39 +296,25 @@ await storage.set('key', 'value');
 
 **Problem**: Writing data is slow.
 
-**Solution**:
+**Solution**: Start independent writes together, and turn compression off for small values:
 
 ```typescript
-// Start independent writes together
 await Promise.all([
   storage.set('key1', 'value1'),
   storage.set('key2', 'value2'),
   storage.set('key3', 'value3')
 ]);
 
-// Disable compression for small data
 await storage.set('small', 'value', { compress: false });
-
-// Use faster storage adapter
-await storage.set('key', 'value', { storage: 'memory' });
 ```
 
 ### Slow Reads
 
 **Problem**: Reading data is slow.
 
-**Solution**:
+**Solution**: Read independent keys together, and keep a value you read often in your app's own state. A query reads every record in the store, so use `get()` when you know the key:
 
 ```typescript
-// Use memory caching
-const storage = defineStorage({
-  cache: {
-    enabled: true,
-    maxSize: 100 // Cache 100 items
-  }
-});
-
-// Read multiple keys at once
 const values = await Promise.all(
   ['key1', 'key2', 'key3'].map((key) => storage.get(key))
 );
@@ -358,23 +324,14 @@ const values = await Promise.all(
 
 **Problem**: App uses too much memory.
 
-**Solution**:
+**Solution**: Give the memory adapter a limit in bytes, and keep large values in IndexedDB or SQLite:
 
 ```typescript
-// Limit cache size
 const storage = defineStorage({
-  cache: {
-    enabled: true,
-    maxSize: 50 // Smaller cache
-  }
+  adapters: { memory: { maxSize: 5 * 1024 * 1024 } }
 });
 
-// Don't store large objects in memory adapter
-// Use IndexedDB or SQLite instead
 await storage.set('large', bigData, { storage: 'indexedDB' });
-
-// Clear memory periodically
-await storage.clear({ storage: 'memory' });
 ```
 
 ## Data Persistence Issues
@@ -492,22 +449,22 @@ const storage = StrataStorage.defineStorage();
 
 ```typescript
 // React
-import { useStrata } from 'strata-storage/react';
+import { useStorage } from 'strata-storage/react';
 
 function MyComponent() {
-  const { data, loading, error } = useStrata<string>('key');
-  // data is typed as string | null
+  const [value, setValue, loading] = useStorage<string>('key');
+  // value is typed as string | null
 }
 
 // Vue
-import { useStrata } from 'strata-storage/vue';
+import { useStorage } from 'strata-storage/vue';
 
 interface MyData {
   value: string;
 }
 
-const { data, loading } = useStrata<MyData>('key');
-// data is Ref<MyData | null>
+const { value, loading } = useStorage<MyData>('key');
+// value is Ref<MyData | null>
 ```
 
 ## Still Having Issues?
@@ -519,7 +476,7 @@ If you're still experiencing problems:
 3. **Enable Debug Mode**:
    ```typescript
    const storage = defineStorage({
-     debug: { enabled: true, logOperations: true }
+     debug: { enabled: true, verbosity: 'verbose' }
    });
    ```
 4. **Contact us**: [Report an issue](https://stratastorage.aoneahsan.com/contact)

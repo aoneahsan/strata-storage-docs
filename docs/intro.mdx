@@ -230,7 +230,7 @@ Four opt-in options guard values that must not quietly go bad. `integrity` store
 - **Stored record**: the wrapper Strata writes around your value, carrying expiry, tags and checksums.
 - **TTL**: time to live, a duration in milliseconds after which a value reads as `null`.
 - **Sliding expiry**: TTL that restarts on every read.
-- **Tag**: a label attached with `{ tags: [...] }`, used by `query()` and by `clear({ tags })`.
+- **Tag**: a label attached with `{ tags: [...] }`, so `clear({ tags })` can remove a group of values. `query()` doesn't read tags.
 - **Query condition**: an object such as `{ age: { $gte: 18 } }` matched against fields of the stored value.
 - **Cross-tab sync**: change events delivered to other tabs of the same origin. It isn't cross-device sync.
 - **Sync call**: a non-async method such as `getSync()`, usable only on memory, localStorage, sessionStorage, cookies and url.

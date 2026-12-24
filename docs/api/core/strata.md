@@ -386,8 +386,8 @@ storage.subscribe(cb, { storage: 'indexedDB' });
 ```
 
 :::note Before 2.9.0
-The unscoped form **threw** `NotSupportedError: Operation 'subscribe' is not supported by indexedDB
-adapter`, because the fan-out did not skip backends that cannot subscribe — and `indexedDB` is registered
+The unscoped form **threw**
+`NotSupportedError: Operation 'subscribe' is not supported by indexedDB adapter`, because the fan-out did not skip backends that cannot subscribe — and `indexedDB` is registered
 on every default instance. Since the throw propagated out of whatever set up the subscription, it
 commonly took application boot down with it. Scoping to `{ storage: 'localStorage' }` was the workaround;
 it still works and is tighter when only one backend matters.

@@ -25,8 +25,9 @@ const quoted = (name: string): string[] => [...(new RegExp(`const ${name} = \\[(
 const internal = new Set([...quoted('INTERNAL_FILES'), ...quoted('INTERNAL_DIRS')]);
 const released = [...(/RELEASED_LOCALES[^=]*= \[([^\]]*)\]/.exec(readFileSync(at('src/i18n/locales.ts'), 'utf8'))?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]).filter((code) => code !== 'en');
 /** Names, code and addresses that read the same in every language. */
-const same = JSON.parse(readFileSync(at('src/i18n/same-in.json'), 'utf8')) as { texts: string[]; patterns: string[] };
-const isSame = (text: string): boolean => !/\p{L}{2}/u.test(text) || same.texts.includes(text) || same.patterns.some((pattern) => new RegExp(`^(?:${pattern})$`).test(text));
+const same = JSON.parse(readFileSync(at('src/i18n/same-in.json'), 'utf8')) as { texts: string[]; patterns: string[]; locales: Record<string, string[]> };
+let language = '';
+const isSame = (text: string): boolean => !/\p{L}{2}/u.test(text) || same.texts.includes(text) || (same.locales[language] ?? []).includes(text) || same.patterns.some((pattern) => new RegExp(`^(?:${pattern})$`).test(text));
 
 const args = process.argv.slice(2);
 const copied = args.find((arg) => arg.startsWith('--labels='))?.slice('--labels='.length);
@@ -126,7 +127,7 @@ function checkPage(name: string, english: Page, theirs: Page): void {
   else english.code.forEach((block, index) => { if (block !== theirs.code[index]) problems.push(`${name}: code block ${index + 1} changed`); });
   if (english.inline !== theirs.inline) problems.push(`${name}: code in the text differs (${firstDifference(english.inline, theirs.inline)})`);
   if (english.links !== theirs.links) problems.push(`${name}: links differ (${firstDifference(english.links, theirs.links)})`);
-  const untouched = english.prose.filter((line) => theirs.prose.includes(line) && (line.replace(/`[^`]*`|\]\([^)]*\)|<[^>]+>|https?:\S+/g, ' ').match(/\p{L}{3,}/gu) ?? []).length > 5);
+  const untouched = english.prose.filter((line) => theirs.prose.includes(line) && !isSame(line) && (line.replace(/`[^`]*`|\]\([^)]*\)|<[^>]+>|https?:\S+/g, ' ').match(/\p{L}{3,}/gu) ?? []).length > 5);
   if (untouched.length > 0) problems.push(`${name}: ${untouched.length} line(s) still English, "${untouched[0].slice(0, 70)}"`);
   if (english.rows !== theirs.rows) problems.push(`${name}: tables differ`);
 }
@@ -136,6 +137,7 @@ const pagesIn = (dir: string): string[] => (readdirSync(at(dir), { recursive: tr
 const hash = (text: string): string => createHash('sha256').update(text).digest('hex').slice(0, 16);
 
 function check(code: string, accept: boolean): void {
+  language = code;
   checkTree('words.json', json(at('src/words/en.json')), json(at('i18n', code, 'words.json')));
   for (const file of (readdirSync(labels, { recursive: true }) as string[]).filter((name) => name.endsWith('.json'))) checkLabels(code, file);
   const sourcesFile = at('i18n', code, 'sources.json');

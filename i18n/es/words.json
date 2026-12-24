@@ -1,0 +1,353 @@
+{
+  "products": {
+    "rentparty": {
+      "line": "Un juego de compraventa de propiedades que se puede pausar.",
+      "title": "Rent Party: un juego de propiedades que se guarda",
+      "description": "Cómo empezar una partida de Rent Party en el navegador, en un solo teléfono o en una sala en línea, y qué te guarda el juego si la noche termina antes.",
+      "lead": "Una noche de juegos de mesa rara vez termina cuando termina la partida. Rent Party guarda la mesa entera, y los mismos jugadores pueden volver a sentarse la semana siguiente.",
+      "start": "Abre el sitio y empieza; la primera partida no pide registro. Todos los presentes pueden compartir un solo teléfono. Para amigos de otra ciudad, crea una sala en línea y díctales el código. Si nadie está libre, la computadora ocupa los demás asientos.",
+      "know": "Es un juego de negociar, así que habrá subastas, construcción e hipotecas. Las cuentas las hace el juego, que también es el banco."
+    },
+    "lifewell": {
+      "line": "Personas, árbol familiar y notas en un solo lugar.",
+      "title": "LifeWell: notas sobre personas, ordenadas por persona",
+      "description": "Qué registra LifeWell sobre las personas de tu vida, qué secciones puedes dejar apagadas y cómo sacar tus notas de ahí cuando quieras.",
+      "lead": "La mayoría de las apps de notas archivan por fecha o por carpeta. LifeWell archiva por persona.",
+      "start": "Agrega a alguien que te importe y escribe una cosa que te haya contado. Adjunta una foto si la tienes. A medida que entran parientes, el árbol familiar se completa.",
+      "know": "También puede guardar registros del día a día, la salud, la mente y las etapas de la vida, y solo los verás si los pides. Todo lo que guardas se puede exportar, desde el sitio web o la app de Android."
+    },
+    "native-update": {
+      "line": "Actualizaciones por aire del paquete web para apps de Capacitor.",
+      "title": "Native Update: la otra mitad de una app Capacitor",
+      "description": "Qué suma Native Update a una app de Capacitor junto a Strata Storage: paquetes firmados por aire, entregas por etapas, reversión y avisos de tienda.",
+      "lead": "Strata Storage cuida los datos de una app de Capacitor. Native Update cuida el código: reemplaza el paquete web en las copias que la gente ya instaló.",
+      "start": "Agrega el plugin y decide de dónde vienen los paquetes. El servicio alojado es lo más rápido. Si tus paquetes deben quedarse en tus propias máquinas, el contrato HTTP está documentado y puedes escribir el servidor.",
+      "know": "Los paquetes van firmados, una versión puede empezar con un porcentaje de los usuarios y una mala se puede retirar. También muestra los avisos de actualización y de reseña de la tienda. React Native y Flutter tienen sus propios SDK; el de Flutter cubre imágenes y configuración en Android, no código Dart."
+    },
+    "aoneahsan-portfolio": {
+      "line": "El desarrollador de Strata Storage, con 25 paquetes en npm.",
+      "title": "Ahsan Mahmood: quién está detrás de estas páginas",
+      "description": "Ahsan Mahmood escribe Strata Storage y esta documentación. Qué crea para clientes, cuánto cuesta una función pequeña y qué recibes al terminar un proyecto.",
+      "lead": "Si llegaste hasta aquí en la documentación, ya leíste el trabajo de Ahsan. También crea software para clientes.",
+      "start": "Entra en aoneahsan.com, elige el servicio más cercano a tu problema y reserva una llamada. Define el alcance contigo antes de cotizar. Una función pequeña y bien definida empieza en $800.",
+      "know": "Tiene 25 paquetes en npm y 29 productos en vivo en la web y en las tiendas de apps y extensiones. Un proyecto terminado incluye su repositorio, un README con el que otra persona puede empezar y treinta días en los que los errores se corrigen sin costo."
+    },
+    "labflow": {
+      "line": "Muestras, órdenes y resultados para laboratorios de diagnóstico.",
+      "title": "LabFlow: registros que un laboratorio puede respaldar",
+      "description": "Cómo lleva LabFlow una muestra de la orden al resultado publicado, qué pasos piden una segunda persona y qué ve el médico cuando se comparte un informe.",
+      "lead": "Un resultado de laboratorio es un registro con el que alguien va a actuar, así que LabFlow es estricto con la forma de cambiarlo.",
+      "start": "Registra a un paciente, haz la orden y anota la muestra. El resultado empieza como borrador y pasa por la validación hasta que se publica. El inventario, la facturación y el control de calidad están en el mismo sistema.",
+      "know": "Una sola persona no puede publicar un resultado. Un valor crítico exige además dejar escrito antes a quién se avisó. Las correcciones crean una versión nueva junto a la anterior. Un enlace compartido muestra un informe congelado, caduca en una fecha y se puede retirar."
+    },
+    "video-controls-plus": {
+      "line": "Velocidad, bucle y avance por cuadro en cualquier video HTML5.",
+      "title": "Video Controls Plus: control del video con el teclado",
+      "description": "Qué agrega Video Controls Plus al video HTML5 en Chrome, Firefox y Edge: velocidad de 0.1 a 16 veces, bucle, más volumen, capturas y notas con tiempo.",
+      "lead": "El reproductor de la mayoría de los sitios te da reproducir, pausar y un control de volumen. Esta extensión agrega el resto.",
+      "start": "Instálala en Chrome, Firefox o Edge y abre una página con un video. Prueba primero la velocidad y luego marca dos puntos para repetir lo que se te escapó. Unos cuarenta atajos cubren las funciones, así que no hace falta soltar el teclado.",
+      "know": "Funciona con video HTML5. Además de la velocidad y el bucle, avanza cuadro por cuadro, toma capturas, corrige el color y sube el audio hasta cuatro veces su nivel. Cada nota recuerda su momento."
+    },
+    "ztools": {
+      "line": "Herramientas del navegador para dar formato, convertir y codificar.",
+      "title": "ZTools: las tareas pequeñas alrededor del código",
+      "description": "Más de 500 formateadores, conversores, codificadores y generadores en ZTools, cómo saber cuáles funcionan en tu navegador y los tres lugares donde abrirlo.",
+      "lead": "Revisar qué contiene un valor guardado suele implicar dar formato a un JSON o decodificar una cadena. ZTools tiene una página para eso y para varios cientos de tareas parecidas.",
+      "start": "Busca la tarea, pega tu texto y copia la respuesta. Usa el sitio web, la app de Android en Google Play o la extensión de Chrome Web Store.",
+      "know": "Lee la etiqueta de la herramienta antes de pegar algo privado. Muchas trabajan dentro del navegador; las que necesitan un servidor lo dicen en la página."
+    },
+    "windowsweep": {
+      "line": "Limpieza de Windows con npx; antes nombra cada ruta.",
+      "title": "windowsweep: limpieza de disco de Windows por terminal",
+      "description": "Ejecuta windowsweep con npx o como app de escritorio, empieza con la simulación y mira qué carpetas de Windows no aceptará borrar en ningún caso.",
+      "lead": "Los módulos de Node, los resultados de compilación y los archivos viejos de actualización pueden llenar una unidad de Windows. windowsweep encuentra ese espacio.",
+      "start": "Escribe npx windowsweep; no se instala nada antes. Elige la simulación. Recorre las secciones numeradas y muestra lo que quitaría, y al final tu disco sigue igual.",
+      "know": "No toca documentos, credenciales ni perfiles del navegador, pidas lo que pidas. Nunca decide que uno de tus archivos es demasiado grande o viejo; esos los eliges fila por fila. La limpieza no hace llamadas de red. Si prefieres hacer clic, hay una app de escritorio."
+    },
+    "achat": {
+      "line": "Mensajes por nombre de usuario o código QR, sin número de teléfono.",
+      "title": "AChat: mensajes sin dar tu número de teléfono",
+      "description": "Cómo te encuentran en AChat por nombre de usuario, enlace o código QR, cuándo puedes saltarte la cuenta y qué incluye la app de mensajes web y Android.",
+      "lead": "Dar un número de teléfono dice de ti más que cómo escribirte. AChat funciona sin él.",
+      "start": "Elige un nombre de usuario y compártelo, envía un enlace de invitación o deja que alguien escanee tu código. Para probarlo sin ninguna cuenta, abre una sala anónima.",
+      "know": "Los chats de dos, los grupos y las comunidades están en la misma app, en la web y en Android. Si se corta tu conexión, los mensajes que llegan se guardan para ti."
+    },
+    "clearhire": {
+      "line": "Currículums en PDF y DOCX reales, y herramientas de carrera.",
+      "title": "ClearHire: un currículum con respuestas de empleadores",
+      "description": "Crea un currículum en ClearHire, expórtalo en PDF o DOCX, pide a un empleador anterior que confirme un puesto y conoce qué queda privado hasta publicar.",
+      "lead": "Cualquiera puede escribir un cargo en un currículum. En ClearHire, la empresa puede responder por él.",
+      "start": "Ingresa tu historial laboral una vez, en campos, y exporta el currículum como un PDF o DOCX real. Luego pide a un empleador que confirme una línea. Su respuesta cubre la empresa, el cargo y las fechas, y aparece junto a ese puesto.",
+      "know": "Puedes usar más de cincuenta herramientas de carrera, desde redactar logros hasta el salario, sin pagar. Hay un seguimiento de postulaciones que solo ves tú. Tu historial no se muestra a nadie antes de que publiques un perfil o el enlace de un currículum."
+    },
+    "netcage": {
+      "line": "Deja una sola app de Android sin red.",
+      "title": "NetCage: prueba una app de Android sin conexión",
+      "description": "Usa NetCage para negar Wi-Fi, datos móviles o ambos a una app de Android mientras el teléfono sigue en línea, por ejemplo para probar cómo guarda datos.",
+      "lead": "El modo avión corta todo el teléfono, incluido el depurador que usas por Wi-Fi. NetCage corta una sola app.",
+      "start": "Elige la app y niégale Wi-Fi, datos móviles o ambos. Luego ábrela y mira qué sigue funcionando. Para algo habitual, pon varias apps en un perfil y dale días y horas.",
+      "know": "Decide solo por una dirección y un puerto. No puede ver dentro de tu tráfico ni lo intenta, y no es un bloqueador de anuncios."
+    },
+    "habitforge": {
+      "line": "Hábitos como una cuerda que se engrosa con cada registro.",
+      "title": "HabitForge: un registro de hábitos que perdona un día",
+      "description": "HabitForge muestra un hábito como una cuerda que se engrosa con cada registro y se deshilacha en un hueco. Cómo empezar y qué partes sociales puedes dejar.",
+      "lead": "Una racha trata noventa días buenos y uno malo como cero. HabitForge no.",
+      "start": "Ponle nombre a un hábito y regístralo hoy. La cuerda recibe su primera hebra y la de mañana va encima. Inicia sesión con la misma cuenta en el sitio web y en Android.",
+      "know": "Si te saltas un día, la cuerda se deshilacha ahí y el resto aguanta. Puedes invitar a amigos a un reto. También hay una tabla de posiciones, y puedes salir de ella cuando quieras."
+    },
+    "empora": {
+      "line": "Módulos de WooCommerce en un solo plugin de WordPress.",
+      "title": "Empora: funciones de WooCommerce que tú activas",
+      "description": "Qué agrega Empora a una tienda WooCommerce, qué módulos puedes seguir usando gratis sin licencia y para qué tareas existe el panel web de la cuenta.",
+      "lead": "Una tienda WooCommerce suele acumular plugins, uno por función. Empora es un solo plugin con las funciones como módulos adentro.",
+      "start": "Instálalo en WordPress y activa un módulo que necesites, como los filtros. Deja los demás apagados hasta que haya un motivo.",
+      "know": "Las listas de deseos, los filtros y la comparación de productos son módulos gratuitos, y siguen funcionando aunque nunca compres una licencia. Las licencias se manejan en un panel web aparte, junto con las tiendas que decidas conectar."
+    },
+    "trizlink": {
+      "line": "Enlaces cortos, páginas de enlaces y códigos QR.",
+      "title": "Trizlink: enlaces cortos que puedes redirigir",
+      "description": "Crea un enlace corto en Trizlink con tu propio final, cambia su destino después sin reimprimir el código QR y sabe hasta dónde confiar en el conteo de clics.",
+      "lead": "Cuando un enlace ya está impreso en un cartel, no puedes editarlo. Con Trizlink sí puedes editar adónde lleva.",
+      "start": "Pega una dirección larga y elige el final que quieras. Imprime el código QR o comparte el enlace. Si la página se muda, cambia el destino; el código impreso sigue sirviendo.",
+      "know": "Los clics se cuentan lo mejor que Trizlink puede, y él mismo lo dice, así que no le cobres a nadie por ellos. Puedes juntar enlaces en una página personal y redactar borradores para redes, pero no los publica por ti. No cuesta nada, en la web ni en Android."
+    },
+    "callvault": {
+      "line": "Grabaciones de llamadas de Android en una biblioteca con búsqueda.",
+      "title": "CallVault: grabaciones que se quedan en el teléfono",
+      "description": "Antes de instalar CallVault en Android: de qué depende que un teléfono pueda grabar llamadas, dónde quedan las grabaciones y cómo comprobar tu descarga.",
+      "lead": "Que un teléfono Android pueda grabar una llamada depende del fabricante. CallVault trabaja con lo que el teléfono permita.",
+      "start": "Instálala, haz una llamada corta de prueba y escúchala. Eso te dice qué admite tu modelo. Después, tus llamadas se van juntando en una biblioteca donde puedes buscar, reproducir y anotar.",
+      "know": "Las grabaciones viven en el teléfono. Nada se copia a la nube si no activas tú la copia de seguridad privada. Compara el archivo que descargaste con la suma de verificación que acompaña a cada versión."
+    },
+    "pregnancypal": {
+      "line": "Seguimiento y registros del embarazo, semana a semana.",
+      "title": "PregnancyPal: un solo registro, de antes a después",
+      "description": "Qué guarda PregnancyPal semana a semana, qué puede ver tu pareja, qué informes piden un plan de pago y por qué sus sugerencias no reemplazan a tu médico.",
+      "lead": "Entre una consulta y otra hay semanas de cosas pequeñas que recordar. PregnancyPal les da un solo lugar, desde antes del embarazo hasta después.",
+      "start": "Abre la semana actual y anota lo que pasó: un síntoma, una lectura de presión arterial, una consulta, unas pataditas. Si se te ocurre una pregunta para tu médico, escríbela ahí también.",
+      "know": "Lo que ve tu pareja lo decides tú. El informe para la consulta y el registro en PDF pertenecen a los planes Plus y Family. La app ofrece sugerencias. Para un consejo, pregunta a tu médico."
+    },
+    "tilawah": {
+      "line": "Lecciones de Tajweed y sesiones de recitación en vivo.",
+      "title": "Tilawah: lecciones de Tajweed y alguien que te escuche",
+      "description": "Aprende Tajweed y Tafsir en Tilawah con lecciones grabadas a tu ritmo, o reserva una sesión para que te escuchen recitar, con la hora en tu zona horaria.",
+      "lead": "Las lecciones grabadas pueden enseñar las reglas de la recitación. Para saber si las aplicas, necesitas que alguien te escuche. Tilawah ofrece ambas cosas.",
+      "start": "Elige un curso de Tajweed o Tafsir y empieza; tu avance se recuerda entre visitas. Cuando quieras que te escuchen, reserva una sesión individual.",
+      "know": "Quien enseña y quien aprende suelen estar lejos, así que cada hora se muestra en la zona horaria del estudiante. Si es menor, su madre o su padre se encarga del perfil."
+    },
+    "macleanup": {
+      "line": "Limpieza de Mac en 28 secciones que puedes ver antes.",
+      "title": "macleanup: lee la sección y luego limpia el Mac",
+      "description": "La herramienta de limpieza de Mac con 28 secciones numeradas: cómo hacer una simulación, qué borrados son definitivos y qué cubre la licencia MIT de su CLI.",
+      "lead": "Las herramientas de limpieza suelen pedir confianza primero. Con macleanup puedes leer qué borra una sección y decidir después.",
+      "start": "Recorre las 28 secciones, elige una y léela. Haz una simulación para ver qué archivos quitaría de tu Mac. Después ejecútala de verdad.",
+      "know": "No todo va a la Papelera. Algunas secciones borran para siempre, y esas preguntan antes a menos que lo cambies. Es la versión para macOS de windowsweep y comparte su catálogo de secciones. La línea de comandos tiene licencia MIT, sin nada reservado."
+    },
+    "linux-cleanup": {
+      "line": "Limpieza de cachés de Linux con una simulación previa.",
+      "title": "linux-cleanup: un recibo por cada caché eliminada",
+      "description": "Revisa antes la limpieza de cachés de Linux con linux-cleanup: qué hace un análisis, en qué difieren AppImage, .deb y npx, y cuándo escribe un recibo.",
+      "lead": "Debería poderse preguntar qué ocupa el espacio sin arriesgar nada. En linux-cleanup, preguntar es un análisis, y un análisis no puede borrar.",
+      "start": "En un escritorio x86_64, usa la AppImage o el .deb. En un servidor, o si lo prefieres, usa el comando npx. Analiza, lee las rutas de caché y haz la simulación.",
+      "know": "En la app de escritorio, una simulación va antes de cada limpieza real, y al terminar recibes un recibo. Las rutas se quedan en tu máquina. La línea de comandos tiene licencia MIT."
+    },
+    "waylock": {
+      "line": "Ordena paradas en Android y abre Google Maps.",
+      "title": "Waylock: un planificador de rutas aún en pruebas",
+      "description": "Waylock ordenará un día de paradas en Android y abrirá la ruta en Google Maps. Qué funciona en las pruebas internas, qué está planeado y qué leer ahora.",
+      "lead": "Todavía no hay una descarga pública de Waylock. Esta página existe para que sepas lo que viene.",
+      "start": "Hoy no puedes instalarla. Sí puedes leer sus guías, que son públicas.",
+      "know": "En las pruebas internas, la app de Android toma las paradas de un día, las ordena y abre la ruta en Google Maps. Dos cosas son solo planes por ahora: dejar fija una parada mientras las demás se mueven y volver a ofrecerte la ruta original tras un giro equivocado."
+    },
+    "capacitor-auth-manager": {
+      "line": "Inicio de sesión con Google para Capacitor, de web a iOS, sin Firebase.",
+      "title": "Capacitor Auth Manager: inicio de sesión y datos",
+      "description": "Agrega el inicio de sesión con Google a una app de Capacitor en web, Android e iOS con Capacitor Auth Manager, sin Firebase, y mira qué deja fuera 4.x.",
+      "lead": "Una app que guarda algo para un usuario suele necesitar saber quién es. Capacitor Auth Manager se ocupa del inicio de sesión.",
+      "start": "Instala el paquete y llama a su inicio de sesión con Google. Escribes esa llamada una sola vez, para el navegador, Android e iOS.",
+      "know": "La versión 4.x tiene activado Google y ningún otro proveedor. Firebase no es una dependencia. Guarda lo que devuelva el inicio de sesión en el adaptador secure, no en localStorage; la página de adaptadores explica la diferencia."
+    },
+    "eatthis": {
+      "line": "Alimentos por nutriente, sensación u hora del día.",
+      "title": "Eat This: busca comida por nutriente, ánimo u hora",
+      "description": "Tres formas de buscar comida en la app Eat This para Android, qué muestra de una porción, cómo marca una opción barata y cuándo te dice que veas a un médico.",
+      "lead": "Eat This es una consulta con tres índices: nutriente, sensación y hora del día.",
+      "start": "Abre la app de Android y elige el índice que te sirva. ¿Te falta un nutriente? Busca por nutriente. ¿Cansancio, o sigues despierto tarde? Busca por sensación o por hora.",
+      "know": "De cada alimento ves cuánto del nutriente aporta una porción y qué opción es barata. Trata solo de comida. Si tu pregunta es médica, la app te dice que la lleves a un médico."
+    },
+    "slackvault": {
+      "line": "Mensajes de Slack copiados a un Firebase tuyo.",
+      "title": "SlackVault: una copia de Slack que es de tu equipo",
+      "description": "Cómo copia SlackVault los mensajes de Slack a tu propio proyecto de Firebase, cada cuánto sincroniza, qué formatos exporta y qué cosas no puede hacer.",
+      "lead": "Lo que un plan de Slack te deja leer puede reducirse con el tiempo. SlackVault guarda una copia en un proyecto de Firebase que es de tu equipo.",
+      "start": "Crea el proyecto de Firebase, conecta la extensión con Slack y deja el navegador abierto. Sincroniza cada quince minutos. Tras una pausa recoge lo que le faltó. También se puede importar una exportación oficial de Slack.",
+      "know": "Solo puede copiar lo que Slack todavía devuelve, así que empieza pronto. Sus permisos de Slack son de solo lectura. Puedes exportar un canal o todos, en JSON, CSV, HTML o Markdown. Hay un solo plan, es gratis y no cuenta asientos."
+    },
+    "smsapp": {
+      "line": "Envíos de SMS por tu propia SIM, liberados desde un panel web.",
+      "title": "SMS App: mensajes por lote con tu propia SIM",
+      "description": "Envía un texto a muchos números móviles de Pakistán con SMS App: cómo se arma y libera un envío, y cómo pausarlo o detenerlo cuando el teléfono ya envía.",
+      "lead": "SMS App tiene dos mitades. En el panel web escribes un envío, y tu propio teléfono Android es el que lo manda.",
+      "start": "Instala la app de Android y abre el panel. Escribe el mensaje, agrega números desde tus contactos, un archivo CSV o a mano, y revisa la lista. Después libera el envío.",
+      "know": "Solo se manda un envío liberado. El teléfono espacia los mensajes, y puedes pausar, reanudar o cancelar en el camino. Está hecha para números móviles comunes de Pakistán."
+    }
+  },
+  "platforms": {
+    "npm": {
+      "name": "npm",
+      "title": "npm install strata-storage",
+      "text": "Una sola API de clave y valor sobre los adaptadores del navegador y de Capacitor. Agrégala a tu app web o de Capacitor.",
+      "cta": "Ver en npm"
+    },
+    "web": {
+      "name": "Sitio web de Strata Storage",
+      "title": "El sitio web",
+      "text": "Qué hace, qué adaptadores incluye y cómo apoyar el proyecto.",
+      "cta": "Abrir el sitio web"
+    },
+    "docs": {
+      "name": "Documentación",
+      "title": "Esta documentación",
+      "text": "La instalación, la referencia de la API, cada adaptador y una página escrita para agentes de IA.",
+      "cta": "Leer la documentación"
+    }
+  },
+  "apps": {
+    "here": "La estás leyendo",
+    "listName": "Dónde se publica Strata Storage"
+  },
+  "faq": {
+    "free": {
+      "question": "¿Strata Storage es gratis?",
+      "answer": "Sí. El paquete de npm tiene licencia MIT y es gratis para cualquier proyecto, también los comerciales. El sitio web ofrece una licencia de apoyo opcional para quien quiera financiar el trabajo; nada en el paquete la necesita.",
+      "link": "Qué es la licencia de apoyo."
+    },
+    "runtimes": {
+      "question": "¿Qué entornos de ejecución admite?",
+      "answer": "Los navegadores tienen memory, localStorage, sessionStorage, IndexedDB, cookies y un adaptador JSON sobre Cache. Las apps de Capacitor para iOS y Android pueden registrar los adaptadores Preferences, Secure, SQLite y Filesystem. React Native no es un entorno nativo compatible, y el código en Node o SSR no puede dar por hecho que existen los objetos globales del navegador.",
+      "link": "Comparar los adaptadores."
+    },
+    "encryption": {
+      "question": "¿Los datos se cifran de forma predeterminada?",
+      "answer": "No. El cifrado se configura en la instancia y necesita una contraseña que tu app entrega al escribir. Nunca incluyas una contraseña fija en el JavaScript del navegador. El adaptador nativo Secure usa Keychain de iOS o el cifrado con Android Keystore.",
+      "link": "Leer la guía de cifrado."
+    },
+    "devices": {
+      "question": "¿Un valor escrito en un dispositivo aparece en otro?",
+      "answer": "No. Cada adaptador guarda los valores en el dispositivo que los escribió. La sincronización entre pestañas puede avisar a otra pestaña del navegador de un cambio, pero no sincroniza dispositivos ni resuelve escrituras simultáneas.",
+      "link": "Cómo funciona la sincronización entre pestañas."
+    },
+    "values": {
+      "question": "¿Qué valores puedo guardar?",
+      "answer": "Valores que JSON puede serializar: cadenas, números, booleanos, arreglos, objetos simples y null. Las funciones, los símbolos, undefined y las referencias circulares no se admiten, y un Date vuelve como cadena.",
+      "link": "Todas las preguntas frecuentes."
+    }
+  },
+  "journey": {
+    "1.0.0": {
+      "title": "Primera publicación",
+      "body": "strata-storage llega a npm, y ese mismo día le siguen otras cinco versiones menores."
+    },
+    "2.0.0": {
+      "title": "Nada en tiempo de ejecución",
+      "body": "La línea 2.x empieza con un núcleo sin dependencias de ejecución. Sigue sin tener ninguna."
+    },
+    "2.5.0": {
+      "title": "defineStorage() y la API síncrona",
+      "body": "Una instancia que puedes importar en cualquier parte sin un Provider, además de getSync() y setSync()."
+    },
+    "2.8.0": {
+      "title": "Público en GitHub, con licencia MIT",
+      "body": "El código fuente se hace público y la licencia pasa de Apache-2.0 a MIT."
+    },
+    "docs": {
+      "title": "Este sitio",
+      "body": "La documentación sale del repositorio del paquete y pasa a ser este sitio de Docusaurus."
+    },
+    "3.0.0": {
+      "title": "El prefijo strata:",
+      "body": "Las claves web se escriben bajo strata:, y las anteriores a 3.0 migran la primera vez que se leen."
+    },
+    "website": {
+      "title": "El sitio web, reconstruido",
+      "body": "stratastorage.aoneahsan.com sale en vivo en Cloudflare Pages en su forma reconstruida."
+    },
+    "4.0.0": {
+      "title": "Capacitor 9",
+      "body": "El plugin nativo necesita Capacitor 9, Android API 26 o posterior e iOS 16 o posterior."
+    },
+    "4.0.1": {
+      "title": "Mantenimiento de las herramientas",
+      "body": "Herramientas de compilación de Android más nuevas; la API y los formatos de datos no cambian."
+    },
+    "5.0.0": {
+      "title": "Una lectura fallida lanza un error",
+      "body": "Una lectura que falla ahora lanza un error, donde antes respondía null. Las claves de Android viven en Android Keystore."
+    }
+  },
+  "elsewhere": {
+    "ecosystem": {
+      "label": "Productos de Zaions",
+      "line": "Native Update, Capacitor Auth Manager y sus apps."
+    },
+    "projects": {
+      "label": "aoneahsan.com/projects",
+      "line": "Su lista de proyectos."
+    },
+    "project": {
+      "label": "Strata Storage en aoneahsan.com",
+      "line": "La entrada de este paquete en el portafolio."
+    },
+    "zaions": {
+      "label": "zaions.com",
+      "line": "Donde se publican sus apps y paquetes."
+    },
+    "github": {
+      "label": "github.com/aoneahsan",
+      "line": "El código fuente del paquete y el resto de su código público."
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "line": "Su perfil profesional."
+    }
+  },
+  "ecosystem": {
+    "title": "Productos de Zaions",
+    "description": "Los otros productos que crea Ahsan Mahmood además de Strata Storage: paquetes de Capacitor, herramientas para desarrolladores y apps, y cómo empezar.",
+    "lead": "Ahsan Mahmood escribió Strata Storage y otras {count} cosas. Native Update y Capacitor Auth Manager son las dos que podrías instalar a su lado en una app de Capacitor; las demás son herramientas y apps por derecho propio.",
+    "checked": "Comprobado el {date}."
+  },
+  "about": {
+    "title": "Sobre el desarrollador: Ahsan Mahmood",
+    "description": "Quién escribe Strata Storage: Ahsan Mahmood, de Zaions, la idea de una sola biblioteca que se propuso y cada versión, de 1.0.0 en julio de 2025 a 5.0.0.",
+    "docs": "Documentación de Strata Storage",
+    "kicker": "Sobre el desarrollador",
+    "heading": "Creado por Ahsan Mahmood",
+    "lead": "Ahsan Mahmood (aoneahsan) escribe y mantiene Strata Storage en Zaions, y también esta documentación. Se propuso hacer un solo paquete para cada lugar donde una app web o móvil guarda un valor.",
+    "portfolio": "Visitar el portafolio de Ahsan",
+    "briefTitle": "La idea",
+    "brief": "En sus palabras, Strata Storage trata del almacenamiento en la web o en una app móvil: <code>localStorage</code>, IndexedDB, almacenamiento de sesión, cookies, parámetros de URL, almacenamiento seguro de Android e iOS, Keychain y preferencias, todo con una sola biblioteca sencilla. Es uno de sus tres paquetes, junto a Native Update y Capacitor Auth Manager.",
+    "recordTitle": "Registro de versiones",
+    "record": "Las fechas vienen del registro de npm, el registro de cambios y el historial de git. Lo que no podemos fechar no aparece.",
+    "builtTitle": "Cómo está hecho",
+    "built": {
+      "core": "Un núcleo en TypeScript sin dependencias de ejecución; React, Vue, Angular, Capacitor y Firebase son dependencias peer opcionales. Consulta <link>Instalación</link>.",
+      "adapters": "11 adaptadores detrás de una sola API, siete en el navegador y cuatro mediante Capacitor: la <link>referencia de adaptadores</link> los enumera.",
+      "native": "Código nativo en Swift y Java. Un navegador no puede demostrar una lectura nativa, así que sigue la <link>verificación en dispositivos</link>.",
+      "features": "El cifrado, la compresión y el vencimiento son opcionales; empieza por el <link>cifrado</link>.",
+      "licence": "Gratis con licencia MIT. Una <link>licencia de apoyo</link> opcional financia el desarrollo y no cambia nada en el acceso al paquete."
+    },
+    "moreTitle": "Más de Ahsan y Zaions",
+    "contactTitle": "Contacto",
+    "contact": "Los errores y las preguntas sobre el paquete van a un <issue>issue de GitHub</issue>; la <page>página de contacto</page> también cubre los reportes de seguridad privados.",
+    "written": "Página escrita el {date}."
+  },
+  "graph": {
+    "website": "Documentación de Strata Storage",
+    "websiteDescription": "Documentación de Strata Storage: almacenamiento de clave y valor en el cliente con una sola API set() y get() para el navegador y Capacitor en iOS y Android.",
+    "offer": "Paquete de npm con licencia MIT, gratis para todos.",
+    "source": "Biblioteca de almacenamiento sin dependencias y plugin de Capacitor con una sola API para localStorage, sessionStorage, IndexedDB, cookies, Cache Storage, la URL, SQLite, Preferences, Keychain de iOS y el cifrado con Android Keystore, con cifrado AES-GCM, compresión, TTL, consultas y sincronización entre pestañas opcionales.",
+    "platforms": "Navegadores web, iOS y Android (mediante Capacitor)"
+  }
+}

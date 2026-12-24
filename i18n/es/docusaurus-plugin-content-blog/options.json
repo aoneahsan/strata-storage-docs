@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Notas de versión de Strata Storage",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Todas las notas de versión de Strata Storage, de la más reciente a la más antigua: qué cambió, qué corrige cada una y qué pasos de migración hay que dar.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Versiones recientes",
+    "description": "The label for the left sidebar"
+  }
+}

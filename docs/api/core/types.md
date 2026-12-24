@@ -267,14 +267,15 @@ type QueryCondition = {
 };
 ```
 
-A query is a map of field paths (e.g. `value`, `tags`, `metadata.role`,
-`created`) to either a literal (matched with `$eq`) or a `QueryOperators` object.
+A query maps field paths inside the stored value (e.g. `status`, `profile.role`) to either a
+literal (matched with `$eq`) or a `QueryOperators` object. Wrapper fields such as `tags` and
+`created` are not queryable.
 
 ```typescript
 // examples
-{ value: 42 }                       // value === 42
-{ 'metadata.role': { $in: ['admin', 'owner'] } }
-{ created: { $gte: Date.now() - 86400000 } }
+{ status: 'active' }                // status === 'active'
+{ 'profile.role': { $in: ['admin', 'owner'] } }
+{ startedAt: { $gte: Date.now() - 86400000 } }
 ```
 
 ### QueryOperators

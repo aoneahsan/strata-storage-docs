@@ -1,0 +1,46 @@
+{
+  "title": {
+    "message": "Strata Storage",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Logotipo de Strata Storage",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Documentation": {
+    "message": "Documentación",
+    "description": "Navbar item with label Documentation"
+  },
+  "item.label.Quick Start": {
+    "message": "Inicio rápido",
+    "description": "Navbar item with label Quick Start"
+  },
+  "item.label.API": {
+    "message": "API",
+    "description": "Navbar item with label API"
+  },
+  "item.label.Releases": {
+    "message": "Versiones",
+    "description": "Navbar item with label Releases"
+  },
+  "item.label.For AI": {
+    "message": "Para IA",
+    "description": "Navbar item with label For AI"
+  },
+  "item.label.Get Strata Storage": {
+    "message": "Obtener Strata Storage",
+    "description": "Navbar item with label Get Strata Storage"
+  },
+  "item.label.npm": {
+    "message": "npm",
+    "description": "Navbar item with label npm"
+  },
+  "item.label.Strata Storage website": {
+    "message": "Sitio web de Strata Storage",
+    "description": "Navbar item with label Strata Storage website"
+  },
+  "item.label.All apps": {
+    "message": "Todas las apps",
+    "description": "Navbar item with label All apps"
+  }
+}

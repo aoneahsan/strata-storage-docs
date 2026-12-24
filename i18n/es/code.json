@@ -1,0 +1,307 @@
+{
+  "ecosystem.title": {
+    "message": "Más de Zaions"
+  },
+  "ecosystem.intro": {
+    "message": "Otras apps y paquetes de Ahsan Mahmood, publicados por Zaions."
+  },
+  "ecosystem.all": {
+    "message": "Ver los {count} productos"
+  },
+  "ecosystem.visit": {
+    "message": "Visitar {name}"
+  },
+  "ecosystem.newTab": {
+    "message": "se abre en una pestaña nueva"
+  },
+  "ecosystem.details": {
+    "message": "Detalles"
+  },
+  "ecosystem.detailsAbout": {
+    "message": "sobre {name}"
+  },
+  "ecosystem.carousel": {
+    "message": "carrusel"
+  },
+  "ecosystem.slide": {
+    "message": "diapositiva"
+  },
+  "ecosystem.products": {
+    "message": "Productos"
+  },
+  "ecosystem.previous": {
+    "message": "Producto anterior"
+  },
+  "ecosystem.next": {
+    "message": "Producto siguiente"
+  },
+  "ecosystem.play": {
+    "message": "Reproducir"
+  },
+  "ecosystem.pause": {
+    "message": "Pausar"
+  },
+  "ecosystem.position": {
+    "message": "{at} de {total}"
+  },
+  "ecosystem.view": {
+    "message": "Vista"
+  },
+  "ecosystem.view.grid": {
+    "message": "Tarjetas"
+  },
+  "ecosystem.view.list": {
+    "message": "Lista"
+  },
+  "ecosystem.view.table": {
+    "message": "Tabla"
+  },
+  "ecosystem.column.product": {
+    "message": "Producto"
+  },
+  "ecosystem.column.does": {
+    "message": "Qué hace"
+  },
+  "ecosystem.column.runsOn": {
+    "message": "Funciona en"
+  },
+  "ecosystem.column.links": {
+    "message": "Enlaces"
+  },
+  "ecosystem.runsOn": {
+    "message": "Funciona en: {platforms}"
+  },
+  "ecosystem.start": {
+    "message": "Cómo se empieza"
+  },
+  "ecosystem.know": {
+    "message": "Conviene saber antes"
+  },
+  "ecosystem.docs": {
+    "message": "Leer su documentación"
+  },
+  "ecosystem.allProducts": {
+    "message": "Todos los productos"
+  },
+  "ecosystem.nextProduct": {
+    "message": "Siguiente: {name}"
+  },
+  "ecosystem.platform.web": {
+    "message": "Web"
+  },
+  "ecosystem.platform.extension": {
+    "message": "Extensión de navegador"
+  },
+  "ecosystem.platform.desktop": {
+    "message": "Escritorio"
+  },
+  "docs.feed.item.published": {
+    "message": "Publicado el {published_date}"
+  },
+  "docs.feed.title": {
+    "message": "Canal"
+  },
+  "docs.feed.meta.title": {
+    "message": "Canal de notas de versión (RSS y Atom)"
+  },
+  "docs.feed.meta.description": {
+    "message": "Todas las notas de versión de Strata Storage, de la más reciente a la más antigua, con lo que cambió en cada una y los enlaces RSS y Atom para tu lector."
+  },
+  "docs.feed.intro": {
+    "message": "Todas las notas de versión de Strata Storage, de la más reciente a la más antigua."
+  },
+  "docs.feed.rss.heading": {
+    "message": "Seguir por RSS"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS es una lista simple de publicaciones nuevas que las apps lectoras revisan por ti. Copia el enlace de abajo en la tuya y las publicaciones nuevas aparecerán ahí solas."
+  },
+  "docs.feed.rss.link_label": {
+    "message": "Enlace RSS"
+  },
+  "docs.feed.copy": {
+    "message": "Copiar enlace"
+  },
+  "docs.feed.copied": {
+    "message": "Copiado"
+  },
+  "docs.feed.copy_failed": {
+    "message": "No se pudo copiar. Selecciona el enlace y cópialo a mano."
+  },
+  "docs.feed.atom.label": {
+    "message": "Canal Atom"
+  },
+  "docs.feed.atom.hint": {
+    "message": "Las mismas publicaciones en Atom."
+  },
+  "docs.feed.item.read": {
+    "message": "Leer la publicación"
+  },
+  "docs.feed.empty.title": {
+    "message": "Aún no hay publicaciones"
+  },
+  "docs.feed.empty.body": {
+    "message": "La primera aparecerá aquí, y en tu lector, cuando se publique."
+  },
+  "docs.language.current": {
+    "message": "Idioma: {language}"
+  },
+  "docs.language.label": {
+    "message": "Idioma"
+  },
+  "docs.licence.title": {
+    "message": "Esta licencia no está activa."
+  },
+  "docs.licence.body": {
+    "message": "Esta documentación pertenece a una versión de marca blanca cuya licencia no cubre este sitio. El paquete en sí sigue funcionando."
+  },
+  "docs.licence.action": {
+    "message": "Verificar la licencia"
+  },
+  "docs.sitemap.title": {
+    "message": "Mapa del sitio"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "Mapa de todas las páginas de la documentación"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Todas las páginas de la documentación de Strata Storage en un solo lugar, por grupos y con búsqueda: instalación, API, guías, ejemplos, comparaciones y versiones."
+  },
+  "docs.sitemap.intro": {
+    "message": "Todas las páginas de la documentación de Strata Storage, por grupos y con búsqueda."
+  },
+  "docs.sitemap.files.label": {
+    "message": "Archivos"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "La misma lista, en el formato que leen los buscadores."
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "Notas de versión nuevas, para tu app lectora."
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "Canal RSS"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "Las mismas publicaciones que feed.xml, en la dirección de las notas de versión."
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Canal Atom"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "Las mismas publicaciones en Atom."
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "Un resumen de la documentación en texto plano, con un enlace a cada página."
+  },
+  "docs.sitemap.search.label": {
+    "message": "Buscar páginas"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "Prueba con “sqlite” o “cifrado”"
+  },
+  "docs.sitemap.search.count": {
+    "message": "1 página|{count} páginas"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "1 página coincide con “{query}”|{count} páginas coinciden con “{query}”"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "Documentación"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "Notas de versión"
+  },
+  "docs.sitemap.group.about": {
+    "message": "Quién lo hace"
+  },
+  "docs.sitemap.about.title": {
+    "message": "Sobre el desarrollador"
+  },
+  "docs.sitemap.about.description": {
+    "message": "Ahsan Mahmood, su idea para Strata Storage y cada versión con su fecha."
+  },
+  "docs.sitemap.ecosystem.title": {
+    "message": "Productos de Zaions"
+  },
+  "docs.sitemap.ecosystem.description": {
+    "message": "Las otras apps y paquetes que crea Ahsan Mahmood."
+  },
+  "docs.sitemap.empty.title": {
+    "message": "Ninguna página coincide con “{query}”"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "Prueba con una palabra más corta o borra la búsqueda para ver todas las páginas."
+  },
+  "docs.sitemap.empty.action": {
+    "message": "Borrar la búsqueda"
+  },
+  "docs.legalNotice.body": {
+    "message": "Al usar la documentación de Strata Storage, aceptas nuestra {privacy} y nuestros {terms}. Contamos las visitas para saber qué guías ayudan."
+  },
+  "docs.legalNotice.privacy": {
+    "message": "Política de Privacidad"
+  },
+  "docs.legalNotice.terms": {
+    "message": "Términos de Servicio"
+  },
+  "docs.legalNotice.okay": {
+    "message": "Aceptar"
+  },
+  "docs.release.version": {
+    "message": "Versión requerida"
+  },
+  "docs.release.block": {
+    "message": "Debes actualizar ahora."
+  },
+  "docs.release.notice": {
+    "message": "Debes actualizar en el próximo inicio."
+  },
+  "docs.release.action": {
+    "message": "Actualizar"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Sin resultados"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Ver todos los resultados fuera de \"{context}\""
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Ver todos los resultados dentro de \"{context}\""
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Ver todos los resultados"
+  },
+  "theme.SearchBar.label": {
+    "message": "Buscar",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Resultados de búsqueda para \"{query}\"",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Buscar en la documentación",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "En todas partes"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "1 documento encontrado|{count} documentos encontrados",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "No se encontraron documentos",
+    "description": "The paragraph for empty search result"
+  }
+}

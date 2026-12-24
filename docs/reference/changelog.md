@@ -559,9 +559,7 @@ See [MIGRATION.md](../migration.md) for detailed migration instructions from v1.
 
 ## Support Policy
 
-- **Current version** (2.x): Full support, active development
-- **Previous major version** (1.x): Security fixes only for 6 months after 2.0 release
-- **Older versions**: No longer supported
+Only the current major version, 5.x, gets releases: features, fixes and dependency updates. Every earlier major is closed. If you're on one, upgrade with the [migration guide](../migration.md).
 
 ## Reporting Issues
 
