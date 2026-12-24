@@ -36,6 +36,7 @@ export function ecosystemWords() {
     know: translate({ id: 'ecosystem.know', message: 'Worth knowing first' }),
     docs: translate({ id: 'ecosystem.docs', message: 'Read its docs' }),
     allProducts: translate({ id: 'ecosystem.allProducts', message: 'All products' }),
+    next: (name: string) => translate({ id: 'ecosystem.next', message: 'Next: {name}' }, { name }),
   };
 }
 

@@ -44,4 +44,7 @@ export const ECOSYSTEM: EcosystemProduct[] = (roster.products as EcosystemProduc
 export const MAIN_PRODUCTS: EcosystemProduct[] = ECOSYSTEM.filter((product) => product.main);
 export const ECOSYSTEM_CHECKED: string = roster.vendoredOn;
 export const productPath = (id: string): string => `/ecosystem/${id}/`;
+/** The product after this one, back to the first at the end, so every product page is linked from another. */
+export const productAfter = (product: EcosystemProduct): EcosystemProduct =>
+  ECOSYSTEM[(ECOSYSTEM.findIndex(({ id }) => id === product.id) + 1) % ECOSYSTEM.length];
 export const visitNameOf = (product: EcosystemProduct): string => product.visitName ?? product.name;

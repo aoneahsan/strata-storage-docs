@@ -118,6 +118,8 @@ const config: Config = {
           routeBasePath: 'blog',
           blogTitle: 'Strata Storage release notes',
           blogDescription: 'Every Strata Storage release note, newest first: what changed in each version, which fixes it carries, and any migration steps to take before you update.',
+          // Every release on one page: a second page would repeat this one's title and description.
+          postsPerPage: 'ALL',
           blogSidebarTitle: 'Recent releases',
           showReadingTime: false,
           // A post's last update comes from git: shown under the post, and its sitemap lastmod. No name is shown.
