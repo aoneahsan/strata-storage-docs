@@ -152,6 +152,9 @@ function checkPage(name: string, english: Page, theirs: Page): void {
   const lost = lostNumbers(pageNumbers(english), pageNumbers(theirs));
   if (lost.length > 0) problems.push(`${name}: numbers missing (${lost.slice(0, 8).join(', ')})`);
   if (english.rows !== theirs.rows) problems.push(`${name}: tables differ`);
+  // Markdown can't close bold between full-width punctuation and a letter, so the reader would see the asterisks.
+  const open = theirs.prose.find((line) => /[。、！？：；）」』]\*\*\p{L}/u.test(line));
+  if (open) problems.push(`${name}: bold ends after punctuation, put the mark outside: "${open.slice(0, 40)}"`);
 }
 
 const pagesIn = (dir: string): string[] => (readdirSync(at(dir), { recursive: true }) as string[])
