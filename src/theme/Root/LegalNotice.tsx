@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Translate, { translate } from '@docusaurus/Translate';
 import { useLocation } from '@docusaurus/router';
 import { defineStorage } from 'strata-storage';
+import { websiteAddress } from '@site/src/i18n/locales';
+import { useSite } from '@site/src/i18n/useSite';
 import { afterQuietStart } from '@site/src/clientModules/quietStart';
 
 const SITE = 'https://stratastorage.aoneahsan.com';
@@ -22,6 +24,7 @@ function firstTimeHere(): boolean {
 /** The first-visit line: one sentence about the terms, one about counting pages. Ten seconds, once per browser. */
 export default function LegalNotice(): React.ReactNode {
   const { pathname } = useLocation();
+  const { locale } = useSite();
   const [showing, setShowing] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   // The search page is a task in hand; the line waits for the next page.
@@ -55,8 +58,8 @@ export default function LegalNotice(): React.ReactNode {
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) release(); }}>
           <p>
             <Translate id="docs.legalNotice.body" values={{
-              privacy: <a href={`${SITE}/privacy`}>{translate({ id: 'docs.legalNotice.privacy', message: 'Privacy Policy' })}</a>,
-              terms: <a href={`${SITE}/terms`}>{translate({ id: 'docs.legalNotice.terms', message: 'Terms of Service' })}</a>,
+              privacy: <a href={websiteAddress(`${SITE}/privacy`, locale)}>{translate({ id: 'docs.legalNotice.privacy', message: 'Privacy Policy' })}</a>,
+              terms: <a href={websiteAddress(`${SITE}/terms`, locale)}>{translate({ id: 'docs.legalNotice.terms', message: 'Terms of Service' })}</a>,
             }}>
               {'By using the Strata Storage docs, you agree to our {privacy} and {terms}. We count page views to see which guides help.'}
             </Translate>

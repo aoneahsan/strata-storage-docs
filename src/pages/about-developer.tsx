@@ -5,7 +5,7 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import WORDS from '@words';
 import { ABOUT_DEVELOPER_UPDATED, ELSEWHERE, JOURNEY } from '@site/src/data/about-developer';
-import { dayIn } from '@site/src/i18n/locales';
+import { dayIn, websiteAddress } from '@site/src/i18n/locales';
 import Rich from '@site/src/i18n/Rich';
 import { useSite } from '@site/src/i18n/useSite';
 import styles from './about-developer.module.css';
@@ -39,7 +39,8 @@ function graph({ lang, at }: ReturnType<typeof useSite>): object {
 
 /** Ours and off-site: followed, new tab. */
 function Own({ href, children, className }: { href: string; children: React.ReactNode; className?: string }): React.ReactElement {
-  return <a className={className} href={href} target="_blank" rel="noopener">{children}</a>;
+  const { locale } = useSite();
+  return <a className={className} href={websiteAddress(href, locale)} target="_blank" rel="noopener">{children}</a>;
 }
 
 /** `/about-developer/`: the developer, his brief, the release record, what the package is made of, and where to ask. */

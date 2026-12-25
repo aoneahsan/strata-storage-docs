@@ -2,6 +2,8 @@ import React from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import WORDS from '@words';
+import { websiteAddress } from '@site/src/i18n/locales';
+import { useSite } from '@site/src/i18n/useSite';
 import { HOME_FAQ } from '@site/src/data/docs-home';
 
 /**
@@ -9,6 +11,7 @@ import { HOME_FAQ } from '@site/src/data/docs-home';
  * Docusaurus prerenders both into the page's HTML.
  */
 export default function DocsHomeFaq(): React.ReactElement {
+  const { locale } = useSite();
   const graph = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -26,7 +29,7 @@ export default function DocsHomeFaq(): React.ReactElement {
       {HOME_FAQ.map(({ id, href }) => (
         <section key={id}>
           <h3>{WORDS.faq[id].question}</h3>
-          <p>{WORDS.faq[id].answer} <Link to={href}>{WORDS.faq[id].link}</Link></p>
+          <p>{WORDS.faq[id].answer} <Link to={websiteAddress(href, locale)}>{WORDS.faq[id].link}</Link></p>
         </section>
       ))}
     </>

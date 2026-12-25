@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import llmsFull from './plugins/llms-full';
 import sitePages, { withLastmod } from './plugins/site-pages';
 import words, { readWords } from './plugins/words';
-import { LOCALES, RELEASED_LOCALES, SOURCE_LOCALE } from './src/i18n/locales';
+import { LOCALES, RELEASED_LOCALES, SOURCE_LOCALE, websiteAddress } from './src/i18n/locales';
 import compareLinkPolicy from './plugins/compare-link-policy';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
 import removedPaths from './plugins/seo-removed-paths.json';
@@ -111,7 +111,7 @@ const config: Config = {
           showLastUpdateTime: true,
           // The site speaks as the Strata Storage team, so no person's name is shown on a page.
           showLastUpdateAuthor: false,
-          rehypePlugins: [compareLinkPolicy],
+          rehypePlugins: [[compareLinkPolicy, { locale: LOCALE }]],
           // Topics replace tags (SA-P32): no tag front matter and an empty tags file keep /tags/* from being generated.
           tags: 'tags.yml',
           onInlineTags: 'throw',
@@ -127,7 +127,7 @@ const config: Config = {
         },
         blog: {
           path: 'blog',
-          rehypePlugins: [compareLinkPolicy],
+          rehypePlugins: [[compareLinkPolicy, { locale: LOCALE }]],
           routeBasePath: 'blog',
           blogTitle: 'Strata Storage release notes',
           blogDescription: 'Every Strata Storage release note, newest first: what changed in each version, which fixes it carries, and any migration steps to take before you update.',
@@ -320,7 +320,7 @@ const config: Config = {
           label: 'Get Strata Storage',
           position: 'right',
           items: [
-            ...OTHER_PLATFORMS.map((platform) => ({ label: WORDS.platforms[platform.id].name, href: platform.href })),
+            ...OTHER_PLATFORMS.map((platform) => ({ label: WORDS.platforms[platform.id].name, href: websiteAddress(platform.href, LOCALE) })),
             { label: 'All apps', to: '/apps' },
           ],
         },
@@ -333,7 +333,7 @@ const config: Config = {
         {
           title: 'Get Strata Storage',
           items: [
-            ...OTHER_PLATFORMS.map((platform) => ({ label: WORDS.platforms[platform.id].name, href: platform.href })),
+            ...OTHER_PLATFORMS.map((platform) => ({ label: WORDS.platforms[platform.id].name, href: websiteAddress(platform.href, LOCALE) })),
             { label: 'All apps', to: '/apps' },
           ],
         },
@@ -351,9 +351,9 @@ const config: Config = {
         {
           title: 'Support',
           items: [
-            { label: 'Strata Storage website', href: `${MARKETING_URL}/` },
-            { label: 'Is it free? Supporter licence', href: `${MARKETING_URL}/pricing` },
-            { label: 'Contact / Support', href: `${MARKETING_URL}/contact` },
+            { label: 'Strata Storage website', href: websiteAddress(`${MARKETING_URL}/`, LOCALE) },
+            { label: 'Is it free? Supporter licence', href: websiteAddress(`${MARKETING_URL}/pricing`, LOCALE) },
+            { label: 'Contact / Support', href: websiteAddress(`${MARKETING_URL}/contact`, LOCALE) },
             { label: 'Email', href: 'mailto:aoneahsan@gmail.com' },
             { label: 'GitHub issues', href: `${GITHUB_URL}/issues` },
           ],

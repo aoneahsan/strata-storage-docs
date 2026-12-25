@@ -1,7 +1,10 @@
+import { websiteAddress } from '../src/i18n/locales';
+
 /**
  * Rehype plugin for every docs page and blog post: the link law (owner, 2026-11-25). A link to our own products,
  * sites and profiles stays followed; a link to anyone else opens separately and passes no ranking signal
  * (`nofollow`). It started on the comparison guides under `docs/compare/` and now covers the whole site.
+ * A link to our website opens in the page's language.
  */
 const OWNED_DOMAINS = ['aoneahsan.com', 'zaions.com', 'trizlink.com'];
 const OWNED_PREFIXES = [
@@ -37,18 +40,20 @@ function isThirdParty(href: unknown): boolean {
  * Applies the policy to every link below a node.
  *
  * @param node - the node to walk
+ * @param locale - the language being built
  */
-function applyPolicy(node: HastNode): void {
+function applyPolicy(node: HastNode, locale: string): void {
+  if (node.tagName === 'a' && typeof node.properties?.href === 'string') node.properties.href = websiteAddress(node.properties.href, locale);
   if (node.tagName === 'a' && node.properties && isThirdParty(node.properties.href)) {
     node.properties.target = '_blank';
     node.properties.rel = 'noopener noreferrer nofollow';
   }
-  node.children?.forEach(applyPolicy);
+  node.children?.forEach((child) => applyPolicy(child, locale));
 }
 
 /** @returns the transformer Docusaurus runs on each docs page */
-export default function compareLinkPolicy() {
+export default function compareLinkPolicy({ locale }: { locale: string }) {
   return (tree: HastNode, file: { path?: string }): void => {
-    if (file.path !== undefined) applyPolicy(tree);
+    if (file.path !== undefined) applyPolicy(tree, locale);
   };
 }

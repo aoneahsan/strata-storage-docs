@@ -14,6 +14,7 @@
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import { SOURCE_LOCALE, WEBSITE, websiteAddress } from '../src/i18n/locales.ts';
 
 const PAGE_EXCEPTIONS = /^(?:[a-z]{2}(?:-[A-Za-z]+)?\/)?(?:404\.html|search\/index\.html)$/;
 /** The home's sections by the id every language keeps. */
@@ -103,6 +104,11 @@ export function pageProblems(html: string, file: string, siteUrl: string): strin
   const projectLink = [...body.matchAll(/<a\s[^>]*>/g)].map(([anchor]) => anchor).find((anchor) => new RegExp(`href=["']?${PROJECT_PAGE_URL}["'\\s>]`).test(anchor));
   if (!projectLink) problems.push('no link to the Strata Storage project page');
   else if (/rel=["']?[^"'>]*(?:nofollow|ugc|sponsored)/.test(projectLink)) problems.push('the project page link is not followed');
+  // A reader keeps their language when they cross to the website, which has every page in it. Its files exist once.
+  const locale = /^([a-z]{2}(?:-[A-Za-z]+)?)\//.exec(file)?.[1] ?? SOURCE_LOCALE;
+  for (const [, href = ''] of body.matchAll(/<a\s[^>]*href=["']?([^"'\s>]+)/g)) {
+    if (websiteAddress(href, locale) !== href && !href.startsWith(`${WEBSITE}/${locale}`)) problems.push(`${href} opens the website in English`);
+  }
   const hosts = siblingHosts(html, siteUrl).size;
   if (hosts < 8) problems.push(`links ${hosts} sibling sites (at least 8)`);
   return problems.map((problem) => `${file}: ${problem}`);
@@ -126,7 +132,7 @@ export function homeProblems(html: string, marketingUrl: string, base = ''): str
   if (!jsonLdTypes(html).includes('FAQPage')) problems.push('no FAQPage JSON-LD');
   if (!/<time/i.test(html)) problems.push('no last-updated date');
   const article = html.split('<article')[1] ?? '';
-  const links = [`${marketingUrl}/`, 'https://www.npmjs.com/package/strata-storage', `${base}/installation/`];
+  const links = [base === '' ? `${marketingUrl}/` : `${marketingUrl}${base}`, 'https://www.npmjs.com/package/strata-storage', `${base}/installation/`];
   for (const link of links) if (!article.includes(`href=${link}`) && !article.includes(`href="${link}"`)) problems.push(`no body link to ${link}`);
   const guides = (html.split(/<h2[^>]*id=["']?popular-guides/)[1] ?? '').split('<h2')[0] ?? '';
   const guideLinks = count(guides, /<a /g);

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { websiteAddress } from '@site/src/i18n/locales';
 
 const VERIFY = 'https://fileshub.zaions.com/api/licensing/v1/licenses/verify';
 const VERIFY_PAGE = 'https://stratastorage.aoneahsan.com/verify-license';
@@ -11,7 +12,7 @@ const VERIFY_PAGE = 'https://stratastorage.aoneahsan.com/verify-license';
  * never on a timer. Failures and timeouts fail open; the answer is kept in memory only, and nothing is deleted.
  */
 export default function LicenceCheck(): React.ReactNode {
-  const { siteConfig } = useDocusaurusContext();
+  const { siteConfig, i18n } = useDocusaurusContext();
   const key = String(siteConfig.customFields?.whiteLabelKey ?? '').trim();
   const [inactive, setInactive] = useState(false);
 
@@ -41,7 +42,7 @@ export default function LicenceCheck(): React.ReactNode {
       <div className="docs-release-panel docs-licence-panel">
         <h2 id="docs-licence-title"><Translate id="docs.licence.title">This licence is not active.</Translate></h2>
         <p><Translate id="docs.licence.body">These docs belong to a white-label build whose licence does not cover this site. The package itself keeps working.</Translate></p>
-        <a className="button button--primary" href={`${VERIFY_PAGE}?key=${encodeURIComponent(key)}`}>
+        <a className="button button--primary" href={`${websiteAddress(VERIFY_PAGE, i18n.currentLocale)}?key=${encodeURIComponent(key)}`}>
           <Translate id="docs.licence.action">Check the licence</Translate>
         </a>
       </div>
