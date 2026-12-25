@@ -45,7 +45,7 @@
       "checked": "2026-12-21"
     },
     {
-      "source": "https://nativeupdate.aoneahsan.com/ecosystem",
+      "source": "https://nativeupdate.com/ecosystem",
       "target": "https://stratastorage-docs.aoneahsan.com",
       "rel": "follow",
       "status": "live",
