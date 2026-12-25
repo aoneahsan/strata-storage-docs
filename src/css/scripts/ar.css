@@ -1,2 +1,5 @@
 @import '@fontsource-variable/noto-sans-arabic/wght.css';
 :root { --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic Variable', sans-serif; --ifm-line-height-base: 1.8; --ifm-heading-line-height: 1.4; }
+
+/* Arabic letters are narrow: more of them fit an em, so a line stops sooner to stay under 80. */
+:root:lang(ar) main p, :root:lang(ar) main li:not([class]), :root:lang(ar) .markdown :is(li, blockquote, dd, td) { max-inline-size: 28em; }

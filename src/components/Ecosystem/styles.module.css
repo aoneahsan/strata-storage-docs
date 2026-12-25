@@ -4,7 +4,7 @@
 .mark img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
 .platforms { color: var(--ifm-color-emphasis-700); font-size: 1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
-.actions a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 600; }
+.actions a { display: inline-flex; min-height: 2.75rem; min-inline-size: 2.75rem; align-items: center; font-weight: 600; }
 .card { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: .6rem; min-width: 0; padding: 1rem 1.1rem .5rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: var(--ifm-card-border-radius); background: var(--ifm-background-color); scroll-snap-align: start; }
 .card p, .rows p { margin: 0; }
 .cardHead { display: flex; align-items: center; gap: .8rem; min-width: 0; }

@@ -8,3 +8,6 @@
 
 /* The author's line on a release post cuts off after one line, and this face stands taller than its own size. */
 [class*='authorTitle'] { line-height: 2.2; }
+
+/* Urdu letters are narrow: more of them fit an em, so a line stops sooner to stay under 80. */
+:root:lang(ur) main p, :root:lang(ur) main li:not([class]), :root:lang(ur) .markdown :is(li, blockquote, dd, td) { max-inline-size: 28em; }
