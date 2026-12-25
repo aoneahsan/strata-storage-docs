@@ -1,7 +1,7 @@
 {
   "source": "projects-finalization-record/ecosystem/products.json",
-  "sourceCommit": "21ad870b",
-  "vendoredOn": "2026-12-24",
+  "sourceCommit": "1ab6a98b",
+  "vendoredOn": "2026-12-25",
   "products": [
     {
       "id": "rentparty",
@@ -17,8 +17,8 @@
     {
       "id": "lifewell",
       "name": "LifeWell",
-      "url": "https://lifewell.aoneahsan.com",
-      "docsUrl": "https://lifewell-docs.aoneahsan.com",
+      "url": "https://lifewellapp.com",
+      "docsUrl": "https://docs.lifewellapp.com",
       "platforms": [
         "web",
         "android"
