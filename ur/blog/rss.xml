@@ -43,7 +43,7 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed">جو بدلا<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/#changed" class="hash-link" aria-label="جو بدلا کا براہ راست لنک" title="جو بدلا کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>Android کی انکرپشن اب Android Keystore میں رکھی کلیدیں استعمال کرتی ہے</strong> (اندراج کے لیے AES-256-GCM، ان کے ناموں کے لیے HMAC-SHA256)، Jetpack کے متروک <code>EncryptedSharedPreferences</code> کی جگہ۔ 4.x کی لکھی ہوئی ہر ویلیو پہلی بار پڑھے جانے پر نئی فائل میں جاتی ہے؛ پرانی کاپی تبھی ہٹتی ہے جب نئی ڈسک پر آ چکی ہو۔ Gradle کا متروک ہونے والا نوٹ اب نہیں آتا۔ آپ کا اپنا نیٹو کوڈ پرانی فائل براہِ راست کھولتا ہے تو وہ ویلیوز اب Strata کے ذریعے پڑھیں۔</li>
+<li class=""><strong>Android کی انکرپشن اب Android Keystore میں رکھی کلیدیں استعمال کرتی ہے</strong> (اندراج کے لیے AES-256-GCM، ان کے ناموں کے لیے HMAC-SHA256)،‏ Jetpack کے متروک <code>EncryptedSharedPreferences</code> کی جگہ۔ 4.x کی لکھی ہوئی ہر ویلیو پہلی بار پڑھے جانے پر نئی فائل میں جاتی ہے؛ پرانی کاپی تبھی ہٹتی ہے جب نئی ڈسک پر آ چکی ہو۔ Gradle کا متروک ہونے والا نوٹ اب نہیں آتا۔ آپ کا اپنا نیٹو کوڈ پرانی فائل براہِ راست کھولتا ہے تو وہ ویلیوز اب Strata کے ذریعے پڑھیں۔</li>
 <li class="">نیٹو ایررز کے پیغام میں اب ان کی وجہ بھی ہوتی ہے۔</li>
 <li class="">ڈویلپمنٹ ڈیپنڈنسیز اور ڈیمو ایپ موجودہ ریلیزز پر ہیں۔</li>
 </ul>
@@ -67,7 +67,7 @@
             <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Strata Storage 4.0.1 میں Capacitor 9 ایپس کے لیے ڈویلپمنٹ اور Android ڈیمو کے ٹولز تازہ کیے گئے، جبکہ اسٹوریج API اور ڈیٹا کے فارمیٹس ویسے ہی ہیں۔]]></description>
             <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-401">Strata Storage 4.0.1 میں کیا بدلا؟<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-4-0-1/#what-changed-in-strata-storage-401" class="hash-link" aria-label="Strata Storage 4.0.1 میں کیا بدلا؟ کا براہ راست لنک" title="Strata Storage 4.0.1 میں کیا بدلا؟ کا براہ راست لنک" translate="no">​</a></h2>
-<p>Strata Storage 4.0.1 میں Capacitor 9 ایپس کے لیے ڈویلپمنٹ اور Android ڈیمو کے ٹولز تازہ کیے گئے، جبکہ اسٹوریج API اور ڈیٹا کے فارمیٹس ویسے ہی ہیں۔ Android Gradle Plugin اب 9.5.3، Gradle 9.9.3، Google Services 4.6.0 اور AndroidX WebKit 1.18.0 پر ہے۔</p>
+<p>Strata Storage 4.0.1 میں Capacitor 9 ایپس کے لیے ڈویلپمنٹ اور Android ڈیمو کے ٹولز تازہ کیے گئے، جبکہ اسٹوریج API اور ڈیٹا کے فارمیٹس ویسے ہی ہیں۔ Android Gradle Plugin اب 9.5.3،‏ Gradle 9.9.3،‏ Google Services 4.6.0 اور AndroidX WebKit 1.18.0 پر ہے۔</p>
 <!-- -->
 <p>Android لائبریری کا بلڈ اب lint کے ایررز پر ناکام ہوتا ہے۔ ڈیمو کی ریلیز ریسورسز گھٹاتی ہے تاکہ اس کی lint رپورٹ مکمل ہو۔ رن ٹائم ڈیپنڈنسیز اب بھی صفر ہیں۔ Capacitor 9 کی peer حد نہیں بدلی۔ آپ کی ایپ Capacitor 8 استعمال کرتی ہے تو وہ 3.x پر رہ سکتی ہے، مگر اس کی نئی ریلیز نہیں آئے گی۔</p>
 <p>Capacitor 9 والی ایپ کو یوں اپ گریڈ کریں:</p>
@@ -165,7 +165,7 @@
 <ul>
 <li class=""><strong><code>npx strata-storage</code> CLI، <code>scripts/</code> سے <code>bin/</code> میں منتقل ہوا۔</strong> کمانڈ وہی ہے۔</li>
 <li class=""><strong>Android:</strong> متبادل <code>compileSdkVersion</code> اور <code>targetSdkVersion</code> (جو تبھی استعمال ہوتے ہیں جب آپ کی ایپ انہیں سیٹ نہ کرے) اب 36 ہیں۔ آپ کی ایپ کی اپنی ویلیوز اب بھی ترجیح رکھتی ہیں۔</li>
-<li class=""><strong>بلڈ اور جانچیں:</strong> اپنے بلڈ اسکرپٹ کی جگہ <code>tsc</code> + <code>tsc-alias</code> ہیں، اور <code>yarn gates</code> میں typecheck، lint، build اور بنے ہوئے <code>dist/</code> پر Vitest کے ٹیسٹ چلتے ہیں (اسٹوریج کی کیز پہچاننے کی جانچ اور README میں ورژن کی سطر)۔</li>
+<li class=""><strong>بلڈ اور جانچیں:</strong> اپنے بلڈ اسکرپٹ کی جگہ <code>tsc</code> + <code>tsc-alias</code> ہیں، اور <code>yarn gates</code> میں typecheck،‏ lint،‏ build اور بنے ہوئے <code>dist/</code> پر Vitest کے ٹیسٹ چلتے ہیں (اسٹوریج کی کیز پہچاننے کی جانچ اور README میں ورژن کی سطر)۔</li>
 </ul>
 <p>پوری تاریخ: <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a>۔ انسٹال: <code>yarn add strata-storage@3.1.2</code>۔</p>
 <p><a class="" href="https://stratastorage-docs.aoneahsan.com/ur/installation/">انسٹالیشن کے صفحے</a> پر پیکیج اور اختیاری Capacitor اڈاپٹرز انسٹال کرنے کے موجودہ قدم ہیں۔</p>]]></content:encoded>
@@ -256,7 +256,7 @@
 <p>🔴 <strong>ایک ہی اوریجن پر دو ایپس، جن میں سے ایک ابھی 2.x پر ہے:</strong> اپ گریڈ کی ہوئی ایپ پر <code>migrateLegacyKeys: false</code> رکھیں، تاکہ وہ ایسی کیز منتقل نہ کرے جو دوسری ایپ اب بھی پڑھتی ہے۔ بہتر یہ ہے کہ ہر ایپ کو <code>namespace</code> دیں؛ وہ اس ریلیز سے پہلے بھی آپس میں ٹکرا رہی تھیں۔</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed">درستیاں<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-3-0-0/#fixed" class="hash-link" aria-label="درستیاں کا براہ راست لنک" title="درستیاں کا براہ راست لنک" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>چلتا ہوا ٹائمر اب Node کے پروسیس کو زندہ نہیں رکھتا۔</strong> <code>setInterval</code> event loop کو کھلا رکھتا ہے، اس لیے انسٹنس بنانے والا چھوٹا اسکرپٹ (بلڈ کا قدم، CLI، SSR کی تیاری) <code>close()</code> کال کیے بغیر ختم نہیں ہوتا تھا۔ پیمائش: ایک <code>set</code>/<code>get</code> کرنے والا اسکرپٹ 120s پر بند کیے جانے تک اٹکا رہا، اور اب فوراً ختم ہو جاتا ہے۔ تینوں ٹائمرز (اڈاپٹر کا TTL، تمام اڈاپٹرز کی صفائی، خودکار بیک اپ) پر اب <code>unref</code> لگتا ہے؛ براؤزرز میں اس کا کوئی اثر نہیں۔</li>
+<li class=""><strong>چلتا ہوا ٹائمر اب Node کے پروسیس کو زندہ نہیں رکھتا۔</strong> <code>setInterval</code> event loop کو کھلا رکھتا ہے، اس لیے انسٹنس بنانے والا چھوٹا اسکرپٹ (بلڈ کا قدم، CLI،‏ SSR کی تیاری) <code>close()</code> کال کیے بغیر ختم نہیں ہوتا تھا۔ پیمائش: ایک <code>set</code>/<code>get</code> کرنے والا اسکرپٹ 120s پر بند کیے جانے تک اٹکا رہا، اور اب فوراً ختم ہو جاتا ہے۔ تینوں ٹائمرز (اڈاپٹر کا TTL، تمام اڈاپٹرز کی صفائی، خودکار بیک اپ) پر اب <code>unref</code> لگتا ہے؛ براؤزرز میں اس کا کوئی اثر نہیں۔</li>
 </ul>
 <p>پوری تاریخ: <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a>۔ انسٹال: <code>yarn add strata-storage@3.0.0</code>۔</p>
 <p>اپ ڈیٹ سے پہلے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/configuration/#key-prefix">کی کا سابقہ اور 3.0.0 کی مائیگریشن</a> پڑھیں: اس میں ہے کہ پرانی کی کب منتقل ہوتی ہے اور <code>keyPrefix: false</code> سے اصل کی کیسے برقرار رکھی جائے۔</p>]]></content:encoded>
