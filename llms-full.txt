@@ -26031,7 +26031,7 @@ Slack messages copied into Firebase you own. Browser extension Visit SlackVault 
 - SMS App
 SMS jobs sent through your own SIM, released from a web dashboard. Android, Web Visit SMS App (opens in a new tab) Details about SMS App
 
-Checked on 24 December 2026.
+Checked on 25 December 2026.
 
 ---
 
