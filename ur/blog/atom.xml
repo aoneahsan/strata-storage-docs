@@ -23,7 +23,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
 <p>ریلیز کی تفصیل کے لیے <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">تبدیلیوں کا پورا ریکارڈ</a> پڑھیں۔</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage ٹیم</name>
         </author>
     </entry>
     <entry>
@@ -62,7 +62,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
 <p>ریلیز کی تفصیل کے لیے <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">تبدیلیوں کا پورا ریکارڈ</a> پڑھیں۔</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage ٹیم</name>
         </author>
     </entry>
     <entry>
@@ -80,7 +80,7 @@
 <p>ریلیز کی تفصیل کے لیے <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">تبدیلیوں کا پورا ریکارڈ</a> پڑھیں۔</p>
 <p>Capacitor 9 کے اپنے سیٹ اپ کے لیے پہلے <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">Capacitor گائیڈ</a> پر چلیں، پھر <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">ڈیوائس پر جانچ</a> کی گائیڈ پر۔</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage ٹیم</name>
         </author>
     </entry>
     <entry>
@@ -94,7 +94,7 @@
 <p>Android پلگ اِن اب آپ کی ایپ کو اپنے R8 اصول ساتھ دیتا ہے، اور API 37 پر کمپائل ہوتا ہے۔ آپ کی ایپ ابھی Capacitor 8 پر ہے تو اس کے لیے آخری ورژن 3.1.7 ہے۔ نئی درستیاں صرف تازہ ترین میجر ورژن میں آتی ہیں۔</p>
 <p>یہ تحریر 24 دسمبر 2026 کو تبدیلیوں کے ریکارڈ سے لکھی گئی۔ موجودہ ورژن کے لیے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a> دیکھیں۔</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage ٹیم</name>
         </author>
     </entry>
     <entry>
@@ -107,7 +107,7 @@
 <!-- -->
 <p>یہ تحریر 24 دسمبر 2026 کو تبدیلیوں کے ریکارڈ سے لکھی گئی۔ موجودہ ورژن کے لیے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a> دیکھیں۔</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage ٹیم</name>
         </author>
     </entry>
     <entry>
@@ -121,7 +121,7 @@
 <p><code>Strata</code> اب یہ تینوں مینیجر <code>initialize()</code> کے دوران لوڈ کرتا ہے، اور وہ بھی صرف تب جب آپ کی کنفیگریشن وہ خصوصیت آن کرے۔ منیفائی ہو کر یہ تقریباً 11 kB کوڈ ہے۔ پیکیج استعمال کرنے والی ایک ایپ میں پہلا لوڈ gzip کے بعد 3.3 kB کم ہوا۔ API اور رن ٹائم کا رویہ نہیں بدلا، اور تینوں مینیجر اب بھی ایکسپورٹ ہوتے ہیں۔</p>
 <p>یہ تحریر 24 دسمبر 2026 کو تبدیلیوں کے ریکارڈ سے لکھی گئی۔ موجودہ ورژن کے لیے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a> دیکھیں۔</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage ٹیم</name>
         </author>
     </entry>
     <entry>
@@ -135,7 +135,7 @@
 <p>README میں Node والی سطر درست کر دی گئی: آپ کے پراجیکٹ کو <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/installation/">Node 24.13 یا نیا</a> چاہیے۔ ہم پیکیج جس Node ورژن سے بلڈ کرتے ہیں وہ الگ نمبر ہے، اور پرانا جملہ دونوں کو ملا دیتا تھا۔ بلڈ، lint اور ٹیسٹ کے ٹولز اپنے تازہ ترین مستحکم ورژنز پر آ گئے۔</p>
 <p>یہ تحریر 24 دسمبر 2026 کو تبدیلیوں کے ریکارڈ سے لکھی گئی۔ موجودہ ورژن کے لیے <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/reference/changelog/">تبدیلیوں کا ریکارڈ</a> دیکھیں۔</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage ٹیم</name>
         </author>
     </entry>
     <entry>

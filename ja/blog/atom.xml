@@ -23,7 +23,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
 <p>リリースの記録は、<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完全な変更履歴</a>をご覧ください。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage チーム</name>
         </author>
     </entry>
     <entry>
@@ -62,7 +62,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
 <p>リリースの記録は、<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完全な変更履歴</a>をご覧ください。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage チーム</name>
         </author>
     </entry>
     <entry>
@@ -80,7 +80,7 @@
 <p>リリースの記録は、<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完全な変更履歴</a>をご覧ください。</p>
 <p>Capacitor 9 の準備そのものは、<a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">Capacitor ガイド</a>、続いて<a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">実機での検証</a>に沿って進めてください。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage チーム</name>
         </author>
     </entry>
     <entry>
@@ -94,7 +94,7 @@
 <p>Android のプラグインは、自分の R8 ルールをアプリに提供し、API 37 でコンパイルするようになりました。アプリがまだ Capacitor 8 なら、使える最後のバージョンは 3.1.7 です。新しい修正が入るのは、最新のメジャーバージョンだけです。</p>
 <p>変更履歴をもとに、2026 年 12 月 24 日に書きました。今のバージョンは<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>をご覧ください。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage チーム</name>
         </author>
     </entry>
     <entry>
@@ -107,7 +107,7 @@
 <!-- -->
 <p>変更履歴をもとに、2026 年 12 月 24 日に書きました。今のバージョンは<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>をご覧ください。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage チーム</name>
         </author>
     </entry>
     <entry>
@@ -121,7 +121,7 @@
 <p><code>Strata</code> は、この 3 つのマネージャーを <code>initialize()</code> の間に、設定でその機能をオンにしているときだけ読み込むようになりました。圧縮（minify）後のコードで約 11 kB の分です。このパッケージを使うあるアプリでは、最初の読み込みが gzip 後で 3.3 kB 減りました。API と実行時の動作は変わらず、3 つのマネージャーはこれまでどおりエクスポートされています。</p>
 <p>変更履歴をもとに、2026 年 12 月 24 日に書きました。今のバージョンは<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>をご覧ください。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage チーム</name>
         </author>
     </entry>
     <entry>
@@ -135,7 +135,7 @@
 <p>README の Node の行を直しました。プロジェクトに必要なのは <a class="" href="https://stratastorage-docs.aoneahsan.com/ja/installation/">Node 24.13 以降</a>です。パッケージのビルドに使う Node のバージョンは別の数字で、以前の文では 2 つが混ざっていました。ビルド、lint、テストのツールは、最新の安定版に移しました。</p>
 <p>変更履歴をもとに、2026 年 12 月 24 日に書きました。今のバージョンは<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/reference/changelog/">変更履歴</a>をご覧ください。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage チーム</name>
         </author>
     </entry>
     <entry>

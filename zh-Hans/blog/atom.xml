@@ -23,7 +23,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
 <p>版本记录请看<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完整的更新日志</a>。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage 团队</name>
         </author>
     </entry>
     <entry>
@@ -62,7 +62,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
 <p>版本记录请看<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完整的更新日志</a>。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage 团队</name>
         </author>
     </entry>
     <entry>
@@ -80,7 +80,7 @@
 <p>版本记录请看<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完整的更新日志</a>。</p>
 <p>Capacitor 9 本身的设置，请先看 <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">Capacitor 指南</a>，再做<a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">真机验证</a>。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage 团队</name>
         </author>
     </entry>
     <entry>
@@ -94,7 +94,7 @@
 <p>Android 插件现在会向你的应用提供自己的 R8 规则，并以 API 37 编译。如果你的应用还在使用 Capacitor 8，适用于它的最后一个版本是 3.1.7。新的修复只进入最新的主版本。</p>
 <p>2026 年 12 月 24 日根据更新日志撰写。当前版本请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage 团队</name>
         </author>
     </entry>
     <entry>
@@ -107,7 +107,7 @@
 <!-- -->
 <p>2026 年 12 月 24 日根据更新日志撰写。当前版本请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage 团队</name>
         </author>
     </entry>
     <entry>
@@ -121,7 +121,7 @@
 <p><code>Strata</code> 现在在 <code>initialize()</code> 期间才加载这三个管理器，而且只在你的配置开启了相应功能时加载。这部分代码压缩后约 11 kB。在一个使用这个包的应用中，首次加载减少了 3.3 kB（gzip 后）。API 和运行时行为没有变化，三个管理器仍然导出。</p>
 <p>2026 年 12 月 24 日根据更新日志撰写。当前版本请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage 团队</name>
         </author>
     </entry>
     <entry>
@@ -135,7 +135,7 @@
 <p>README 中关于 Node 的那一行已更正：你的项目需要 <a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/installation/">Node 24.13 或更高版本</a>。我们构建这个包所用的 Node 版本是另一个数字，以前那句话把两者混在了一起。构建、lint 和测试工具都升到了最新稳定版。</p>
 <p>2026 年 12 月 24 日根据更新日志撰写。当前版本请看<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/reference/changelog/">更新日志</a>。</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Strata Storage 团队</name>
         </author>
     </entry>
     <entry>

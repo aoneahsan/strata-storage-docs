@@ -23,7 +23,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
 <p>سجل الإصدار في <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">سجل التغييرات الكامل</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>فريق Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -62,7 +62,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
 <p>سجل الإصدار في <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">سجل التغييرات الكامل</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>فريق Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -80,7 +80,7 @@
 <p>سجل الإصدار في <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">سجل التغييرات الكامل</a>.</p>
 <p>لإعداد Capacitor 9 نفسه، يُتبع <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">دليل Capacitor</a> ثم <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">التحقق على الجهاز</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>فريق Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -94,7 +94,7 @@
 <p>تقدم إضافة Android الآن قواعد R8 الخاصة بها للتطبيق، وتُصرَّف على API 37. وإذا كان التطبيق لا يزال على Capacitor 8، فآخر إصدار له هو 3.1.7. ولا تذهب الإصلاحات الجديدة إلا إلى أحدث إصدار رئيسي.</p>
 <p>كُتب في 24 ديسمبر 2026 من سجل التغييرات. الإصدار الحالي في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>فريق Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -107,7 +107,7 @@
 <!-- -->
 <p>كُتب في 24 ديسمبر 2026 من سجل التغييرات. الإصدار الحالي في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>فريق Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -121,7 +121,7 @@
 <p>تحمّل <code>Strata</code> الآن هذه المديرات الثلاثة أثناء <code>initialize()</code>، وفقط عندما تفعّل الإعدادات الميزة. وهذا نحو 11 kB من الشيفرة المصغّرة. وفي أحد التطبيقات التي تستخدم الحزمة، انخفض التحميل الأول بمقدار 3.3 kB بعد gzip. والواجهة والسلوك وقت التشغيل بلا تغيير، ولا تزال المديرات الثلاثة كلها مصدَّرة.</p>
 <p>كُتب في 24 ديسمبر 2026 من سجل التغييرات. الإصدار الحالي في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>فريق Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -135,7 +135,7 @@
 <p>صُحّح سطر Node في README: يحتاج المشروع إلى <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/installation/">Node 24.13 أو أحدث</a>. أما إصدار Node الذي نبني به الحزمة فرقم آخر، وكانت الجملة القديمة تخلط بين الاثنين. وانتقلت أدوات البناء وlint والاختبار إلى أحدث إصداراتها المستقرة.</p>
 <p>كُتب في 24 ديسمبر 2026 من سجل التغييرات. الإصدار الحالي في <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/reference/changelog/">سجل التغييرات</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>فريق Strata Storage</name>
         </author>
     </entry>
     <entry>

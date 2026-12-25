@@ -23,7 +23,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
 <p>Lisez le <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">journal complet</a> pour le détail de la version.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Équipe Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -62,7 +62,7 @@
 <div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.0</span><br></div></code></pre></div></div></div>
 <p>Lisez le <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">journal complet</a> pour le détail de la version.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Équipe Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -80,7 +80,7 @@
 <p>Lisez le <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">journal complet</a> pour le détail de la version.</p>
 <p>Pour la mise en place de Capacitor 9, suivez le <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/capacitor/" target="_blank" rel="noopener noreferrer" class="">guide Capacitor</a>, puis la <a href="https://stratastorage-docs.aoneahsan.com/guides/platforms/device-verification/" target="_blank" rel="noopener noreferrer" class="">vérification sur appareil</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Équipe Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -94,7 +94,7 @@
 <p>Le plugin Android fournit maintenant ses propres règles R8 à votre application et se compile avec l’API 37. Si votre application est encore sur Capacitor 8, sa dernière version est 3.1.7. Les nouvelles corrections ne vont que dans la version majeure la plus récente.</p>
 <p>Écrit le 24 décembre 2026 d’après le journal des modifications. Pour la version actuelle, voir le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Équipe Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -107,7 +107,7 @@
 <!-- -->
 <p>Écrit le 24 décembre 2026 d’après le journal des modifications. Pour la version actuelle, voir le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Équipe Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -121,7 +121,7 @@
 <p><code>Strata</code> charge maintenant ces trois gestionnaires pendant <code>initialize()</code>, et seulement quand votre configuration active la fonctionnalité. Cela représente environ 11&nbsp;ko de code minifié. Dans une application qui utilise le paquet, le premier chargement a baissé de 3,3&nbsp;ko avec gzip. L’API et le comportement à l’exécution ne changent pas, et les trois gestionnaires sont toujours exportés.</p>
 <p>Écrit le 24 décembre 2026 d’après le journal des modifications. Pour la version actuelle, voir le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Équipe Strata Storage</name>
         </author>
     </entry>
     <entry>
@@ -135,7 +135,7 @@
 <p>La ligne du README sur Node est corrigée : votre projet demande <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/installation/">Node 24.13 ou plus récent</a>. La version de Node avec laquelle nous compilons le paquet est un autre nombre, et l’ancienne phrase mélangeait les deux. Les outils de compilation, de lint et de test sont passés à leurs dernières versions stables.</p>
 <p>Écrit le 24 décembre 2026 d’après le journal des modifications. Pour la version actuelle, voir le <a class="" href="https://stratastorage-docs.aoneahsan.com/fr/reference/changelog/">journal</a>.</p>]]></content>
         <author>
-            <name>Strata Storage team</name>
+            <name>Équipe Strata Storage</name>
         </author>
     </entry>
     <entry>

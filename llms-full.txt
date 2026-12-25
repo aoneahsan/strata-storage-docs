@@ -573,6 +573,7 @@ Cookies written by JavaScript cannot be `HttpOnly`, so do not store session secr
 
 - [Storage adapters](../README.md)
 - [Configuration](../../../configuration.md)
+- [User Authentication Example](../../../examples/user-auth.md)
 
 
 ================================================================================
@@ -631,6 +632,7 @@ IndexedDB quotas and persistent-storage decisions are browser controlled. Applic
 
 - [Storage adapters](../README.md)
 - [Query guide](../../../guides/features/queries.md)
+- [Multi-Storage Examples](../../../examples/multi-storage.md)
 
 
 ================================================================================
@@ -3884,6 +3886,7 @@ try {
 
 - [Encryption Guide](../../guides/features/encryption.md)
 - [Error Types](../core/errors.md)
+- [Advanced Encryption Examples](../../examples/advanced/encryption.md)
 
 
 ================================================================================
@@ -4249,6 +4252,8 @@ manager.register({
 - [Query API](./query.md)
 - [Encryption API](./encryption.md)
 - [TTL API](./ttl.md)
+- [Migrations Guide](../../guides/features/migrations.md)
+- [Migration Examples](../../examples/migrations.md)
 
 
 ================================================================================
@@ -12129,6 +12134,7 @@ const results = await storage.query({
 
 - [API Reference - Encryption](../../api/features/encryption.md)
 - [Secure Storage Adapter](../../api/adapters/capacitor/secure.md)
+- [Advanced Encryption Examples](../../examples/advanced/encryption.md)
 
 
 ================================================================================
@@ -12490,6 +12496,7 @@ if (record) {
 
 - [API Reference - Migrations](../../api/features/migration.md)
 - [Configuration Guide](../../configuration.md)
+- [Migration Examples](../../examples/migrations.md)
 
 
 ================================================================================
@@ -12906,6 +12913,7 @@ class CachedQuery {
 
 - [API Reference - Query](../../api/features/query.md)
 - [Storage Adapters](../../api/adapters/README.md)
+- [Measure storage work](../../examples/performance.md)
 
 
 ================================================================================
@@ -12967,6 +12975,8 @@ const storage = defineStorage({
 
 - [Sync API reference](../../api/features/sync.md)
 - [Web platform guide](../platforms/web.md)
+- [Local shopping cart](../../examples/shopping-cart.md)
+- [React Hooks Examples](../../examples/react-hooks.md)
 
 
 ================================================================================
@@ -13100,6 +13110,7 @@ The package is client-side key-value storage. It does not provide a shared serve
 
 - [TTL guide](../features/ttl.md)
 - [Cache adapter](../../api/adapters/web/cache.md)
+- [Measure storage work](../../examples/performance.md)
 
 
 ================================================================================
@@ -13151,6 +13162,8 @@ A Capacitor app can select `secure` for a sensitive local value after calling `r
 
 - [TTL guide](../features/ttl.md)
 - [Sync guide](../features/sync.md)
+- [User Authentication Example](../../examples/user-auth.md)
+- [Local shopping cart](../../examples/shopping-cart.md)
 
 
 ================================================================================
@@ -13282,6 +13295,7 @@ Use the [device verification guide](./device-verification.md) on both iOS and An
 - [Android guide](./android.md)
 - [iOS guide](./ios.md)
 - [Web guide](./web.md)
+- [Multi-Storage Examples](../../examples/multi-storage.md)
 
 
 ================================================================================
@@ -17193,8 +17207,10 @@ Cookies written by JavaScript cannot be HttpOnly , so do not store session secre
 
 - Configuration
 
+- User Authentication Example
+
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -17270,8 +17286,10 @@ IndexedDB quotas and persistent-storage decisions are browser controlled. Applic
 
 - Query guide
 
+- Multi-Storage Examples
+
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -21552,8 +21570,10 @@ console.error('Encryption error:', error.message);
 
 - Error Types
 
+- Advanced Encryption Examples
+
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -22109,8 +22129,12 @@ await a.remove(newKey);
 
 - TTL API
 
+- Migrations Guide
+
+- Migration Examples
+
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -33127,8 +33151,10 @@ encryptionPassword: password
 
 - Secure Storage Adapter
 
+- Advanced Encryption Examples
+
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -33674,8 +33700,10 @@ updated: Date.now(),
 
 - Configuration Guide
 
+- Migration Examples
+
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -34288,8 +34316,10 @@ return results;
 
 - Storage Adapters
 
+- Measure storage work
+
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -34369,8 +34399,12 @@ sync accepts enabled , storages and conflictResolution ( 'latest' , 'merge' , or
 
 - Web platform guide
 
+- Local shopping cart
+
+- React Hooks Examples
+
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -34539,8 +34573,10 @@ The package is client-side key-value storage. It does not provide a shared serve
 
 - Cache adapter
 
+- Measure storage work
+
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -34604,8 +34640,12 @@ A Capacitor app can select secure for a sensitive local value after calling regi
 
 - Sync guide
 
+- User Authentication Example
+
+- Local shopping cart
+
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -34754,8 +34794,10 @@ Use the device verification guide on both iOS and Android. A browser test exerci
 
 - Web guide
 
+- Multi-Storage Examples
+
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
