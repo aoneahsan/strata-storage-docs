@@ -5,3 +5,6 @@
 @font-face { font-family: 'Docs Latin'; font-weight: 600 900; src: local('Segoe UI Bold'), local('Roboto Bold'), local('Helvetica Neue Bold'), local('Arial Bold'), local('Noto Sans Bold'), local('Liberation Sans Bold'), local('DejaVu Sans Bold'); unicode-range: U+21-7E, U+A1-2FF; }
 :root { --ifm-font-family-base: 'Docs Latin', 'Noto Nastaliq Urdu Variable', serif; --ifm-line-height-base: 2.2; --ifm-heading-line-height: 2; --ifm-leading: 1rem; }
 .menu__link { line-height: 2; padding-block: .1rem; }
+
+/* The author's line on a release post cuts off after one line, and this face stands taller than its own size. */
+[class*='authorTitle'] { line-height: 2.2; }
