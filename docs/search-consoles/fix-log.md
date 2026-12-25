@@ -165,3 +165,11 @@ curl -s https://stratastorage-docs.aoneahsan.com/sitemap.xml | grep -c '/tags/' 
 - LifeWell's links go to `lifewellapp.com`; our own domains come from the product roster.
 - The React examples page is under 300 KB in every language: brackets no longer repeat the text colour.
 - Live gates on gh-pages `c32b6a35`: SEO and AEO pass, 1,460 of 1,460 pages, Lighthouse included.
+
+### 2026-12-25 · seo-submit · docs
+
+- IndexNow: 176 new or changed addresses in groups of 100, 200
+- Google sitemap: sc-domain:aoneahsan.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
+- Live gates on gh-pages `00335156` before this submission: SEO and AEO pass, 1,460 of 1,460 pages, Lighthouse included.
