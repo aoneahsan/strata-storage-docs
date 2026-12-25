@@ -2,7 +2,9 @@
  * The step after `docusaurus build`, which builds each language on its own:
  * - one `/sitemap.xml` for every language, each page listing the others (`hreflang`), instead of a file per language;
  * - files that belong to the site's root (CNAME, robots.txt, llms.txt, key files) are taken out of the language folders;
- * - `/sw.js`, one worker for the whole site, named after everything the build wrote. It caches nothing.
+ * - `/sw.mjs`, one worker for the whole site, named after everything the build wrote. It caches nothing. Cloudflare keeps
+ *   `.js` files for hours and leaves `.mjs` alone, so an open tab sees a release at once. `/sw.js` is the same worker for
+ *   tabs that registered it before 2026-12-25.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -12,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const build = path.join(siteDir, 'build');
 const SOURCE_LOCALE = 'en';
+const WORKERS = ['sw.mjs', 'sw.js'];
 /** The other languages this build holds: each is a folder with a sitemap of its own. */
 const others = readdirSync(build).filter((name) => existsSync(path.join(build, name, 'sitemap.xml')));
 
@@ -48,15 +51,16 @@ function writeWorker(): void {
   const revision = createHash('sha256');
   for (const name of (readdirSync(build, { recursive: true }) as string[]).sort()) {
     const file = path.join(build, name);
-    if (name === 'sw.js' || !statSync(file).isFile()) continue;
+    if (WORKERS.includes(name) || !statSync(file).isFile()) continue;
     revision.update(name);
     revision.update(readFileSync(file));
   }
-  writeFileSync(path.join(build, 'sw.js'), `/* Strata Storage docs ${version}; build ${revision.digest('hex')} */\n` +
+  const worker = `/* Strata Storage docs ${version}; build ${revision.digest('hex')} */\n` +
     `self.addEventListener('install', () => self.skipWaiting());\n` +
     `self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));\n` +
     `self.addEventListener('message', (event) => { if (event.data?.type === 'SKIP_WAITING') self.skipWaiting(); });\n` +
-    `self.addEventListener('fetch', (event) => { if (event.request.mode === 'navigate') event.respondWith(fetch(event.request, { cache: 'no-store' })); });\n`);
+    `self.addEventListener('fetch', (event) => { if (event.request.mode === 'navigate') event.respondWith(fetch(event.request, { cache: 'no-store' })); });\n`;
+  for (const name of WORKERS) writeFileSync(path.join(build, name), worker);
 }
 
 joinSitemaps();

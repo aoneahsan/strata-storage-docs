@@ -135,7 +135,7 @@ function DocsReleaseGate() {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('controllerchange', controllerChanged);
       window.requestAnimationFrame(() => {
-        void navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((registration) => {
+        void navigator.serviceWorker.register('/sw.mjs', { updateViaCache: 'none' }).then((registration) => {
           worker.current = registration;
           void checkWorker(true);
         }).catch(() => { /* Layer 2 still works. */ });
