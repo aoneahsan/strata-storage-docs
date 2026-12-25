@@ -1,4 +1,4 @@
-/* Strata Storage docs 2.8.5; build 70e29f9dfa5a6048773acc5e2b721e9870ebeb0061db0e6593a52a6a67fba5b0 */
+/* Strata Storage docs 2.8.5; build 841a662297f5440f2106065a46c61b96954187a6e70793c76d88284ac67ebe05 */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 self.addEventListener('message', (event) => { if (event.data?.type === 'SKIP_WAITING') self.skipWaiting(); });
