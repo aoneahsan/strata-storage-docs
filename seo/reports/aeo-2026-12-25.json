@@ -5,8 +5,8 @@
  "runs": {
   "docs-live": {
    "verdict": "GATE AEO: PASS (0 open, 0 waived, 0 not run, 3 waiting on consoles)",
-   "pages": 500,
-   "of": 1450,
+   "pages": 1460,
+   "of": 1460,
    "results": [
     {
      "id": "AEO-01",
