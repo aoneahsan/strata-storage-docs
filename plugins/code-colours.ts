@@ -29,7 +29,7 @@ const light = recolour(github, READABLE);
 
 /**
  * GitHub's light theme with every colour readable (WCAG 1.4.3). The rule that gives punctuation the text colour is left
- * out: the text already has it, and repeating it on every bracket put 27 KB on the longest code page.
+ * out: the text already has it, and repeating it on every bracket put 18 KB on the longest code page.
  */
 export const lightCode: PrismTheme = {...light, styles: light.styles.filter(({style}) => style.color !== light.plain.color)};
 /** Dracula with its comments, the one colour under 4.5:1 on its background, lifted from 3.0 to 5.1. */
