@@ -49,3 +49,4 @@ JavaScript से लिखी cookie `HttpOnly` नहीं हो सकत�
 
 - [स्टोरेज अडैप्टर](../README.md)
 - [कॉन्फ़िगरेशन](../../../configuration.md)
+- [यूज़र के साइन इन का उदाहरण](../../../examples/user-auth.md)

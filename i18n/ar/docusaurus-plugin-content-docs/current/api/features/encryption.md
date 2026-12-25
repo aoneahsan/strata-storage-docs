@@ -199,3 +199,4 @@ try {
 
 - [دليل التشفير](../../guides/features/encryption.md)
 - [أنواع الأخطاء](../core/errors.md)
+- [أمثلة تشفير متقدمة](../../examples/advanced/encryption.md)

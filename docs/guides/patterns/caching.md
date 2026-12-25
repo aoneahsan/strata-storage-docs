@@ -67,3 +67,4 @@ The package is client-side key-value storage. It does not provide a shared serve
 
 - [TTL guide](../features/ttl.md)
 - [Cache adapter](../../api/adapters/web/cache.md)
+- [Measure storage work](../../examples/performance.md)

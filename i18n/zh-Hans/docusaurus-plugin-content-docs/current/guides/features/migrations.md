@@ -356,3 +356,4 @@ if (record) {
 
 - [API 参考 - 迁移](../../api/features/migration.md)
 - [配置指南](../../configuration.md)
+- [迁移示例](../../examples/migrations.md)

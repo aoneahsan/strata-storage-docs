@@ -402,3 +402,4 @@ class CachedQuery {
 
 - [API रेफ़रेंस - क्वेरी](../../api/features/query.md)
 - [स्टोरेज अडैप्टर](../../api/adapters/README.md)
+- [स्टोरेज के काम को मापना](../../examples/performance.md)

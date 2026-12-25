@@ -67,3 +67,4 @@ await cache.set('api:/items', { items: ['one', 'two'] }, {
 
 - [TTL گائیڈ](../features/ttl.md)
 - [Cache اڈاپٹر](../../api/adapters/web/cache.md)
+- [اسٹوریج کا کام ناپیں](../../examples/performance.md)

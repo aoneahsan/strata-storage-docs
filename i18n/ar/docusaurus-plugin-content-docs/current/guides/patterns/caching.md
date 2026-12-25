@@ -67,3 +67,4 @@ await cache.set('api:/items', { items: ['one', 'two'] }, {
 
 - [دليل TTL](../features/ttl.md)
 - [محوّل Cache](../../api/adapters/web/cache.md)
+- [قياس عمل التخزين](../../examples/performance.md)

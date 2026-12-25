@@ -356,3 +356,4 @@ if (record) {
 
 - [Referência da API: migrações](../../api/features/migration.md)
 - [Guia de configuração](../../configuration.md)
+- [Exemplos de migração](../../examples/migrations.md)

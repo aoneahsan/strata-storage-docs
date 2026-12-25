@@ -199,3 +199,4 @@ try {
 
 - [暗号化ガイド](../../guides/features/encryption.md)
 - [エラーの型](../core/errors.md)
+- [高度な暗号化のサンプル](../../examples/advanced/encryption.md)

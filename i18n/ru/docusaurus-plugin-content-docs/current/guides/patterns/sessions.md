@@ -48,3 +48,5 @@ for (const key of keys) {
 
 - [Руководство по TTL](../features/ttl.md)
 - [Руководство по синхронизации](../features/sync.md)
+- [Пример аутентификации пользователя](../../examples/user-auth.md)
+- [Локальная корзина](../../examples/shopping-cart.md)

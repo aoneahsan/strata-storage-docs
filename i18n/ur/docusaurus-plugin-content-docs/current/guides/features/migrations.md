@@ -356,3 +356,4 @@ if (record) {
 
 - [API حوالہ - مائیگریشنز](../../api/features/migration.md)
 - [کنفیگریشن گائیڈ](../../configuration.md)
+- [مائیگریشن کی مثالیں](../../examples/migrations.md)

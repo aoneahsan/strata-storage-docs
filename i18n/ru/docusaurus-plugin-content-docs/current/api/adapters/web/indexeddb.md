@@ -53,3 +53,4 @@ for (const key of draftKeys) {
 
 - [Адаптеры хранилищ](../README.md)
 - [Руководство по запросам](../../../guides/features/queries.md)
+- [Примеры с несколькими хранилищами](../../../examples/multi-storage.md)

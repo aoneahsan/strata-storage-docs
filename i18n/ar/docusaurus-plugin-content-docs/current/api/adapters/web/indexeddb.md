@@ -53,3 +53,4 @@ for (const key of draftKeys) {
 
 - [محوّلات التخزين](../README.md)
 - [دليل الاستعلام](../../../guides/features/queries.md)
+- [أمثلة تعدد أماكن التخزين](../../../examples/multi-storage.md)

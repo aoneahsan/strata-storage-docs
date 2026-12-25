@@ -199,3 +199,4 @@ try {
 
 - [Руководство по шифрованию](../../guides/features/encryption.md)
 - [Типы ошибок](../core/errors.md)
+- [Сложные примеры шифрования](../../examples/advanced/encryption.md)

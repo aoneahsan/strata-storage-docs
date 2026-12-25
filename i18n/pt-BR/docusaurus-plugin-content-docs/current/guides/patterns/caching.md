@@ -67,3 +67,4 @@ O pacote é um armazenamento de chave e valor no cliente. Ele não fornece um ca
 
 - [Guia de TTL](../features/ttl.md)
 - [Adaptador Cache](../../api/adapters/web/cache.md)
+- [Medir o trabalho de armazenamento](../../examples/performance.md)

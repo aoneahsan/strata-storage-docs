@@ -48,3 +48,5 @@ for (const key of keys) {
 
 - [TTL 指南](../features/ttl.md)
 - [同步指南](../features/sync.md)
+- [用户认证示例](../../examples/user-auth.md)
+- [本地购物车](../../examples/shopping-cart.md)

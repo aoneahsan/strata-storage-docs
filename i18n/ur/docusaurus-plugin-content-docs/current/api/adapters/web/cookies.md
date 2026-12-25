@@ -49,3 +49,4 @@ JavaScript سے لکھی cookies‏ `HttpOnly` نہیں ہو سکتیں، اس �
 
 - [اسٹوریج اڈاپٹرز](../README.md)
 - [کنفیگریشن](../../../configuration.md)
+- [صارف کی تصدیق کی مثال](../../../examples/user-auth.md)

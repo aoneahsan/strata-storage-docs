@@ -360,3 +360,5 @@ manager.register({
 - [واجهة الاستعلام](./query.md)
 - [واجهة التشفير](./encryption.md)
 - [واجهة TTL](./ttl.md)
+- [دليل الترحيل](../../guides/features/migrations.md)
+- [أمثلة الترحيل](../../examples/migrations.md)

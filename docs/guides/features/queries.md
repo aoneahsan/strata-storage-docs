@@ -413,3 +413,4 @@ class CachedQuery {
 
 - [API Reference - Query](../../api/features/query.md)
 - [Storage Adapters](../../api/adapters/README.md)
+- [Measure storage work](../../examples/performance.md)

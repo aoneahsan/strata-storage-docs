@@ -53,3 +53,4 @@ IndexedDB 的配额和是否持久存储由浏览器决定。应用可以查看 
 
 - [存储适配器](../README.md)
 - [查询指南](../../../guides/features/queries.md)
+- [多个存储的示例](../../../examples/multi-storage.md)

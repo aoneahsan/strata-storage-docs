@@ -356,3 +356,4 @@ if (record) {
 
 - [مرجع API - الترحيل](../../api/features/migration.md)
 - [دليل الإعدادات](../../configuration.md)
+- [أمثلة الترحيل](../../examples/migrations.md)

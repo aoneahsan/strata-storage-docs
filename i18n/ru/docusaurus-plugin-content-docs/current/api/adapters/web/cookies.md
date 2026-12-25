@@ -49,3 +49,4 @@ Cookie, записанные из JavaScript, не могут быть `HttpOnly
 
 - [Адаптеры хранилищ](../README.md)
 - [Конфигурация](../../../configuration.md)
+- [Пример аутентификации пользователя](../../../examples/user-auth.md)

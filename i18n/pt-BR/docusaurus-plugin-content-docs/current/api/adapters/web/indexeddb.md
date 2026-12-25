@@ -53,3 +53,4 @@ As cotas do IndexedDB e as decisões sobre armazenamento persistente são do nav
 
 - [Adaptadores de armazenamento](../README.md)
 - [Guia de consultas](../../../guides/features/queries.md)
+- [Exemplos com vários armazenamentos](../../../examples/multi-storage.md)

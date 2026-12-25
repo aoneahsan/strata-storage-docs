@@ -53,3 +53,4 @@ IndexedDB の上限と永続ストレージの判断は、ブラウザーが管�
 
 - [ストレージアダプター](../README.md)
 - [クエリガイド](../../../guides/features/queries.md)
+- [複数の保存先のサンプル](../../../examples/multi-storage.md)

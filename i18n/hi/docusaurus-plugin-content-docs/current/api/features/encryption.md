@@ -199,3 +199,4 @@ try {
 
 - [एन्क्रिप्शन गाइड](../../guides/features/encryption.md)
 - [एरर के टाइप](../core/errors.md)
+- [एन्क्रिप्शन के उन्नत उदाहरण](../../examples/advanced/encryption.md)

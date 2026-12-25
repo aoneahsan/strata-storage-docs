@@ -360,3 +360,5 @@ manager.register({
 - [Query API](./query.md)
 - [Encryption API](./encryption.md)
 - [TTL API](./ttl.md)
+- [Migrations Guide](../../guides/features/migrations.md)
+- [Migration Examples](../../examples/migrations.md)

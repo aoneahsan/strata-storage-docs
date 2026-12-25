@@ -58,3 +58,5 @@ const storage = defineStorage({
 
 - [सिंक API रेफ़रेंस](../../api/features/sync.md)
 - [वेब प्लैटफ़ॉर्म गाइड](../platforms/web.md)
+- [लोकल शॉपिंग कार्ट](../../examples/shopping-cart.md)
+- [React Hooks के उदाहरण](../../examples/react-hooks.md)

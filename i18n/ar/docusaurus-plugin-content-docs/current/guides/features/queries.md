@@ -402,3 +402,4 @@ class CachedQuery {
 
 - [مرجع API - الاستعلام](../../api/features/query.md)
 - [محوّلات التخزين](../../api/adapters/README.md)
+- [قياس عمل التخزين](../../examples/performance.md)

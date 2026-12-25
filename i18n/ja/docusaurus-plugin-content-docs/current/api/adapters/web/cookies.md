@@ -49,3 +49,4 @@ JavaScript が書いた Cookie は `HttpOnly` にできないため、このア�
 
 - [ストレージアダプター](../README.md)
 - [設定](../../../configuration.md)
+- [ユーザー認証のサンプル](../../../examples/user-auth.md)

@@ -356,3 +356,4 @@ if (record) {
 
 - [Справочник API: миграции](../../api/features/migration.md)
 - [Руководство по конфигурации](../../configuration.md)
+- [Примеры миграции](../../examples/migrations.md)

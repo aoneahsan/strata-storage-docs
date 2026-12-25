@@ -70,3 +70,4 @@ iOS और Android, दोनों पर [डिवाइस पर जाँ�
 - [Android गाइड](./android.md)
 - [iOS गाइड](./ios.md)
 - [वेब गाइड](./web.md)
+- [कई स्टोरेज के उदाहरण](../../examples/multi-storage.md)

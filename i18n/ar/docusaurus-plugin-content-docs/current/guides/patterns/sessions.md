@@ -48,3 +48,5 @@ for (const key of keys) {
 
 - [دليل TTL](../features/ttl.md)
 - [دليل المزامنة](../features/sync.md)
+- [مثال مصادقة المستخدم](../../examples/user-auth.md)
+- [عربة تسوق محلية](../../examples/shopping-cart.md)

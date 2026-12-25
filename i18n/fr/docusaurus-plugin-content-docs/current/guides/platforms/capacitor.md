@@ -70,3 +70,4 @@ Suivez le [guide de vérification sur appareil](./device-verification.md) sur iO
 - [Guide Android](./android.md)
 - [Guide iOS](./ios.md)
 - [Guide web](./web.md)
+- [Exemples avec plusieurs stockages](../../examples/multi-storage.md)

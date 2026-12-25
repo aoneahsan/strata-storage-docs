@@ -58,3 +58,5 @@ const storage = defineStorage({
 
 - [同期 API のリファレンス](../../api/features/sync.md)
 - [ウェブプラットフォームのガイド](../platforms/web.md)
+- [ローカルのショッピングカート](../../examples/shopping-cart.md)
+- [React フックのサンプル](../../examples/react-hooks.md)

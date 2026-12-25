@@ -402,3 +402,4 @@ class CachedQuery {
 
 - [API リファレンス - クエリ](../../api/features/query.md)
 - [ストレージアダプター](../../api/adapters/README.md)
+- [ストレージの処理を測る](../../examples/performance.md)

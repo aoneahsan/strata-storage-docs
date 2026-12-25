@@ -402,3 +402,4 @@ class CachedQuery {
 
 - [API 参考 - 查询](../../api/features/query.md)
 - [存储适配器](../../api/adapters/README.md)
+- [测量存储操作](../../examples/performance.md)

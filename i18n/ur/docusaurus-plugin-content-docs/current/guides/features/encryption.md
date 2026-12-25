@@ -215,3 +215,4 @@ const results = await storage.query({
 
 - [API حوالہ - انکرپشن](../../api/features/encryption.md)
 - [Secure اسٹوریج اڈاپٹر](../../api/adapters/capacitor/secure.md)
+- [انکرپشن کی ایڈوانسڈ مثالیں](../../examples/advanced/encryption.md)

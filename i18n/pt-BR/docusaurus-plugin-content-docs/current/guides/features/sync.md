@@ -58,3 +58,5 @@ const storage = defineStorage({
 
 - [Referência da API de sincronização](../../api/features/sync.md)
 - [Guia da plataforma web](../platforms/web.md)
+- [Carrinho de compras local](../../examples/shopping-cart.md)
+- [Exemplos de hooks do React](../../examples/react-hooks.md)

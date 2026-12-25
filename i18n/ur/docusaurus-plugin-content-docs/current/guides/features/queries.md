@@ -402,3 +402,4 @@ class CachedQuery {
 
 - [API حوالہ - کوئری](../../api/features/query.md)
 - [اسٹوریج اڈاپٹرز](../../api/adapters/README.md)
+- [اسٹوریج کا کام ناپیں](../../examples/performance.md)

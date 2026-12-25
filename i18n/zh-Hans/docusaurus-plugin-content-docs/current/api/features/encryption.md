@@ -199,3 +199,4 @@ try {
 
 - [加密指南](../../guides/features/encryption.md)
 - [错误类型](../core/errors.md)
+- [进阶加密示例](../../examples/advanced/encryption.md)

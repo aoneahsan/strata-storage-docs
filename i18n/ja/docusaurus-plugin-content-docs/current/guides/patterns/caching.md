@@ -67,3 +67,4 @@ await cache.set('api:/items', { items: ['one', 'two'] }, {
 
 - [TTL ガイド](../features/ttl.md)
 - [Cache アダプター](../../api/adapters/web/cache.md)
+- [ストレージの処理を測る](../../examples/performance.md)

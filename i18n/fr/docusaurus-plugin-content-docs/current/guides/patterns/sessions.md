@@ -48,3 +48,5 @@ Une application Capacitor peut choisir `secure` pour une valeur locale sensible 
 
 - [Guide du TTL](../features/ttl.md)
 - [Guide de la synchronisation](../features/sync.md)
+- [Exemple d’authentification des utilisateurs](../../examples/user-auth.md)
+- [Panier d’achat local](../../examples/shopping-cart.md)

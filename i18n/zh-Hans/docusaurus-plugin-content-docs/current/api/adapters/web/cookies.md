@@ -49,3 +49,4 @@ JavaScript 写入的 cookie 不能是 `HttpOnly`，所以不要用这个适配�
 
 - [存储适配器](../README.md)
 - [配置](../../../configuration.md)
+- [用户认证示例](../../../examples/user-auth.md)

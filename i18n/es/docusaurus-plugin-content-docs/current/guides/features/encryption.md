@@ -215,3 +215,4 @@ const results = await storage.query({
 
 - [Referencia de la API: cifrado](../../api/features/encryption.md)
 - [Adaptador de almacenamiento seguro](../../api/adapters/capacitor/secure.md)
+- [Ejemplos avanzados de cifrado](../../examples/advanced/encryption.md)

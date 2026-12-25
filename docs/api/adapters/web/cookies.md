@@ -49,3 +49,4 @@ Cookies written by JavaScript cannot be `HttpOnly`, so do not store session secr
 
 - [Storage adapters](../README.md)
 - [Configuration](../../../configuration.md)
+- [User Authentication Example](../../../examples/user-auth.md)

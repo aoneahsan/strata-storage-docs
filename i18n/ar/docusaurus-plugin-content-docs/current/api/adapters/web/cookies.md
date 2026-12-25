@@ -49,3 +49,4 @@ await storage.initialize();
 
 - [محوّلات التخزين](../README.md)
 - [الإعدادات](../../../configuration.md)
+- [مثال مصادقة المستخدم](../../../examples/user-auth.md)

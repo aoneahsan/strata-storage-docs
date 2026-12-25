@@ -58,3 +58,5 @@ const storage = defineStorage({
 
 - [سنک API کا حوالہ](../../api/features/sync.md)
 - [ویب پلیٹ فارم گائیڈ](../platforms/web.md)
+- [خریداری کی مقامی ٹوکری](../../examples/shopping-cart.md)
+- [React Hooks کی مثالیں](../../examples/react-hooks.md)

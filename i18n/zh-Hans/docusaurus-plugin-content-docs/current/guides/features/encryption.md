@@ -215,3 +215,4 @@ const results = await storage.query({
 
 - [API 参考 - 加密](../../api/features/encryption.md)
 - [Secure Storage 适配器](../../api/adapters/capacitor/secure.md)
+- [进阶加密示例](../../examples/advanced/encryption.md)

@@ -53,3 +53,4 @@ El navegador controla las cuotas de IndexedDB y las decisiones de almacenamiento
 
 - [Adaptadores de almacenamiento](../README.md)
 - [Guía de consultas](../../../guides/features/queries.md)
+- [Ejemplos con varios almacenes](../../../examples/multi-storage.md)

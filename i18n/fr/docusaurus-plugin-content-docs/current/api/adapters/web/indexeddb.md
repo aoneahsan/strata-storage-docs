@@ -53,3 +53,4 @@ Les quotas d’IndexedDB et la décision de stockage persistant appartiennent au
 
 - [Adaptateurs de stockage](../README.md)
 - [Guide des requêtes](../../../guides/features/queries.md)
+- [Exemples avec plusieurs stockages](../../../examples/multi-storage.md)

@@ -49,3 +49,4 @@ Un cookie écrit en JavaScript ne peut pas être `HttpOnly` : ne stockez donc 
 
 - [Adaptateurs de stockage](../README.md)
 - [Configuration](../../../configuration.md)
+- [Exemple d’authentification des utilisateurs](../../../examples/user-auth.md)

@@ -48,3 +48,5 @@ Capacitor ऐप `registerCapacitorAdapters(storage)` कॉल करने क
 
 - [TTL गाइड](../features/ttl.md)
 - [सिंक गाइड](../features/sync.md)
+- [यूज़र के साइन इन का उदाहरण](../../examples/user-auth.md)
+- [लोकल शॉपिंग कार्ट](../../examples/shopping-cart.md)

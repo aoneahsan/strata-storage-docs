@@ -48,3 +48,5 @@ A Capacitor app can select `secure` for a sensitive local value after calling `r
 
 - [TTL guide](../features/ttl.md)
 - [Sync guide](../features/sync.md)
+- [User Authentication Example](../../examples/user-auth.md)
+- [Local shopping cart](../../examples/shopping-cart.md)

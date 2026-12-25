@@ -215,3 +215,4 @@ const results = await storage.query({
 
 - [API リファレンス - 暗号化](../../api/features/encryption.md)
 - [Secure ストレージアダプター](../../api/adapters/capacitor/secure.md)
+- [高度な暗号化のサンプル](../../examples/advanced/encryption.md)

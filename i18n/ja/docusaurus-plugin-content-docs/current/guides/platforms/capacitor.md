@@ -70,3 +70,4 @@ iOS と Android の両方で、[実機での検証のガイド](./device-verific
 - [Android ガイド](./android.md)
 - [iOS ガイド](./ios.md)
 - [ウェブガイド](./web.md)
+- [複数の保存先のサンプル](../../examples/multi-storage.md)

@@ -356,3 +356,4 @@ if (record) {
 
 - [API リファレンス - 移行](../../api/features/migration.md)
 - [設定ガイド](../../configuration.md)
+- [移行のサンプル](../../examples/migrations.md)

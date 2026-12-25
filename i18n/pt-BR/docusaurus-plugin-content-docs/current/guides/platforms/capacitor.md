@@ -70,3 +70,4 @@ Use o [guia de verificação em dispositivo](./device-verification.md) no iOS e 
 - [Guia do Android](./android.md)
 - [Guia do iOS](./ios.md)
 - [Guia da web](./web.md)
+- [Exemplos com vários armazenamentos](../../examples/multi-storage.md)

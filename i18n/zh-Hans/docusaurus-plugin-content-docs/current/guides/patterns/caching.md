@@ -67,3 +67,4 @@ await cache.set('api:/items', { items: ['one', 'two'] }, {
 
 - [TTL 指南](../features/ttl.md)
 - [Cache 适配器](../../api/adapters/web/cache.md)
+- [测量存储操作](../../examples/performance.md)

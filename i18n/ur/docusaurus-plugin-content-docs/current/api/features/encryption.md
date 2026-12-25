@@ -199,3 +199,4 @@ try {
 
 - [انکرپشن گائیڈ](../../guides/features/encryption.md)
 - [ایررز کی اقسام](../core/errors.md)
+- [انکرپشن کی ایڈوانسڈ مثالیں](../../examples/advanced/encryption.md)

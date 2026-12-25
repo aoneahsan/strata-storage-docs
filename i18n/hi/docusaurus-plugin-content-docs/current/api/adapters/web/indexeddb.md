@@ -53,3 +53,4 @@ IndexedDB का कोटा और टिकाऊ स्टोरेज क�
 
 - [स्टोरेज अडैप्टर](../README.md)
 - [क्वेरी गाइड](../../../guides/features/queries.md)
+- [कई स्टोरेज के उदाहरण](../../../examples/multi-storage.md)

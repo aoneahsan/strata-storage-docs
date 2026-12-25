@@ -67,3 +67,4 @@ Le paquet est un stockage clé-valeur côté client. Il ne fournit ni cache serv
 
 - [Guide du TTL](../features/ttl.md)
 - [Adaptateur cache](../../api/adapters/web/cache.md)
+- [Mesurer le travail de stockage](../../examples/performance.md)

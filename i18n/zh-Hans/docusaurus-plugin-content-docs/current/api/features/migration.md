@@ -360,3 +360,5 @@ manager.register({
 - [查询 API](./query.md)
 - [加密 API](./encryption.md)
 - [TTL API](./ttl.md)
+- [迁移指南](../../guides/features/migrations.md)
+- [迁移示例](../../examples/migrations.md)

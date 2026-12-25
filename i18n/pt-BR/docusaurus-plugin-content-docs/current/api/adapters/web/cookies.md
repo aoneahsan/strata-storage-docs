@@ -49,3 +49,4 @@ Cookies gravados por JavaScript não podem ser `HttpOnly`; portanto, não armaze
 
 - [Adaptadores de armazenamento](../README.md)
 - [Configuração](../../../configuration.md)
+- [Exemplo de autenticação de usuários](../../../examples/user-auth.md)

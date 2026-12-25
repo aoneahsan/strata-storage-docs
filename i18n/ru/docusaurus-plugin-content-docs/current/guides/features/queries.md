@@ -402,3 +402,4 @@ class CachedQuery {
 
 - [Справочник API: запросы](../../api/features/query.md)
 - [Адаптеры хранилищ](../../api/adapters/README.md)
+- [Измерение работы хранилища](../../examples/performance.md)

@@ -53,3 +53,4 @@ IndexedDB quotas and persistent-storage decisions are browser controlled. Applic
 
 - [Storage adapters](../README.md)
 - [Query guide](../../../guides/features/queries.md)
+- [Multi-Storage Examples](../../../examples/multi-storage.md)

@@ -215,3 +215,4 @@ const results = await storage.query({
 
 - [مرجع API - التشفير](../../api/features/encryption.md)
 - [محوّل Secure Storage](../../api/adapters/capacitor/secure.md)
+- [أمثلة تشفير متقدمة](../../examples/advanced/encryption.md)

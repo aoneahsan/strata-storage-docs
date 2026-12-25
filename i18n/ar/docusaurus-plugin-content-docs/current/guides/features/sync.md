@@ -58,3 +58,5 @@ const storage = defineStorage({
 
 - [مرجع واجهة المزامنة](../../api/features/sync.md)
 - [دليل منصة الويب](../platforms/web.md)
+- [عربة تسوق محلية](../../examples/shopping-cart.md)
+- [أمثلة خطافات React](../../examples/react-hooks.md)

@@ -199,3 +199,4 @@ try {
 
 - [Guía de cifrado](../../guides/features/encryption.md)
 - [Tipos de error](../core/errors.md)
+- [Ejemplos avanzados de cifrado](../../examples/advanced/encryption.md)

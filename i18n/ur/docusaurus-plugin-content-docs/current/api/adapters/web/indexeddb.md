@@ -53,3 +53,4 @@ IndexedDB کا کوٹہ اور مستقل اسٹوریج کا فیصلہ برا�
 
 - [اسٹوریج اڈاپٹرز](../README.md)
 - [کوئری گائیڈ](../../../guides/features/queries.md)
+- [کئی اسٹوریجز کی مثالیں](../../../examples/multi-storage.md)

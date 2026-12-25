@@ -48,3 +48,5 @@ Capacitor ایپ `registerCapacitorAdapters(storage)` کال کرنے کے بع�
 
 - [TTL گائیڈ](../features/ttl.md)
 - [سنک گائیڈ](../features/sync.md)
+- [صارف کی تصدیق کی مثال](../../examples/user-auth.md)
+- [خریداری کی مقامی ٹوکری](../../examples/shopping-cart.md)

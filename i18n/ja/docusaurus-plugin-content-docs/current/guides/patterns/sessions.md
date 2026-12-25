@@ -48,3 +48,5 @@ Capacitor アプリでは、`registerCapacitorAdapters(storage)` を呼んだ後
 
 - [TTL ガイド](../features/ttl.md)
 - [同期のガイド](../features/sync.md)
+- [ユーザー認証のサンプル](../../examples/user-auth.md)
+- [ローカルのショッピングカート](../../examples/shopping-cart.md)

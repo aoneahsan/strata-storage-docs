@@ -67,3 +67,4 @@ El paquete es almacenamiento de clave y valor en el cliente. No ofrece una cach√
 
 - [Gu√≠a de TTL](../features/ttl.md)
 - [Adaptador Cache](../../api/adapters/web/cache.md)
+- [Medir el trabajo de almacenamiento](../../examples/performance.md)

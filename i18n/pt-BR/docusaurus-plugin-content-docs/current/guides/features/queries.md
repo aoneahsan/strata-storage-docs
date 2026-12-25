@@ -402,3 +402,4 @@ class CachedQuery {
 
 - [Referência da API: consultas](../../api/features/query.md)
 - [Adaptadores de armazenamento](../../api/adapters/README.md)
+- [Medir o trabalho de armazenamento](../../examples/performance.md)

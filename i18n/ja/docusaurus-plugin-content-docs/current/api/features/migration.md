@@ -360,3 +360,5 @@ manager.register({
 - [クエリ API](./query.md)
 - [暗号化 API](./encryption.md)
 - [TTL API](./ttl.md)
+- [移行ガイド](../../guides/features/migrations.md)
+- [移行のサンプル](../../examples/migrations.md)

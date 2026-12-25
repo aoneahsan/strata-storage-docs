@@ -217,3 +217,4 @@ try {
 
 - [Encryption Guide](../../guides/features/encryption.md)
 - [Error Types](../core/errors.md)
+- [Advanced Encryption Examples](../../examples/advanced/encryption.md)

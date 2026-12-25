@@ -360,3 +360,5 @@ manager.register({
 - [क्वेरी API](./query.md)
 - [एन्क्रिप्शन API](./encryption.md)
 - [TTL API](./ttl.md)
+- [माइग्रेशन गाइड](../../guides/features/migrations.md)
+- [माइग्रेशन के उदाहरण](../../examples/migrations.md)

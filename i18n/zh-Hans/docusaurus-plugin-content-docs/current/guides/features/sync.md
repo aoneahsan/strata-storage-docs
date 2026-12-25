@@ -58,3 +58,5 @@ const storage = defineStorage({
 
 - [同步 API 参考](../../api/features/sync.md)
 - [网页平台指南](../platforms/web.md)
+- [本地购物车](../../examples/shopping-cart.md)
+- [React Hooks 示例](../../examples/react-hooks.md)
