@@ -37,6 +37,9 @@ const labels = copied ? path.resolve(copied) : at('i18n/en');
 
 const problems: string[] = [];
 const sorted = (text: string, pattern: RegExp): string => [...text.matchAll(pattern)].map((m) => m[0]).sort().join(' ');
+/** In a right-to-left sentence the sign of a name such as `@capacitor/preferences` jumps to its far end. U+200E before it holds the two together. */
+const LOOSE_NAME = /(?:^|[^\w/.\u200E\u2068])@[a-z][\w-]*\//;
+
 /** Between two Latin words an Arabic comma follows them left to right and lands on the wrong side. U+200F after it keeps it in the sentence. */
 const STRAY_COMMA = /[A-Za-z0-9)»*_\]>]،(?= (?:[*_[(«"]|<\w+>)*[A-Za-z])/;
 const PLACEHOLDER = /\{\w+\}/g;
@@ -45,6 +48,9 @@ const NUMBER = /\d+(?:\.\d+)*/g;
 /** Every number in a text, whatever the language groups it with: 1,684 is 1.684 in Brazil and 1 684 in France, and 0,1 is 0.1. */
 const numbers = (text: string): string =>
   sorted(text.replace(/(?<=\d)[,.\u00a0\u202f](?=\d{3}(?!\d))/g, '').replace(/(\d),(\d)/g, '$1.$2'), NUMBER);
+
+/** Text without code and link targets, which keep their own direction. */
+const readable = (text: string): string => text.replace(/`[^`]*`|\]\([^)]*\)|https?:\S+/g, ' ');
 
 /** The English numbers a translation leaves out or changes. It may add some: July is 7月 in Chinese, and eleven can be 11. */
 function lostNumbers(english: string, theirs: string): string[] {
@@ -59,6 +65,7 @@ function lostNumbers(english: string, theirs: string): string[] {
 function checkText(where: string, english: string, theirs: unknown): void {
   if (typeof theirs !== 'string' || theirs.trim() === '') return void problems.push(`${where}: missing`);
   if (STRAY_COMMA.test(theirs)) problems.push(`${where}: comma between two Latin words without U+200F after it`);
+  if (/\p{Script=Arabic}/u.test(theirs) && LOOSE_NAME.test(readable(theirs))) problems.push(`${where}: package name without U+200E before its @`);
   if (theirs === english && !isSame(english)) problems.push(`${where}: still English, "${english.slice(0, 60)}"`);
   for (const [name, pattern] of [['placeholders', PLACEHOLDER], ['tags', TAG]] as const) {
     // A plural message repeats its placeholder once per form.
@@ -155,6 +162,9 @@ function checkPage(name: string, english: Page, theirs: Page): void {
   const lost = lostNumbers(pageNumbers(english), pageNumbers(theirs));
   if (lost.length > 0) problems.push(`${name}: numbers missing (${lost.slice(0, 8).join(', ')})`);
   if (english.rows !== theirs.rows) problems.push(`${name}: tables differ`);
+  const rtl = theirs.prose.some((line) => /\p{Script=Arabic}/u.test(line));
+  const loose = rtl && [...theirs.front.values(), ...theirs.prose].find((line) => !line.startsWith('import ') && LOOSE_NAME.test(readable(line)));
+  if (loose) problems.push(`${name}: package name without U+200E before its @: "${loose.slice(0, 60)}"`);
   const comma = [...theirs.front.values(), ...theirs.prose].find((line) => STRAY_COMMA.test(line));
   if (comma) problems.push(`${name}: comma between two Latin words without U+200F after it: "${comma.slice(0, 60)}"`);
   // Markdown can't close bold between full-width punctuation and a letter, so the reader would see the asterisks.

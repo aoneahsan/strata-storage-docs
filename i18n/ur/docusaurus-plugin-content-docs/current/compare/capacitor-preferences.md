@@ -1,19 +1,19 @@
 ---
-title: "@capacitor/preferences سے منتقل ہوں"
-sidebar_label: "@capacitor/preferences سے"
+title: "‎@capacitor/preferences سے منتقل ہوں"
+sidebar_label: "‎@capacitor/preferences سے"
 description: "Capacitor Preferences کی کالز کی جگہ Strata Storage کا preferences اڈاپٹر لائیں، ویلیوز کو سٹرنگ بنانا چھوڑیں، اور موجودہ کیز ڈیوائس پر کاپی کریں۔"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
 ---
 
-# @capacitor/preferences سے منتقلی
+# ‎@capacitor/preferences سے منتقلی
 
 `@capacitor/preferences` سٹرنگ ویلیوز کو UserDefaults،‏ SharedPreferences اور ویب پر `localStorage` میں رکھتا ہے۔ چند سٹرنگ سیٹنگز کے لیے یہ سب سے سادہ انتخاب ہے، اور Capacitor کی ٹیم خود اسے سنبھالتی ہے۔ بدلنے کا فائدہ تب ہے جب preferences کئی اسٹورز میں سے ایک رہ جائیں، یا جب `JSON.stringify` لکھ لکھ کر جی بھر جائے۔
 
 ## `{ key }` کے ریپر کے بغیر Preferences کی کالز {#preferences-calls-without-the--key--wrapper}
 
-| @capacitor/preferences | Strata Storage |
+| ‎@capacitor/preferences | Strata Storage |
 |---|---|
 | `Preferences.set({ key, value })` | `storage.set(key, value, { storage: 'preferences' })` |
 | `Preferences.get({ key })`، `{ value }` لوٹاتا ہے | `storage.get(key, { storage: 'preferences' })` ویلیو لوٹاتا ہے |
@@ -59,16 +59,16 @@ export async function moveFromPreferences(): Promise<void> {
 
 ## Capacitor کی ڈاکس کیا کہتی ہیں {#what-the-capacitor-docs-say}
 
-Capacitor ڈاکس کے صفحے اور npm رجسٹری پر 24 دسمبر 2026 کو پڑھا گیا۔ ان میں IndexedDB،‏ sessionStorage،‏ cookies،‏ URL،‏ iOS Keychain یا Android کی محفوظ اسٹوریج کا ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں۔ [@capacitor/preferences کو خود دیکھیں](https://capacitorjs.com/docs/apis/preferences)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/capacitor-preferences) کھولیں۔
+Capacitor ڈاکس کے صفحے اور npm رجسٹری پر 24 دسمبر 2026 کو پڑھا گیا۔ ان میں IndexedDB،‏ sessionStorage،‏ cookies،‏ URL،‏ iOS Keychain یا Android کی محفوظ اسٹوریج کا ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں۔ [‎@capacitor/preferences کو خود دیکھیں](https://capacitorjs.com/docs/apis/preferences)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/capacitor-preferences) کھولیں۔
 
-| اسٹور یا صلاحیت | @capacitor/preferences | Strata Storage |
+| اسٹور یا صلاحیت | ‎@capacitor/preferences | Strata Storage |
 |---|---|---|
 | localStorage | جزوی۔ PWA کے طور پر چلنے پر متبادل کے طور پر استعمال ہوتا ہے، براہِ راست چنا نہیں جاتا ([ذریعہ](https://capacitorjs.com/docs/apis/preferences)، 24 دسمبر 2026) | ہاں |
 | نیٹو preferences (UserDefaults / SharedPreferences) | ہاں ([ذریعہ](https://capacitorjs.com/docs/apis/preferences)، 24 دسمبر 2026) | ہاں |
 | ایک API کے پیچھے ویب اور نیٹو اسٹورز | جزوی۔ ہر پلیٹ فارم پر ایک اسٹور، اس کے لیے ایک API، صرف سٹرنگ ویلیوز؛ صفحہ کہتا ہے کہ یہ مقامی ڈیٹابیس کے طور پر استعمال کے لیے نہیں ہے ([ذریعہ](https://capacitorjs.com/docs/apis/preferences)، 24 دسمبر 2026) | ہاں |
-| کوئی رن ٹائم ڈیپنڈنسی نہیں | ہاں۔ @capacitor/core ایک peer ڈیپنڈنسی ہے ([ذریعہ](https://registry.npmjs.org/@capacitor/preferences/latest)، 24 دسمبر 2026) | ہاں |
+| کوئی رن ٹائم ڈیپنڈنسی نہیں | ہاں۔ ‎@capacitor/core ایک peer ڈیپنڈنسی ہے ([ذریعہ](https://registry.npmjs.org/@capacitor/preferences/latest)، 24 دسمبر 2026) | ہاں |
 
-| پیکیج کی معلومات | @capacitor/preferences | Strata Storage |
+| پیکیج کی معلومات | ‎@capacitor/preferences | Strata Storage |
 |---|---|---|
 | لائسنس | MIT ([ذریعہ](https://registry.npmjs.org/@capacitor/preferences/latest)) | MIT ([ذریعہ](https://registry.npmjs.org/strata-storage/latest)) |
 | npm ورژن | 9.0.3 | 5.0.1 |

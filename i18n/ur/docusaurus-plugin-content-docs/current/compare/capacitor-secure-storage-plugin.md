@@ -65,7 +65,7 @@ README اور npm کے اندراج سے، 24 دسمبر 2026۔ پانچ سطر�
 | Android کی محفوظ اسٹوریج (Keystore پر مبنی) | ہاں ([ذریعہ](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md)، 24 دسمبر 2026) | ہاں |
 | نیٹو preferences (UserDefaults / SharedPreferences) | جو صفحات ہم نے دیکھے ان پر درج نہیں | ہاں |
 | ایک API کے پیچھے ویب اور نیٹو اسٹورز | جزوی۔ ایک API، مگر صرف محفوظ اسٹور کے لیے، سٹرنگ ویلیوز ([ذریعہ](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md)، 24 دسمبر 2026) | ہاں |
-| کوئی رن ٹائم ڈیپنڈنسی نہیں | ہاں۔ @capacitor/core ایک peer ڈیپنڈنسی ہے ([ذریعہ](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)، 24 دسمبر 2026) | ہاں |
+| کوئی رن ٹائم ڈیپنڈنسی نہیں | ہاں۔ ‎@capacitor/core ایک peer ڈیپنڈنسی ہے ([ذریعہ](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)، 24 دسمبر 2026) | ہاں |
 
 | پیکیج کی معلومات | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|

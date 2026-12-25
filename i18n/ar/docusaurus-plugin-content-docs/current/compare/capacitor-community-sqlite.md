@@ -1,19 +1,19 @@
 ---
-title: "الانتقال من @capacitor-community/sqlite"
-sidebar_label: "من @capacitor-community/sqlite"
+title: "الانتقال من ‎@capacitor-community/sqlite"
+sidebar_label: "من ‎@capacitor-community/sqlite"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
-description: "عندما تكون قاعدة @capacitor-community/sqlite في الحقيقة جدول مفاتيح وقيم: استدعاءات SQL وبدائلها في Strata Storage، ونسخ الجدول، ومتى يكون البقاء أفضل."
+description: "عندما تكون قاعدة ‎@capacitor-community/sqlite في الحقيقة جدول مفاتيح وقيم: استدعاءات SQL وبدائلها في Strata Storage، ونسخ الجدول، ومتى يكون البقاء أفضل."
 ---
 
-# الانتقال من @capacitor-community/sqlite
+# الانتقال من ‎@capacitor-community/sqlite
 
 معظم التطبيقات التي تستخدم هذه الإضافة ينبغي أن تبقى عليها. فهي تقدم SQL وعمليات الربط وSQLCipher وهدف Electron، ولا يقدم محوّل `sqlite` في Strata شيئًا منها: لا يمكن كتابة SQL عليه. هذا الدليل للحالة التي يتبين فيها أن قاعدة البيانات جدول واحد من المفاتيح والقيم.
 
 ## جمل SQL وبدائلها بالمفتاح والقيمة {#sql-statements-and-their-key-value-stand-ins}
 
-| @capacitor-community/sqlite | Strata Storage |
+| ‎@capacitor-community/sqlite | Strata Storage |
 |---|---|
 | `db.run('INSERT OR REPLACE ...', [key, value])` | `storage.set(key, value, { storage: 'sqlite' })` |
 | `db.query('SELECT value ... WHERE key = ?', [key])` | `storage.get(key, { storage: 'sqlite' })` |
@@ -53,13 +53,13 @@ export async function moveKeyValueTable(): Promise<void> {
 
 ## صفحات الإضافة باختصار {#the-plugins-pages-briefly}
 
-راجعنا صفحات الإضافة وصفحتها على npm في 24 ديسمبر 2026. ومن القدرات التي نقارنها تذكر أمرًا واحدًا: أنها تعتمد على jeep-sqlite. لا تتناول مخازن الويب ولا URL ولا Keychain ولا التخزين الآمن على Android ولا التفضيلات الأصلية ولا API مشتركًا للويب والأصلي، فلا يعرض الجدول إلا ذلك الصف. تُقرأ البقية على أنها بلا جواب، لا على أنها «لا». [التحقق من @capacitor-community/sqlite مباشرة](https://github.com/capacitor-community/sqlite)، أو فتح [صفحة المقارنة جنبًا إلى جنب](https://stratastorage.aoneahsan.com/compare/capacitor-community-sqlite).
+راجعنا صفحات الإضافة وصفحتها على npm في 24 ديسمبر 2026. ومن القدرات التي نقارنها تذكر أمرًا واحدًا: أنها تعتمد على jeep-sqlite. لا تتناول مخازن الويب ولا URL ولا Keychain ولا التخزين الآمن على Android ولا التفضيلات الأصلية ولا API مشتركًا للويب والأصلي، فلا يعرض الجدول إلا ذلك الصف. تُقرأ البقية على أنها بلا جواب، لا على أنها «لا». [التحقق من ‎@capacitor-community/sqlite مباشرة](https://github.com/capacitor-community/sqlite)، أو فتح [صفحة المقارنة جنبًا إلى جنب](https://stratastorage.aoneahsan.com/compare/capacitor-community-sqlite).
 
-| المخزن أو القدرة | @capacitor-community/sqlite | Strata Storage |
+| المخزن أو القدرة | ‎@capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | بلا اعتماديات وقت التشغيل | لا. تعتمد على jeep-sqlite ([المصدر](https://registry.npmjs.org/@capacitor-community/sqlite/latest)، 24 ديسمبر 2026) | نعم |
 
-| معلومة عن الحزمة | @capacitor-community/sqlite | Strata Storage |
+| معلومة عن الحزمة | ‎@capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | الترخيص | MIT ([المصدر](https://registry.npmjs.org/@capacitor-community/sqlite/latest)) | MIT ([المصدر](https://registry.npmjs.org/strata-storage/latest)) |
 | إصدار npm | 9.0.0 | 5.0.1 |

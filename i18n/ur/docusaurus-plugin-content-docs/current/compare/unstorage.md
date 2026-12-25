@@ -64,7 +64,7 @@ export async function moveFromUnstorage(): Promise<void> {
 | URL پیرامیٹرز بطور اسٹور | جو صفحات ہم نے دیکھے ان پر درج نہیں | ہاں |
 | iOS Keychain | جو صفحات ہم نے دیکھے ان پر درج نہیں | ہاں |
 | Android کی محفوظ اسٹوریج (Keystore پر مبنی) | جو صفحات ہم نے دیکھے ان پر درج نہیں | ہاں |
-| نیٹو preferences (UserDefaults / SharedPreferences) | ہاں۔ @capacitor/preferences الگ سے انسٹال کرنا پڑتا ہے ([ذریعہ](https://unstorage.unjs.io/drivers/capacitor-preferences)، 24 دسمبر 2026) | ہاں |
+| نیٹو preferences (UserDefaults / SharedPreferences) | ہاں۔ ‎@capacitor/preferences الگ سے انسٹال کرنا پڑتا ہے ([ذریعہ](https://unstorage.unjs.io/drivers/capacitor-preferences)، 24 دسمبر 2026) | ہاں |
 | ایک API کے پیچھے ویب اور نیٹو اسٹورز | ہاں۔ ڈرائیورز ایک ہی اسٹوریج انسٹنس پر جوڑے جاتے ہیں؛ نیٹو ڈرائیور صرف preferences تک ہے ([ذریعہ](https://unstorage.unjs.io/guide)، 24 دسمبر 2026) | ہاں |
 | کوئی رن ٹائم ڈیپنڈنسی نہیں | ہاں۔ dependencies کا فیلڈ نہیں ہے؛ ہر ڈرائیور کے پیچھے کا پیکیج آپ خود انسٹال کرتے ہیں ([ذریعہ](https://registry.npmjs.org/unstorage/latest)، 24 دسمبر 2026) | ہاں |
 

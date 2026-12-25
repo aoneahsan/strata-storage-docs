@@ -65,7 +65,7 @@ export async function moveSecrets(): Promise<void> {
 | التخزين الآمن على Android (بدعم Keystore) | نعم ([المصدر](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md)، 24 ديسمبر 2026) | نعم |
 | التفضيلات الأصلية (UserDefaults / SharedPreferences) | غير مذكور في الصفحات التي راجعناها | نعم |
 | مخازن الويب والمخازن الأصلية خلف API واحد | جزئيًا. API واحد للمخزن الآمن فقط، بقيم نصية ([المصدر](https://github.com/martinkasa/capacitor-secure-storage-plugin/blob/master/README.md)، 24 ديسمبر 2026) | نعم |
-| بلا اعتماديات وقت التشغيل | نعم. ‏@capacitor/core اعتمادية نظيرة ([المصدر](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)، 24 ديسمبر 2026) | نعم |
+| بلا اعتماديات وقت التشغيل | نعم. ‏‎@capacitor/core اعتمادية نظيرة ([المصدر](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)، 24 ديسمبر 2026) | نعم |
 
 | معلومة عن الحزمة | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|

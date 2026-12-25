@@ -1,19 +1,19 @@
 ---
-title: "@capacitor-community/sqlite سے منتقل ہوں"
-sidebar_label: "@capacitor-community/sqlite سے"
+title: "‎@capacitor-community/sqlite سے منتقل ہوں"
+sidebar_label: "‎@capacitor-community/sqlite سے"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
-description: "جب @capacitor-community/sqlite کا ڈیٹابیس اصل میں کی/ویلیو ٹیبل ہو: SQL کالز اور Strata Storage میں ان کے بدل، ٹیبل کی کاپی، اور کب منتقل نہ ہوں۔"
+description: "جب ‎@capacitor-community/sqlite کا ڈیٹابیس اصل میں کی/ویلیو ٹیبل ہو: SQL کالز اور Strata Storage میں ان کے بدل، ٹیبل کی کاپی، اور کب منتقل نہ ہوں۔"
 ---
 
-# @capacitor-community/sqlite سے منتقلی
+# ‎@capacitor-community/sqlite سے منتقلی
 
 یہ پلگ اِن استعمال کرنے والی زیادہ تر ایپس کو اسی پر رہنا چاہیے۔ اس میں SQL،‏ joins،‏ SQLCipher اور Electron کی سپورٹ ملتی ہے، اور Strata کے `sqlite` اڈاپٹر میں ان میں سے کچھ نہیں: اس پر SQL نہیں لکھی جا سکتی۔ یہ گائیڈ اس صورت کے لیے ہے جب آپ کا ڈیٹابیس آخر میں ایک ہی کی/ویلیو ٹیبل نکلا ہو۔
 
 ## SQL کی کالز اور ان کے کی/ویلیو بدل {#sql-statements-and-their-key-value-stand-ins}
 
-| @capacitor-community/sqlite | Strata Storage |
+| ‎@capacitor-community/sqlite | Strata Storage |
 |---|---|
 | `db.run('INSERT OR REPLACE ...', [key, value])` | `storage.set(key, value, { storage: 'sqlite' })` |
 | `db.query('SELECT value ... WHERE key = ?', [key])` | `storage.get(key, { storage: 'sqlite' })` |
@@ -53,13 +53,13 @@ Strata اپنے الگ ڈیٹابیس میں لکھتا ہے، جس کا نام 
 
 ## پلگ اِن کے صفحات، مختصراً {#the-plugins-pages-briefly}
 
-ہم نے پلگ اِن کے صفحات اور npm کا اندراج 24 دسمبر 2026 کو دیکھا۔ جن صلاحیتوں کا ہم موازنہ کرتے ہیں، ان میں سے وہ ایک ہی بات بتاتے ہیں: یہ jeep-sqlite پر منحصر ہے۔ ویب اسٹورز، URL،‏ Keychain،‏ Android کی محفوظ اسٹوریج، نیٹو preferences اور ویب اور نیٹو کے مشترکہ API کا ذکر نہیں، اس لیے جدول میں صرف وہی سطر ہے۔ باقی کو “نہیں” نہ سمجھیں، ان کا جواب ملا ہی نہیں۔ [@capacitor-community/sqlite کو خود دیکھیں](https://github.com/capacitor-community/sqlite)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/capacitor-community-sqlite) کھولیں۔
+ہم نے پلگ اِن کے صفحات اور npm کا اندراج 24 دسمبر 2026 کو دیکھا۔ جن صلاحیتوں کا ہم موازنہ کرتے ہیں، ان میں سے وہ ایک ہی بات بتاتے ہیں: یہ jeep-sqlite پر منحصر ہے۔ ویب اسٹورز، URL،‏ Keychain،‏ Android کی محفوظ اسٹوریج، نیٹو preferences اور ویب اور نیٹو کے مشترکہ API کا ذکر نہیں، اس لیے جدول میں صرف وہی سطر ہے۔ باقی کو “نہیں” نہ سمجھیں، ان کا جواب ملا ہی نہیں۔ [‎@capacitor-community/sqlite کو خود دیکھیں](https://github.com/capacitor-community/sqlite)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/capacitor-community-sqlite) کھولیں۔
 
-| اسٹور یا صلاحیت | @capacitor-community/sqlite | Strata Storage |
+| اسٹور یا صلاحیت | ‎@capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | کوئی رن ٹائم ڈیپنڈنسی نہیں | نہیں۔ jeep-sqlite پر منحصر ہے ([ذریعہ](https://registry.npmjs.org/@capacitor-community/sqlite/latest)، 24 دسمبر 2026) | ہاں |
 
-| پیکیج کی معلومات | @capacitor-community/sqlite | Strata Storage |
+| پیکیج کی معلومات | ‎@capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | لائسنس | MIT ([ذریعہ](https://registry.npmjs.org/@capacitor-community/sqlite/latest)) | MIT ([ذریعہ](https://registry.npmjs.org/strata-storage/latest)) |
 | npm ورژن | 9.0.0 | 5.0.1 |

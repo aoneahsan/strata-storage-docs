@@ -1,19 +1,19 @@
 ---
-title: "من @aparajita/capacitor-secure-storage"
-sidebar_label: "من @aparajita/capacitor-secure-storage"
+title: "من ‎@aparajita/capacitor-secure-storage"
+sidebar_label: "من ‎@aparajita/capacitor-secure-storage"
 description: "استبدال استدعاءات SecureStorage بمحوّل secure في Strata Storage ونسخ قيم JSON، ومتى تعني مزامنة iCloud Keychain أن البقاء أفضل."
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
 ---
 
-# الانتقال من @aparajita/capacitor-secure-storage
+# الانتقال من ‎@aparajita/capacitor-secure-storage
 
 البقاء أفضل عند استخدام مزامنة iCloud Keychain أو ضبط الوصول إلى Keychain لكل عنصر. لا يقدم محوّل `secure` في Strata أيًا منهما، ولن ينقلهما النسخ. ومن دون هاتين الحاجتين، يكون الانتقال منطقيًا عندما يكون المخزن الآمن واحدًا من عدة مخازن يكتب فيها التطبيق.
 
 ## استدعاءات آمنة مع تسمية المخزن {#secure-calls-with-the-store-named}
 
-| @aparajita/capacitor-secure-storage | Strata Storage |
+| ‎@aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|
 | `SecureStorage.set(key, data)` | `storage.set(key, data, { storage: 'secure' })` |
 | `SecureStorage.get(key)` | `storage.get(key, { storage: 'secure' })` |
@@ -54,9 +54,9 @@ export async function moveSecrets(): Promise<void> {
 
 ## ما يقوله README وصفحة npm {#what-the-readme-and-npm-entry-say}
 
-جرى التحقق في 24 ديسمبر 2026 من README الإضافة وصفحتها على npm. وحيث يقول الصف «غير مذكور في الصفحات التي راجعناها»، فتلك الصفحات لم تذكر الأمر إثباتًا ولا نفيًا. [التحقق من @aparajita/capacitor-secure-storage مباشرة](https://github.com/aparajita/capacitor-secure-storage)، أو الاطلاع على [صفحة المقارنة جنبًا إلى جنب](https://stratastorage.aoneahsan.com/compare/aparajita-capacitor-secure-storage).
+جرى التحقق في 24 ديسمبر 2026 من README الإضافة وصفحتها على npm. وحيث يقول الصف «غير مذكور في الصفحات التي راجعناها»، فتلك الصفحات لم تذكر الأمر إثباتًا ولا نفيًا. [التحقق من ‎@aparajita/capacitor-secure-storage مباشرة](https://github.com/aparajita/capacitor-secure-storage)، أو الاطلاع على [صفحة المقارنة جنبًا إلى جنب](https://stratastorage.aoneahsan.com/compare/aparajita-capacitor-secure-storage).
 
-| المخزن أو القدرة | @aparajita/capacitor-secure-storage | Strata Storage |
+| المخزن أو القدرة | ‎@aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|---|
 | localStorage | جزئيًا. على الويب تُخزَّن البيانات بلا تشفير في localStorage للتصحيح فقط؛ ويقول README إنها ليست للاستخدام على الويب في الإنتاج ([المصدر](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md)، 24 ديسمبر 2026) | نعم |
 | IndexedDB | غير مذكور في الصفحات التي راجعناها | نعم |
@@ -67,9 +67,9 @@ export async function moveSecrets(): Promise<void> {
 | التخزين الآمن على Android (بدعم Keystore) | نعم ([المصدر](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md)، 24 ديسمبر 2026) | نعم |
 | التفضيلات الأصلية (UserDefaults / SharedPreferences) | غير مذكور في الصفحات التي راجعناها | نعم |
 | مخازن الويب والمخازن الأصلية خلف API واحد | جزئيًا. API واحد للمخزن الآمن فقط ([المصدر](https://github.com/aparajita/capacitor-secure-storage/blob/main/README.md)، 24 ديسمبر 2026) | نعم |
-| بلا اعتماديات وقت التشغيل | نعم. ‏@capacitor/core اعتمادية نظيرة منذ 9.0.0 ([المصدر](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest)، 24 ديسمبر 2026) | نعم |
+| بلا اعتماديات وقت التشغيل | نعم. ‏‎@capacitor/core اعتمادية نظيرة منذ 9.0.0 ([المصدر](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest)، 24 ديسمبر 2026) | نعم |
 
-| معلومة عن الحزمة | @aparajita/capacitor-secure-storage | Strata Storage |
+| معلومة عن الحزمة | ‎@aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|---|
 | الترخيص | MIT ([المصدر](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest)) | MIT ([المصدر](https://registry.npmjs.org/strata-storage/latest)) |
 | إصدار npm | 9.0.0 | 5.0.1 |

@@ -1,19 +1,19 @@
 ---
-title: "@ionic/storage سے منتقل ہوں"
-sidebar_label: "@ionic/storage سے"
+title: "‎@ionic/storage سے منتقل ہوں"
+sidebar_label: "‎@ionic/storage سے"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
-description: "@ionic/storage سے Strata Storage پر آئیں: create()‎ کے سوا ہر کال کا سیدھا بدل، موجودہ کیز کی کاپی، اور نیٹو اسٹورز اور انکرپشن کا موازنہ۔"
+description: "‎@ionic/storage سے Strata Storage پر آئیں: create()‎ کے سوا ہر کال کا سیدھا بدل، موجودہ کیز کی کاپی، اور نیٹو اسٹورز اور انکرپشن کا موازنہ۔"
 ---
 
-# @ionic/storage سے منتقلی
+# ‎@ionic/storage سے منتقلی
 
 `@ionic/storage`، localForage پر بنا ہے اور اس کی کی/ویلیو شکل بھی یہی ہے، اس لیے ہر کال کا سیدھا بدل موجود ہے۔ آپ Ionic کا Angular ماڈیول استعمال کرتے ہیں اور Ionic Secure Storage لینے کا ارادہ ہے تو وہیں رہنا معقول ہے۔ Strata تب زیادہ موزوں ہے جب آپ انکرپشن اور نیٹو اسٹورز ایک ہی پیکیج سے، الگ ڈرائیور جوڑے بغیر چاہیں۔
 
 ## `create()` کے سوا ہر کال کا بدل {#one-to-one-apart-from-create}
 
-| @ionic/storage | Strata Storage |
+| ‎@ionic/storage | Strata Storage |
 |---|---|
 | `await store.create()` | ضرورت نہیں: انسٹنس پہلے استعمال پر شروع ہوتا ہے |
 | `store.set(key, value)` | `storage.set(key, value)` |
@@ -50,18 +50,18 @@ export async function moveFromIonicStorage(): Promise<void> {
 
 نیٹو بلڈ میں اڈاپٹرز رجسٹر کریں اور ہر کال پر `sqlite`، `preferences` یا `secure` چنیں ([Capacitor سیٹ اپ](../migration.md#capacitor-setup))۔ انکرپشن پیکیج کا حصہ ہے اور ڈیفالٹ طور پر بند ہے: `set()` پر `{ encrypt: true }` دیں، اور پاس ورڈ انسٹنس کی `encryption` کنفیگریشن میں ([انکرپشن گائیڈ](../guides/features/encryption.md))۔ اس کا فارمیٹ Ionic Secure Storage سے مختلف ہے، اس لیے وہاں انکرپٹ کی ہوئی چیز پہلے اسی پروڈکٹ سے پڑھنی ہوگی۔
 
-## @ionic/storage کی README میں جو پڑھا {#read-from-ionicstorages-readme}
+## ‎@ionic/storage کی README میں جو پڑھا {#read-from-ionicstorages-readme}
 
-24 دسمبر 2026 کو جیسا پڑھا گیا۔ README اور npm کے اندراج میں localStorage،‏ IndexedDB، ڈرائیور والا API اور localforage کی ڈیپنڈنسی ہے۔ sessionStorage،‏ cookies،‏ URL،‏ Keychain،‏ Android کی محفوظ اسٹوریج یا نیٹو preferences کا ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں۔ [@ionic/storage کو خود دیکھیں](https://github.com/ionic-team/ionic-storage)، یا [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/ionic-storage) پر موازنہ کریں۔
+24 دسمبر 2026 کو جیسا پڑھا گیا۔ README اور npm کے اندراج میں localStorage،‏ IndexedDB، ڈرائیور والا API اور localforage کی ڈیپنڈنسی ہے۔ sessionStorage،‏ cookies،‏ URL،‏ Keychain،‏ Android کی محفوظ اسٹوریج یا نیٹو preferences کا ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں۔ [‎@ionic/storage کو خود دیکھیں](https://github.com/ionic-team/ionic-storage)، یا [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/ionic-storage) پر موازنہ کریں۔
 
-| اسٹور یا صلاحیت | @ionic/storage | Strata Storage |
+| اسٹور یا صلاحیت | ‎@ionic/storage | Strata Storage |
 |---|---|---|
 | localStorage | ہاں ([ذریعہ](https://github.com/ionic-team/ionic-storage/blob/main/README.md)، 24 دسمبر 2026) | ہاں |
 | IndexedDB | ہاں ([ذریعہ](https://github.com/ionic-team/ionic-storage/blob/main/README.md)، 24 دسمبر 2026) | ہاں |
 | ایک API کے پیچھے ویب اور نیٹو اسٹورز | جزوی۔ ڈرائیورز کی ترتیب کے ساتھ ایک API؛ نیٹو SQLite کے لیے الگ سے انسٹال کیا ہوا Cordova ڈرائیور یا Ionic Secure Storage چاہیے ([ذریعہ](https://github.com/ionic-team/ionic-storage/blob/main/README.md)، 24 دسمبر 2026) | ہاں |
 | کوئی رن ٹائم ڈیپنڈنسی نہیں | نہیں۔ localforage پر منحصر ہے ([ذریعہ](https://registry.npmjs.org/@ionic/storage/latest)، 24 دسمبر 2026) | ہاں |
 
-| پیکیج کی معلومات | @ionic/storage | Strata Storage |
+| پیکیج کی معلومات | ‎@ionic/storage | Strata Storage |
 |---|---|---|
 | لائسنس | MIT ([ذریعہ](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([ذریعہ](https://registry.npmjs.org/strata-storage/latest)) |
 | npm ورژن | 4.0.0 | 5.0.1 |

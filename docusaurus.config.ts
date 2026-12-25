@@ -8,7 +8,6 @@ import words, { readWords } from './plugins/words';
 import { LOCALES, RELEASED_LOCALES, SOURCE_LOCALE, websiteAddress } from './src/i18n/locales';
 import compareLinkPolicy from './plugins/compare-link-policy';
 import { OTHER_PLATFORMS, platformHref } from './src/data/platforms';
-import rtlNames from './plugins/rtl-names';
 import removedPaths from './plugins/seo-removed-paths.json';
 import owner from './src/data/owner-profile.json';
 import noGlobalHighlighter from './plugins/no-global-highlighter';
@@ -112,7 +111,7 @@ const config: Config = {
           showLastUpdateTime: true,
           // The site speaks as the Strata Storage team, so no person's name is shown on a page.
           showLastUpdateAuthor: false,
-          rehypePlugins: [[compareLinkPolicy, { locale: LOCALE }], [rtlNames, { locale: LOCALE }]],
+          rehypePlugins: [[compareLinkPolicy, { locale: LOCALE }]],
           // Topics replace tags (SA-P32): no tag front matter and an empty tags file keep /tags/* from being generated.
           tags: 'tags.yml',
           onInlineTags: 'throw',
@@ -128,7 +127,7 @@ const config: Config = {
         },
         blog: {
           path: 'blog',
-          rehypePlugins: [[compareLinkPolicy, { locale: LOCALE }], [rtlNames, { locale: LOCALE }]],
+          rehypePlugins: [[compareLinkPolicy, { locale: LOCALE }]],
           routeBasePath: 'blog',
           blogTitle: 'Strata Storage release notes',
           blogDescription: 'Every Strata Storage release note, newest first: what changed in each version, which fixes it carries, and any migration steps to take before you update.',

@@ -1,19 +1,19 @@
 ---
-title: "الانتقال من @ionic/storage"
-sidebar_label: "من @ionic/storage"
+title: "الانتقال من ‎@ionic/storage"
+sidebar_label: "من ‎@ionic/storage"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
-description: "الانتقال من @ionic/storage إلى Strata Storage: الاستدعاءات متقابلة واحدًا لواحد ما عدا create()‎، ونسخ المفاتيح الموجودة، ومقارنة المخازن الأصلية والتشفير."
+description: "الانتقال من ‎@ionic/storage إلى Strata Storage: الاستدعاءات متقابلة واحدًا لواحد ما عدا create()‎، ونسخ المفاتيح الموجودة، ومقارنة المخازن الأصلية والتشفير."
 ---
 
-# الانتقال من @ionic/storage
+# الانتقال من ‎@ionic/storage
 
 تقوم `@ionic/storage` على localForage ولها شكل المفاتيح والقيم نفسه، فالاستدعاءات متقابلة واحدًا لواحد. ومع Ionic ووحدة Angular الخاصة به وخطة لاستخدام Ionic Secure Storage، يكون البقاء معقولًا. ويناسب Strata أكثر من يفضّل الحصول على التشفير والمخازن الأصلية من حزمة واحدة بلا مشغّلات تُضاف.
 
 ## واحد لواحد، ما عدا `create()` {#one-to-one-apart-from-create}
 
-| @ionic/storage | Strata Storage |
+| ‎@ionic/storage | Strata Storage |
 |---|---|
 | `await store.create()` | غير لازم: يبدأ المثيل عند أول استخدام |
 | `store.set(key, value)` | `storage.set(key, value)` |
@@ -50,18 +50,18 @@ export async function moveFromIonicStorage(): Promise<void> {
 
 في البناء الأصلي، تُسجَّل المحوّلات ويُختار `sqlite` أو `preferences` أو `secure` لكل استدعاء ([إعداد Capacitor](../migration.md#capacitor-setup)). التشفير جزء من الحزمة ومتوقف افتراضيًا: `{ encrypt: true }` في `set()`، مع كلمة مرور في إعدادات `encryption` للمثيل ([دليل التشفير](../guides/features/encryption.md)). وصيغته مختلفة عن Ionic Secure Storage، فكل ما شُفّر هناك يجب أن يُقرأ عبر ذلك المنتج أولًا.
 
-## من README الخاص بـ @ionic/storage {#read-from-ionicstorages-readme}
+## من README الخاص بـ ‎@ionic/storage {#read-from-ionicstorages-readme}
 
-كما قُرئ في 24 ديسمبر 2026. يتناول README وصفحة npm ‏localStorage وIndexedDB والواجهة القائمة على المشغّلات والاعتماد على localforage. ولا يذكران sessionStorage ولا ملفات تعريف الارتباط ولا URL ولا Keychain ولا التخزين الآمن على Android ولا التفضيلات الأصلية، فتُركت تلك الصفوف. [التحقق من @ionic/storage مباشرة](https://github.com/ionic-team/ionic-storage)، أو المقارنة في [صفحة المقارنة جنبًا إلى جنب](https://stratastorage.aoneahsan.com/compare/ionic-storage).
+كما قُرئ في 24 ديسمبر 2026. يتناول README وصفحة npm ‏localStorage وIndexedDB والواجهة القائمة على المشغّلات والاعتماد على localforage. ولا يذكران sessionStorage ولا ملفات تعريف الارتباط ولا URL ولا Keychain ولا التخزين الآمن على Android ولا التفضيلات الأصلية، فتُركت تلك الصفوف. [التحقق من ‎@ionic/storage مباشرة](https://github.com/ionic-team/ionic-storage)، أو المقارنة في [صفحة المقارنة جنبًا إلى جنب](https://stratastorage.aoneahsan.com/compare/ionic-storage).
 
-| المخزن أو القدرة | @ionic/storage | Strata Storage |
+| المخزن أو القدرة | ‎@ionic/storage | Strata Storage |
 |---|---|---|
 | localStorage | نعم ([المصدر](https://github.com/ionic-team/ionic-storage/blob/main/README.md)، 24 ديسمبر 2026) | نعم |
 | IndexedDB | نعم ([المصدر](https://github.com/ionic-team/ionic-storage/blob/main/README.md)، 24 ديسمبر 2026) | نعم |
 | مخازن الويب والمخازن الأصلية خلف API واحد | جزئيًا. API واحد بترتيب للمشغّلات؛ وتحتاج SQLite الأصلية إلى مشغّل Cordova يُثبَّت على حدة أو إلى Ionic Secure Storage ([المصدر](https://github.com/ionic-team/ionic-storage/blob/main/README.md)، 24 ديسمبر 2026) | نعم |
 | بلا اعتماديات وقت التشغيل | لا. تعتمد على localforage ([المصدر](https://registry.npmjs.org/@ionic/storage/latest)، 24 ديسمبر 2026) | نعم |
 
-| معلومة عن الحزمة | @ionic/storage | Strata Storage |
+| معلومة عن الحزمة | ‎@ionic/storage | Strata Storage |
 |---|---|---|
 | الترخيص | MIT ([المصدر](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([المصدر](https://registry.npmjs.org/strata-storage/latest)) |
 | إصدار npm | 4.0.0 | 5.0.1 |

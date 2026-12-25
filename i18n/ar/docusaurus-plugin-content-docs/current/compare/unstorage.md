@@ -64,7 +64,7 @@ export async function moveFromUnstorage(): Promise<void> {
 | معاملات URL كمخزن | غير مذكور في الصفحات التي راجعناها | نعم |
 | ‏iOS Keychain | غير مذكور في الصفحات التي راجعناها | نعم |
 | التخزين الآمن على Android (بدعم Keystore) | غير مذكور في الصفحات التي راجعناها | نعم |
-| التفضيلات الأصلية (UserDefaults / SharedPreferences) | نعم. يتطلب تثبيت @capacitor/preferences على حدة ([المصدر](https://unstorage.unjs.io/drivers/capacitor-preferences)، 24 ديسمبر 2026) | نعم |
+| التفضيلات الأصلية (UserDefaults / SharedPreferences) | نعم. يتطلب تثبيت ‎@capacitor/preferences على حدة ([المصدر](https://unstorage.unjs.io/drivers/capacitor-preferences)، 24 ديسمبر 2026) | نعم |
 | مخازن الويب والمخازن الأصلية خلف API واحد | نعم. تُركَّب المشغّلات على مثيل تخزين واحد؛ ولا يغطي المشغّل الأصلي إلا التفضيلات ([المصدر](https://unstorage.unjs.io/guide)، 24 ديسمبر 2026) | نعم |
 | بلا اعتماديات وقت التشغيل | نعم. لا يوجد حقل للاعتماديات؛ وحزمة كل مشغّل يثبّتها المستخدم بنفسه ([المصدر](https://registry.npmjs.org/unstorage/latest)، 24 ديسمبر 2026) | نعم |
 
