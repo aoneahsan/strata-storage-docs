@@ -14,6 +14,7 @@
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import { isOwnHost } from './own-hosts.ts';
 import { RELEASED_LOCALES, SOURCE_LOCALE, WEBSITE, websiteAddress } from '../src/i18n/locales.ts';
 
 const PAGE_EXCEPTIONS = /^(?:[a-z]{2}(?:-[A-Za-z]+)?\/)?(?:404\.html|search\/index\.html)$/;
@@ -21,7 +22,6 @@ const PAGE_EXCEPTIONS = /^(?:[a-z]{2}(?:-[A-Za-z]+)?\/)?(?:404\.html|search\/ind
 const HOME_SECTIONS = ['start-here', 'popular-guides', 'questions-people-ask-first'];
 /** Strata Storage's page on the builder's portfolio, linked do-follow from the footer of every page. */
 const PROJECT_PAGE_URL = 'https://aoneahsan.com/projects/com.aoneahsan.stratastorage';
-const SIBLING_HOST = /^https:\/\/(?:[a-z0-9-]+\.)*(?:aoneahsan\.com|zaions\.com|trizlink\.com)\b/;
 /** Our own addresses outside those domains: followed, like the sibling sites (link law, 2026-11-25). */
 const OWNED_PREFIX = /^https:\/\/(?:github\.com\/aoneahsan\/|www\.npmjs\.com\/package\/(?:strata-storage|native-update|capacitor-auth-manager)|www\.linkedin\.com\/in\/aoneahsan|play\.google\.com\/store\/apps\/details\?id=com\.aoneahsan\.)/;
 
@@ -48,7 +48,7 @@ export function visibleWords(html: string): number {
 function siblingHosts(html: string, siteUrl: string): Set<string> {
   const hosts = new Set<string>();
   for (const [, href = ''] of html.matchAll(/<a[^>]+href=["']?([^"'\s>]+)/g)) {
-    if (SIBLING_HOST.test(href) && !href.startsWith(siteUrl)) hosts.add(new URL(href).host);
+    if (href.startsWith('https://') && isOwnHost(new URL(href).hostname) && !href.startsWith(siteUrl)) hosts.add(new URL(href).host);
   }
   return hosts;
 }
@@ -95,7 +95,7 @@ export function pageProblems(html: string, file: string, siteUrl: string): strin
   }
   const body = (html.split('<body')[1] ?? '').replace(/<script[\s\S]*?<\/script>/g, ' ');
   for (const [anchor, href = ''] of body.matchAll(/<a\s[^>]*href=["']?(https?:\/\/[^"'\s>]+)[^>]*>/g)) {
-    if (!SIBLING_HOST.test(href) && !OWNED_PREFIX.test(href) && !/rel=["']?[^"'>]*nofollow/.test(anchor)) {
+    if (!isOwnHost(new URL(href).hostname) && !OWNED_PREFIX.test(href) && !/rel=["']?[^"'>]*nofollow/.test(anchor)) {
       problems.push(`followed third-party link ${href} (needs rel="nofollow")`);
     }
   }

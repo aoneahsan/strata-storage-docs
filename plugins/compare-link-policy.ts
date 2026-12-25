@@ -1,4 +1,5 @@
 import { websiteAddress } from '../src/i18n/locales';
+import { isOwnHost } from './own-hosts';
 
 /**
  * Rehype plugin for every docs page and blog post: the link law (owner, 2026-11-25). A link to our own products,
@@ -6,7 +7,6 @@ import { websiteAddress } from '../src/i18n/locales';
  * (`nofollow`). It started on the comparison guides under `docs/compare/` and now covers the whole site.
  * A link to our website opens in the page's language.
  */
-const OWNED_DOMAINS = ['aoneahsan.com', 'zaions.com', 'trizlink.com'];
 const OWNED_PREFIXES = [
   'https://github.com/aoneahsan/',
   'https://www.npmjs.com/package/strata-storage',
@@ -32,7 +32,7 @@ interface HastNode {
 function isThirdParty(href: unknown): boolean {
   if (typeof href !== 'string' || !/^https?:\/\//.test(href)) return false;
   const host = new URL(href).hostname;
-  if (OWNED_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`))) return false;
+  if (isOwnHost(host)) return false;
   return !OWNED_PREFIXES.some((prefix) => href.startsWith(prefix));
 }
 
