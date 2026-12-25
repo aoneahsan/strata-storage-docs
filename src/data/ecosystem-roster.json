@@ -28,8 +28,8 @@
     {
       "id": "native-update",
       "name": "Native Update",
-      "url": "https://nativeupdate.aoneahsan.com",
-      "docsUrl": "https://nativeupdate-docs.aoneahsan.com",
+      "url": "https://nativeupdate.com",
+      "docsUrl": "https://docs.nativeupdate.com",
       "platforms": [
         "npm",
         "flutter"
@@ -139,8 +139,8 @@
     {
       "id": "empora",
       "name": "Empora",
-      "url": "https://empora.aoneahsan.com",
-      "docsUrl": "https://empora-docs.aoneahsan.com",
+      "url": "https://emporacommerce.com",
+      "docsUrl": "https://docs.emporacommerce.com",
       "platforms": [
         "wordpress",
         "web"
