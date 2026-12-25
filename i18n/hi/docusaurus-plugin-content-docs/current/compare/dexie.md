@@ -79,8 +79,8 @@ await storage.clear({ tags: ['drafts'] });
 | पैकेज के बारे में | Dexie.js | Strata Storage |
 |---|---|---|
 | लाइसेंस | Apache-2.0 ([स्रोत](https://registry.npmjs.org/dexie/latest)) | MIT ([स्रोत](https://registry.npmjs.org/strata-storage/latest)) |
-| npm वर्शन | 4.4.7 | 5.0.0 |
-| बंडल का आकार | gzip के बाद 32,804 बाइट, मिनिफ़ाई 100,611, वर्शन 4.4.7, 24 दिसंबर 2026 | gzip के बाद 23,101 बाइट, मिनिफ़ाई 83,615, वर्शन 5.0.0, 24 दिसंबर 2026 |
+| npm वर्शन | 4.4.7 | 5.0.1 |
+| बंडल का आकार | gzip के बाद 32,804 बाइट, मिनिफ़ाई 100,611, वर्शन 4.4.7, 24 दिसंबर 2026 | gzip के बाद 23,285 बाइट, मिनिफ़ाई 83,954, वर्शन 5.0.1, 25 दिसंबर 2026 |
 | साप्ताहिक डाउनलोड | 3,783,372, 16 दिसंबर 2026 से 22 दिसंबर 2026 ([स्रोत](https://api.npmjs.org/downloads/point/last-week/dexie)) | 220, 16 दिसंबर 2026 से 22 दिसंबर 2026 ([स्रोत](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 दोनों आकार हमने ख़ुद 24 दिसंबर 2026 को मापे: esbuild 0.28.2, पूरा मुख्य एंट्री पॉइंट, मिनिफ़ाई किया हुआ, peer dependency छोड़कर, फिर gzip।

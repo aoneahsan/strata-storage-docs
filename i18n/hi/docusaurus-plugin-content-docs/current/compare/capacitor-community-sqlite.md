@@ -62,8 +62,8 @@ Strata अपने अलग डेटाबेस में लिखता �
 | पैकेज के बारे में | @capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | लाइसेंस | MIT ([स्रोत](https://registry.npmjs.org/@capacitor-community/sqlite/latest)) | MIT ([स्रोत](https://registry.npmjs.org/strata-storage/latest)) |
-| npm वर्शन | 9.0.0 | 5.0.0 |
-| बंडल का आकार | gzip के बाद 3,776 बाइट, मिनिफ़ाई 23,530, वर्शन 9.0.0, 24 दिसंबर 2026। सिर्फ़ JavaScript वाला हिस्सा; नेटिव कोड नहीं गिना गया | gzip के बाद 23,101 बाइट, मिनिफ़ाई 83,615, वर्शन 5.0.0, 24 दिसंबर 2026 |
+| npm वर्शन | 9.0.0 | 5.0.1 |
+| बंडल का आकार | gzip के बाद 3,776 बाइट, मिनिफ़ाई 23,530, वर्शन 9.0.0, 24 दिसंबर 2026। सिर्फ़ JavaScript वाला हिस्सा; नेटिव कोड नहीं गिना गया | gzip के बाद 23,285 बाइट, मिनिफ़ाई 83,954, वर्शन 5.0.1, 25 दिसंबर 2026 |
 | साप्ताहिक डाउनलोड | 344,870, 16 दिसंबर 2026 से 22 दिसंबर 2026 ([स्रोत](https://api.npmjs.org/downloads/point/last-week/@capacitor-community/sqlite)) | 220, 16 दिसंबर 2026 से 22 दिसंबर 2026 ([स्रोत](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 दोनों आकार हमने ख़ुद 24 दिसंबर 2026 को मापे: esbuild 0.28.2, पूरा मुख्य एंट्री पॉइंट, मिनिफ़ाई किया हुआ, peer dependency छोड़कर, फिर gzip।

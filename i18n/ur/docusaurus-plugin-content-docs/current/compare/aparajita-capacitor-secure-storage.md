@@ -72,8 +72,8 @@ export async function moveSecrets(): Promise<void> {
 | پیکیج کی معلومات | @aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|---|
 | لائسنس | MIT ([ذریعہ](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest)) | MIT ([ذریعہ](https://registry.npmjs.org/strata-storage/latest)) |
-| npm ورژن | 9.0.0 | 5.0.0 |
-| بنڈل کا سائز | gzip کے بعد 1,684 بائٹس، minify کے بعد 5,023، ورژن 9.0.0، 24 دسمبر 2026۔ صرف JavaScript والا حصہ؛ نیٹو کوڈ شمار نہیں ہوا | gzip کے بعد 23,101 بائٹس، minify کے بعد 83,615، ورژن 5.0.0، 24 دسمبر 2026 |
+| npm ورژن | 9.0.0 | 5.0.1 |
+| بنڈل کا سائز | gzip کے بعد 1,684 بائٹس، minify کے بعد 5,023، ورژن 9.0.0، 24 دسمبر 2026۔ صرف JavaScript والا حصہ؛ نیٹو کوڈ شمار نہیں ہوا | gzip کے بعد 23,285 بائٹس، minify کے بعد 83,954، ورژن 5.0.1، 25 دسمبر 2026 |
 | ہفتہ وار ڈاؤن لوڈز | 677,217، 16 دسمبر 2026 سے 22 دسمبر 2026 تک ([ذریعہ](https://api.npmjs.org/downloads/point/last-week/@aparajita/capacitor-secure-storage)) | 220، 16 دسمبر 2026 سے 22 دسمبر 2026 تک ([ذریعہ](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 دونوں سائز ہم نے خود 24 دسمبر 2026 کو ناپے: esbuild 0.28.2، پوری main انٹری، minify کی ہوئی، peer ڈیپنڈنسیز کے بغیر، پھر gzip۔

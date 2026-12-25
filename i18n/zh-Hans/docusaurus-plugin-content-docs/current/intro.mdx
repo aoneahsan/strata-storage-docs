@@ -18,7 +18,7 @@ Strata Storage 是一个采用 MIT 许可证的免费 npm 包和 Capacitor 插�
 
 Strata Storage 让浏览器应用和 Capacitor 应用用同样形式的 `set()` 和 `get()` 访问多个存储适配器。选哪个适配器仍然重要：浏览器、iOS 和 Android 的值存放在不同的地方，浏览器里读得到，并不能证明原生端也读得到。
 
-这些页面说明 npm 包 `strata-storage` 的 5.0.0 版。核心用 TypeScript 编写，没有运行时依赖。在浏览器里，它写入内存、localStorage、sessionStorage、IndexedDB、cookies 或 Cache API。在 Capacitor 应用里，它另外提供 Preferences、SQLite、文件系统和安全存储的原生适配器，其中安全存储就是 iOS Keychain 或 Android Keystore 加密。加密、压缩、过期时间（TTL）、按值查询和跨标签页变更事件都需要主动开启，下面各有一篇指南。
+这些页面说明 npm 包 `strata-storage` 的 5.0.1 版。核心用 TypeScript 编写，没有运行时依赖。在浏览器里，它写入内存、localStorage、sessionStorage、IndexedDB、cookies 或 Cache API。在 Capacitor 应用里，它另外提供 Preferences、SQLite、文件系统和安全存储的原生适配器，其中安全存储就是 iOS Keychain 或 Android Keystore 加密。加密、压缩、过期时间（TTL）、按值查询和跨标签页变更事件都需要主动开启，下面各有一篇指南。
 
 它不做什么也同样重要。它不是数据库服务器，不在设备之间同步，也不保管用户的会话，会话由服务器保管。值留在写入它的那台设备和那个适配器里。这个包采用 MIT 许可证，免费使用。它由 [Ahsan Mahmood](https://aoneahsan.com/) 编写、Zaions 发布；[Strata Storage 网站](https://stratastorage.aoneahsan.com/)上有概览、对比和支持者许可证。
 

@@ -58,8 +58,8 @@ We read idb's README and npm entry on 24 Dec 2026. They describe IndexedDB, with
 | Package fact | idb | Strata Storage |
 |---|---|---|
 | Licence | ISC ([source](https://registry.npmjs.org/idb/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 8.0.4 | 5.0.0 |
-| Bundle size | 1,488 bytes gzipped, 3,599 minified, version 8.0.4, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 8.0.4 | 5.0.1 |
+| Bundle size | 1,488 bytes gzipped, 3,599 minified, version 8.0.4, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 40,982,312, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/idb)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.

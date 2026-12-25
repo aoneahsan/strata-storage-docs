@@ -2,12 +2,12 @@
 title: "Strata Storage のインストール"
 sidebar_position: 2
 topics: [installation, capacitor]
-description: "Node 24.13 以降で Strata Storage 5.0.0 をインストールし、ブラウザーでの書き込みを確かめ、必要に応じてフレームワーク連携、Capacitor アダプター、Firebase を加える。"
+description: "Node 24.13 以降で Strata Storage 5.0.1 をインストールし、ブラウザーでの書き込みを確かめ、必要に応じてフレームワーク連携、Capacitor アダプター、Firebase を加える。"
 ---
 
 # インストール
 
-Strata Storage 5.0.0 は、ツールチェーンに Node 24.13 以降が必要で、ESM で配布されます。コアのパッケージに実行時の依存はありません。フレームワーク、Firebase、Capacitor との連携は任意のサブパスのインポートで、それぞれに必要なピア依存があります。ネイティブのプラグインは Capacitor 9 に対応しています。保守しているのは 5.x で、4.x 以前の新しいリリースはもうありません。4.x から移る場合は、先に[移行ガイド](./migration.md#from-4x-to-50)を読んでください。
+Strata Storage 5.0.1 は、ツールチェーンに Node 24.13 以降が必要で、ESM で配布されます。コアのパッケージに実行時の依存はありません。フレームワーク、Firebase、Capacitor との連携は任意のサブパスのインポートで、それぞれに必要なピア依存があります。ネイティブのプラグインは Capacitor 9 に対応しています。保守しているのは 5.x で、4.x 以前の新しいリリースはもうありません。4.x から移る場合は、先に[移行ガイド](./migration.md#from-4x-to-50)を読んでください。
 
 ## パッケージを追加する {#add-the-package}
 

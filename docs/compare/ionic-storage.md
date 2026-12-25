@@ -64,8 +64,8 @@ As read on 24 Dec 2026. The README and npm entry cover localStorage, IndexedDB, 
 | Package fact | @ionic/storage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 4.0.0 | 5.0.0 |
-| Bundle size | 10,394 bytes gzipped, 31,983 minified, version 4.0.0, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 4.0.0 | 5.0.1 |
+| Bundle size | 10,394 bytes gzipped, 31,983 minified, version 4.0.0, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 149,004, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.

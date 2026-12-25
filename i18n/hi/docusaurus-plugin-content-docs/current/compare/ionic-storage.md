@@ -64,8 +64,8 @@ export async function moveFromIonicStorage(): Promise<void> {
 | पैकेज के बारे में | @ionic/storage | Strata Storage |
 |---|---|---|
 | लाइसेंस | MIT ([स्रोत](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([स्रोत](https://registry.npmjs.org/strata-storage/latest)) |
-| npm वर्शन | 4.0.0 | 5.0.0 |
-| बंडल का आकार | gzip के बाद 10,394 बाइट, मिनिफ़ाई 31,983, वर्शन 4.0.0, 24 दिसंबर 2026 | gzip के बाद 23,101 बाइट, मिनिफ़ाई 83,615, वर्शन 5.0.0, 24 दिसंबर 2026 |
+| npm वर्शन | 4.0.0 | 5.0.1 |
+| बंडल का आकार | gzip के बाद 10,394 बाइट, मिनिफ़ाई 31,983, वर्शन 4.0.0, 24 दिसंबर 2026 | gzip के बाद 23,285 बाइट, मिनिफ़ाई 83,954, वर्शन 5.0.1, 25 दिसंबर 2026 |
 | साप्ताहिक डाउनलोड | 149,004, 16 दिसंबर 2026 से 22 दिसंबर 2026 ([स्रोत](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 220, 16 दिसंबर 2026 से 22 दिसंबर 2026 ([स्रोत](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 दोनों आकार हमने ख़ुद 24 दिसंबर 2026 को मापे: esbuild 0.28.2, पूरा मुख्य एंट्री पॉइंट, मिनिफ़ाई किया हुआ, peer dependency छोड़कर, फिर gzip।

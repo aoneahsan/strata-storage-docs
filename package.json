@@ -34,7 +34,7 @@
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "strata-storage": "5.0.0"
+    "strata-storage": "5.0.1"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",

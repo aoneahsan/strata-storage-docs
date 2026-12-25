@@ -79,8 +79,8 @@ As of 24 Dec 2026, Dexie's README and npm entry confirm IndexedDB and no runtime
 | Package fact | Dexie.js | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/dexie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 4.4.7 | 5.0.0 |
-| Bundle size | 32,804 bytes gzipped, 100,611 minified, version 4.4.7, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 4.4.7 | 5.0.1 |
+| Bundle size | 32,804 bytes gzipped, 100,611 minified, version 4.4.7, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 3,783,372, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/dexie)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.

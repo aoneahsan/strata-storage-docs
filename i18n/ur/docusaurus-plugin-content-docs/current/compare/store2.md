@@ -63,8 +63,8 @@ store2 کی README اور npm کے اندراج سے، 24 دسمبر 2026 کو �
 | پیکیج کی معلومات | store2 | Strata Storage |
 |---|---|---|
 | لائسنس | MIT ([ذریعہ](https://registry.npmjs.org/store2/latest)) | MIT ([ذریعہ](https://registry.npmjs.org/strata-storage/latest)) |
-| npm ورژن | 2.14.4 | 5.0.0 |
-| بنڈل کا سائز | gzip کے بعد 1,984 بائٹس، minify کے بعد 5,096، ورژن 2.14.4، 24 دسمبر 2026 | gzip کے بعد 23,101 بائٹس، minify کے بعد 83,615، ورژن 5.0.0، 24 دسمبر 2026 |
+| npm ورژن | 2.14.4 | 5.0.1 |
+| بنڈل کا سائز | gzip کے بعد 1,984 بائٹس، minify کے بعد 5,096، ورژن 2.14.4، 24 دسمبر 2026 | gzip کے بعد 23,285 بائٹس، minify کے بعد 83,954، ورژن 5.0.1، 25 دسمبر 2026 |
 | ہفتہ وار ڈاؤن لوڈز | 2,905,942، 16 دسمبر 2026 سے 22 دسمبر 2026 تک ([ذریعہ](https://api.npmjs.org/downloads/point/last-week/store2)) | 220، 16 دسمبر 2026 سے 22 دسمبر 2026 تک ([ذریعہ](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 دونوں سائز ہم نے خود 24 دسمبر 2026 کو ناپے: esbuild 0.28.2، پوری main انٹری، minify کی ہوئی، peer ڈیپنڈنسیز کے بغیر، پھر gzip۔

@@ -62,8 +62,8 @@ Conferimos as páginas do plugin e a entrada no npm em 24 de dez. de 2026. Sobre
 | Dado do pacote | @capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | Licença | MIT ([fonte](https://registry.npmjs.org/@capacitor-community/sqlite/latest)) | MIT ([fonte](https://registry.npmjs.org/strata-storage/latest)) |
-| Versão no npm | 9.0.0 | 5.0.0 |
-| Tamanho do bundle | 3.776 bytes com gzip, 23.530 minificado, versão 9.0.0, 24 de dez. de 2026. Só o lado JavaScript; o código nativo não entra na conta | 23.101 bytes com gzip, 83.615 minificado, versão 5.0.0, 24 de dez. de 2026 |
+| Versão no npm | 9.0.0 | 5.0.1 |
+| Tamanho do bundle | 3.776 bytes com gzip, 23.530 minificado, versão 9.0.0, 24 de dez. de 2026. Só o lado JavaScript; o código nativo não entra na conta | 23.285 bytes com gzip, 83.954 minificado, versão 5.0.1, 25 de dez. de 2026 |
 | Downloads por semana | 344.870, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/@capacitor-community/sqlite)) | 220, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nós mesmos medimos os dois tamanhos em 24 de dez. de 2026: esbuild 0.28.2, a entrada principal inteira, minificada, sem as dependências peer, e depois gzip.

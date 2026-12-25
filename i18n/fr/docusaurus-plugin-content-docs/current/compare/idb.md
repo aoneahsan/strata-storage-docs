@@ -58,8 +58,8 @@ Nous avons lu le README et la page npm d’idb le 24 déc. 2026. Ils décrivent 
 | Donnée du paquet | idb | Strata Storage |
 |---|---|---|
 | Licence | ISC ([source](https://registry.npmjs.org/idb/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| Version npm | 8.0.4 | 5.0.0 |
-| Taille du bundle | 1 488 octets avec gzip, 3 599 minifié, version 8.0.4, 24 déc. 2026 | 23 101 octets avec gzip, 83 615 minifié, version 5.0.0, 24 déc. 2026 |
+| Version npm | 8.0.4 | 5.0.1 |
+| Taille du bundle | 1 488 octets avec gzip, 3 599 minifié, version 8.0.4, 24 déc. 2026 | 23 285 octets avec gzip, 83 954 minifié, version 5.0.1, 25 déc. 2026 |
 | Téléchargements par semaine | 40 982 312, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/idb)) | 220, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nous avons mesuré nous-mêmes les deux tailles le 24 déc. 2026 : esbuild 0.28.2, toute l’entrée principale, minifiée, sans les dépendances peer, puis gzip.

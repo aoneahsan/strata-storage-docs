@@ -62,8 +62,8 @@ Strata は自分のデータベース（別の名前を設定しなければ `st
 | パッケージの情報 | @capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | ライセンス | MIT（[出典](https://registry.npmjs.org/@capacitor-community/sqlite/latest)） | MIT（[出典](https://registry.npmjs.org/strata-storage/latest)） |
-| npm のバージョン | 9.0.0 | 5.0.0 |
-| バンドルサイズ | gzip 後 3,776 バイト、圧縮（minify）後 23,530 バイト、バージョン 9.0.0、2026 年 12 月 24 日。JavaScript 側のみで、ネイティブコードは含みません | gzip 後 23,101 バイト、圧縮（minify）後 83,615 バイト、バージョン 5.0.0、2026 年 12 月 24 日 |
+| npm のバージョン | 9.0.0 | 5.0.1 |
+| バンドルサイズ | gzip 後 3,776 バイト、圧縮（minify）後 23,530 バイト、バージョン 9.0.0、2026 年 12 月 24 日。JavaScript 側のみで、ネイティブコードは含みません | gzip 後 23,285 バイト、圧縮（minify）後 83,954 バイト、バージョン 5.0.1、2026 年 12 月 25 日 |
 | 週間ダウンロード数 | 344,870、2026 年 12 月 16 日～2026 年 12 月 22 日（[出典](https://api.npmjs.org/downloads/point/last-week/@capacitor-community/sqlite)） | 220、2026 年 12 月 16 日～2026 年 12 月 22 日（[出典](https://api.npmjs.org/downloads/point/last-week/strata-storage)） |
 
 どちらのサイズも、2026 年 12 月 24 日に私たちが測りました。esbuild 0.28.2 で、メインの入り口全体を minify し、ピア依存を除いて gzip した結果です。

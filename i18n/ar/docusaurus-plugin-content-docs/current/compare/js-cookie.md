@@ -62,8 +62,8 @@ export async function moveCookies(): Promise<void> {
 | معلومة عن الحزمة | js-cookie | Strata Storage |
 |---|---|---|
 | الترخيص | MIT ([المصدر](https://registry.npmjs.org/js-cookie/latest)) | MIT ([المصدر](https://registry.npmjs.org/strata-storage/latest)) |
-| إصدار npm | 3.0.8 | 5.0.0 |
-| حجم الحزمة | 876 بايت بعد gzip، و1,639 بعد التصغير، الإصدار 3.0.8، 24 ديسمبر 2026 | 23,101 بايت بعد gzip، و83,615 بعد التصغير، الإصدار 5.0.0، 24 ديسمبر 2026 |
+| إصدار npm | 3.0.8 | 5.0.1 |
+| حجم الحزمة | 876 بايت بعد gzip، و1,639 بعد التصغير، الإصدار 3.0.8، 24 ديسمبر 2026 | 23,285 بايت بعد gzip، و83,954 بعد التصغير، الإصدار 5.0.1، 25 ديسمبر 2026 |
 | التنزيلات الأسبوعية | 48,285,252، من 16 ديسمبر 2026 إلى 22 ديسمبر 2026 ([المصدر](https://api.npmjs.org/downloads/point/last-week/js-cookie)) | 220، من 16 ديسمبر 2026 إلى 22 ديسمبر 2026 ([المصدر](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 قسنا الحجمين بأنفسنا في 24 ديسمبر 2026: ‏esbuild 0.28.2، نقطة الدخول الرئيسية كاملة، مصغّرة، دون الاعتماديات النظيرة، ثم gzip.

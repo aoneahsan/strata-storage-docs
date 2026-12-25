@@ -79,8 +79,8 @@ Au 24 déc. 2026, le README et la page npm de Dexie confirment IndexedDB et l’
 | Donnée du paquet | Dexie.js | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/dexie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| Version npm | 4.4.7 | 5.0.0 |
-| Taille du bundle | 32 804 octets avec gzip, 100 611 minifié, version 4.4.7, 24 déc. 2026 | 23 101 octets avec gzip, 83 615 minifié, version 5.0.0, 24 déc. 2026 |
+| Version npm | 4.4.7 | 5.0.1 |
+| Taille du bundle | 32 804 octets avec gzip, 100 611 minifié, version 4.4.7, 24 déc. 2026 | 23 285 octets avec gzip, 83 954 minifié, version 5.0.1, 25 déc. 2026 |
 | Téléchargements par semaine | 3 783 372, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/dexie)) | 220, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nous avons mesuré nous-mêmes les deux tailles le 24 déc. 2026 : esbuild 0.28.2, toute l’entrée principale, minifiée, sans les dépendances peer, puis gzip.

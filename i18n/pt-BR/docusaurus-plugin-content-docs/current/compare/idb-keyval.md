@@ -63,8 +63,8 @@ Conferido em 24 de dez. de 2026. O README do idb-keyval trata do IndexedDB, e a 
 | Dado do pacote | idb-keyval | Strata Storage |
 |---|---|---|
 | Licença | Apache-2.0 ([fonte](https://registry.npmjs.org/idb-keyval/latest)) | MIT ([fonte](https://registry.npmjs.org/strata-storage/latest)) |
-| Versão no npm | 6.3.0 | 5.0.0 |
-| Tamanho do bundle | 830 bytes com gzip, 2.085 minificado, versão 6.3.0, 24 de dez. de 2026 | 23.101 bytes com gzip, 83.615 minificado, versão 5.0.0, 24 de dez. de 2026 |
+| Versão no npm | 6.3.0 | 5.0.1 |
+| Tamanho do bundle | 830 bytes com gzip, 2.085 minificado, versão 6.3.0, 24 de dez. de 2026 | 23.285 bytes com gzip, 83.954 minificado, versão 5.0.1, 25 de dez. de 2026 |
 | Downloads por semana | 18.711.336, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/idb-keyval)) | 220, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nós mesmos medimos os dois tamanhos em 24 de dez. de 2026: esbuild 0.28.2, a entrada principal inteira, minificada, sem as dependências peer, e depois gzip.

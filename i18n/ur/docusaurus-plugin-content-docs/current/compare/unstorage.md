@@ -71,8 +71,8 @@ export async function moveFromUnstorage(): Promise<void> {
 | پیکیج کی معلومات | unstorage | Strata Storage |
 |---|---|---|
 | لائسنس | MIT ([ذریعہ](https://registry.npmjs.org/unstorage/latest)) | MIT ([ذریعہ](https://registry.npmjs.org/strata-storage/latest)) |
-| npm ورژن | 2.0.0-beta.0۔ 24 دسمبر 2026 کو رجسٹری کا latest ٹیگ 2.0.0-beta.0 پر تھا | 5.0.0 |
-| بنڈل کا سائز | gzip کے بعد 5,594 بائٹس، minify کے بعد 18,101، ورژن 2.0.0-beta.0، 24 دسمبر 2026 | gzip کے بعد 23,101 بائٹس، minify کے بعد 83,615، ورژن 5.0.0، 24 دسمبر 2026 |
+| npm ورژن | 2.0.0-beta.0۔ 24 دسمبر 2026 کو رجسٹری کا latest ٹیگ 2.0.0-beta.0 پر تھا | 5.0.1 |
+| بنڈل کا سائز | gzip کے بعد 5,594 بائٹس، minify کے بعد 18,101، ورژن 2.0.0-beta.0، 24 دسمبر 2026 | gzip کے بعد 23,285 بائٹس، minify کے بعد 83,954، ورژن 5.0.1، 25 دسمبر 2026 |
 | ہفتہ وار ڈاؤن لوڈز | 30,061,634، 16 دسمبر 2026 سے 22 دسمبر 2026 تک ([ذریعہ](https://api.npmjs.org/downloads/point/last-week/unstorage)) | 220، 16 دسمبر 2026 سے 22 دسمبر 2026 تک ([ذریعہ](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 دونوں سائز ہم نے خود 24 دسمبر 2026 کو ناپے: esbuild 0.28.2، پوری main انٹری، minify کی ہوئی، peer ڈیپنڈنسیز کے بغیر، پھر gzip۔

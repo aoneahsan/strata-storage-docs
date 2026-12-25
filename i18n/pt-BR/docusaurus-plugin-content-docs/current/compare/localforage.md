@@ -65,8 +65,8 @@ Lido em 24 de dez. de 2026, no README do localForage e na página dele no npm. N
 | Dado do pacote | localForage | Strata Storage |
 |---|---|---|
 | Licença | Apache-2.0 ([fonte](https://registry.npmjs.org/localforage/latest)) | MIT ([fonte](https://registry.npmjs.org/strata-storage/latest)) |
-| Versão no npm | 1.10.0 | 5.0.0 |
-| Tamanho do bundle | 9.904 bytes com gzip, 30.559 minificado, versão 1.10.0, 24 de dez. de 2026 | 23.101 bytes com gzip, 83.615 minificado, versão 5.0.0, 24 de dez. de 2026 |
+| Versão no npm | 1.10.0 | 5.0.1 |
+| Tamanho do bundle | 9.904 bytes com gzip, 30.559 minificado, versão 1.10.0, 24 de dez. de 2026 | 23.285 bytes com gzip, 83.954 minificado, versão 5.0.1, 25 de dez. de 2026 |
 | Downloads por semana | 10.120.037, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/localforage)) | 220, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nós mesmos medimos os dois tamanhos em 24 de dez. de 2026: esbuild 0.28.2, a entrada principal inteira, minificada, sem as dependências peer, e depois gzip.

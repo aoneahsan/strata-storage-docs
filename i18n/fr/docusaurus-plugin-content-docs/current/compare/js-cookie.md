@@ -62,8 +62,8 @@ Vérifié le 24 déc. 2026. Le README de js-cookie parle des cookies et de rien 
 | Donnée du paquet | js-cookie | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/js-cookie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| Version npm | 3.0.8 | 5.0.0 |
-| Taille du bundle | 876 octets avec gzip, 1 639 minifié, version 3.0.8, 24 déc. 2026 | 23 101 octets avec gzip, 83 615 minifié, version 5.0.0, 24 déc. 2026 |
+| Version npm | 3.0.8 | 5.0.1 |
+| Taille du bundle | 876 octets avec gzip, 1 639 minifié, version 3.0.8, 24 déc. 2026 | 23 285 octets avec gzip, 83 954 minifié, version 5.0.1, 25 déc. 2026 |
 | Téléchargements par semaine | 48 285 252, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/js-cookie)) | 220, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nous avons mesuré nous-mêmes les deux tailles le 24 déc. 2026 : esbuild 0.28.2, toute l’entrée principale, minifiée, sans les dépendances peer, puis gzip.

@@ -2,12 +2,12 @@
 title: "安装 Strata Storage"
 sidebar_position: 2
 topics: [installation, capacitor]
-description: "用 Node 24.13 或更高版本安装 Strata Storage 5.0.0，验证一次浏览器写入，需要时再加上框架绑定、Capacitor 适配器或 Firebase。"
+description: "用 Node 24.13 或更高版本安装 Strata Storage 5.0.1，验证一次浏览器写入，需要时再加上框架绑定、Capacitor 适配器或 Firebase。"
 ---
 
 # 安装
 
-Strata Storage 5.0.0 的工具链需要 Node 24.13 或更高版本，并以 ESM 形式发布。核心包没有运行时依赖。框架、Firebase 和 Capacitor 集成是可选的子路径导入，各有自己的 peer 要求。它的原生插件面向 Capacitor 9。5.x 是正在维护的系列：4.x 及更早的版本不再发布新版本。如果你从 4.x 升级，请先阅读[迁移指南](./migration.md#from-4x-to-50)。
+Strata Storage 5.0.1 的工具链需要 Node 24.13 或更高版本，并以 ESM 形式发布。核心包没有运行时依赖。框架、Firebase 和 Capacitor 集成是可选的子路径导入，各有自己的 peer 要求。它的原生插件面向 Capacitor 9。5.x 是正在维护的系列：4.x 及更早的版本不再发布新版本。如果你从 4.x 升级，请先阅读[迁移指南](./migration.md#from-4x-to-50)。
 
 ## 添加这个包 {#add-the-package}
 

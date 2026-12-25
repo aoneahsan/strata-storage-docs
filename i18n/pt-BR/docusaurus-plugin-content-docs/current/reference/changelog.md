@@ -10,6 +10,22 @@ Todas as mudanças importantes do Strata Storage são documentadas neste arquivo
 
 O formato se baseia em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e o projeto segue o [Versionamento Semântico](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.1] - 2026-12-25 {#501---2026-12-25}
+
+### Corrigido {#fixed}
+
+- **O cache de chaves de criptografia tem um limite.** Cada gravação criptografada usa um sal novo, então cada uma acrescentava uma chave derivada que ficava na memória até a página fechar. Agora ficam as 100 mais recentes.
+- `rxjs`, que `strata-storage/angular` importa, está declarado como dependência peer opcional.
+- Os links do README e do guia para IA abrem a página da documentação diretamente, sem redirecionamento.
+
+### Alterado {#changed}
+
+- Os maiores arquivos de código foram divididos em arquivos menores. O que o pacote exporta e como ele se comporta não mudam.
+
+### Descontinuado {#deprecated}
+
+- **As opções que nunca fizeram nada estão marcadas como tais** (ISSUE-33): `native`, `cache` no nível superior, `performance`, `debug.logOperations`, `debug.logPerformance` e `sync.interval`. Elas ainda passam na verificação de tipos e continuam sem efeito; a próxima versão principal as remove.
+
 ## [5.0.0] - 2026-12-24 {#500---2026-12-24}
 
 Cinco correções para casos em que o Strata seguia em silêncio com dados inacessíveis ou sem criptografia. Quatro delas mudam o que o seu código vê; por isso esta é uma versão principal.
@@ -22,25 +38,25 @@ Cinco correções para casos em que o Strata seguia em silêncio com dados inace
 - **`strata-storage/capacitor` importa `@capacitor/core` por conta própria.** Antes, procurava o plugin em `window.Capacitor`, o que só funciona depois que o app carrega `@capacitor/core`. Antes disso, todo armazenamento nativo se declarava indisponível, de vez.
 - **A versão de navegador do plugin não oferece mais `secure`.** Ela guardava esses valores no IndexedDB, em texto puro.
 
-### Alterado {#changed}
+### Alterado {#changed-1}
 
 - **A criptografia no Android usa chaves mantidas no Android Keystore** (AES-256-GCM para as entradas, HMAC-SHA256 para os nomes) no lugar do `EncryptedSharedPreferences` do Jetpack, que está obsoleto. Os valores gravados pela 4.x passam para o novo arquivo na primeira vez que cada um é lido; a cópia antiga só some depois que a nova está em disco. O aviso de obsolescência do Gradle desapareceu. Se o seu próprio código nativo abre o arquivo antigo diretamente, leia esses valores pelo Strata.
 - Os erros nativos trazem a causa na mensagem.
 - As dependências de desenvolvimento e o app de demonstração estão em versões atuais.
 
-### Corrigido {#fixed}
+### Corrigido {#fixed-1}
 
 - Uma aba cuja conexão IndexedDB ou cujo Cache foi fechado por outra aba reabre na chamada seguinte. Antes, falhava até a página ser recarregada.
 - iOS: as classes de armazenamento não marcam mais com `@objc` métodos que o Objective-C não consegue representar, que o compilador Swift recusa. O código iOS desta versão não foi compilado; se o seu build informar um erro, abra uma issue.
 - Android e iOS informam uma linha ou um arquivo SQLite danificado em vez de tratá-lo como ausente.
 
-### Descontinuado {#deprecated}
+### Descontinuado {#deprecated-1}
 
 - **A 4.x está encerrada e não recebe mais versões.** Use a 5.x. Passos: [guia de migração](../migration.md#from-4x-to-50)
 
 ## [4.0.1] - 2026-12-03 {#401---2026-12-03}
 
-### Alterado {#changed-1}
+### Alterado {#changed-2}
 
 - As dependências de desenvolvimento e o app de demonstração foram atualizados para versões atuais e mantidas, incluindo Android Gradle Plugin 9.5.3, Gradle 9.9.3, Google Services 4.6.0 e AndroidX WebKit 1.18.0.
 - O lint da biblioteca Android agora falha quando há erros. O build de produção do app de demonstração reduz os recursos, para que o relatório de lint do AGP termine sem o aviso anterior.
@@ -49,7 +65,7 @@ A API de armazenamento, os formatos de dados, a faixa peer do Capacitor 9 e o co
 
 ## [4.0.0] - 2026-12-01 {#400---2026-12-01}
 
-### Alterado {#changed-2}
+### Alterado {#changed-3}
 
 - O plugin nativo é feito para o Capacitor 9, a API 26 ou mais recente do Android e o iOS 16 ou mais recente. Apps no Capacitor 8 podem ficar na 3.x, que não recebe mais versões.
 - O Android fornece regras R8 aos apps que o usam. O build do plugin usa Android Gradle Plugin 9.4.1 e compila com a API 37.
@@ -63,7 +79,7 @@ A API de armazenamento, os formatos de dados, a faixa peer do Capacitor 9 e o co
 
 ## [3.1.6] - 2026-11-17 {#316---2026-11-17}
 
-### Alterado {#changed-3}
+### Alterado {#changed-4}
 
 - `Strata` carrega os gerenciadores de criptografia, compressão e sincronização quando esses recursos são ativados durante `initialize()`. Apps que os deixam desligados não levam esse código no bundle inicial. A API pública e o comportamento em execução não mudam.
 
@@ -73,7 +89,7 @@ Versão de manutenção: sem mudança de API nem de execução. A exigência de 
 
 ## [3.1.4] - 2026-10-31 {#314---2026-10-31}
 
-### Corrigido {#fixed-1}
+### Corrigido {#fixed-2}
 
 - Os nomes opcionais dos adaptadores Firebase, `firestore` e `realtime`, agora são aceitos pela opção TypeScript pública `storage` depois que a integração os registra. O comportamento em execução não muda.
 - O resumo das versões e o processo de manutenção no README do pacote correspondem ao processo atual.
@@ -82,7 +98,7 @@ Versão de manutenção: sem mudança de API nem de execução. A exigência de 
 
 Só documentação: sem mudança de código, de API nem de `dist/`.
 
-### Alterado {#changed-4}
+### Alterado {#changed-5}
 
 - **README:** o selo de CI saiu (as versões são compiladas e verificadas localmente; não há CI hospedada), e a seção Limitações diz que as verificações rodam antes de cada versão.
 
@@ -94,7 +110,7 @@ Sem mudança de JavaScript nem de API: `dist/` equivale ao da 3.1.1.
 
 - **O script `postinstall`.** Instalar o pacote não executa mais nada no seu projeto; os passos de configuração que ele mostrava (incluindo `npx cap sync` para apps Capacitor) estão no início rápido do README.
 
-### Alterado {#changed-5}
+### Alterado {#changed-6}
 
 - **A CLI `npx strata-storage` passou de `scripts/` para `bin/`.** O comando não muda.
 - **Android:** os valores de reserva `compileSdkVersion` e `targetSdkVersion` (usados só quando o seu app não os define) agora são 36. Os valores do seu app continuam prevalecendo.
@@ -102,7 +118,7 @@ Sem mudança de JavaScript nem de API: `dist/` equivale ao da 3.1.1.
 
 ## [3.1.1] - 2026-10-21 {#311---2026-10-21}
 
-### Corrigido {#fixed-2}
+### Corrigido {#fixed-3}
 
 - **As importações brutas com a mesma chave preservam o valor migrado** (ISSUE-14). Quando `keyPrefix: false` faz a origem bruta indicada e o destino serem a mesma chave física, `importRawSync` agora mantém o envelope Strata recém-gravado em vez de excluí-lo. Importações com chaves diferentes continuam removendo a origem só depois que a gravação no destino dá certo.
 
@@ -112,13 +128,13 @@ Sem mudança de JavaScript nem de API: `dist/` equivale ao da 3.1.1.
 
 - **`importRawSync(rawKey, key, options)`**: adota UMA entrada alheia de `localStorage` / `sessionStorage`, indicada pela chave física exata, em uma chave do Strata, e exclui a original. É o caminho de migração para dados gravados por outra coisa que não esta biblioteca (um store zustand anterior ao Strata, um `setItem` direto), que os caminhos implícitos nunca adotam, de propósito. A string bruta é mantida como está; um valor já existente em `key` prevalece, e nada é movido. Descoberto ao levar para o Strata os 22 stores zustand do ZTools.
 
-### Corrigido {#fixed-3}
+### Corrigido {#fixed-4}
 
 - **As chaves de `sessionStorage` não tinham prefixo** (ISSUE-13). A 3.0.0 documentava as duas áreas web como gravadas sob `strata:`, mas o construtor de `SessionStorageAdapter` definia o prefixo como `''` por padrão, sobrescrevendo o valor compartilhado. Agora ele usa `DEFAULT_WEB_KEY_PREFIX`; as chaves existentes com envelope e sem prefixo migram sozinhas na leitura.
 
 ## [3.0.1] - 2026-09-24 {#301---2026-09-24}
 
-### Corrigido {#fixed-4}
+### Corrigido {#fixed-5}
 
 - **Android: apps com o AGP atual não conseguiam configurar `:strata-storage`** (ISSUE-12). `android/build.gradle` fazia referência a `getDefaultProguardFile('proguard-android.txt')`, que as versões atuais do Android Gradle Plugin recusam na configuração porque inclui `-dontoptimize`; o build inteiro do app falhava, embora a biblioteca defina `minifyEnabled false`. Agora usa `proguard-android-optimize.txt`, como todos os plugins oficiais do Capacitor. Sem mudança de JavaScript nem de API.
 
@@ -147,7 +163,7 @@ Uma ausência em `strata:<key>` recorre à chave pura `<key>`; se o valor é um 
 
 Dois apps que compartilham uma origem, um deles ainda na 2.x: defina `migrateLegacyKeys: false` no que foi atualizado ou, melhor, dê um `namespace` a cada um; eles já colidiam antes desta versão.
 
-### Corrigido {#fixed-5}
+### Corrigido {#fixed-6}
 
 - **Um temporizador ativo não mantém mais um processo Node vivo.** Um script curto que criava uma instância e nunca chamava `close()` não terminava: medido, ficava parado até ser encerrado aos 120s; agora termina na hora.
 
@@ -155,7 +171,7 @@ Dois apps que compartilham uma origem, um deles ainda na 2.x: defina `migrateLeg
 
 **Fecha toda a fila de problemas informados por quem usa o pacote.** Sem mudanças de API e sem migração de dados: cada chave fica exatamente onde está.
 
-### Corrigido {#fixed-6}
+### Corrigido {#fixed-7}
 
 - **Os adaptadores web não tratam mais como suas as chaves de outros apps.** `localStorage`, `sessionStorage` e cookies são compartilhados com todos os scripts da origem, e o prefixo padrão das chaves é vazio; por isso um teste pelo nome correspondia a todas. Um adaptador agora reconhece os próprios dados pela **forma**: uma chave só é dele quando o valor armazenado é um envelope `StorageValue`. Isso acaba com a sequência de erros `Failed to get key … is not valid JSON` (a `_cltk` do Microsoft Clarity era o gatilho comum), limita `keys()` às chaves que esta biblioteca gravou e fecha dois caminhos de perda de dados: a varredura de TTL que excluía uma chave alheia cujo JSON trazia um `expires` vencido, e um `clear()` sem filtro que apagava a origem inteira. Veja [Solução de problemas](./troubleshooting.md) e [Configuração ▸ de quem são as chaves](../configuration.md#key-ownership).
 - **Um `subscribe()` sem escopo não lança mais um erro.** Ele se estendia a todos os adaptadores registrados, e `indexedDB` lançava `NotSupportedError`, o que muitas vezes impedia o app de iniciar. Os armazenamentos não observáveis são ignorados. Veja [`subscribe()`](../api/core/strata.md#subscribe).
@@ -165,7 +181,7 @@ Dois apps que compartilham uma origem, um deles ainda na 2.x: defina `migrateLeg
 - **`setLogLevel` / `getLogLevel` agora são exportados.** Estavam documentados, mas inacessíveis; e agora importam, porque as chaves alheias ignoradas são informadas no nível `debug`.
 - **Correções na documentação.** A página do adaptador `localStorage` dizia que `prefix` é `'strata_'` por padrão; ele é `''`. A página do adaptador Capacitor `preferences` documentava uma opção `prefix` que não existe.
 
-### Alterado {#changed-6}
+### Alterado {#changed-7}
 
 - `adapters: { <name>: false }` agora pula o **registro**, não só a inicialização. Note que `defaultStorages` *não* é uma lista de registro: ela escolhe o adaptador padrão, enquanto as operações em vários adaptadores abrangem tudo o que está registrado.
 
@@ -193,14 +209,14 @@ Versão de documentação e metadados: **sem mudanças no código em execução 
 
 Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte da API pública foi removida, além de configuração morta; o objetivo é que o comportamento documentado corresponda ao código. Veja a lista detalhada no `CHANGELOG.md` da raiz.
 
-### Corrigido {#fixed-7}
+### Corrigido {#fixed-8}
 - O caminho combinado `compress` + `encrypt` agora grava e lê corretamente.
 - `clear({ olderThan })`, a validação de chaves e valores e a limpeza de estado de `close()` se comportam como documentado.
 - `import()`/`snapshot()` preservam os metadados; o backup automático não se inclui mais dentro de si mesmo.
 - `QueryOptions` (`limit`/`skip`/`sort`/`select`) é respeitado e `query()` decodifica os resultados; a limpeza de TTL em vários adaptadores e o isolamento de chaves por namespace funcionam.
 - A criptografia funciona em ambientes Node/SSR.
 
-### Alterado {#changed-7}
+### Alterado {#changed-8}
 - A ordem padrão dos armazenamentos agora começa pelos persistentes.
 - **A compressão se limita ao algoritmo `lz`**: `gzip` nunca foi implementado, e o tipo da opção agora é `algorithm?: 'lz'`.
 
@@ -209,7 +225,7 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 
 ## [2.6.1] - 2026-05-29 {#261---2026-05-29}
 
-### Alterado {#changed-8}
+### Alterado {#changed-9}
 - Versão de correção da documentação: o README e o guia de integração para IA foram atualizados para cobrir os recursos de paridade nativa da 2.6.0.
 - Só atualizações de correção nas dependências de desenvolvimento; nenhum comportamento em execução nem de API mudou desde a 2.6.0.
 
@@ -220,13 +236,13 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - **Sistema de arquivos nativo**: `FilesystemAdapter` agora funciona no iOS e no Android (antes não estava disponível em nenhuma plataforma). Um arquivo por chave no diretório de documentos/arquivos do app (`strata_storage/`), com o envelope completo do valor em JSON e gravações atômicas; `isAvailable()` agora retorna `true`.
 - **`size(true)`**: os armazenamentos nativos SQLite e de arquivos agora retornam o detalhamento em bytes `{ keys, values, metadata }` (antes a opção era ignorada e só vinha `{ total, count }`).
 
-### Corrigido {#fixed-8}
+### Corrigido {#fixed-9}
 - **Gravação e leitura no SQLite**: o `get` nativo agora retorna o envelope `StorageValue` completo (`{ value, created, updated, expires, tags, metadata }`) em vez de um blob bruto; TTL, tags e metadados sobrevivem a uma gravação e leitura no iOS e no Android. Linhas corrompidas ou antigas são tratadas como ausentes em vez de lançar um erro.
 - **Colisão entre chaves e arquivos temporários**: os arquivos temporários em uso agora ficam em um subdiretório reservado; uma chave com nome parecido ao de um arquivo temporário (por exemplo, `"backup.tmp"`) nunca mais é ignorada por `keys()`/`size()` nem excluída por engano por `clear()`.
 - **Coerência de `size().total`**: os armazenamentos nativos agora incluem os bytes das chaves em `total`, como os adaptadores web.
 - **Segurança dos parâmetros SQLite no iOS**: os parâmetros text/blob usam `SQLITE_TRANSIENT`, o que elimina um uso após liberação latente com buffers Swift temporários.
 
-### Alterado {#changed-9}
+### Alterado {#changed-10}
 - **`androidx.security:security-crypto`** atualizado de `1.1.0-alpha06` para `1.1.0` (estável). A API `EncryptedSharedPreferences` / `MasterKey` não muda.
 - O arquivo do banco SQLite nativo agora é definido pela opção `database` (padrão `strata_storage` → `strata_storage.db`); os identificadores de tabela são limitados a `[A-Za-z0-9_]`. Os valores armazenados continuam sendo parâmetros vinculados.
 - As ferramentas do site passaram para o Yarn 4 (Corepack).
@@ -243,7 +259,7 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - **Recuperação de desastres** (tudo opcional): somas de verificação de integridade FNV-1a com detecção de corrupção, gravações duráveis conferidas por leitura, espelhamento em adaptadores de reserva com reparo na leitura, `snapshot()`/`restore()` e `autoBackup` agendado.
 - Funções de integridade (`computeChecksum`/`verifyChecksum`) e classes de erro (por exemplo, `IntegrityError`) exportadas para uso com `instanceof`.
 
-### Corrigido {#fixed-9}
+### Corrigido {#fixed-10}
 - **Os pontos de entrada React/Vue/Angular agora são compilados e publicados de verdade**: `strata-storage/react|vue|angular` apontava antes para arquivos nunca compilados em `dist/`, e toda importação de framework falhava.
 - As operações em vários adaptadores (`keys`/`clear`/`size`/`subscribe` sem `storage` explícito) agora abrangem todos os adaptadores registrados, não só o padrão.
 - A sincronização entre abas agora aplica as mudanças recebidas aos adaptadores locais memory/IndexedDB/cache (antes os avisos eram enviados, mas nunca aplicados).
@@ -251,7 +267,7 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - Segurança: proteção contra prototype pollution em deep-merge/import/restore, expressões regulares limitadas contra ReDoS e valores padrão de cookies `SameSite=Lax` + `Secure` automático.
 - O plugin nativo iOS agora se registra no Capacitor (não tinha registro e não funcionava); métodos nativos que faltavam foram adicionados no iOS e no Android; a acessibilidade do Keychain ficou mais restrita.
 
-### Alterado {#changed-10}
+### Alterado {#changed-11}
 - Toda a saída de diagnóstico agora passa por um log interno filtrado por nível (padrão `warn`); a biblioteca não escreve mais, por padrão, no console de quem a usa. Ative com `new Strata({ debug: { enabled: true } })`.
 - Dependências atualizadas para as últimas versões estáveis (incluindo TypeScript 6 e ESLint 10). A instância padrão se inicializa sob demanda; importar o pacote não faz nenhuma E/S. As verificações de qualidade atuais são typecheck, build, lint e CI; o projeto não inclui mais um executor de testes automatizados.
 
@@ -264,12 +280,12 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - Documentação da API que faltava para alguns recursos
 - Política de arquivos SVG em CLAUDE.md
 
-### Corrigido {#fixed-10}
+### Corrigido {#fixed-11}
 - As exportações do package.json agora incluem as integrações com frameworks
 - Exigência da versão do Node.js alinhada com a documentação (18.0.0+)
 - Links quebrados na documentação
 
-### Alterado {#changed-11}
+### Alterado {#changed-12}
 - Estrutura da documentação atualizada para facilitar a navegação
 - Instruções de instalação melhoradas
 
@@ -280,11 +296,11 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - Tipos TypeScript melhorados
 - Estrutura do plugin Capacitor
 
-### Alterado {#changed-12}
+### Alterado {#changed-13}
 - Tratamento de erros melhorado em todos os adaptadores
 - Desempenho do IndexedDB otimizado
 
-### Corrigido {#fixed-11}
+### Corrigido {#fixed-12}
 - Problemas de sincronização entre abas no Safari
 - Casos extremos na expiração do TTL
 
@@ -296,11 +312,11 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - Configuração do limite de compressão
 - Suporte a serialização própria
 
-### Alterado {#changed-13}
+### Alterado {#changed-14}
 - Desempenho da criptografia melhorado
 - Melhor gestão de memória em grandes volumes de dados
 
-### Corrigido {#fixed-12}
+### Corrigido {#fixed-13}
 - Vazamento de memória no sistema de assinaturas
 - Casos extremos na limpeza do TTL
 
@@ -311,11 +327,11 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - Suporte a BroadcastChannel nos navegadores modernos
 - Alternativa com eventos storage nos navegadores mais antigos
 
-### Alterado {#changed-14}
+### Alterado {#changed-15}
 - API de assinatura melhorada
 - Tratamento de eventos melhorado
 
-### Corrigido {#fixed-13}
+### Corrigido {#fixed-14}
 - Condições de corrida em operações simultâneas
 - Detecção da cota de armazenamento na navegação privada
 
@@ -326,11 +342,11 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - Limite de compressão configurável
 - Compressão automática de objetos grandes
 
-### Alterado {#changed-15}
+### Alterado {#changed-16}
 - Serialização e desserialização otimizadas
 - Segurança de tipos melhorada
 
-### Corrigido {#fixed-14}
+### Corrigido {#fixed-15}
 - Problemas com valores null/undefined
 - Tratamento de referências circulares
 
@@ -343,7 +359,7 @@ Versão de correção e exatidão, feita depois de uma auditoria. Nenhuma parte 
 - Suporte a TTL (tempo de vida)
 - Sistema com vários adaptadores de armazenamento
 
-### Alterado {#changed-16}
+### Alterado {#changed-17}
 - **INCOMPATÍVEL**: API redesenhada para ficar mais coerente
 - **INCOMPATÍVEL**: dependência de @capacitor/preferences removida
 - **INCOMPATÍVEL**: estrutura da configuração alterada
@@ -361,7 +377,7 @@ Veja em [MIGRATION.md](../migration.md) as instruções detalhadas para migrar d
 - Adaptador Cache API
 - Adaptador FileSystem para o Capacitor
 
-### Corrigido {#fixed-15}
+### Corrigido {#fixed-16}
 - Tratamento de transações do IndexedDB
 - Detecção da navegação privada do Safari
 
@@ -372,7 +388,7 @@ Veja em [MIGRATION.md](../migration.md) as instruções detalhadas para migrar d
 - Armazenamento seguro com Keychain (iOS) e EncryptedSharedPreferences (Android)
 - Suporte a operações em lote
 
-### Alterado {#changed-17}
+### Alterado {#changed-18}
 - Mensagens de erro melhoradas
 - Tipos TypeScript melhores
 
@@ -383,7 +399,7 @@ Veja em [MIGRATION.md](../migration.md) as instruções detalhadas para migrar d
 - Composables do Vue
 - Serviços do Angular
 
-### Corrigido {#fixed-16}
+### Corrigido {#fixed-17}
 - Problemas de persistência de dados no adaptador Memory
 - Casos extremos na alternativa do localStorage
 
@@ -394,7 +410,7 @@ Veja em [MIGRATION.md](../migration.md) as instruções detalhadas para migrar d
 - Ordem automática de alternativas
 - Detecção da disponibilidade do armazenamento
 
-### Alterado {#changed-18}
+### Alterado {#changed-19}
 - Detecção da plataforma melhorada
 - Tratamento de erros melhorado
 
@@ -405,7 +421,7 @@ Veja em [MIGRATION.md](../migration.md) as instruções detalhadas para migrar d
 - Adaptador de armazenamento em memória
 - Validação da configuração
 
-### Corrigido {#fixed-17}
+### Corrigido {#fixed-18}
 - Tratamento da cota do localStorage excedida
 - Casos extremos na serialização de tipos
 

@@ -71,8 +71,8 @@ export async function moveFromUnstorage(): Promise<void> {
 | 包的信息 | unstorage | Strata Storage |
 |---|---|---|
 | 许可证 | MIT（[来源](https://registry.npmjs.org/unstorage/latest)） | MIT（[来源](https://registry.npmjs.org/strata-storage/latest)） |
-| npm 版本 | 2.0.0-beta.0。2026 年 12 月 24 日，npm 上的 latest 标签指向 2.0.0-beta.0 | 5.0.0 |
-| 打包大小 | gzip 后 5,594 字节，压缩后 18,101 字节，版本 2.0.0-beta.0，2026 年 12 月 24 日 | gzip 后 23,101 字节，压缩后 83,615 字节，版本 5.0.0，2026 年 12 月 24 日 |
+| npm 版本 | 2.0.0-beta.0。2026 年 12 月 24 日，npm 上的 latest 标签指向 2.0.0-beta.0 | 5.0.1 |
+| 打包大小 | gzip 后 5,594 字节，压缩后 18,101 字节，版本 2.0.0-beta.0，2026 年 12 月 24 日 | gzip 后 23,285 字节，压缩后 83,954 字节，版本 5.0.1，2026 年 12 月 25 日 |
 | 每周下载量 | 30,061,634，2026 年 12 月 16 日至 2026 年 12 月 22 日（[来源](https://api.npmjs.org/downloads/point/last-week/unstorage)） | 220，2026 年 12 月 16 日至 2026 年 12 月 22 日（[来源](https://api.npmjs.org/downloads/point/last-week/strata-storage)） |
 
 两个大小都由我们自己在 2026 年 12 月 24 日测量：esbuild 0.28.2，整个主入口，压缩，不含 peer 依赖，然后 gzip。

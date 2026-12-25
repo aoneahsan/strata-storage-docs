@@ -21,7 +21,7 @@ TypeScript is on `~7.1.2`: this site uses no typescript-eslint or Capacitor CLI,
 | `prism-react-renderer` | ^2.4.1 | dependencies |
 | `react` | ^19.3.1 | dependencies |
 | `react-dom` | ^19.3.1 | dependencies |
-| `strata-storage` | 5.0.0 | dependencies; docs API examples and native platform requirements |
+| `strata-storage` | 5.0.1 | dependencies; docs API examples and native platform requirements |
 | `@docusaurus/module-type-aliases` | 3.10.2 | devDependencies |
 | `@docusaurus/plugin-content-blog` | 3.10.2 | devDependencies |
 | `@docusaurus/types` | 3.10.2 | devDependencies |

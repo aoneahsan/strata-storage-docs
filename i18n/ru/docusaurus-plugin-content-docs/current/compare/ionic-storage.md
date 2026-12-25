@@ -64,8 +64,8 @@ export async function moveFromIonicStorage(): Promise<void> {
 | Факт о пакете | @ionic/storage | Strata Storage |
 |---|---|---|
 | Лицензия | MIT ([источник](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([источник](https://registry.npmjs.org/strata-storage/latest)) |
-| Версия в npm | 4.0.0 | 5.0.0 |
-| Размер бандла | 10 394 байта в gzip, 31 983 после минификации, версия 4.0.0, 24 декабря 2026 | 23 101 байт в gzip, 83 615 после минификации, версия 5.0.0, 24 декабря 2026 |
+| Версия в npm | 4.0.0 | 5.0.1 |
+| Размер бандла | 10 394 байта в gzip, 31 983 после минификации, версия 4.0.0, 24 декабря 2026 | 23 285 байт в gzip, 83 954 после минификации, версия 5.0.1, 25 декабря 2026 |
 | Загрузки за неделю | 149 004 за период с 16 декабря 2026 по 22 декабря 2026 ([источник](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 220 за период с 16 декабря 2026 по 22 декабря 2026 ([источник](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Оба размера мы измерили сами 24 декабря 2026: esbuild 0.28.2, основная точка входа целиком, минификация, без peer-зависимостей, затем gzip.

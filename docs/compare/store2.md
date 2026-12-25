@@ -63,8 +63,8 @@ From store2's README and npm entry, read 24 Dec 2026: localStorage, sessionStora
 | Package fact | store2 | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/store2/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 2.14.4 | 5.0.0 |
-| Bundle size | 1,984 bytes gzipped, 5,096 minified, version 2.14.4, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 2.14.4 | 5.0.1 |
+| Bundle size | 1,984 bytes gzipped, 5,096 minified, version 2.14.4, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 2,905,942, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/store2)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.

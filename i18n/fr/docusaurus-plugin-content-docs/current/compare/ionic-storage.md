@@ -64,8 +64,8 @@ Lu le 24 déc. 2026. Le README et la page npm parlent de localStorage, d’Index
 | Donnée du paquet | @ionic/storage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| Version npm | 4.0.0 | 5.0.0 |
-| Taille du bundle | 10 394 octets avec gzip, 31 983 minifié, version 4.0.0, 24 déc. 2026 | 23 101 octets avec gzip, 83 615 minifié, version 5.0.0, 24 déc. 2026 |
+| Version npm | 4.0.0 | 5.0.1 |
+| Taille du bundle | 10 394 octets avec gzip, 31 983 minifié, version 4.0.0, 24 déc. 2026 | 23 285 octets avec gzip, 83 954 minifié, version 5.0.1, 25 déc. 2026 |
 | Téléchargements par semaine | 149 004, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 220, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nous avons mesuré nous-mêmes les deux tailles le 24 déc. 2026 : esbuild 0.28.2, toute l’entrée principale, minifiée, sans les dépendances peer, puis gzip.

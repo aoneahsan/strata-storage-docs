@@ -65,8 +65,8 @@ export async function moveFromLocalForage(): Promise<void> {
 | Факт о пакете | localForage | Strata Storage |
 |---|---|---|
 | Лицензия | Apache-2.0 ([источник](https://registry.npmjs.org/localforage/latest)) | MIT ([источник](https://registry.npmjs.org/strata-storage/latest)) |
-| Версия в npm | 1.10.0 | 5.0.0 |
-| Размер бандла | 9 904 байта в gzip, 30 559 после минификации, версия 1.10.0, 24 декабря 2026 | 23 101 байт в gzip, 83 615 после минификации, версия 5.0.0, 24 декабря 2026 |
+| Версия в npm | 1.10.0 | 5.0.1 |
+| Размер бандла | 9 904 байта в gzip, 30 559 после минификации, версия 1.10.0, 24 декабря 2026 | 23 285 байт в gzip, 83 954 после минификации, версия 5.0.1, 25 декабря 2026 |
 | Загрузки за неделю | 10 120 037 за период с 16 декабря 2026 по 22 декабря 2026 ([источник](https://api.npmjs.org/downloads/point/last-week/localforage)) | 220 за период с 16 декабря 2026 по 22 декабря 2026 ([источник](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Оба размера мы измерили сами 24 декабря 2026: esbuild 0.28.2, основная точка входа целиком, минификация, без peer-зависимостей, затем gzip.

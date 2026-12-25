@@ -10,6 +10,22 @@ Strata Storage 的所有重要变更都会记录在这个文件中。
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)，本项目遵循[语义化版本](https://semver.org/spec/v2.0.0.html)。
 
+## [5.0.1] - 2026-12-25 {#501---2026-12-25}
+
+### 修复 {#fixed}
+
+- **加密密钥缓存有了上限。**每次加密写入都会使用新的盐，所以每次都会多出一个派生密钥，一直留在内存里，直到页面关闭。现在只保留最新的 100 个。
+- `strata-storage/angular` 会导入的 `rxjs`，现已声明为可选的 peer 依赖。
+- README 和 AI 指南里的链接会直接打开文档页面，不再经过跳转。
+
+### 变更 {#changed}
+
+- 最大的几个源文件拆成了更小的文件。包的导出内容和行为都没有变化。
+
+### 弃用 {#deprecated}
+
+- **从来不起作用的选项现在有了标注** (ISSUE-33)：`native`、顶层的 `cache`、`performance`、`debug.logOperations`、`debug.logPerformance` 和 `sync.interval`。它们仍能通过类型检查，也仍然不起作用；下一个主版本会移除它们。
+
 ## [5.0.0] - 2026-12-24 {#500---2026-12-24}
 
 五项修复，针对的都是数据无法访问或没有加密时 Strata 却悄悄继续运行的情况。其中四项会改变你的代码看到的结果，所以这是一个主版本。
@@ -22,25 +38,25 @@ Strata Storage 的所有重要变更都会记录在这个文件中。
 - **`strata-storage/capacitor` 会自己导入 `@capacitor/core`。** 它以前在 `window.Capacitor` 上查找插件，而这只有在应用加载了 `@capacitor/core` 之后才有效。在那之前，每个原生存储都会报告自己不可用，而且再也不会恢复。
 - **插件的浏览器版本不再提供 `secure`。** 它以前把这些值以明文存在 IndexedDB 中。
 
-### 变更 {#changed}
+### 变更 {#changed-1}
 
 - **Android 加密使用保存在 Android Keystore 中的密钥**（条目用 AES-256-GCM，名称用 HMAC-SHA256），取代 Jetpack 中已弃用的 `EncryptedSharedPreferences`。4.x 写入的值会在第一次被读取时移到新文件；只有新副本写到磁盘之后，旧副本才会删除。Gradle 的弃用提示也没有了。如果你自己的原生代码直接打开旧文件，请改为通过 Strata 读取这些值。
 - 原生错误的消息中会写明原因。
 - 开发依赖和演示应用都使用当前版本。
 
-### 修复 {#fixed}
+### 修复 {#fixed-1}
 
 - 如果一个标签页的 IndexedDB 连接或 Cache 被另一个标签页关闭，它会在下一次调用时重新打开。以前要重新加载页面才能恢复。
 - iOS：存储类不再把 Objective-C 无法表示的方法标记为 `@objc`，Swift 编译器会拒绝这种写法。这个版本的 iOS 源代码没有编译过；如果你的构建报错，请提交 issue。
 - Android 和 iOS 会报告损坏的 SQLite 行或文件，不再把它当作不存在。
 
-### 弃用 {#deprecated}
+### 弃用 {#deprecated-1}
 
 - **4.x 已经关闭，不再发布新版本。** 请使用 5.x。步骤见[迁移指南](../migration.md#from-4x-to-50)
 
 ## [4.0.1] - 2026-12-03 {#401---2026-12-03}
 
-### 变更 {#changed-1}
+### 变更 {#changed-2}
 
 - 开发依赖和演示应用已更新到当前受支持的版本，包括 Android Gradle Plugin 9.5.3、Gradle 9.9.3、Google Services 4.6.0 和 AndroidX WebKit 1.18.0。
 - Android 库的 lint 现在遇到错误就会失败。演示应用的正式构建会压缩资源，AGP lint 报告因此能够完成，不再出现以前的警告。
@@ -49,7 +65,7 @@ Strata Storage 的所有重要变更都会记录在这个文件中。
 
 ## [4.0.0] - 2026-12-01 {#400---2026-12-01}
 
-### 变更 {#changed-2}
+### 变更 {#changed-3}
 
 - 原生插件面向 Capacitor 9、Android API 26 或更高版本，以及 iOS 16 或更高版本。Capacitor 8 应用可以留在 3.x，但它不再发布新版本。
 - Android 会向宿主应用提供 R8 规则。插件构建使用 Android Gradle Plugin 9.4.1，并以 API 37 编译。
@@ -63,7 +79,7 @@ Strata Storage 的所有重要变更都会记录在这个文件中。
 
 ## [3.1.6] - 2026-11-17 {#316---2026-11-17}
 
-### 变更 {#changed-3}
+### 变更 {#changed-4}
 
 - 当 `initialize()` 期间开启了加密、压缩和同步功能时，`Strata` 才加载相应的管理器。不开启它们的应用，初始打包文件中就不会带上这些代码。公开 API 和运行时行为没有变化。
 
@@ -73,7 +89,7 @@ Strata Storage 的所有重要变更都会记录在这个文件中。
 
 ## [3.1.4] - 2026-10-31 {#314---2026-10-31}
 
-### 修复 {#fixed-1}
+### 修复 {#fixed-2}
 
 - 集成注册了可选的 Firebase 适配器之后，公开的 TypeScript 选项 `storage` 现在接受它们的名称 `firestore` 和 `realtime`。运行时行为没有变化。
 - 包的 README 中的版本摘要和维护流程已与当前流程一致。
@@ -82,7 +98,7 @@ Strata Storage 的所有重要变更都会记录在这个文件中。
 
 只有文档：代码、API 和 `dist/` 都没有变化。
 
-### 变更 {#changed-4}
+### 变更 {#changed-5}
 
 - **README：** 去掉了 CI 徽章（每个版本都在本地构建和验证，没有托管的 CI），“限制”一节写明每次发布前都会运行检查。
 
@@ -94,7 +110,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 
 - **`postinstall` 脚本。** 安装这个包不再在你的项目中运行任何东西；它以前打印的设置步骤（包括 Capacitor 应用需要的 `npx cap sync`）已写在 README 的快速入门中。
 
-### 变更 {#changed-5}
+### 变更 {#changed-6}
 
 - **命令行工具 `npx strata-storage` 从 `scripts/` 移到了 `bin/`。** 命令没有变化。
 - **Android：** 后备的 `compileSdkVersion` 和 `targetSdkVersion`（仅在你的应用没有设置时使用）现在是 36。你的应用自己的值仍然优先。
@@ -102,7 +118,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 
 ## [3.1.1] - 2026-10-21 {#311---2026-10-21}
 
-### 修复 {#fixed-2}
+### 修复 {#fixed-3}
 
 - **同键的原始导入会保留迁移后的值**（ISSUE-14）。当 `keyPrefix: false` 让指定的原始来源和目标成为同一个物理键时，`importRawSync` 现在会保留刚写入的 Strata 包装记录，不再删除它。不同键的导入仍然只在写入目标成功之后才删除来源。
 
@@ -112,13 +128,13 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 
 - **`importRawSync(rawKey, key, options)`**：按确切的物理键指定一个外来的 `localStorage` / `sessionStorage` 条目，把它接管为一个 Strata 键，并删除原来的条目。这是为这个库以外的程序写入的数据（使用 Strata 之前的 zustand store、直接的 `setItem`）准备的迁移途径，自动途径有意从不接管这些数据。原始字符串保持原样；如果 `key` 处已有值，则以它为准，什么都不移动。这个需求是把 ZTools 的 22 个 zustand store 迁到 Strata 时发现的。
 
-### 修复 {#fixed-3}
+### 修复 {#fixed-4}
 
 - **`sessionStorage` 的键没有前缀**（ISSUE-13）。3.0.0 的文档说两种网页存储都写在 `strata:` 之下，但 `SessionStorageAdapter` 的构造函数把前缀默认为 `''`，覆盖了共用的默认值。现在它使用 `DEFAULT_WEB_KEY_PREFIX`；已有的、不带前缀的包装记录会在读取时自行迁移。
 
 ## [3.0.1] - 2026-09-24 {#301---2026-09-24}
 
-### 修复 {#fixed-4}
+### 修复 {#fixed-5}
 
 - **Android：使用当前 AGP 的应用无法配置 `:strata-storage`**（ISSUE-12）。`android/build.gradle` 引用了 `getDefaultProguardFile('proguard-android.txt')`，而当前的 Android Gradle Plugin 会在配置阶段拒绝它，因为其中包含 `-dontoptimize`。结果，尽管这个库设置了 `minifyEnabled false`，整个应用的构建还是会失败。现在它像所有官方 Capacitor 插件一样使用 `proguard-android-optimize.txt`。JavaScript 和 API 没有变化。
 
@@ -147,7 +163,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 
 两个应用共用一个源，其中一个仍在使用 2.x：在已升级的那个上设置 `migrateLegacyKeys: false`，更好的做法是给每个应用一个 `namespace`，它们在这个版本之前就已经在冲突了。
 
-### 修复 {#fixed-5}
+### 修复 {#fixed-6}
 
 - **活动的计时器不再让 Node 进程一直运行。** 创建了实例却从不调用 `close()` 的短脚本以前不会退出：实测会一直挂起，直到 120s 时被终止，现在会立即退出。
 
@@ -155,7 +171,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 
 **解决了用户报告的全部问题。** 没有 API 变更，也没有数据迁移：每个键都留在原处。
 
-### 修复 {#fixed-6}
+### 修复 {#fixed-7}
 
 - **网页适配器不再把其他应用的键当作自己的。** `localStorage`、`sessionStorage` 和 cookies 由同源的所有脚本共用，而默认键前缀是空的，所以按名称判断会匹配那里的每一个键。适配器现在按**形状**识别自己的数据：只有当存储的值是 `StorageValue` 包装时，键才是它的。这终结了接连不断的 `Failed to get key … is not valid JSON` 错误（通常由 Microsoft Clarity 的 `_cltk` 触发），让 `keys()` 只返回这个库写入的键，并堵住了两条会丢数据的途径：TTL 清理会删除 JSON 中带有已过期 `expires` 的外来键，以及不带过滤的 `clear()` 会清空整个源。见[故障排查](./troubleshooting.md)和[配置 ▸ 键的归属](../configuration.md#key-ownership)。
 - **不限范围的 `subscribe()` 不再抛出错误。** 它会作用于所有已注册的适配器，而 `indexedDB` 会抛出 `NotSupportedError`，常常让应用无法启动。现在会跳过无法观察的存储。见 [`subscribe()`](../api/core/strata.md#subscribe)。
@@ -165,7 +181,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - **现在导出了 `setLogLevel` / `getLogLevel`。** 它们有文档却无法使用；而现在它们很重要，因为跳过的外来键会以 `debug` 级别报告。
 - **文档更正。** `localStorage` 适配器页面说 `prefix` 默认为 `'strata_'`，实际默认为 `''`。Capacitor `preferences` 页面写了一个并不存在的 `prefix` 选项。
 
-### 变更 {#changed-6}
+### 变更 {#changed-7}
 
 - `adapters: { <name>: false }` 现在会跳过**注册**，而不只是初始化。请注意，`defaultStorages` *不是*注册列表：它决定默认适配器，而涉及多个适配器的操作会覆盖所有已注册的适配器。
 
@@ -193,14 +209,14 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 
 一个由审查推动的版本，注重正确和如实。除了无用的配置，没有删除任何公开 API；重点是让文档所写的行为与代码一致。逐项列表见根目录的 `CHANGELOG.md`。
 
-### 修复 {#fixed-7}
+### 修复 {#fixed-8}
 - 组合使用 `compress` + `encrypt` 时，现在能正确写入并读回。
 - `clear({ olderThan })`、键和值的校验，以及 `close()` 的状态重置，都与文档一致。
 - `import()`/`snapshot()` 会保留元数据；自动备份不再把自己嵌套进去。
 - `QueryOptions`（`limit`/`skip`/`sort`/`select`）现在生效，`query()` 会解码结果；多适配器 TTL 清理和按 namespace 隔离键都能工作。
 - 加密可以在 Node/SSR 环境中使用。
 
-### 变更 {#changed-7}
+### 变更 {#changed-8}
 - 默认的存储顺序现在以持久存储优先。
 - **压缩只支持 `lz` 算法**：`gzip` 从未实现过，选项类型现在是 `algorithm?: 'lz'`。
 
@@ -209,7 +225,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 
 ## [2.6.1] - 2026-05-29 {#261---2026-05-29}
 
-### 变更 {#changed-8}
+### 变更 {#changed-9}
 - 文档修订版本：更新了 README 和 AI 集成指南，覆盖 2.6.0 的原生功能对齐。
 - 只有开发依赖的修订更新；与 2.6.0 相比，运行时和 API 行为没有变化。
 
@@ -220,13 +236,13 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - **原生文件系统后端**：`FilesystemAdapter` 现在可以在 iOS 和 Android 上使用（以前在任何平台上都不可用）。每个键一个文件，放在应用的 documents/files 目录下（`strata_storage/`），以 JSON 保存完整的值包装，并采用原子写入；`isAvailable()` 现在返回 `true`。
 - **`size(true)`**：原生 SQLite 和文件系统后端现在返回 `{ keys, values, metadata }` 字节明细（以前会忽略这个标志，只返回 `{ total, count }`）。
 
-### 修复 {#fixed-8}
+### 修复 {#fixed-9}
 - **SQLite 的写入并读回**：原生 `get` 现在返回完整的 `StorageValue` 包装（`{ value, created, updated, expires, tags, metadata }`），而不是原始 blob，所以 TTL、标签和元数据在 iOS 和 Android 上写入后都能读回。损坏的或旧格式的行会当作不存在，而不会抛出错误。
 - **文件系统的键与临时文件冲突**：正在写入的临时文件现在放在保留的子目录中，所以名称像临时文件的键（例如 `"backup.tmp"`）不会再被 `keys()`/`size()` 跳过，也不会被 `clear()` 误删。
 - **`size().total` 保持一致**：原生后端现在把键的字节数计入 `total`，与网页适配器的约定一致。
 - **iOS SQLite 绑定安全**：文本和 blob 绑定使用 `SQLITE_TRANSIENT`，消除了临时 Swift 缓冲区潜在的释放后使用问题。
 
-### 变更 {#changed-9}
+### 变更 {#changed-10}
 - **`androidx.security:security-crypto`** 从 `1.1.0-alpha06` 升级到 `1.1.0`（稳定版）。`EncryptedSharedPreferences` / `MasterKey` API 没有变化。
 - 原生 SQLite 数据库文件现在由 `database` 选项决定（默认 `strata_storage` → `strata_storage.db`）；数据表标识符限定为 `[A-Za-z0-9_]`。存储的值仍然是绑定参数。
 - 网站的工具迁移到了 Yarn 4（Corepack）。
@@ -243,7 +259,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - **灾难恢复**（全部需要主动开启）：能检测损坏的 FNV-1a 完整性校验和、写入后读回核对的持久写入、镜像到备份适配器并在读取时修复，以及 `snapshot()`/`restore()` 和定时的 `autoBackup`。
 - 导出了完整性辅助函数（`computeChecksum`/`verifyChecksum`）和错误类（例如 `IntegrityError`），可用于 `instanceof` 判断。
 
-### 修复 {#fixed-9}
+### 修复 {#fixed-10}
 - **React/Vue/Angular 入口现在真正构建并发布了**：`strata-storage/react|vue|angular` 以前指向从未编译进 `dist/` 的文件，所以每次导入框架绑定都会失败。
 - 涉及多个适配器的操作（没有明确指定 `storage` 的 `keys`/`clear`/`size`/`subscribe`）现在覆盖所有已注册的适配器，不再只是默认的那个。
 - 跨标签页同步现在会把收到的变更应用到本地的 memory/IndexedDB/cache 适配器（以前会发送广播，却从不应用）。
@@ -251,7 +267,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 安全：在深度合并、导入和恢复中防止原型污染，限制正则表达式以防 ReDoS，cookie 默认使用 `SameSite=Lax` 并自动加上 `Secure`。
 - iOS 原生插件现在会向 Capacitor 注册（以前没有注册，无法工作）；补上了 iOS 和 Android 缺少的原生方法；收紧了 Keychain 的可访问性设置。
 
-### 变更 {#changed-10}
+### 变更 {#changed-11}
 - 所有诊断输出现在都通过按级别过滤的内部日志程序（默认 `warn`）；库默认不再向使用者的控制台写内容。可用 `new Strata({ debug: { enabled: true } })` 开启。
 - 依赖已更新到最新稳定版（包括 TypeScript 6 和 ESLint 10）。默认实例在用到时才初始化，所以导入这个包不会执行任何 I/O。目前的质量检查是类型检查、构建、lint 和 CI；项目不再附带自动化测试运行器。
 
@@ -264,12 +280,12 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 补上缺少的 API 功能文档
 - CLAUDE.md 中的 SVG 资源规则
 
-### 修复 {#fixed-10}
+### 修复 {#fixed-11}
 - package.json 的导出现在包含框架集成
 - Node.js 版本要求与文档一致（18.0.0+）
 - 文档中的失效链接
 
-### 变更 {#changed-11}
+### 变更 {#changed-12}
 - 更新了文档结构，更容易浏览
 - 改进了安装说明
 
@@ -280,11 +296,11 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 改进的 TypeScript 类型
 - Capacitor 插件结构
 
-### 变更 {#changed-12}
+### 变更 {#changed-13}
 - 改进了所有适配器的错误处理
 - 优化了 IndexedDB 性能
 
-### 修复 {#fixed-11}
+### 修复 {#fixed-12}
 - Safari 中的跨标签页同步问题
 - TTL 过期的边界情况
 
@@ -296,11 +312,11 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 可配置的压缩阈值
 - 支持自定义序列化
 
-### 变更 {#changed-13}
+### 变更 {#changed-14}
 - 提升了加密性能
 - 改进了大型数据集的内存管理
 
-### 修复 {#fixed-12}
+### 修复 {#fixed-13}
 - 订阅系统的内存泄漏
 - TTL 清理的边界情况
 
@@ -311,11 +327,11 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 在现代浏览器中支持 BroadcastChannel
 - 在旧浏览器中回退到 storage 事件
 
-### 变更 {#changed-14}
+### 变更 {#changed-15}
 - 改进的订阅 API
 - 改进了事件处理
 
-### 修复 {#fixed-13}
+### 修复 {#fixed-14}
 - 并发操作中的竞态条件
 - 隐私浏览中的存储配额检测
 
@@ -326,11 +342,11 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 可配置压缩阈值
 - 自动压缩大型对象
 
-### 变更 {#changed-15}
+### 变更 {#changed-16}
 - 优化了序列化和反序列化
 - 提升了类型安全
 
-### 修复 {#fixed-14}
+### 修复 {#fixed-15}
 - null/undefined 值的问题
 - 循环引用的处理
 
@@ -343,7 +359,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 支持 TTL（存活时间）
 - 多存储适配器系统
 
-### 变更 {#changed-16}
+### 变更 {#changed-17}
 - **不兼容**：重新设计 API，更加一致
 - **不兼容**：移除对 @capacitor/preferences 的依赖
 - **不兼容**：更改了配置结构
@@ -361,7 +377,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - Cache API 适配器
 - 用于 Capacitor 的 FileSystem 适配器
 
-### 修复 {#fixed-15}
+### 修复 {#fixed-16}
 - IndexedDB 事务处理
 - Safari 隐私浏览检测
 
@@ -372,7 +388,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 使用 Keychain（iOS）和 EncryptedSharedPreferences（Android）的安全存储
 - 支持批量操作
 
-### 变更 {#changed-17}
+### 变更 {#changed-18}
 - 改进了错误消息
 - 更好的 TypeScript 类型
 
@@ -383,7 +399,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - Vue 组合式函数
 - Angular 服务
 
-### 修复 {#fixed-16}
+### 修复 {#fixed-17}
 - Memory 适配器的数据持久化问题
 - localStorage 回退的边界情况
 
@@ -394,7 +410,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 自动回退顺序
 - 存储可用性检测
 
-### 变更 {#changed-18}
+### 变更 {#changed-19}
 - 改进了平台检测
 - 改进了错误处理
 
@@ -405,7 +421,7 @@ JavaScript 和 API 没有变化：`dist/` 与 3.1.1 的等效。
 - 内存存储适配器
 - 配置校验
 
-### 修复 {#fixed-17}
+### 修复 {#fixed-18}
 - 处理 localStorage 超出配额的情况
 - 类型序列化的边界情况
 

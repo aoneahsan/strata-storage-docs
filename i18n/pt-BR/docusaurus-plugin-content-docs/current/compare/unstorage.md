@@ -71,8 +71,8 @@ Lemos a lista de drivers, o guia e a página do npm em 24 de dez. de 2026. Quatr
 | Dado do pacote | unstorage | Strata Storage |
 |---|---|---|
 | Licença | MIT ([fonte](https://registry.npmjs.org/unstorage/latest)) | MIT ([fonte](https://registry.npmjs.org/strata-storage/latest)) |
-| Versão no npm | 2.0.0-beta.0. A tag latest do registro apontava para 2.0.0-beta.0 em 24 de dez. de 2026 | 5.0.0 |
-| Tamanho do bundle | 5.594 bytes com gzip, 18.101 minificado, versão 2.0.0-beta.0, 24 de dez. de 2026 | 23.101 bytes com gzip, 83.615 minificado, versão 5.0.0, 24 de dez. de 2026 |
+| Versão no npm | 2.0.0-beta.0. A tag latest do registro apontava para 2.0.0-beta.0 em 24 de dez. de 2026 | 5.0.1 |
+| Tamanho do bundle | 5.594 bytes com gzip, 18.101 minificado, versão 2.0.0-beta.0, 24 de dez. de 2026 | 23.285 bytes com gzip, 83.954 minificado, versão 5.0.1, 25 de dez. de 2026 |
 | Downloads por semana | 30.061.634, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/unstorage)) | 220, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nós mesmos medimos os dois tamanhos em 24 de dez. de 2026: esbuild 0.28.2, a entrada principal inteira, minificada, sem as dependências peer, e depois gzip.

@@ -70,8 +70,8 @@ export async function moveSecrets(): Promise<void> {
 | Факт о пакете | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|
 | Лицензия | MIT ([источник](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)) | MIT ([источник](https://registry.npmjs.org/strata-storage/latest)) |
-| Версия в npm | 0.15.0 | 5.0.0 |
-| Размер бандла | 657 байт в gzip, 1 424 после минификации, версия 0.15.0, 24 декабря 2026. Только JavaScript; нативный код не учтён | 23 101 байт в gzip, 83 615 после минификации, версия 5.0.0, 24 декабря 2026 |
+| Версия в npm | 0.15.0 | 5.0.1 |
+| Размер бандла | 657 байт в gzip, 1 424 после минификации, версия 0.15.0, 24 декабря 2026. Только JavaScript; нативный код не учтён | 23 285 байт в gzip, 83 954 после минификации, версия 5.0.1, 25 декабря 2026 |
 | Загрузки за неделю | 360 708 за период с 16 декабря 2026 по 22 декабря 2026 ([источник](https://api.npmjs.org/downloads/point/last-week/capacitor-secure-storage-plugin)) | 220 за период с 16 декабря 2026 по 22 декабря 2026 ([источник](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Оба размера мы измерили сами 24 декабря 2026: esbuild 0.28.2, основная точка входа целиком, минификация, без peer-зависимостей, затем gzip.

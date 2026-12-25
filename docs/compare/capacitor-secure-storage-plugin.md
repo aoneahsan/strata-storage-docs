@@ -70,8 +70,8 @@ From the README and npm entry, 24 Dec 2026. Five rows read "Not stated on the pa
 | Package fact | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 0.15.0 | 5.0.0 |
-| Bundle size | 657 bytes gzipped, 1,424 minified, version 0.15.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 0.15.0 | 5.0.1 |
+| Bundle size | 657 bytes gzipped, 1,424 minified, version 0.15.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 360,708, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/capacitor-secure-storage-plugin)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.

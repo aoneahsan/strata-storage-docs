@@ -71,8 +71,8 @@ Lido na página de documentação do Capacitor e no registro do npm, em 24 de de
 | Dado do pacote | @capacitor/preferences | Strata Storage |
 |---|---|---|
 | Licença | MIT ([fonte](https://registry.npmjs.org/@capacitor/preferences/latest)) | MIT ([fonte](https://registry.npmjs.org/strata-storage/latest)) |
-| Versão no npm | 9.0.3 | 5.0.0 |
-| Tamanho do bundle | 807 bytes com gzip, 1.641 minificado, versão 9.0.3, 24 de dez. de 2026. Só o lado JavaScript; o código nativo não entra na conta | 23.101 bytes com gzip, 83.615 minificado, versão 5.0.0, 24 de dez. de 2026 |
+| Versão no npm | 9.0.3 | 5.0.1 |
+| Tamanho do bundle | 807 bytes com gzip, 1.641 minificado, versão 9.0.3, 24 de dez. de 2026. Só o lado JavaScript; o código nativo não entra na conta | 23.285 bytes com gzip, 83.954 minificado, versão 5.0.1, 25 de dez. de 2026 |
 | Downloads por semana | 1.887.294, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/@capacitor/preferences)) | 220, de 16 de dez. de 2026 a 22 de dez. de 2026 ([fonte](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nós mesmos medimos os dois tamanhos em 24 de dez. de 2026: esbuild 0.28.2, a entrada principal inteira, minificada, sem as dependências peer, e depois gzip.

@@ -71,8 +71,8 @@ Nous avons lu la liste des pilotes, le guide et la page npm le 24 déc. 2026. Qu
 | Donnée du paquet | unstorage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/unstorage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| Version npm | 2.0.0-beta.0. L’étiquette latest du registre pointait vers 2.0.0-beta.0 le 24 déc. 2026 | 5.0.0 |
-| Taille du bundle | 5 594 octets avec gzip, 18 101 minifié, version 2.0.0-beta.0, 24 déc. 2026 | 23 101 octets avec gzip, 83 615 minifié, version 5.0.0, 24 déc. 2026 |
+| Version npm | 2.0.0-beta.0. L’étiquette latest du registre pointait vers 2.0.0-beta.0 le 24 déc. 2026 | 5.0.1 |
+| Taille du bundle | 5 594 octets avec gzip, 18 101 minifié, version 2.0.0-beta.0, 24 déc. 2026 | 23 285 octets avec gzip, 83 954 minifié, version 5.0.1, 25 déc. 2026 |
 | Téléchargements par semaine | 30 061 634, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/unstorage)) | 220, du 16 déc. 2026 au 22 déc. 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 Nous avons mesuré nous-mêmes les deux tailles le 24 déc. 2026 : esbuild 0.28.2, toute l’entrée principale, minifiée, sans les dépendances peer, puis gzip.

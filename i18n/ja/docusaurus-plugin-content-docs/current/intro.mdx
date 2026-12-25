@@ -18,7 +18,7 @@ Strata Storage は、無料の MIT ライセンスの npm パッケージで、C
 
 Strata Storage を使うと、ブラウザーと Capacitor のアプリは、いくつものストレージアダプターを同じ形の `set()` と `get()` で扱えます。それでも、どのアダプターを使うかは大切です。ブラウザー、iOS、Android の値は別々の場所にあり、ブラウザーで読み取れても、ネイティブで読み取れる証明にはなりません。
 
-このドキュメントは、npm パッケージ `strata-storage` のバージョン 5.0.0 を説明しています。コアは TypeScript で書かれ、実行時の依存はありません。ブラウザーでは、メモリ、localStorage、sessionStorage、IndexedDB、Cookie、Cache API に書き込みます。Capacitor アプリの中では、Preferences、SQLite、ファイルシステム、安全なストレージ（iOS Keychain または Android Keystore の暗号化）のネイティブアダプターが加わります。暗号化、圧縮、期限（TTL）、値のクエリ、タブ間の変更イベントは自分でオンにする機能で、それぞれのガイドが下にあります。
+このドキュメントは、npm パッケージ `strata-storage` のバージョン 5.0.1 を説明しています。コアは TypeScript で書かれ、実行時の依存はありません。ブラウザーでは、メモリ、localStorage、sessionStorage、IndexedDB、Cookie、Cache API に書き込みます。Capacitor アプリの中では、Preferences、SQLite、ファイルシステム、安全なストレージ（iOS Keychain または Android Keystore の暗号化）のネイティブアダプターが加わります。暗号化、圧縮、期限（TTL）、値のクエリ、タブ間の変更イベントは自分でオンにする機能で、それぞれのガイドが下にあります。
 
 しないことも、同じくらい大切です。Strata Storage はデータベースサーバーではなく、端末間の同期もせず、ユーザーのセッションも保持しません。セッションはサーバーが管理します。値は、書き込んだ端末の、書き込んだアダプターに残ります。パッケージは MIT ライセンスで、無料です。[Ahsan Mahmood](https://aoneahsan.com/) が書き、Zaions が公開しています。概要、比較、サポーターライセンスは [Strata Storage のウェブサイト](https://stratastorage.aoneahsan.com/)にあります。
 
