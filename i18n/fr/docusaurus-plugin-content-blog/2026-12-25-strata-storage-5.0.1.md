@@ -10,11 +10,11 @@ authors:
 
 ## Qu’est-ce qui change dans Strata Storage 5.0.1 ? {#what-changed-in-strata-storage-501}
 
-Le cache des clés de chiffrement a une limite. Chaque écriture chiffrée utilise un nouveau sel : chacune ajoutait donc une clé dérivée qui restait en mémoire jusqu’à la fermeture de la page. Les 100 plus récentes sont conservées.
+Le cache des clés de chiffrement a une limite. [Chaque écriture chiffrée](/guides/features/encryption/) utilise un nouveau sel : chacune ajoutait donc une clé dérivée qui restait en mémoire jusqu’à la fermeture de la page. Les 100 plus récentes sont conservées.
 
 <!-- truncate -->
 
-Les options qui n’ont jamais rien fait sont signalées comme telles : `native`, `cache` au premier niveau, `performance`, `debug.logOperations`, `debug.logPerformance` et `sync.interval`. Elles passent toujours la vérification des types et restent sans effet ; la prochaine version majeure les supprime.
+[Les options qui n’ont jamais rien fait](/configuration/) sont signalées comme telles : `native`, `cache` au premier niveau, `performance`, `debug.logOperations`, `debug.logPerformance` et `sync.interval`. Elles passent toujours la vérification des types et restent sans effet ; la prochaine version majeure les supprime.
 
 `rxjs`, qu’importe `strata-storage/angular`, est déclaré comme dépendance peer facultative. Les plus gros fichiers source sont découpés en fichiers plus petits. Ce que le paquet exporte et son comportement ne changent pas.
 
