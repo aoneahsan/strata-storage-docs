@@ -5773,8 +5773,8 @@ Checked 24 Dec 2026 against the plugin's README and its npm entry. Where a row s
 | Package fact | @aparajita/capacitor-secure-storage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@aparajita/capacitor-secure-storage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 9.0.0 | 5.0.0 |
-| Bundle size | 1,684 bytes gzipped, 5,023 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 9.0.0 | 5.0.1 |
+| Bundle size | 1,684 bytes gzipped, 5,023 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 677,217, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@aparajita/capacitor-secure-storage)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -5840,8 +5840,8 @@ We checked the plugin's pages and npm entry on 24 Dec 2026. For the capabilities
 | Package fact | @capacitor-community/sqlite | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@capacitor-community/sqlite/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 9.0.0 | 5.0.0 |
-| Bundle size | 3,776 bytes gzipped, 23,530 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 9.0.0 | 5.0.1 |
+| Bundle size | 3,776 bytes gzipped, 23,530 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 344,870, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@capacitor-community/sqlite)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -5916,8 +5916,8 @@ Read on the Capacitor docs page and the npm registry, 24 Dec 2026. They don't co
 | Package fact | @capacitor/preferences | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@capacitor/preferences/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 9.0.3 | 5.0.0 |
-| Bundle size | 807 bytes gzipped, 1,641 minified, version 9.0.3, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 9.0.3 | 5.0.1 |
+| Bundle size | 807 bytes gzipped, 1,641 minified, version 9.0.3, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 1,887,294, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@capacitor/preferences)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -5991,8 +5991,8 @@ From the README and npm entry, 24 Dec 2026. Five rows read "Not stated on the pa
 | Package fact | capacitor-secure-storage-plugin | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/capacitor-secure-storage-plugin/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 0.15.0 | 5.0.0 |
-| Bundle size | 657 bytes gzipped, 1,424 minified, version 0.15.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 0.15.0 | 5.0.1 |
+| Bundle size | 657 bytes gzipped, 1,424 minified, version 0.15.0, 24 Dec 2026. JavaScript side only; the native code is not counted | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 360,708, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/capacitor-secure-storage-plugin)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -6075,8 +6075,8 @@ As of 24 Dec 2026, Dexie's README and npm entry confirm IndexedDB and no runtime
 | Package fact | Dexie.js | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/dexie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 4.4.7 | 5.0.0 |
-| Bundle size | 32,804 bytes gzipped, 100,611 minified, version 4.4.7, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 4.4.7 | 5.0.1 |
+| Bundle size | 32,804 bytes gzipped, 100,611 minified, version 4.4.7, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 3,783,372, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/dexie)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -6143,8 +6143,8 @@ Checked 24 Dec 2026. idb-keyval's README covers IndexedDB and its npm entry list
 | Package fact | idb-keyval | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/idb-keyval/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 6.3.0 | 5.0.0 |
-| Bundle size | 830 bytes gzipped, 2,085 minified, version 6.3.0, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 6.3.0 | 5.0.1 |
+| Bundle size | 830 bytes gzipped, 2,085 minified, version 6.3.0, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 18,711,336, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/idb-keyval)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -6206,8 +6206,8 @@ We read idb's README and npm entry on 24 Dec 2026. They describe IndexedDB, with
 | Package fact | idb | Strata Storage |
 |---|---|---|
 | Licence | ISC ([source](https://registry.npmjs.org/idb/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 8.0.4 | 5.0.0 |
-| Bundle size | 1,488 bytes gzipped, 3,599 minified, version 8.0.4, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 8.0.4 | 5.0.1 |
+| Bundle size | 1,488 bytes gzipped, 3,599 minified, version 8.0.4, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 40,982,312, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/idb)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -6304,8 +6304,8 @@ As read on 24 Dec 2026. The README and npm entry cover localStorage, IndexedDB, 
 | Package fact | @ionic/storage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/@ionic/storage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 4.0.0 | 5.0.0 |
-| Bundle size | 10,394 bytes gzipped, 31,983 minified, version 4.0.0, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 4.0.0 | 5.0.1 |
+| Bundle size | 10,394 bytes gzipped, 31,983 minified, version 4.0.0, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 149,004, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/@ionic/storage)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -6371,8 +6371,8 @@ Checked 24 Dec 2026. js-cookie's README is about cookies and nothing else, so it
 | Package fact | js-cookie | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/js-cookie/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 3.0.8 | 5.0.0 |
-| Bundle size | 876 bytes gzipped, 1,639 minified, version 3.0.8, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 3.0.8 | 5.0.1 |
+| Bundle size | 876 bytes gzipped, 1,639 minified, version 3.0.8, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 48,285,252, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/js-cookie)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -6441,8 +6441,8 @@ Read on 24 Dec 2026, from localForage's README and its npm entry. Neither says a
 | Package fact | localForage | Strata Storage |
 |---|---|---|
 | Licence | Apache-2.0 ([source](https://registry.npmjs.org/localforage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 1.10.0 | 5.0.0 |
-| Bundle size | 9,904 bytes gzipped, 30,559 minified, version 1.10.0, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 1.10.0 | 5.0.1 |
+| Bundle size | 9,904 bytes gzipped, 30,559 minified, version 1.10.0, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 10,120,037, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/localforage)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -6509,8 +6509,8 @@ From store2's README and npm entry, read 24 Dec 2026: localStorage, sessionStora
 | Package fact | store2 | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/store2/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 2.14.4 | 5.0.0 |
-| Bundle size | 1,984 bytes gzipped, 5,096 minified, version 2.14.4, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 2.14.4 | 5.0.1 |
+| Bundle size | 1,984 bytes gzipped, 5,096 minified, version 2.14.4, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 2,905,942, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/store2)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -6585,8 +6585,8 @@ We read the drivers list, the guide and the npm entry on 24 Dec 2026. Four rows 
 | Package fact | unstorage | Strata Storage |
 |---|---|---|
 | Licence | MIT ([source](https://registry.npmjs.org/unstorage/latest)) | MIT ([source](https://registry.npmjs.org/strata-storage/latest)) |
-| npm version | 2.0.0-beta.0. The registry's latest tag resolved to 2.0.0-beta.0 on 24 Dec 2026 | 5.0.0 |
-| Bundle size | 5,594 bytes gzipped, 18,101 minified, version 2.0.0-beta.0, 24 Dec 2026 | 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 |
+| npm version | 2.0.0-beta.0. The registry's latest tag resolved to 2.0.0-beta.0 on 24 Dec 2026 | 5.0.1 |
+| Bundle size | 5,594 bytes gzipped, 18,101 minified, version 2.0.0-beta.0, 24 Dec 2026 | 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 |
 | Weekly downloads | 30,061,634, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/unstorage)) | 220, 16 Dec 2026 to 22 Dec 2026 ([source](https://api.npmjs.org/downloads/point/last-week/strata-storage)) |
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
@@ -14215,7 +14215,7 @@ URL: https://stratastorage-docs.aoneahsan.com/installation
 
 # Installation
 
-Strata Storage 5.0.0 requires Node 24.13 or later in the toolchain and ships as ESM. The core package has no runtime dependencies. Framework, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements. Its native plugin targets Capacitor 9. 5.x is the maintained line: 4.x and older get no more releases. Coming from 4.x, read the [migration guide](./migration.md#from-4x-to-50) first.
+Strata Storage 5.0.1 requires Node 24.13 or later in the toolchain and ships as ESM. The core package has no runtime dependencies. Framework, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements. Its native plugin targets Capacitor 9. 5.x is the maintained line: 4.x and older get no more releases. Coming from 4.x, read the [migration guide](./migration.md#from-4x-to-50) first.
 
 ## Add the package
 
@@ -14292,7 +14292,7 @@ Strata Storage is a free, MIT-licensed npm package and Capacitor plugin that giv
 
 Strata Storage gives browser and Capacitor apps one `set()` and `get()` shape across several storage adapters. The adapter still matters: browser, iOS and Android values live in different places, and a browser read cannot prove a native read.
 
-These pages document version 5.0.0 of the `strata-storage` npm package. The core is TypeScript with no runtime dependencies. In a browser it writes to memory, localStorage, sessionStorage, IndexedDB, cookies or the Cache API. Inside a Capacitor app it adds native adapters for Preferences, SQLite, the filesystem and secure storage, which is the iOS Keychain or Android Keystore encryption. Encryption, compression, expiry (TTL), value queries and cross-tab change events are opt-in, and each has its own guide below.
+These pages document version 5.0.1 of the `strata-storage` npm package. The core is TypeScript with no runtime dependencies. In a browser it writes to memory, localStorage, sessionStorage, IndexedDB, cookies or the Cache API. Inside a Capacitor app it adds native adapters for Preferences, SQLite, the filesystem and secure storage, which is the iOS Keychain or Android Keystore encryption. Encryption, compression, expiry (TTL), value queries and cross-tab change events are opt-in, and each has its own guide below.
 
 What it does not do matters as much. It is not a database server, it does not sync between devices, and it does not hold your users' sessions; the server keeps those. A value stays on the device and in the adapter that wrote it. The package is MIT-licensed and free. It is written by [Ahsan Mahmood](https://aoneahsan.com/) and published by Zaions, and the [Strata Storage website](https://stratastorage.aoneahsan.com/) has the overview, the comparisons and the supporter licence.
 
@@ -14752,6 +14752,25 @@ All notable changes to Strata Storage will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [5.0.1] - 2026-12-25
+
+### Fixed
+
+- **The encryption key cache has a limit.** Every encrypted write uses a new salt, so each one added a derived key that
+  stayed in memory until the page closed. The newest 100 are kept.
+- `rxjs`, which `strata-storage/angular` imports, is declared as an optional peer.
+- README and AI guide links open the docs page directly, without a redirect.
+
+### Changed
+
+- The largest source files are split into smaller ones. What the package exports, and how it behaves, is the same.
+
+### Deprecated
+
+- **Options that never did anything are marked as such** (ISSUE-33): `native`, the top-level `cache`, `performance`,
+  `debug.logOperations`, `debug.logPerformance` and `sync.interval`. They still type-check and are still ignored; the next
+  major version removes them.
 
 ## [5.0.0] - 2026-12-24
 
@@ -23860,6 +23879,17 @@ Source: https://stratastorage-docs.aoneahsan.com/blog/
 
 Every Strata Storage release note, newest first: what changed in each version, which fixes it carries, and any migration steps to take before you update.
 
+## Strata Storage 5.0.1
+
+December 25, 2026
+Strata Storage team
+Contributors to the package
+
+## What changed in Strata Storage 5.0.1?
+
+The encryption key cache has a limit. Every encrypted write uses a new salt, so each one added a derived key that stayed in memory until the page closed. The newest 100 are kept.
+Read more
+
 ## Strata Storage 5.0.0
 
 December 24, 2026
@@ -23981,6 +24011,7 @@ Source: https://stratastorage-docs.aoneahsan.com/blog/archive/
 - December 1 - Strata Storage 4.0.0
 - December 3 - Strata Storage 4.0.1
 - December 24 - Strata Storage 5.0.0
+- December 25 - Strata Storage 5.0.1
 
 ---
 
@@ -24343,6 +24374,32 @@ Read the full changelog for the release record.
 
 ---
 
+# Strata Storage 5.0.1
+
+Source: https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-1/
+
+December 25, 2026
+Strata Storage team
+Contributors to the package
+
+## What changed in Strata Storage 5.0.1?
+
+The encryption key cache has a limit. Every encrypted write uses a new salt, so each one added a derived key that stayed in memory until the page closed. The newest 100 are kept.
+
+Options that never did anything are marked as such: native , the top-level cache , performance , debug.logOperations , debug.logPerformance and sync.interval . They still type-check and are still ignored; the next major version removes them.
+
+rxjs , which strata-storage/angular imports, is declared as an optional peer. The largest source files are split into smaller ones. What the package exports, and how it behaves, is the same.
+
+Upgrade a Capacitor 9 app with:
+
+```
+yarn add strata-storage@5.0.1
+```
+
+Read the full changelog for the release record.
+
+---
+
 # API reference: core, adapters and features
 
 Source: https://stratastorage-docs.aoneahsan.com/category/api-reference/
@@ -24611,7 +24668,7 @@ Checked 24 Dec 2026 against the plugin's README and its npm entry. Where a row s
 
 Store or capability @aparajita/capacitor-secure-storage Strata Storage localStorage Partly. On the web data is stored unencrypted in localStorage for debugging only; the README says not to use it on the web in production ( source , 24 Dec 2026) Yes IndexedDB Not stated on the pages we checked Yes sessionStorage Not stated on the pages we checked Yes Cookies Not stated on the pages we checked Yes URL parameters as a store Not stated on the pages we checked Yes iOS Keychain Yes ( source , 24 Dec 2026) Yes Android secure storage (Keystore-backed) Yes ( source , 24 Dec 2026) Yes Native preferences (UserDefaults / SharedPreferences) Not stated on the pages we checked Yes Web and native stores behind one API Partly. One API for the secure store only ( source , 24 Dec 2026) Yes No runtime dependencies Yes. @capacitor/core is a peer dependency since 9.0.0 ( source , 24 Dec 2026) Yes
 
-Package fact @aparajita/capacitor-secure-storage Strata Storage Licence MIT ( source ) MIT ( source ) npm version 9.0.0 5.0.0 Bundle size 1,684 bytes gzipped, 5,023 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 677,217, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact @aparajita/capacitor-secure-storage Strata Storage Licence MIT ( source ) MIT ( source ) npm version 9.0.0 5.0.1 Bundle size 1,684 bytes gzipped, 5,023 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 677,217, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -24679,7 +24736,7 @@ We checked the plugin's pages and npm entry on 24 Dec 2026. For the capabilities
 
 Store or capability @capacitor-community/sqlite Strata Storage No runtime dependencies No. Depends on jeep-sqlite ( source , 24 Dec 2026) Yes
 
-Package fact @capacitor-community/sqlite Strata Storage Licence MIT ( source ) MIT ( source ) npm version 9.0.0 5.0.0 Bundle size 3,776 bytes gzipped, 23,530 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 344,870, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact @capacitor-community/sqlite Strata Storage Licence MIT ( source ) MIT ( source ) npm version 9.0.0 5.0.1 Bundle size 3,776 bytes gzipped, 23,530 minified, version 9.0.0, 24 Dec 2026. JavaScript side only; the native code is not counted 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 344,870, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -24751,7 +24808,7 @@ Read on the Capacitor docs page and the npm registry, 24 Dec 2026. They don't co
 
 Store or capability @capacitor/preferences Strata Storage localStorage Partly. Used as the fallback when running as a PWA, not chosen directly ( source , 24 Dec 2026) Yes Native preferences (UserDefaults / SharedPreferences) Yes ( source , 24 Dec 2026) Yes Web and native stores behind one API Partly. One API over one store per platform, string values only; the page says it is not meant to be used as a local database ( source , 24 Dec 2026) Yes No runtime dependencies Yes. @capacitor/core is a peer dependency ( source , 24 Dec 2026) Yes
 
-Package fact @capacitor/preferences Strata Storage Licence MIT ( source ) MIT ( source ) npm version 9.0.3 5.0.0 Bundle size 807 bytes gzipped, 1,641 minified, version 9.0.3, 24 Dec 2026. JavaScript side only; the native code is not counted 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 1,887,294, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact @capacitor/preferences Strata Storage Licence MIT ( source ) MIT ( source ) npm version 9.0.3 5.0.1 Bundle size 807 bytes gzipped, 1,641 minified, version 9.0.3, 24 Dec 2026. JavaScript side only; the native code is not counted 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 1,887,294, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -24815,7 +24872,7 @@ From the README and npm entry, 24 Dec 2026. Five rows read "Not stated on the pa
 
 Store or capability capacitor-secure-storage-plugin Strata Storage localStorage Partly. On the web values go to localStorage base64-encoded; the README says the browser has no secure storage ( source , 24 Dec 2026) Yes IndexedDB Not stated on the pages we checked Yes sessionStorage Not stated on the pages we checked Yes Cookies Not stated on the pages we checked Yes URL parameters as a store Not stated on the pages we checked Yes iOS Keychain Yes ( source , 24 Dec 2026) Yes Android secure storage (Keystore-backed) Yes ( source , 24 Dec 2026) Yes Native preferences (UserDefaults / SharedPreferences) Not stated on the pages we checked Yes Web and native stores behind one API Partly. One API for the secure store only, string values ( source , 24 Dec 2026) Yes No runtime dependencies Yes. @capacitor/core is a peer dependency ( source , 24 Dec 2026) Yes
 
-Package fact capacitor-secure-storage-plugin Strata Storage Licence MIT ( source ) MIT ( source ) npm version 0.15.0 5.0.0 Bundle size 657 bytes gzipped, 1,424 minified, version 0.15.0, 24 Dec 2026. JavaScript side only; the native code is not counted 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 360,708, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact capacitor-secure-storage-plugin Strata Storage Licence MIT ( source ) MIT ( source ) npm version 0.15.0 5.0.1 Bundle size 657 bytes gzipped, 1,424 minified, version 0.15.0, 24 Dec 2026. JavaScript side only; the native code is not counted 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 360,708, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -24899,7 +24956,7 @@ As of 24 Dec 2026, Dexie's README and npm entry confirm IndexedDB and no runtime
 
 Store or capability Dexie.js Strata Storage IndexedDB Yes ( source , 24 Dec 2026) Yes No runtime dependencies Yes ( source , 24 Dec 2026) Yes
 
-Package fact Dexie.js Strata Storage Licence Apache-2.0 ( source ) MIT ( source ) npm version 4.4.7 5.0.0 Bundle size 32,804 bytes gzipped, 100,611 minified, version 4.4.7, 24 Dec 2026 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 3,783,372, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact Dexie.js Strata Storage Licence Apache-2.0 ( source ) MIT ( source ) npm version 4.4.7 5.0.1 Bundle size 32,804 bytes gzipped, 100,611 minified, version 4.4.7, 24 Dec 2026 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 3,783,372, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -24955,7 +25012,7 @@ We read idb's README and npm entry on 24 Dec 2026. They describe IndexedDB, with
 
 Store or capability idb Strata Storage IndexedDB Yes ( source , 24 Dec 2026) Yes No runtime dependencies Yes ( source , 24 Dec 2026) Yes
 
-Package fact idb Strata Storage Licence ISC ( source ) MIT ( source ) npm version 8.0.4 5.0.0 Bundle size 1,488 bytes gzipped, 3,599 minified, version 8.0.4, 24 Dec 2026 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 40,982,312, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact idb Strata Storage Licence ISC ( source ) MIT ( source ) npm version 8.0.4 5.0.1 Bundle size 1,488 bytes gzipped, 3,599 minified, version 8.0.4, 24 Dec 2026 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 40,982,312, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -25017,7 +25074,7 @@ Checked 24 Dec 2026. idb-keyval's README covers IndexedDB and its npm entry list
 
 Store or capability idb-keyval Strata Storage IndexedDB Yes ( source , 24 Dec 2026) Yes No runtime dependencies Yes ( source , 24 Dec 2026) Yes
 
-Package fact idb-keyval Strata Storage Licence Apache-2.0 ( source ) MIT ( source ) npm version 6.3.0 5.0.0 Bundle size 830 bytes gzipped, 2,085 minified, version 6.3.0, 24 Dec 2026 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 18,711,336, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact idb-keyval Strata Storage Licence Apache-2.0 ( source ) MIT ( source ) npm version 6.3.0 5.0.1 Bundle size 830 bytes gzipped, 2,085 minified, version 6.3.0, 24 Dec 2026 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 18,711,336, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -25075,7 +25132,7 @@ As read on 24 Dec 2026. The README and npm entry cover localStorage, IndexedDB, 
 
 Store or capability @ionic/storage Strata Storage localStorage Yes ( source , 24 Dec 2026) Yes IndexedDB Yes ( source , 24 Dec 2026) Yes Web and native stores behind one API Partly. One API with a driver order; native SQLite needs a separately installed Cordova driver or Ionic Secure Storage ( source , 24 Dec 2026) Yes No runtime dependencies No. Depends on localforage ( source , 24 Dec 2026) Yes
 
-Package fact @ionic/storage Strata Storage Licence MIT ( source ) MIT ( source ) npm version 4.0.0 5.0.0 Bundle size 10,394 bytes gzipped, 31,983 minified, version 4.0.0, 24 Dec 2026 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 149,004, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact @ionic/storage Strata Storage Licence MIT ( source ) MIT ( source ) npm version 4.0.0 5.0.1 Bundle size 10,394 bytes gzipped, 31,983 minified, version 4.0.0, 24 Dec 2026 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 149,004, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -25135,7 +25192,7 @@ Checked 24 Dec 2026. js-cookie's README is about cookies and nothing else, so it
 
 Store or capability js-cookie Strata Storage Cookies Yes ( source , 24 Dec 2026) Yes No runtime dependencies Yes ( source , 24 Dec 2026) Yes
 
-Package fact js-cookie Strata Storage Licence MIT ( source ) MIT ( source ) npm version 3.0.8 5.0.0 Bundle size 876 bytes gzipped, 1,639 minified, version 3.0.8, 24 Dec 2026 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 48,285,252, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact js-cookie Strata Storage Licence MIT ( source ) MIT ( source ) npm version 3.0.8 5.0.1 Bundle size 876 bytes gzipped, 1,639 minified, version 3.0.8, 24 Dec 2026 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 48,285,252, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -25195,7 +25252,7 @@ Read on 24 Dec 2026, from localForage's README and its npm entry. Neither says a
 
 Store or capability localForage Strata Storage localStorage Yes ( source , 24 Dec 2026) Yes IndexedDB Yes ( source , 24 Dec 2026) Yes Web and native stores behind one API No. The README says it is designed to run in the browser; no native store is described ( source , 24 Dec 2026) Yes No runtime dependencies No. Depends on lie ( source , 24 Dec 2026) Yes
 
-Package fact localForage Strata Storage Licence Apache-2.0 ( source ) MIT ( source ) npm version 1.10.0 5.0.0 Bundle size 9,904 bytes gzipped, 30,559 minified, version 1.10.0, 24 Dec 2026 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 10,120,037, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact localForage Strata Storage Licence Apache-2.0 ( source ) MIT ( source ) npm version 1.10.0 5.0.1 Bundle size 9,904 bytes gzipped, 30,559 minified, version 1.10.0, 24 Dec 2026 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 10,120,037, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -25251,7 +25308,7 @@ From store2's README and npm entry, read 24 Dec 2026: localStorage, sessionStora
 
 Store or capability store2 Strata Storage localStorage Yes ( source , 24 Dec 2026) Yes IndexedDB Partly. The README on the main branch describes an async IndexedDB area, store2/indexeddb , alongside the 3.0.0 release candidates on the npm next tag; 2.14.4, the latest release, does not state it ( source , 24 Dec 2026) Yes sessionStorage Yes ( source , 24 Dec 2026) Yes Cookies Partly. The README on the main branch describes two cookie areas, store2/cookie and store2/cookies , alongside the 3.0.0 release candidates on the npm next tag; 2.14.4, the latest release, does not state it ( source , 24 Dec 2026) Yes No runtime dependencies Yes ( source , 24 Dec 2026) Yes
 
-Package fact store2 Strata Storage Licence MIT ( source ) MIT ( source ) npm version 2.14.4 5.0.0 Bundle size 1,984 bytes gzipped, 5,096 minified, version 2.14.4, 24 Dec 2026 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 2,905,942, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact store2 Strata Storage Licence MIT ( source ) MIT ( source ) npm version 2.14.4 5.0.1 Bundle size 1,984 bytes gzipped, 5,096 minified, version 2.14.4, 24 Dec 2026 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 2,905,942, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -25309,7 +25366,7 @@ We read the drivers list, the guide and the npm entry on 24 Dec 2026. Four rows 
 
 Store or capability unstorage Strata Storage localStorage Yes ( source , 24 Dec 2026) Yes IndexedDB Yes. Through idb-keyval ( source , 24 Dec 2026) Yes sessionStorage Yes ( source , 24 Dec 2026) Yes Cookies Not stated on the pages we checked Yes URL parameters as a store Not stated on the pages we checked Yes iOS Keychain Not stated on the pages we checked Yes Android secure storage (Keystore-backed) Not stated on the pages we checked Yes Native preferences (UserDefaults / SharedPreferences) Yes. Requires installing @capacitor/preferences separately ( source , 24 Dec 2026) Yes Web and native stores behind one API Yes. Drivers are mounted on one storage instance; the native driver covers preferences only ( source , 24 Dec 2026) Yes No runtime dependencies Yes. No dependencies field; each driver's backend package is installed by you ( source , 24 Dec 2026) Yes
 
-Package fact unstorage Strata Storage Licence MIT ( source ) MIT ( source ) npm version 2.0.0-beta.0. The registry's latest tag resolved to 2.0.0-beta.0 on 24 Dec 2026 5.0.0 Bundle size 5,594 bytes gzipped, 18,101 minified, version 2.0.0-beta.0, 24 Dec 2026 23,101 bytes gzipped, 83,615 minified, version 5.0.0, 24 Dec 2026 Weekly downloads 30,061,634, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
+Package fact unstorage Strata Storage Licence MIT ( source ) MIT ( source ) npm version 2.0.0-beta.0. The registry's latest tag resolved to 2.0.0-beta.0 on 24 Dec 2026 5.0.1 Bundle size 5,594 bytes gzipped, 18,101 minified, version 2.0.0-beta.0, 24 Dec 2026 23,285 bytes gzipped, 83,954 minified, version 5.0.1, 25 Dec 2026 Weekly downloads 30,061,634, 16 Dec 2026 to 22 Dec 2026 ( source ) 220, 16 Dec 2026 to 22 Dec 2026 ( source )
 
 We measured both sizes ourselves on 24 Dec 2026: esbuild 0.28.2, the whole main entry, minified, peer dependencies left out, then gzip.
 Edit this page
@@ -35836,7 +35893,7 @@ Last updated on Dec 21, 2026
 
 Source: https://stratastorage-docs.aoneahsan.com/installation/
 
-Strata Storage 5.0.0 requires Node 24.13 or later in the toolchain and ships as ESM. The core package has no runtime dependencies. Framework, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements. Its native plugin targets Capacitor 9. 5.x is the maintained line: 4.x and older get no more releases. Coming from 4.x, read the migration guide first.
+Strata Storage 5.0.1 requires Node 24.13 or later in the toolchain and ships as ESM. The core package has no runtime dependencies. Framework, Firebase and Capacitor integrations are optional sub-path imports with their own peer requirements. Its native plugin targets Capacitor 9. 5.x is the maintained line: 4.x and older get no more releases. Coming from 4.x, read the migration guide first.
 
 ## Add the package
 
@@ -35912,7 +35969,7 @@ Do not put an encryption password in a browser .env file or compiled config: bui
 
 See troubleshooting for further error paths.
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 
@@ -36142,6 +36199,27 @@ All notable changes to Strata Storage will be documented in this file.
 
 The format is based on Keep a Changelog ,
 and this project adheres to Semantic Versioning .
+
+## [5.0.1] - 2026-12-25
+
+### Fixed
+
+- The encryption key cache has a limit. Every encrypted write uses a new salt, so each one added a derived key that
+stayed in memory until the page closed. The newest 100 are kept.
+
+- rxjs , which strata-storage/angular imports, is declared as an optional peer.
+
+- README and AI guide links open the docs page directly, without a redirect.
+
+### Changed
+
+- The largest source files are split into smaller ones. What the package exports, and how it behaves, is the same.
+
+### Deprecated
+
+- Options that never did anything are marked as such (ISSUE-33): native , the top-level cache , performance ,
+debug.logOperations , debug.logPerformance and sync.interval . They still type-check and are still ignored; the next
+major version removes them.
 
 ## [5.0.0] - 2026-12-24
 
@@ -36844,7 +36922,7 @@ Found a bug or have a feature request? Please contact us .
 - Documentation
 
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 25, 2026
 
 ---
 

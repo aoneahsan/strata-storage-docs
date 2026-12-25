@@ -4,11 +4,26 @@
         <title>Strata Storage release notes</title>
         <link>https://stratastorage-docs.aoneahsan.com/ur/blog/</link>
         <description>Every Strata Storage release, newest first.</description>
-        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>ur</language>
         <copyright>Made by the Strata Storage team.</copyright>
+        <item>
+            <title><![CDATA[Strata Storage 5.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-1/</guid>
+            <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[انکرپٹڈ رائٹس اب ہر بنی ہوئی کلید کو میموری میں نہیں رکھتیں، اور جن چھ آپشنز سے کبھی کچھ نہیں ہوتا تھا، ان پر اب یہی لکھا ہے۔]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-501">Strata Storage 5.0.1 میں کیا بدلا؟<a href="https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-1/#what-changed-in-strata-storage-501" class="hash-link" aria-label="Strata Storage 5.0.1 میں کیا بدلا؟ کا براہ راست لنک" title="Strata Storage 5.0.1 میں کیا بدلا؟ کا براہ راست لنک" translate="no">​</a></h2>
+<p>انکرپشن کی کلیدوں کے کیش کی اب ایک حد ہے۔ ہر <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/guides/features/encryption/">انکرپٹڈ رائٹ</a> نیا سالٹ استعمال کرتی ہے، اس لیے ہر بار ایک نئی بنی کلید بڑھتی تھی اور صفحہ بند ہونے تک میموری میں رہتی تھی۔ اب سب سے نئی 100 کلیدیں رکھی جاتی ہیں۔</p>
+<!-- -->
+<p>جن <a class="" href="https://stratastorage-docs.aoneahsan.com/ur/configuration/">آپشنز</a> سے کبھی کچھ نہیں ہوتا تھا، ان پر اب یہی لکھا ہے: <code>native</code>، سب سے اوپر کی سطح کا <code>cache</code>، <code>performance</code>، <code>debug.logOperations</code>، <code>debug.logPerformance</code> اور <code>sync.interval</code>۔ ٹائپ کی جانچ میں یہ اب بھی پاس ہوتے ہیں اور ان کا اب بھی کوئی اثر نہیں ہوتا؛ اگلا میجر ورژن انہیں ہٹا دے گا۔</p>
+<p><code>rxjs</code>، جسے <code>strata-storage/angular</code> امپورٹ کرتا ہے، اب اختیاری peer ڈیپنڈنسی کے طور پر درج ہے۔ سب سے بڑی سورس فائلیں چھوٹی فائلوں میں بانٹ دی گئی ہیں۔ پیکیج کیا ایکسپورٹ کرتا ہے اور کیسے کام کرتا ہے، یہ پہلے جیسا ہے۔</p>
+<p>Capacitor 9 والی ایپ کو یوں اپ گریڈ کریں:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
+<p>ریلیز کی تفصیل کے لیے <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">تبدیلیوں کا پورا ریکارڈ</a> پڑھیں۔</p>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Strata Storage 5.0.0]]></title>
             <link>https://stratastorage-docs.aoneahsan.com/ur/blog/strata-storage-5-0-0/</link>

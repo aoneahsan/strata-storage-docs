@@ -5,11 +5,26 @@
         <title>Strata Storage release notes</title>
         <link>https://stratastorage-docs.aoneahsan.com/blog/</link>
         <description>Every Strata Storage release, newest first.</description>
-        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Made by the Strata Storage team.</copyright>
+        <item>
+            <title><![CDATA[Strata Storage 5.0.1]]></title>
+            <link>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-1/</link>
+            <guid>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-1/</guid>
+            <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Encrypted writes no longer keep every derived key in memory, and six options that never did anything are deprecated. Behavior and data formats stay the same.]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-501">What changed in Strata Storage 5.0.1?<a href="https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-1/#what-changed-in-strata-storage-501" class="hash-link" aria-label="Direct link to What changed in Strata Storage 5.0.1?" title="Direct link to What changed in Strata Storage 5.0.1?" translate="no">​</a></h2>
+<p>The encryption key cache has a limit. <a class="" href="https://stratastorage-docs.aoneahsan.com/guides/features/encryption/">Every encrypted write</a> uses a new salt, so each one added a derived key that stayed in memory until the page closed. The newest 100 are kept.</p>
+<!-- -->
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/configuration/">Options that never did anything</a> are marked as such: <code>native</code>, the top-level <code>cache</code>, <code>performance</code>, <code>debug.logOperations</code>, <code>debug.logPerformance</code> and <code>sync.interval</code>. They still type-check and are still ignored; the next major version removes them.</p>
+<p><code>rxjs</code>, which <code>strata-storage/angular</code> imports, is declared as an optional peer. The largest source files are split into smaller ones. What the package exports, and how it behaves, is the same.</p>
+<p>Upgrade a Capacitor 9 app with:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
+<p>Read the <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">full changelog</a> for the release record.</p>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Strata Storage 5.0.0]]></title>
             <link>https://stratastorage-docs.aoneahsan.com/blog/strata-storage-5-0-0/</link>

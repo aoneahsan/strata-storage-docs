@@ -2,12 +2,30 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/</id>
     <title>Strata Storage release notes</title>
-    <updated>2026-12-24T00:00:00.000Z</updated>
+    <updated>2026-12-25T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/"/>
     <subtitle>Every Strata Storage release, newest first.</subtitle>
     <icon>https://stratastorage-docs.aoneahsan.com/zh-Hans/img/favicon.svg</icon>
     <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-1/"/>
+        <updated>2026-12-25T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[加密写入不再把每个派生密钥都留在内存里；六个从来不起作用的选项已标记为弃用。]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-501">Strata Storage 5.0.1 改了什么？<a href="https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-1/#what-changed-in-strata-storage-501" class="hash-link" aria-label="Strata Storage 5.0.1 改了什么？的直接链接" title="Strata Storage 5.0.1 改了什么？的直接链接" translate="no">​</a></h2>
+<p>加密密钥缓存有了上限。<a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/guides/features/encryption/">每次加密写入</a>都会使用新的盐，所以每次都会多出一个派生密钥，一直留在内存里，直到页面关闭。现在只保留最新的 100 个。</p>
+<!-- -->
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/zh-Hans/configuration/">从来不起作用的选项</a>现在有了标注：<code>native</code>、顶层的 <code>cache</code>、<code>performance</code>、<code>debug.logOperations</code>、<code>debug.logPerformance</code> 和 <code>sync.interval</code>。它们仍能通过类型检查，也仍然不起作用；下一个主版本会移除它们。</p>
+<p><code>strata-storage/angular</code> 会导入的 <code>rxjs</code>，现已声明为可选的 peer 依赖。最大的几个源文件拆成了更小的文件。包的导出内容和行为都没有变化。</p>
+<p>升级 Capacitor 9 应用：</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
+<p>版本记录请看<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完整的更新日志</a>。</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
         <id>https://stratastorage-docs.aoneahsan.com/zh-Hans/blog/strata-storage-5-0-0/</id>

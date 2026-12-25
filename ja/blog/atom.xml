@@ -2,12 +2,30 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://stratastorage-docs.aoneahsan.com/ja/blog/</id>
     <title>Strata Storage release notes</title>
-    <updated>2026-12-24T00:00:00.000Z</updated>
+    <updated>2026-12-25T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/ja/blog/"/>
     <subtitle>Every Strata Storage release, newest first.</subtitle>
     <icon>https://stratastorage-docs.aoneahsan.com/ja/img/favicon.svg</icon>
     <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-1/"/>
+        <updated>2026-12-25T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[暗号化した書き込みが、派生した鍵をすべてメモリに残すことはなくなりました。何の働きもなかった 6 つのオプションは非推奨になりました。]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-501">Strata Storage 5.0.1 の変更点<a href="https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-1/#what-changed-in-strata-storage-501" class="hash-link" aria-label="Strata Storage 5.0.1 の変更点 への直接リンク" title="Strata Storage 5.0.1 の変更点 への直接リンク" translate="no">​</a></h2>
+<p>暗号化キーのキャッシュに上限を設けました。<a class="" href="https://stratastorage-docs.aoneahsan.com/ja/guides/features/encryption/">暗号化した書き込み</a>は毎回新しいソルトを使うため、そのたびに派生した鍵が増え、ページを閉じるまでメモリに残っていました。今は新しい順に 100 個だけを残します。</p>
+<!-- -->
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/ja/configuration/">何の働きもなかったオプション</a>に、その旨の印を付けました：<code>native</code>、最上位の <code>cache</code>、<code>performance</code>、<code>debug.logOperations</code>、<code>debug.logPerformance</code>、<code>sync.interval</code>。型チェックは今も通り、今も無視されます。次のメジャーバージョンで取り除きます。</p>
+<p><code>strata-storage/angular</code> がインポートする <code>rxjs</code> を、任意のピア依存として宣言しました。大きなソースファイルを小さく分けました。パッケージがエクスポートするものと動作は同じです。</p>
+<p>Capacitor 9 のアプリを更新するには：</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
+<p>リリースの記録は、<a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">完全な変更履歴</a>をご覧ください。</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
         <id>https://stratastorage-docs.aoneahsan.com/ja/blog/strata-storage-5-0-0/</id>

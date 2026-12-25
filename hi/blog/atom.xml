@@ -2,12 +2,30 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://stratastorage-docs.aoneahsan.com/hi/blog/</id>
     <title>Strata Storage release notes</title>
-    <updated>2026-12-24T00:00:00.000Z</updated>
+    <updated>2026-12-25T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/hi/blog/"/>
     <subtitle>Every Strata Storage release, newest first.</subtitle>
     <icon>https://stratastorage-docs.aoneahsan.com/hi/img/favicon.svg</icon>
     <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-1/"/>
+        <updated>2026-12-25T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[एन्क्रिप्टेड राइट अब हर बनी हुई कुंजी को मेमोरी में नहीं रखते, और जिन छह विकल्पों से कभी कुछ नहीं होता था, उन पर अब यही लिखा है।]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-501">Strata Storage 5.0.1 में क्या बदला?<a href="https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-1/#what-changed-in-strata-storage-501" class="hash-link" aria-label="Strata Storage 5.0.1 में क्या बदला? का सीधा लिंक" title="Strata Storage 5.0.1 में क्या बदला? का सीधा लिंक" translate="no">​</a></h2>
+<p>एन्क्रिप्शन कुंजियों के कैश की अब एक सीमा है। हर <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/guides/features/encryption/">एन्क्रिप्टेड राइट</a> नया सॉल्ट इस्तेमाल करता है, इसलिए हर बार एक नई बनी कुंजी जुड़ती थी और पेज बंद होने तक मेमोरी में रहती थी। अब सबसे नई 100 कुंजियाँ रखी जाती हैं।</p>
+<!-- -->
+<p>जिन <a class="" href="https://stratastorage-docs.aoneahsan.com/hi/configuration/">विकल्पों</a> से कभी कुछ नहीं होता था, उन पर अब यही लिखा है: <code>native</code>, सबसे ऊपर के स्तर का <code>cache</code>, <code>performance</code>, <code>debug.logOperations</code>, <code>debug.logPerformance</code> और <code>sync.interval</code>। टाइप की जाँच में ये अब भी पास होते हैं और इनका अब भी कोई असर नहीं होता; अगला मेजर वर्शन इन्हें हटा देगा।</p>
+<p><code>rxjs</code>, जिसे <code>strata-storage/angular</code> इम्पोर्ट करता है, अब वैकल्पिक peer डिपेंडेंसी के तौर पर दर्ज है। सबसे बड़ी सोर्स फ़ाइलें छोटी फ़ाइलों में बाँटी गई हैं। पैकेज क्या एक्सपोर्ट करता है और कैसे काम करता है, यह पहले जैसा है।</p>
+<p>Capacitor 9 वाला ऐप अपग्रेड करने के लिए:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
+<p>रिलीज़ का रिकॉर्ड <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">पूरे चेंजलॉग</a> में पढ़ें।</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
         <id>https://stratastorage-docs.aoneahsan.com/hi/blog/strata-storage-5-0-0/</id>

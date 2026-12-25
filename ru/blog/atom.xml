@@ -2,12 +2,30 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://stratastorage-docs.aoneahsan.com/ru/blog/</id>
     <title>Strata Storage release notes</title>
-    <updated>2026-12-24T00:00:00.000Z</updated>
+    <updated>2026-12-25T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/ru/blog/"/>
     <subtitle>Every Strata Storage release, newest first.</subtitle>
     <icon>https://stratastorage-docs.aoneahsan.com/ru/img/favicon.svg</icon>
     <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ru/blog/strata-storage-5-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ru/blog/strata-storage-5-0-1/"/>
+        <updated>2026-12-25T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Зашифрованные записи больше не держат в памяти каждый производный ключ, а шесть параметров, которые никогда ничего не делали, помечены как устаревшие.]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-501">Что изменилось в Strata Storage 5.0.1?<a href="https://stratastorage-docs.aoneahsan.com/ru/blog/strata-storage-5-0-1/#what-changed-in-strata-storage-501" class="hash-link" aria-label="Прямая ссылка на Что изменилось в Strata Storage 5.0.1?" title="Прямая ссылка на Что изменилось в Strata Storage 5.0.1?" translate="no">​</a></h2>
+<p>У кэша ключей шифрования появился предел. <a class="" href="https://stratastorage-docs.aoneahsan.com/ru/guides/features/encryption/">Каждая зашифрованная запись</a> использует новую соль, поэтому каждая добавляла производный ключ, который оставался в памяти до закрытия страницы. Теперь хранятся 100 самых новых.</p>
+<!-- -->
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/ru/configuration/">Параметры, которые никогда ничего не делали</a>, теперь так и помечены: <code>native</code>, <code>cache</code> верхнего уровня, <code>performance</code>, <code>debug.logOperations</code>, <code>debug.logPerformance</code> и <code>sync.interval</code>. Они по-прежнему проходят проверку типов и по-прежнему ни на что не влияют; следующая мажорная версия их удалит.</p>
+<p><code>rxjs</code>, который импортирует <code>strata-storage/angular</code>, объявлен необязательной peer-зависимостью. Самые большие файлы исходного кода разделены на файлы поменьше. То, что экспортирует пакет, и его поведение не изменились.</p>
+<p>Обновление приложения на Capacitor 9:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
+<p>Запись о релизе — в <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">полной истории изменений</a>.</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
         <id>https://stratastorage-docs.aoneahsan.com/ru/blog/strata-storage-5-0-0/</id>

@@ -12,7 +12,7 @@ snapshots. What it does not do: it is not a database server, it does not sync be
 devices on its own (Firebase is an optional integration with its own setup), and it
 does not hold sessions or decide authorization; the server does.
 
-Version: 5.0.0 (Node >= 24.13).
+Version: 5.0.1 (Node >= 24.13).
 Install: `npm install strata-storage` (or `yarn add strata-storage`).
 Package: https://www.npmjs.com/package/strata-storage
 Docs: https://stratastorage-docs.aoneahsan.com/

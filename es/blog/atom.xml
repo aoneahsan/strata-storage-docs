@@ -2,12 +2,30 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://stratastorage-docs.aoneahsan.com/es/blog/</id>
     <title>Strata Storage release notes</title>
-    <updated>2026-12-24T00:00:00.000Z</updated>
+    <updated>2026-12-25T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/es/blog/"/>
     <subtitle>Every Strata Storage release, newest first.</subtitle>
     <icon>https://stratastorage-docs.aoneahsan.com/es/img/favicon.svg</icon>
     <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/es/blog/strata-storage-5-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/es/blog/strata-storage-5-0-1/"/>
+        <updated>2026-12-25T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Las escrituras cifradas ya no guardan en memoria cada clave derivada, y seis opciones que nunca hicieron nada quedan marcadas como obsoletas.]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-501">¿Qué cambió en Strata Storage 5.0.1?<a href="https://stratastorage-docs.aoneahsan.com/es/blog/strata-storage-5-0-1/#what-changed-in-strata-storage-501" class="hash-link" aria-label="Enlace directo al ¿Qué cambió en Strata Storage 5.0.1?" title="Enlace directo al ¿Qué cambió en Strata Storage 5.0.1?" translate="no">​</a></h2>
+<p>La caché de claves de cifrado tiene un límite. <a class="" href="https://stratastorage-docs.aoneahsan.com/es/guides/features/encryption/">Cada escritura cifrada</a> usa una sal nueva, así que cada una añadía una clave derivada que se quedaba en memoria hasta cerrar la página. Ahora se conservan las 100 más recientes.</p>
+<!-- -->
+<p><a class="" href="https://stratastorage-docs.aoneahsan.com/es/configuration/">Las opciones que nunca hicieron nada</a> quedan marcadas como tales: <code>native</code>, <code>cache</code> en el nivel superior, <code>performance</code>, <code>debug.logOperations</code>, <code>debug.logPerformance</code> y <code>sync.interval</code>. Siguen pasando la comprobación de tipos y siguen sin efecto; la próxima versión principal las elimina.</p>
+<p><code>rxjs</code>, que importa <code>strata-storage/angular</code>, se declara como dependencia peer opcional. Los archivos de código más grandes se dividen en otros más pequeños. Lo que exporta el paquete y cómo se comporta no cambian.</p>
+<p>Actualiza una app de Capacitor 9 con:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
+<p>Lee el <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">registro de cambios completo</a> para ver el detalle de la versión.</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
         <id>https://stratastorage-docs.aoneahsan.com/es/blog/strata-storage-5-0-0/</id>

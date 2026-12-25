@@ -2,12 +2,30 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://stratastorage-docs.aoneahsan.com/ar/blog/</id>
     <title>Strata Storage release notes</title>
-    <updated>2026-12-24T00:00:00.000Z</updated>
+    <updated>2026-12-25T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://stratastorage-docs.aoneahsan.com/ar/blog/"/>
     <subtitle>Every Strata Storage release, newest first.</subtitle>
     <icon>https://stratastorage-docs.aoneahsan.com/ar/img/favicon.svg</icon>
     <rights>Made by the Strata Storage team.</rights>
+    <entry>
+        <title type="html"><![CDATA[Strata Storage 5.0.1]]></title>
+        <id>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-1/</id>
+        <link href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-1/"/>
+        <updated>2026-12-25T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[لم تعد الكتابات المشفّرة تُبقي كل مفتاح مشتق في الذاكرة، ووُسمت ستة خيارات لم تكن تفعل شيئًا بأنها مهملة. والسلوك وصيغ البيانات كما هما.]]></summary>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed-in-strata-storage-501">ما الذي تغيّر في Strata Storage 5.0.1؟<a href="https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-1/#what-changed-in-strata-storage-501" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ما الذي تغيّر في Strata Storage 5.0.1؟" title="إرتباط مُبـاشر بالعنوان ما الذي تغيّر في Strata Storage 5.0.1؟" translate="no">​</a></h2>
+<p>أصبح لذاكرة مفاتيح التشفير المؤقتة حد. تستخدم <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/guides/features/encryption/">كل كتابة مشفّرة</a> salt جديدًا، فكانت كل واحدة تضيف مفتاحًا مشتقًا يبقى في الذاكرة حتى تُغلق الصفحة. يُحتفظ الآن بأحدث 100 مفتاح.</p>
+<!-- -->
+<p>وُسمت <a class="" href="https://stratastorage-docs.aoneahsan.com/ar/configuration/">الخيارات التي لم تكن تفعل شيئًا</a> بأنها كذلك: <code>native</code>، و<code>cache</code> في المستوى الأعلى، و<code>performance</code>، و<code>debug.logOperations</code>، و<code>debug.logPerformance</code>، و<code>sync.interval</code>. ما زالت تجتاز فحص الأنواع وما زالت بلا أثر، ويزيلها الإصدار الرئيسي التالي.</p>
+<p>أُعلن عن <code>rxjs</code>، الذي تستورده <code>strata-storage/angular</code>، بوصفه اعتمادية peer اختيارية. قُسّمت أكبر ملفات المصدر إلى ملفات أصغر. وما تصدّره الحزمة وسلوكها كما هما.</p>
+<p>ترقية تطبيق Capacitor 9 بالأمر:</p>
+<div class="block_iprY"><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line"><span class="token function" style="color:#b8293a">yarn</span><span class="token plain"> </span><span class="token function" style="color:#b8293a">add</span><span class="token plain"> strata-storage@5.0.1</span><br></div></code></pre></div></div></div>
+<p>سجل الإصدار في <a href="https://stratastorage-docs.aoneahsan.com/reference/changelog/" target="_blank" rel="noopener noreferrer" class="">سجل التغييرات الكامل</a>.</p>]]></content>
+        <author>
+            <name>Strata Storage team</name>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Strata Storage 5.0.0]]></title>
         <id>https://stratastorage-docs.aoneahsan.com/ar/blog/strata-storage-5-0-0/</id>
