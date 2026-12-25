@@ -52,7 +52,7 @@ js-cookie یہ نہیں بتاتا کہ cookie کی میعاد کب ختم ہو�
 
 ## js-cookie کے بارے میں لکھا کیا ہے {#js-cookie-on-paper}
 
-24 دسمبر 2026 کو دیکھا گیا۔ js-cookie کی README صرف cookies کے بارے میں ہے، اس لیے localStorage، IndexedDB، sessionStorage، URL، نیٹو اسٹورز یا ویب اور نیٹو کے ایک ہی API پر کچھ نہیں کہتی۔ ہم نے ان سطروں میں “درج نہیں” بھرنے کے بجائے انہیں ہٹا دیا ہے۔ [js-cookie کو خود دیکھیں](https://github.com/js-cookie/js-cookie)، یا دونوں کو [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/js-cookie) پر دیکھیں۔
+24 دسمبر 2026 کو دیکھا گیا۔ js-cookie کی README صرف cookies کے بارے میں ہے، اس لیے localStorage،‏ IndexedDB،‏ sessionStorage،‏ URL، نیٹو اسٹورز یا ویب اور نیٹو کے ایک ہی API پر کچھ نہیں کہتی۔ ہم نے ان سطروں میں “درج نہیں” بھرنے کے بجائے انہیں ہٹا دیا ہے۔ [js-cookie کو خود دیکھیں](https://github.com/js-cookie/js-cookie)، یا دونوں کو [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/js-cookie) پر دیکھیں۔
 
 | اسٹور یا صلاحیت | js-cookie | Strata Storage |
 |---|---|---|

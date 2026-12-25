@@ -48,7 +48,7 @@ await registerCapacitorAdapters(storage);
 
 **پلگ اِن کا براؤزر والا ورژن اب `secure` نہیں دیتا۔** وہ یہ ویلیوز بغیر انکرپشن کے IndexedDB میں رکھتا تھا۔
 
-**Android کی انکرپشن اب Android Keystore میں رکھی کلیدیں استعمال کرتی ہے** (اندراج کے لیے AES-256-GCM، ان کے ناموں کے لیے HMAC-SHA256)، Jetpack کے متروک `EncryptedSharedPreferences` کی جگہ۔ 4.x کی لکھی ہوئی ہر ویلیو پہلی بار پڑھے جانے پر نئی فائل میں جاتی ہے؛ پرانی کاپی تبھی ہٹتی ہے جب نئی ڈسک پر آ چکی ہو۔ Gradle کا متروک ہونے والا نوٹ اب نہیں آتا۔ آپ کا اپنا نیٹو کوڈ پرانی فائل براہِ راست کھولتا ہے تو وہ ویلیوز اب Strata کے ذریعے پڑھیں۔
+**Android کی انکرپشن اب Android Keystore میں رکھی کلیدیں استعمال کرتی ہے** (اندراج کے لیے AES-256-GCM، ان کے ناموں کے لیے HMAC-SHA256)،‏ Jetpack کے متروک `EncryptedSharedPreferences` کی جگہ۔ 4.x کی لکھی ہوئی ہر ویلیو پہلی بار پڑھے جانے پر نئی فائل میں جاتی ہے؛ پرانی کاپی تبھی ہٹتی ہے جب نئی ڈسک پر آ چکی ہو۔ Gradle کا متروک ہونے والا نوٹ اب نہیں آتا۔ آپ کا اپنا نیٹو کوڈ پرانی فائل براہِ راست کھولتا ہے تو وہ ویلیوز اب Strata کے ذریعے پڑھیں۔
 
 ## ویب کا سیٹ اپ {#web-setup}
 
@@ -82,7 +82,7 @@ await registerCapacitorAdapters(storage);
 await storage.set('draft', { title: 'First draft' });
 ```
 
-`registerCapacitorAdapters()` نیٹو Capacitor پلیٹ فارم پر Preferences، SQLite، Secure اور Filesystem رجسٹر کرتا ہے، پھر انسٹنس کو تازہ کرتا ہے۔ براؤزر میں یہ کوئی نیٹو اڈاپٹر رجسٹر نہیں کرتا۔ اسے پیکیج کے مرکزی راستے سے نہیں، Capacitor والے ذیلی راستے سے امپورٹ کریں۔
+`registerCapacitorAdapters()` نیٹو Capacitor پلیٹ فارم پر Preferences،‏ SQLite،‏ Secure اور Filesystem رجسٹر کرتا ہے، پھر انسٹنس کو تازہ کرتا ہے۔ براؤزر میں یہ کوئی نیٹو اڈاپٹر رجسٹر نہیں کرتا۔ اسے پیکیج کے مرکزی راستے سے نہیں، Capacitor والے ذیلی راستے سے امپورٹ کریں۔
 
 ## موجودہ کیز {#existing-keys}
 

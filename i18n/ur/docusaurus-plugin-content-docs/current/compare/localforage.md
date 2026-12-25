@@ -53,7 +53,7 @@ export async function moveFromLocalForage(): Promise<void> {
 
 ## localForage کے صفحات کیا کہتے ہیں {#what-localforages-pages-say}
 
-localForage کی README اور اس کے npm اندراج سے 24 دسمبر 2026 کو پڑھا گیا۔ دونوں میں sessionStorage، cookies، URL، iOS Keychain، Android کی محفوظ اسٹوریج یا نیٹو preferences کا کوئی ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں؛ Strata میں ہر ایک کا اڈاپٹر ہے۔ یہ خاموشی اس بات کا ثبوت نہیں کہ لائبریری یہ کام نہیں کر سکتی۔ تصدیق کے لیے [localForage کو خود دیکھیں](https://github.com/localForage/localForage)، یا [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/localforage) پر موازنہ کریں۔
+localForage کی README اور اس کے npm اندراج سے 24 دسمبر 2026 کو پڑھا گیا۔ دونوں میں sessionStorage،‏ cookies،‏ URL،‏ iOS Keychain،‏ Android کی محفوظ اسٹوریج یا نیٹو preferences کا کوئی ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں؛ Strata میں ہر ایک کا اڈاپٹر ہے۔ یہ خاموشی اس بات کا ثبوت نہیں کہ لائبریری یہ کام نہیں کر سکتی۔ تصدیق کے لیے [localForage کو خود دیکھیں](https://github.com/localForage/localForage)، یا [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/localforage) پر موازنہ کریں۔
 
 | اسٹور یا صلاحیت | localForage | Strata Storage |
 |---|---|---|

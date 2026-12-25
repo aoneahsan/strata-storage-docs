@@ -69,7 +69,7 @@ await storage.clear({ tags: ['drafts'] });
 
 ## Dexie.js، اس کے اپنے صفحات سے {#dexiejs-from-its-own-pages}
 
-24 دسمبر 2026 تک Dexie کی README اور npm کا اندراج IndexedDB کی، اور رن ٹائم ڈیپنڈنسی نہ ہونے کی تصدیق کرتے ہیں۔ ان میں localStorage، sessionStorage، cookies، URL، Keychain، Android کی محفوظ اسٹوریج، نیٹو preferences یا ویب اور نیٹو اسٹورز کے ایک ہی API کا ذکر نہیں، اس لیے وہ سطریں نہیں دکھائی گئیں۔ کسی صفحے کا خاموش رہنا یہ نہیں بتاتا کہ لائبریری میں وہ چیز نہیں ہے: [Dexie.js کو خود دیکھیں](https://dexie.org)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/dexie) کھولیں۔
+24 دسمبر 2026 تک Dexie کی README اور npm کا اندراج IndexedDB کی، اور رن ٹائم ڈیپنڈنسی نہ ہونے کی تصدیق کرتے ہیں۔ ان میں localStorage،‏ sessionStorage،‏ cookies،‏ URL،‏ Keychain،‏ Android کی محفوظ اسٹوریج، نیٹو preferences یا ویب اور نیٹو اسٹورز کے ایک ہی API کا ذکر نہیں، اس لیے وہ سطریں نہیں دکھائی گئیں۔ کسی صفحے کا خاموش رہنا یہ نہیں بتاتا کہ لائبریری میں وہ چیز نہیں ہے: [Dexie.js کو خود دیکھیں](https://dexie.org)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/dexie) کھولیں۔
 
 | اسٹور یا صلاحیت | Dexie.js | Strata Storage |
 |---|---|---|

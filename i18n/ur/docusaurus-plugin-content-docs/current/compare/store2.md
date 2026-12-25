@@ -9,7 +9,7 @@ last_update:
 
 # store2 سے منتقلی
 
-store2 سنکرونس ہے، اور Strata کی `localStorage` اور `sessionStorage` کالز بھی، اس لیے زیادہ تر کام بس نام بدلنے کا ہے۔ جو سائٹ صرف یہی دو جگہیں استعمال کرتی ہے، اس کے لیے store2 چھوٹا پیکیج ہے اور منتقلی سے کچھ نہیں ملتا۔ فائدہ تبھی ہے جب ویلیوز کو IndexedDB، cookie، URL یا نیٹو اسٹور بھی چاہیے ہو۔
+store2 سنکرونس ہے، اور Strata کی `localStorage` اور `sessionStorage` کالز بھی، اس لیے زیادہ تر کام بس نام بدلنے کا ہے۔ جو سائٹ صرف یہی دو جگہیں استعمال کرتی ہے، اس کے لیے store2 چھوٹا پیکیج ہے اور منتقلی سے کچھ نہیں ملتا۔ فائدہ تبھی ہے جب ویلیوز کو IndexedDB،‏ cookie،‏ URL یا نیٹو اسٹور بھی چاہیے ہو۔
 
 ## نئے نام، ایک ایک کال {#the-rename-call-by-call}
 
@@ -50,7 +50,7 @@ export function moveFromStore2(): void {
 
 ## store2 اپنے بارے میں کیا کہتا ہے {#store2s-own-description}
 
-store2 کی README اور npm کے اندراج سے، 24 دسمبر 2026 کو پڑھا گیا: localStorage، sessionStorage، اور کوئی رن ٹائم ڈیپنڈنسی نہیں۔ main برانچ کی README اب 3.0.0 کے ریلیز کینڈیڈیٹس کے لیے cookie والی جگہ اور اے سنکرونس IndexedDB والی جگہ کا ذکر بھی کرتی ہے؛ 2.14.4 میں، جو `npm install store2` سے ملتا ہے، یہ نہیں ہیں۔ URL، نیٹو اسٹورز یا ویب اور نیٹو کے ایک ہی API کا ذکر نہیں، اس لیے وہ سطریں یہاں نہیں دکھائی گئیں۔ ذکر نہ ہونا اور چیز کا نہ ہونا ایک بات نہیں۔ [store2 کو خود دیکھیں](https://github.com/nbubna/store)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/store2) کھولیں۔
+store2 کی README اور npm کے اندراج سے، 24 دسمبر 2026 کو پڑھا گیا: localStorage،‏ sessionStorage، اور کوئی رن ٹائم ڈیپنڈنسی نہیں۔ main برانچ کی README اب 3.0.0 کے ریلیز کینڈیڈیٹس کے لیے cookie والی جگہ اور اے سنکرونس IndexedDB والی جگہ کا ذکر بھی کرتی ہے؛ 2.14.4 میں، جو `npm install store2` سے ملتا ہے، یہ نہیں ہیں۔ URL، نیٹو اسٹورز یا ویب اور نیٹو کے ایک ہی API کا ذکر نہیں، اس لیے وہ سطریں یہاں نہیں دکھائی گئیں۔ ذکر نہ ہونا اور چیز کا نہ ہونا ایک بات نہیں۔ [store2 کو خود دیکھیں](https://github.com/nbubna/store)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/store2) کھولیں۔
 
 | اسٹور یا صلاحیت | store2 | Strata Storage |
 |---|---|---|

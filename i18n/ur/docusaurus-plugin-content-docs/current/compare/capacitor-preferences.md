@@ -9,7 +9,7 @@ last_update:
 
 # @capacitor/preferences سے منتقلی
 
-`@capacitor/preferences` سٹرنگ ویلیوز کو UserDefaults، SharedPreferences اور ویب پر `localStorage` میں رکھتا ہے۔ چند سٹرنگ سیٹنگز کے لیے یہ سب سے سادہ انتخاب ہے، اور Capacitor کی ٹیم خود اسے سنبھالتی ہے۔ بدلنے کا فائدہ تب ہے جب preferences کئی اسٹورز میں سے ایک رہ جائیں، یا جب `JSON.stringify` لکھ لکھ کر جی بھر جائے۔
+`@capacitor/preferences` سٹرنگ ویلیوز کو UserDefaults،‏ SharedPreferences اور ویب پر `localStorage` میں رکھتا ہے۔ چند سٹرنگ سیٹنگز کے لیے یہ سب سے سادہ انتخاب ہے، اور Capacitor کی ٹیم خود اسے سنبھالتی ہے۔ بدلنے کا فائدہ تب ہے جب preferences کئی اسٹورز میں سے ایک رہ جائیں، یا جب `JSON.stringify` لکھ لکھ کر جی بھر جائے۔
 
 ## `{ key }` کے ریپر کے بغیر Preferences کی کالز {#preferences-calls-without-the--key--wrapper}
 
@@ -59,7 +59,7 @@ export async function moveFromPreferences(): Promise<void> {
 
 ## Capacitor کی ڈاکس کیا کہتی ہیں {#what-the-capacitor-docs-say}
 
-Capacitor ڈاکس کے صفحے اور npm رجسٹری پر 24 دسمبر 2026 کو پڑھا گیا۔ ان میں IndexedDB، sessionStorage، cookies، URL، iOS Keychain یا Android کی محفوظ اسٹوریج کا ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں۔ [@capacitor/preferences کو خود دیکھیں](https://capacitorjs.com/docs/apis/preferences)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/capacitor-preferences) کھولیں۔
+Capacitor ڈاکس کے صفحے اور npm رجسٹری پر 24 دسمبر 2026 کو پڑھا گیا۔ ان میں IndexedDB،‏ sessionStorage،‏ cookies،‏ URL،‏ iOS Keychain یا Android کی محفوظ اسٹوریج کا ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں۔ [@capacitor/preferences کو خود دیکھیں](https://capacitorjs.com/docs/apis/preferences)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/capacitor-preferences) کھولیں۔
 
 | اسٹور یا صلاحیت | @capacitor/preferences | Strata Storage |
 |---|---|---|

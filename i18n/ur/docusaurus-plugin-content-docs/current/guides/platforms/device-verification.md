@@ -199,7 +199,7 @@ async function testPreferences() {
 
 **نیٹو اسٹوریج:** iOS Keychain (`SecItemAdd`/`SecItemCopyMatching`)؛ Android پر AES-256-GCM، ایسی کلیدوں کے ساتھ جو Android Keystore میں بنتی ہیں۔ آپ کی ایپ کوئی کلید نہیں دیتی۔
 
-**Android کے لیے نوٹ:** Strata Storage 5.x، API 37 پر کمپائل ہوتا ہے۔ Gradle sync ناکام ہو تو Android Studio میں **File > Sync Project with Gradle Files** دوبارہ آزمانے سے پہلے اپنی ایپ کے Capacitor 9 کے ٹولز اور compile SDK دیکھیں۔
+**Android کے لیے نوٹ:** Strata Storage 5.x،‏ API 37 پر کمپائل ہوتا ہے۔ Gradle sync ناکام ہو تو Android Studio میں **File > Sync Project with Gradle Files** دوبارہ آزمانے سے پہلے اپنی ایپ کے Capacitor 9 کے ٹولز اور compile SDK دیکھیں۔
 
 ```typescript
 async function testSecure() {

@@ -9,7 +9,7 @@ last_update:
 
 # unstorage سے منتقلی
 
-وہی کوڈ سرورز یا edge رن ٹائمز پر بھی چلتا ہے، یا آپ Redis، S3 یا Cloudflare KV جوڑتے ہیں، تو unstorage پر رہیں۔ Strata میں سرور کے ڈرائیور نہیں ہیں، اور نہ یہ اس کا مقصد ہے۔ Strata اس اسٹوریج کے لیے ہے جو پوری کی پوری ڈیوائس پر رہتی ہے، جہاں آپ کو Keychain، Android Keystore کی انکرپشن، SQLite، cookies یا URL چاہیے۔
+وہی کوڈ سرورز یا edge رن ٹائمز پر بھی چلتا ہے، یا آپ Redis،‏ S3 یا Cloudflare KV جوڑتے ہیں، تو unstorage پر رہیں۔ Strata میں سرور کے ڈرائیور نہیں ہیں، اور نہ یہ اس کا مقصد ہے۔ Strata اس اسٹوریج کے لیے ہے جو پوری کی پوری ڈیوائس پر رہتی ہے، جہاں آپ کو Keychain،‏ Android Keystore کی انکرپشن، SQLite،‏ cookies یا URL چاہیے۔
 
 ## زیادہ تر نام وہی ہیں {#mostly-the-same-names}
 

@@ -1,14 +1,14 @@
 ---
 title: "iOS پلیٹ فارم گائیڈ"
 topics: [ios, capacitor]
-description: "iOS پر Strata Storage: Capacitor پلگ اِن انسٹال اور سیٹ اپ کریں، UserDefaults، Keychain، SQLite اور فائلوں میں سے چنیں، اور اصلی ڈیوائس پر پڑھ کر جانچیں۔"
+description: "iOS پر Strata Storage: Capacitor پلگ اِن انسٹال اور سیٹ اپ کریں، UserDefaults،‏ Keychain،‏ SQLite اور فائلوں میں سے چنیں، اور اصلی ڈیوائس پر پڑھ کر جانچیں۔"
 ---
 
 # iOS پلیٹ فارم گائیڈ
 
 Strata Storage کا Capacitor پلگ اِن iOS پر `preferences` (UserDefaults)، `secure` (Keychain)، `sqlite` اور `filesystem` اڈاپٹرز دیتا ہے۔
 
-Strata Storage 5.x، Capacitor 9 اور iOS 16 یا نئے کے لیے ہے۔
+Strata Storage 5.x،‏ Capacitor 9 اور iOS 16 یا نئے کے لیے ہے۔
 
 ## انسٹالیشن {#installation}
 
@@ -51,7 +51,7 @@ Capacitor پلگ اِن کی تعریفوں میں Keychain اور UserDefaults 
 
 ## جانچ {#verification}
 
-سمولیٹر یا ڈیوائس پر [نیٹو ڈیوائس کے ٹیسٹ](./device-verification.md) چلائیں۔ ایپ زبردستی بند کر کے دوبارہ کھولنے کے بعد ویلیوز دیکھیں، پھر تصدیق کریں کہ ہر اڈاپٹر کون سا نیٹو اسٹوریج راستہ استعمال کر رہا ہے۔ براؤزر کا ٹیسٹ یہ ثابت نہیں کر سکتا کہ Keychain، UserDefaults، SQLite یا فائل سسٹم میں ڈیٹا برقرار رہتا ہے۔
+سمولیٹر یا ڈیوائس پر [نیٹو ڈیوائس کے ٹیسٹ](./device-verification.md) چلائیں۔ ایپ زبردستی بند کر کے دوبارہ کھولنے کے بعد ویلیوز دیکھیں، پھر تصدیق کریں کہ ہر اڈاپٹر کون سا نیٹو اسٹوریج راستہ استعمال کر رہا ہے۔ براؤزر کا ٹیسٹ یہ ثابت نہیں کر سکتا کہ Keychain،‏ UserDefaults،‏ SQLite یا فائل سسٹم میں ڈیٹا برقرار رہتا ہے۔
 
 ## یہ بھی دیکھیں {#see-also}
 

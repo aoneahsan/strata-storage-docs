@@ -6,11 +6,11 @@ description: "Strata Storage کے بارے میں سوالوں کے جواب: س
 
 ## Strata Storage کیا دیتا ہے؟ {#what-does-strata-storage-provide}
 
-براؤزر اور Capacitor اڈاپٹرز پر ایک ہی کی/ویلیو API۔ ڈیٹا کتنا برقرار رہے گا اور کس پلیٹ فارم پر دستیاب ہوگا، یہ چنے ہوئے اڈاپٹر سے طے ہوتا ہے۔ مرکزی پیکیج میں کوئی رن ٹائم ڈیپنڈنسی نہیں؛ React، Vue، Angular، Firebase اور Capacitor والے حصوں کی peer ڈیپنڈنسیز اختیاری ہیں۔
+براؤزر اور Capacitor اڈاپٹرز پر ایک ہی کی/ویلیو API۔ ڈیٹا کتنا برقرار رہے گا اور کس پلیٹ فارم پر دستیاب ہوگا، یہ چنے ہوئے اڈاپٹر سے طے ہوتا ہے۔ مرکزی پیکیج میں کوئی رن ٹائم ڈیپنڈنسی نہیں؛ React،‏ Vue،‏ Angular،‏ Firebase اور Capacitor والے حصوں کی peer ڈیپنڈنسیز اختیاری ہیں۔
 
 ## کون سے رن ٹائمز کی سپورٹ ہے؟ {#which-runtimes-are-supported}
 
-براؤزر کا معیاری انسٹنس memory، localStorage، sessionStorage، IndexedDB، cookies اور JSON ویلیوز والا، Cache پر مبنی اڈاپٹر رجسٹر کرتا ہے۔ Capacitor کی iOS اور Android ایپس Preferences، Secure، SQLite اور Filesystem اڈاپٹرز رجسٹر کر سکتی ہیں۔ نیٹو اڈاپٹرز کے لیے React Native کی سپورٹ نہیں ہے۔ Node یا SSR کا کوڈ یہ فرض نہیں کر سکتا کہ وہاں براؤزر یا Capacitor کے گلوبلز موجود ہیں۔
+براؤزر کا معیاری انسٹنس memory،‏ localStorage،‏ sessionStorage،‏ IndexedDB،‏ cookies اور JSON ویلیوز والا، Cache پر مبنی اڈاپٹر رجسٹر کرتا ہے۔ Capacitor کی iOS اور Android ایپس Preferences،‏ Secure،‏ SQLite اور Filesystem اڈاپٹرز رجسٹر کر سکتی ہیں۔ نیٹو اڈاپٹرز کے لیے React Native کی سپورٹ نہیں ہے۔ Node یا SSR کا کوڈ یہ فرض نہیں کر سکتا کہ وہاں براؤزر یا Capacitor کے گلوبلز موجود ہیں۔
 
 ## کیا مجھے `initialize()` کال کرنا ہوگا؟ {#do-i-call-initialize}
 

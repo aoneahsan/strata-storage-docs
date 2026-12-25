@@ -37,6 +37,8 @@ const labels = copied ? path.resolve(copied) : at('i18n/en');
 
 const problems: string[] = [];
 const sorted = (text: string, pattern: RegExp): string => [...text.matchAll(pattern)].map((m) => m[0]).sort().join(' ');
+/** Between two Latin words an Arabic comma follows them left to right and lands on the wrong side. U+200F after it keeps it in the sentence. */
+const STRAY_COMMA = /[A-Za-z0-9)»*_\]>]،(?= (?:[*_[(«"]|<\w+>)*[A-Za-z])/;
 const PLACEHOLDER = /\{\w+\}/g;
 const TAG = /<\/?\w+>/g;
 const NUMBER = /\d+(?:\.\d+)*/g;
@@ -56,6 +58,7 @@ function lostNumbers(english: string, theirs: string): string[] {
 
 function checkText(where: string, english: string, theirs: unknown): void {
   if (typeof theirs !== 'string' || theirs.trim() === '') return void problems.push(`${where}: missing`);
+  if (STRAY_COMMA.test(theirs)) problems.push(`${where}: comma between two Latin words without U+200F after it`);
   if (theirs === english && !isSame(english)) problems.push(`${where}: still English, "${english.slice(0, 60)}"`);
   for (const [name, pattern] of [['placeholders', PLACEHOLDER], ['tags', TAG]] as const) {
     // A plural message repeats its placeholder once per form.
@@ -152,6 +155,8 @@ function checkPage(name: string, english: Page, theirs: Page): void {
   const lost = lostNumbers(pageNumbers(english), pageNumbers(theirs));
   if (lost.length > 0) problems.push(`${name}: numbers missing (${lost.slice(0, 8).join(', ')})`);
   if (english.rows !== theirs.rows) problems.push(`${name}: tables differ`);
+  const comma = [...theirs.front.values(), ...theirs.prose].find((line) => STRAY_COMMA.test(line));
+  if (comma) problems.push(`${name}: comma between two Latin words without U+200F after it: "${comma.slice(0, 60)}"`);
   // Markdown can't close bold between full-width punctuation and a letter, so the reader would see the asterisks.
   const open = theirs.prose.find((line) => line.replace(/`[^`]*`/g, 'x').split('**').some((part, index, parts) =>
     index % 2 === 1 && index < parts.length - 1 && /[。、！？：；）」』]$/.test(part) && /^\p{L}/u.test(parts[index + 1])));

@@ -1,7 +1,7 @@
 ---
 title: "Strata Storage پر منتقلی"
 sidebar_label: "جائزہ"
-description: "localForage، Dexie.js، @capacitor/preferences اور نو دیگر اسٹوریج لائبریریوں سے Strata Storage پر آنے کی قدم بہ قدم گائیڈز، تاریخ کے ساتھ حقائق سمیت۔"
+description: "localForage،‏ Dexie.js، @capacitor/preferences اور نو دیگر اسٹوریج لائبریریوں سے Strata Storage پر آنے کی قدم بہ قدم گائیڈز، تاریخ کے ساتھ حقائق سمیت۔"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
@@ -16,10 +16,10 @@ last_update:
 | لائبریری | یہ کیا ہے | آخری جانچ |
 |---|---|---|
 | [localForage](./localforage.md) | براؤزر کے لیے اے سنکرونس کی/ویلیو اسٹور جو IndexedDB یا WebSQL میں لکھتا ہے، localStorage کو متبادل رکھتا ہے، اور جس کا API localStorage جیسا ہے۔ | 24 دسمبر 2026 |
-| [idb-keyval](./idb-keyval.md) | IndexedDB پر بنا promise والا بہت چھوٹا کی/ویلیو اسٹور، جس میں get، set، del اور چند بیچ ہیلپرز ہیں۔ | 24 دسمبر 2026 |
+| [idb-keyval](./idb-keyval.md) | IndexedDB پر بنا promise والا بہت چھوٹا کی/ویلیو اسٹور، جس میں get،‏ set،‏ del اور چند بیچ ہیلپرز ہیں۔ | 24 دسمبر 2026 |
 | [Dexie.js](./dexie.md) | IndexedDB کی ریپر لائبریری، جس میں اسکیما، کوئریز اور اکٹھے کام ہیں، اور ساتھ میں Dexie Cloud نام کی اختیاری، قیمت والی سنک سروس۔ | 24 دسمبر 2026 |
 | [store2](./store2.md) | localStorage اور sessionStorage پر چھوٹا سا ریپر، جو JSON سنبھالنا، namespaces اور صفحہ کھلا رہنے تک کی جگہ شامل کرتا ہے۔ | 24 دسمبر 2026 |
-| [@capacitor/preferences](./capacitor-preferences.md) | سٹرنگ والے چھوٹے کی/ویلیو اسٹور کا سرکاری Capacitor پلگ اِن، جو iOS پر UserDefaults، Android پر SharedPreferences اور ویب پر localStorage استعمال کرتا ہے۔ | 24 دسمبر 2026 |
+| [@capacitor/preferences](./capacitor-preferences.md) | سٹرنگ والے چھوٹے کی/ویلیو اسٹور کا سرکاری Capacitor پلگ اِن، جو iOS پر UserDefaults،‏ Android پر SharedPreferences اور ویب پر localStorage استعمال کرتا ہے۔ | 24 دسمبر 2026 |
 | [capacitor-secure-storage-plugin](./capacitor-secure-storage-plugin.md) | کمیونٹی کا Capacitor پلگ اِن، جو سٹرنگ کی شکل کے راز iOS Keychain اور Android Keystore پر مبنی SharedPreferences میں رکھتا ہے۔ | 24 دسمبر 2026 |
 | [@aparajita/capacitor-secure-storage](./aparajita-capacitor-secure-storage.md) | محفوظ کی/ویلیو اسٹوریج کا Capacitor 9 پلگ اِن: iOS Keychain میں (اختیاری iCloud Keychain سنک کے ساتھ)، اور Android پر ایک ایپ فائل میں جو Android KeyStore کی کلید کے تحت AES-GCM سے انکرپٹ ہوتی ہے۔ | 24 دسمبر 2026 |
 | [@capacitor-community/sqlite](./capacitor-community-sqlite.md) | نیٹو اور Electron کے SQLite ڈیٹابیسز کا کمیونٹی Capacitor پلگ اِن، نیٹو پر SQLCipher انکرپشن اور jeep-sqlite کے ذریعے ویب کی پرت کے ساتھ۔ | 24 دسمبر 2026 |

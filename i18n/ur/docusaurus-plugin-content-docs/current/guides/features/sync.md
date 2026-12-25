@@ -1,7 +1,7 @@
 ---
 title: "ٹیبز کے درمیان سنک"
 topics: [sync, web]
-description: "Strata Storage کی ویلیو بدلنے پر دوسرے ٹیبز کو خبر دیں: پہلے BroadcastChannel، localStorage کے لیے متبادل کے طور پر storage ایونٹ، کنفیگریشن اور حدود۔"
+description: "Strata Storage کی ویلیو بدلنے پر دوسرے ٹیبز کو خبر دیں: پہلے BroadcastChannel،‏ localStorage کے لیے متبادل کے طور پر storage ایونٹ، کنفیگریشن اور حدود۔"
 ---
 
 # ٹیبز کے درمیان سنک کی گائیڈ

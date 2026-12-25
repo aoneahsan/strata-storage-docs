@@ -1,14 +1,14 @@
 ---
 title: "Capacitor پلیٹ فارم گائیڈ"
 topics: [capacitor, ios, android]
-description: "Capacitor ایپ میں Strata Storage: نیٹو preferences، sqlite، secure اور filesystem اڈاپٹرز strata-storage/capacitor سے رجسٹر کریں، پھر انہیں جانچیں۔"
+description: "Capacitor ایپ میں Strata Storage: نیٹو preferences،‏ sqlite،‏ secure اور filesystem اڈاپٹرز strata-storage/capacitor سے رجسٹر کریں، پھر انہیں جانچیں۔"
 ---
 
 # Capacitor پلیٹ فارم گائیڈ
 
 Strata Storage کے مرکزی انٹری پوائنٹ میں ویب اڈاپٹرز آتے ہیں۔ نیٹو `preferences`، `sqlite`، `secure` اور `filesystem` اڈاپٹرز ضرورت پر `strata-storage/capacitor` سے شامل کیے جاتے ہیں۔
 
-Strata Storage 5.x، Capacitor 9 کے لیے ہے۔ نیٹو پلگ اِن کو Android API 26 یا نیا اور iOS 16 یا نیا چاہیے۔
+Strata Storage 5.x،‏ Capacitor 9 کے لیے ہے۔ نیٹو پلگ اِن کو Android API 26 یا نیا اور iOS 16 یا نیا چاہیے۔
 
 ## انسٹالیشن {#installation}
 

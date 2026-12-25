@@ -1,5 +1,5 @@
 ---
-description: "Strata Storage سے ایپ کی چھوٹی سیٹنگز نیٹو ترجیحات میں رکھیں: iOS پر UserDefaults، Android پر SharedPreferences۔ سیٹ اپ، کنفیگریشن اور ڈیوائس کی جانچ۔"
+description: "Strata Storage سے ایپ کی چھوٹی سیٹنگز نیٹو ترجیحات میں رکھیں: iOS پر UserDefaults،‏ Android پر SharedPreferences۔ سیٹ اپ، کنفیگریشن اور ڈیوائس کی جانچ۔"
 ---
 
 # Preferences اڈاپٹر

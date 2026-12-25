@@ -20,7 +20,7 @@ const storage = defineStorage({
 });
 ```
 
-استعمال کے لیے تیار `Strata` انسٹنس لوٹاتا ہے، جس میں memory، `localStorage`، `sessionStorage`، IndexedDB، cookies اور Cache API پہلے سے رجسٹر ہیں: Zustand جیسا آغاز، جو کسی فریم ورک سے بندھا نہیں۔ اسے کہیں بھی ایک بار بنائیں اور ہر جگہ امپورٹ کریں؛ Provider کی ضرورت نہیں۔ یہ پہلے استعمال پر شروع ہوتا ہے (ہر کام اندر ہی تیار ہونے کا انتظار کرتا ہے)، اس لیے `get`/`set`/`subscribe` فوراً کال کیے جا سکتے ہیں۔
+استعمال کے لیے تیار `Strata` انسٹنس لوٹاتا ہے، جس میں memory، `localStorage`، `sessionStorage`، IndexedDB،‏ cookies اور Cache API پہلے سے رجسٹر ہیں: Zustand جیسا آغاز، جو کسی فریم ورک سے بندھا نہیں۔ اسے کہیں بھی ایک بار بنائیں اور ہر جگہ امپورٹ کریں؛ Provider کی ضرورت نہیں۔ یہ پہلے استعمال پر شروع ہوتا ہے (ہر کام اندر ہی تیار ہونے کا انتظار کرتا ہے)، اس لیے `get`/`set`/`subscribe` فوراً کال کیے جا سکتے ہیں۔
 
 ### ڈیفالٹ `storage` سنگلٹن {#default-storage-singleton}
 
@@ -702,7 +702,7 @@ const storage = defineStorage({ encryption: { enabled: true, password: '…' } }
 function registerWebAdapters(strata: Strata): Strata
 ```
 
-memory، `localStorage`، `sessionStorage`، IndexedDB، cookies اور Cache API کے اڈاپٹرز موجودہ انسٹنس پر رجسٹر کرتا ہے اور وہی انسٹنس لوٹاتا ہے، تاکہ آگے کی کالز جوڑی جا سکیں۔ `defineStorage()` اندر سے اسی کو استعمال کرتا ہے؛ خود کنفیگر کیے ہوئے `new Strata(...)` میں ڈیفالٹ ویب سیٹ شامل کرنا ہو تو اسے براہِ راست کال کریں۔
+memory، `localStorage`، `sessionStorage`، IndexedDB،‏ cookies اور Cache API کے اڈاپٹرز موجودہ انسٹنس پر رجسٹر کرتا ہے اور وہی انسٹنس لوٹاتا ہے، تاکہ آگے کی کالز جوڑی جا سکیں۔ `defineStorage()` اندر سے اسی کو استعمال کرتا ہے؛ خود کنفیگر کیے ہوئے `new Strata(...)` میں ڈیفالٹ ویب سیٹ شامل کرنا ہو تو اسے براہِ راست کال کریں۔
 
 ### ensureInitialized()‎ {#ensureinitialized}
 

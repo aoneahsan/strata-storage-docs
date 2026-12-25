@@ -20,7 +20,7 @@ description: "وائٹ لیبل Strata Storage کے بارے میں سوالات
 
 ## کیا اس میں Capacitor پلگ اِن شامل ہے؟ {#does-it-include-the-capacitor-plugin}
 
-جی ہاں۔ آپ کے نام والے بلڈ میں ویب اڈاپٹرز، iOS اور Android کا Capacitor پلگ اِن، اور React، Vue، Angular اور Firebase کے وہ انٹری پوائنٹس ہوتے ہیں جو پیکیج آج دیتا ہے۔
+جی ہاں۔ آپ کے نام والے بلڈ میں ویب اڈاپٹرز، iOS اور Android کا Capacitor پلگ اِن، اور React،‏ Vue،‏ Angular اور Firebase کے وہ انٹری پوائنٹس ہوتے ہیں جو پیکیج آج دیتا ہے۔
 
 ## کیا کوئی اور بھی اسی پیکیج کا لائسنس لے سکتا ہے؟ {#can-someone-else-license-the-same-package}
 

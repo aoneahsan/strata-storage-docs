@@ -16,7 +16,7 @@ description: "Strata Storage انسٹال کریں، ساتھ آنے والے و
 yarn add strata-storage
 ```
 
-پیکیج صرف ESM میں ہے اور ڈویلپمنٹ کے ماحول میں [Node 24.13 یا نیا](https://github.com/aoneahsan/strata-storage/blob/main/package.json) چاہیے۔ اس کی کوئی رن ٹائم ڈیپنڈنسی نہیں۔ React، Vue، Angular، Firebase اور Capacitor والے حصے الگ راستوں سے اختیاری طور پر امپورٹ ہوتے ہیں اور ان کی اپنی peer ضروریات ہیں۔
+پیکیج صرف ESM میں ہے اور ڈویلپمنٹ کے ماحول میں [Node 24.13 یا نیا](https://github.com/aoneahsan/strata-storage/blob/main/package.json) چاہیے۔ اس کی کوئی رن ٹائم ڈیپنڈنسی نہیں۔ React،‏ Vue،‏ Angular،‏ Firebase اور Capacitor والے حصے الگ راستوں سے اختیاری طور پر امپورٹ ہوتے ہیں اور ان کی اپنی peer ضروریات ہیں۔
 
 <a id="write-and-read-a-value"></a>
 ## 🛠️ ویلیو لکھیں اور پڑھیں {#write-and-read-a-value}
@@ -64,7 +64,7 @@ const theme = await appStorage.get<string>('theme');
 - [Vue](/examples/frameworks/vue): `createStrataComposables()` سے کمپوزیبلز جوڑیں۔
 - [Angular](/examples/frameworks/angular): `provideStrata()` سے انسٹنس دیں۔
 
-iOS اور Android پر Capacitor اڈاپٹرز رجسٹر کریں، `yarn cap sync` چلائیں، اور ڈیوائس پر لکھ کر اور پڑھ کر جانچیں۔ براؤزر کے ٹیسٹ میں Keychain، Android Keystore کی انکرپشن، SQLite یا نیٹو فائل سسٹم کی جانچ نہیں ہوتی۔ [ڈیوائس پر جانچ کی گائیڈ](/guides/platforms/device-verification) پر چلیں۔
+iOS اور Android پر Capacitor اڈاپٹرز رجسٹر کریں، `yarn cap sync` چلائیں، اور ڈیوائس پر لکھ کر اور پڑھ کر جانچیں۔ براؤزر کے ٹیسٹ میں Keychain،‏ Android Keystore کی انکرپشن، SQLite یا نیٹو فائل سسٹم کی جانچ نہیں ہوتی۔ [ڈیوائس پر جانچ کی گائیڈ](/guides/platforms/device-verification) پر چلیں۔
 
 <a id="explore-feature-guides-and-limits"></a>
 ## 🎛️ خصوصیات کی گائیڈز اور حدود دیکھیں {#explore-feature-guides-and-limits}

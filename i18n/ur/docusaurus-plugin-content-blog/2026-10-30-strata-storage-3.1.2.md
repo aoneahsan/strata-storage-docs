@@ -19,7 +19,7 @@ JavaScript یا API میں کوئی تبدیلی نہیں: `dist/` ورژن 3.1.
 
 - **`npx strata-storage` CLI، `scripts/` سے `bin/` میں منتقل ہوا۔** کمانڈ وہی ہے۔
 - **Android:** متبادل `compileSdkVersion` اور `targetSdkVersion` (جو تبھی استعمال ہوتے ہیں جب آپ کی ایپ انہیں سیٹ نہ کرے) اب 36 ہیں۔ آپ کی ایپ کی اپنی ویلیوز اب بھی ترجیح رکھتی ہیں۔
-- **بلڈ اور جانچیں:** اپنے بلڈ اسکرپٹ کی جگہ `tsc` + `tsc-alias` ہیں، اور `yarn gates` میں typecheck، lint، build اور بنے ہوئے `dist/` پر Vitest کے ٹیسٹ چلتے ہیں (اسٹوریج کی کیز پہچاننے کی جانچ اور README میں ورژن کی سطر)۔
+- **بلڈ اور جانچیں:** اپنے بلڈ اسکرپٹ کی جگہ `tsc` + `tsc-alias` ہیں، اور `yarn gates` میں typecheck،‏ lint،‏ build اور بنے ہوئے `dist/` پر Vitest کے ٹیسٹ چلتے ہیں (اسٹوریج کی کیز پہچاننے کی جانچ اور README میں ورژن کی سطر)۔
 
 پوری تاریخ: [تبدیلیوں کا ریکارڈ](/reference/changelog)۔ انسٹال: `yarn add strata-storage@3.1.2`۔
 

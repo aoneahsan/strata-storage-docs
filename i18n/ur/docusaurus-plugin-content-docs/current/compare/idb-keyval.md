@@ -4,7 +4,7 @@ sidebar_label: "idb-keyval سے"
 topics: [migration, compare]
 last_update:
   date: 2026-12-24
-description: "idb-keyval سے Strata Storage پر آئیں: وہی get، set اور del، موجودہ اندراج ساتھ لانا، اور میعاد اور انکرپشن کے بدلے سائز میں کیا بڑھتا ہے۔"
+description: "idb-keyval سے Strata Storage پر آئیں: وہی get،‏ set اور del، موجودہ اندراج ساتھ لانا، اور میعاد اور انکرپشن کے بدلے سائز میں کیا بڑھتا ہے۔"
 ---
 
 # idb-keyval سے منتقلی
@@ -53,7 +53,7 @@ export async function moveFromIdbKeyval(): Promise<void> {
 
 ## idb-keyval، اس کی README کے الفاظ میں {#idb-keyval-as-its-readme-puts-it}
 
-24 دسمبر 2026 کو دیکھا گیا۔ idb-keyval کی README میں IndexedDB کا ذکر ہے اور npm کے اندراج میں کوئی ڈیپنڈنسی درج نہیں۔ وہاں localStorage، sessionStorage، cookies، URL، کسی نیٹو اسٹور، یا ویب اور نیٹو کے ایک ہی API کا ذکر نہیں، اس لیے وہ آٹھ سطریں شامل نہیں کی گئیں۔ تصدیق کے لیے [idb-keyval کو خود دیکھیں](https://github.com/jakearchibald/idb-keyval)؛ دونوں لائبریریوں کی پوری تفصیل [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/idb-keyval) پر ہے۔
+24 دسمبر 2026 کو دیکھا گیا۔ idb-keyval کی README میں IndexedDB کا ذکر ہے اور npm کے اندراج میں کوئی ڈیپنڈنسی درج نہیں۔ وہاں localStorage،‏ sessionStorage،‏ cookies،‏ URL، کسی نیٹو اسٹور، یا ویب اور نیٹو کے ایک ہی API کا ذکر نہیں، اس لیے وہ آٹھ سطریں شامل نہیں کی گئیں۔ تصدیق کے لیے [idb-keyval کو خود دیکھیں](https://github.com/jakearchibald/idb-keyval)؛ دونوں لائبریریوں کی پوری تفصیل [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/idb-keyval) پر ہے۔
 
 | اسٹور یا صلاحیت | idb-keyval | Strata Storage |
 |---|---|---|

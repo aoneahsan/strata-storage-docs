@@ -52,7 +52,7 @@ export async function moveFromIonicStorage(): Promise<void> {
 
 ## @ionic/storage کی README میں جو پڑھا {#read-from-ionicstorages-readme}
 
-24 دسمبر 2026 کو جیسا پڑھا گیا۔ README اور npm کے اندراج میں localStorage، IndexedDB، ڈرائیور والا API اور localforage کی ڈیپنڈنسی ہے۔ sessionStorage، cookies، URL، Keychain، Android کی محفوظ اسٹوریج یا نیٹو preferences کا ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں۔ [@ionic/storage کو خود دیکھیں](https://github.com/ionic-team/ionic-storage)، یا [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/ionic-storage) پر موازنہ کریں۔
+24 دسمبر 2026 کو جیسا پڑھا گیا۔ README اور npm کے اندراج میں localStorage،‏ IndexedDB، ڈرائیور والا API اور localforage کی ڈیپنڈنسی ہے۔ sessionStorage،‏ cookies،‏ URL،‏ Keychain،‏ Android کی محفوظ اسٹوریج یا نیٹو preferences کا ذکر نہیں، اس لیے وہ سطریں شامل نہیں کی گئیں۔ [@ionic/storage کو خود دیکھیں](https://github.com/ionic-team/ionic-storage)، یا [آمنے سامنے موازنے کے صفحے](https://stratastorage.aoneahsan.com/compare/ionic-storage) پر موازنہ کریں۔
 
 | اسٹور یا صلاحیت | @ionic/storage | Strata Storage |
 |---|---|---|

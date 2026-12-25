@@ -1,5 +1,5 @@
 ---
-description: "Strata Storage کی TypeScript ٹائپس: Platform، StorageType، StrataConfig اور انکرپشن، کمپریشن، سنک اور TTL کی کنفیگریشن، ایک ایک فیلڈ کے ساتھ۔"
+description: "Strata Storage کی TypeScript ٹائپس: Platform،‏ StorageType،‏ StrataConfig اور انکرپشن، کمپریشن، سنک اور TTL کی کنفیگریشن، ایک ایک فیلڈ کے ساتھ۔"
 ---
 
 # ٹائپس کی تعریفیں

@@ -9,7 +9,7 @@ description: "جب @capacitor-community/sqlite کا ڈیٹابیس اصل میں
 
 # @capacitor-community/sqlite سے منتقلی
 
-یہ پلگ اِن استعمال کرنے والی زیادہ تر ایپس کو اسی پر رہنا چاہیے۔ اس میں SQL، joins، SQLCipher اور Electron کی سپورٹ ملتی ہے، اور Strata کے `sqlite` اڈاپٹر میں ان میں سے کچھ نہیں: اس پر SQL نہیں لکھی جا سکتی۔ یہ گائیڈ اس صورت کے لیے ہے جب آپ کا ڈیٹابیس آخر میں ایک ہی کی/ویلیو ٹیبل نکلا ہو۔
+یہ پلگ اِن استعمال کرنے والی زیادہ تر ایپس کو اسی پر رہنا چاہیے۔ اس میں SQL،‏ joins،‏ SQLCipher اور Electron کی سپورٹ ملتی ہے، اور Strata کے `sqlite` اڈاپٹر میں ان میں سے کچھ نہیں: اس پر SQL نہیں لکھی جا سکتی۔ یہ گائیڈ اس صورت کے لیے ہے جب آپ کا ڈیٹابیس آخر میں ایک ہی کی/ویلیو ٹیبل نکلا ہو۔
 
 ## SQL کی کالز اور ان کے کی/ویلیو بدل {#sql-statements-and-their-key-value-stand-ins}
 
@@ -53,7 +53,7 @@ Strata اپنے الگ ڈیٹابیس میں لکھتا ہے، جس کا نام 
 
 ## پلگ اِن کے صفحات، مختصراً {#the-plugins-pages-briefly}
 
-ہم نے پلگ اِن کے صفحات اور npm کا اندراج 24 دسمبر 2026 کو دیکھا۔ جن صلاحیتوں کا ہم موازنہ کرتے ہیں، ان میں سے وہ ایک ہی بات بتاتے ہیں: یہ jeep-sqlite پر منحصر ہے۔ ویب اسٹورز، URL، Keychain، Android کی محفوظ اسٹوریج، نیٹو preferences اور ویب اور نیٹو کے مشترکہ API کا ذکر نہیں، اس لیے جدول میں صرف وہی سطر ہے۔ باقی کو “نہیں” نہ سمجھیں، ان کا جواب ملا ہی نہیں۔ [@capacitor-community/sqlite کو خود دیکھیں](https://github.com/capacitor-community/sqlite)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/capacitor-community-sqlite) کھولیں۔
+ہم نے پلگ اِن کے صفحات اور npm کا اندراج 24 دسمبر 2026 کو دیکھا۔ جن صلاحیتوں کا ہم موازنہ کرتے ہیں، ان میں سے وہ ایک ہی بات بتاتے ہیں: یہ jeep-sqlite پر منحصر ہے۔ ویب اسٹورز، URL،‏ Keychain،‏ Android کی محفوظ اسٹوریج، نیٹو preferences اور ویب اور نیٹو کے مشترکہ API کا ذکر نہیں، اس لیے جدول میں صرف وہی سطر ہے۔ باقی کو “نہیں” نہ سمجھیں، ان کا جواب ملا ہی نہیں۔ [@capacitor-community/sqlite کو خود دیکھیں](https://github.com/capacitor-community/sqlite)، یا [آمنے سامنے موازنے کا صفحہ](https://stratastorage.aoneahsan.com/compare/capacitor-community-sqlite) کھولیں۔
 
 | اسٹور یا صلاحیت | @capacitor-community/sqlite | Strata Storage |
 |---|---|---|

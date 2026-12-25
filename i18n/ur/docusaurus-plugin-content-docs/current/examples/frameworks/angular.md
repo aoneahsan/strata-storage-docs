@@ -1,5 +1,5 @@
 ---
-description: "Angular میں Strata Storage: provider کے بغیر سیٹ اپ، پرانا ماڈیول، سروس injection، pipes، reactive فارمز اور Observable کے ساتھ استعمال۔"
+description: "Angular میں Strata Storage: provider کے بغیر سیٹ اپ، پرانا ماڈیول، سروس injection،‏ pipes،‏ reactive فارمز اور Observable کے ساتھ استعمال۔"
 ---
 
 # Angular فریم ورک کی مثالیں

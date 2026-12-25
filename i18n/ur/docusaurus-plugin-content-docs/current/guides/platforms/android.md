@@ -1,7 +1,7 @@
 ---
 title: "Android پلیٹ فارم گائیڈ"
 topics: [android, capacitor]
-description: "Android پر Strata Storage: Capacitor پلگ اِن انسٹال اور سیٹ اپ کریں، preferences، secure، sqlite اور filesystem میں سے چنیں، اور ڈیوائس پر پڑھ کر جانچیں۔"
+description: "Android پر Strata Storage: Capacitor پلگ اِن انسٹال اور سیٹ اپ کریں، preferences،‏ secure،‏ sqlite اور filesystem میں سے چنیں، اور ڈیوائس پر پڑھ کر جانچیں۔"
 ---
 
 # Android پلیٹ فارم گائیڈ
@@ -15,7 +15,7 @@ yarn add strata-storage
 yarn cap sync android
 ```
 
-Strata Storage 5.x، Capacitor 9 کے لیے ہے۔ اس کی Android لائبریری API 37 پر کمپائل ہوتی ہے اور اسے API 26 یا نیا چاہیے۔ `secure` اڈاپٹر AES-256-GCM سے، Android Keystore میں رکھی کلیدوں کے ساتھ انکرپٹ کرتا ہے؛ 4.x کی لکھی ہوئی ہر ویلیو پہلی بار پڑھے جانے پر نئی فائل میں چلی جاتی ہے۔ لائبریری R8 کے ضروری اصول ساتھ لاتی ہے۔ target SDK آپ کی ایپ خود طے کرتی ہے؛ ریلیز سے پہلے ملی ہوئی (merged) کنفیگریشن دیکھ لیں۔
+Strata Storage 5.x،‏ Capacitor 9 کے لیے ہے۔ اس کی Android لائبریری API 37 پر کمپائل ہوتی ہے اور اسے API 26 یا نیا چاہیے۔ `secure` اڈاپٹر AES-256-GCM سے، Android Keystore میں رکھی کلیدوں کے ساتھ انکرپٹ کرتا ہے؛ 4.x کی لکھی ہوئی ہر ویلیو پہلی بار پڑھے جانے پر نئی فائل میں چلی جاتی ہے۔ لائبریری R8 کے ضروری اصول ساتھ لاتی ہے۔ target SDK آپ کی ایپ خود طے کرتی ہے؛ ریلیز سے پہلے ملی ہوئی (merged) کنفیگریشن دیکھ لیں۔
 
 ## نیٹو سیٹ اپ {#native-setup}
 

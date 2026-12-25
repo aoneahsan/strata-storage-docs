@@ -1,5 +1,5 @@
 ---
-description: "Strata Storage کا انکرپشن API: EncryptionManager، EncryptionConfig اور EncryptedData، ساتھ میں encrypt()‎، decrypt()‎ اور generatePassword()‎ اور ان کے آپشنز۔"
+description: "Strata Storage کا انکرپشن API: EncryptionManager،‏ EncryptionConfig اور EncryptedData، ساتھ میں encrypt()‎، decrypt()‎ اور generatePassword()‎ اور ان کے آپشنز۔"
 ---
 
 # انکرپشن API کا حوالہ

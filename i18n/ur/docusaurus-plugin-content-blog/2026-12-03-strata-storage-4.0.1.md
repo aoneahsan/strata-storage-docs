@@ -10,7 +10,7 @@ authors:
 
 ## Strata Storage 4.0.1 میں کیا بدلا؟ {#what-changed-in-strata-storage-401}
 
-Strata Storage 4.0.1 میں Capacitor 9 ایپس کے لیے ڈویلپمنٹ اور Android ڈیمو کے ٹولز تازہ کیے گئے، جبکہ اسٹوریج API اور ڈیٹا کے فارمیٹس ویسے ہی ہیں۔ Android Gradle Plugin اب 9.5.3، Gradle 9.9.3، Google Services 4.6.0 اور AndroidX WebKit 1.18.0 پر ہے۔
+Strata Storage 4.0.1 میں Capacitor 9 ایپس کے لیے ڈویلپمنٹ اور Android ڈیمو کے ٹولز تازہ کیے گئے، جبکہ اسٹوریج API اور ڈیٹا کے فارمیٹس ویسے ہی ہیں۔ Android Gradle Plugin اب 9.5.3،‏ Gradle 9.9.3،‏ Google Services 4.6.0 اور AndroidX WebKit 1.18.0 پر ہے۔
 
 <!-- truncate -->
 

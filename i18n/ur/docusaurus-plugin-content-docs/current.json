@@ -12,7 +12,7 @@
     "description": "The generated-index page title for category 'Guides' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.Guides.link.generated-index.description": {
-    "message": "کام کے حساب سے Strata Storage گائیڈز: ضرورت پر آن ہونے والی ہر خصوصیت، ویب، Capacitor، iOS، Android اور Firebase پلیٹ فارمز، اور کیشنگ اور سیشن اسٹیٹ کے پیٹرن۔",
+    "message": "کام کے حساب سے Strata Storage گائیڈز: ضرورت پر آن ہونے والی ہر خصوصیت، ویب، Capacitor،‏ iOS،‏ Android اور Firebase پلیٹ فارمز، اور کیشنگ اور سیشن اسٹیٹ کے پیٹرن۔",
     "description": "The generated-index page description for category 'Guides' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.guides-features": {
@@ -40,7 +40,7 @@
     "description": "The generated-index page title for category 'Examples' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.Examples.link.generated-index.description": {
-    "message": "کاپی کرنے کے قابل Strata Storage مثالیں: CRUD، React، Vue اور Angular بائنڈنگز، انکرپشن، TTL، ٹیبز کے درمیان سنک، آف لائن قطاریں، کارٹ، فارمز اور Capacitor ایپس۔",
+    "message": "کاپی کرنے کے قابل Strata Storage مثالیں: CRUD،‏ React،‏ Vue اور Angular بائنڈنگز، انکرپشن، TTL، ٹیبز کے درمیان سنک، آف لائن قطاریں، کارٹ، فارمز اور Capacitor ایپس۔",
     "description": "The generated-index page description for category 'Examples' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.advanced": {

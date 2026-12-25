@@ -19,7 +19,7 @@ await storage.set('draft', { title: 'First pass' });
 const draft = await storage.get<{ title: string }>('draft');
 ```
 
-`defineStorage()`، memory، localStorage، sessionStorage، IndexedDB، cookies اور Cache اڈاپٹر رجسٹر کرتا ہے۔ یہ پہلے استعمال پر شروع ہوتا ہے۔ `storage` کا آپشن نہ دیا جائے تو Strata آپ کے `defaultStorages` کو ترتیب سے آزماتا ہے اور پہلا دستیاب، رجسٹر شدہ اڈاپٹر استعمال کرتا ہے؛ یہ رفتار ناپ کر سب سے تیز اسٹوریج نہیں چنتا۔
+`defineStorage()`، memory،‏ localStorage،‏ sessionStorage،‏ IndexedDB،‏ cookies اور Cache اڈاپٹر رجسٹر کرتا ہے۔ یہ پہلے استعمال پر شروع ہوتا ہے۔ `storage` کا آپشن نہ دیا جائے تو Strata آپ کے `defaultStorages` کو ترتیب سے آزماتا ہے اور پہلا دستیاب، رجسٹر شدہ اڈاپٹر استعمال کرتا ہے؛ یہ رفتار ناپ کر سب سے تیز اسٹوریج نہیں چنتا۔
 
 اسٹوریج خود چننی ہو تو:
 
