@@ -83,6 +83,8 @@ main :is(p, ul:not([class]) > li) > a:not([class*='button'], [class*='card'], .t
 
 /* The search field's key hint, drawn in the placeholder's colour by the plugin (1.5:1). */
 .navbar__search kbd { color: var(--ifm-font-color-base); }
+/* The plugin keeps its field left to right on Arabic and Urdu pages, but not its icon, which covered the key hint. */
+html[dir='rtl'] .navbar__search svg[class*='searchIcon'] { /*rtl:ignore*/ right: auto; /*rtl:ignore*/ left: .75rem; }
 
 /* Every device: prose stops before 80 characters a line, and on a touch screen every control is a 44px target. */
 main p, main li:not([class]), .markdown :is(li, blockquote, dd, td), .footer__copyright { max-inline-size: 33em; }
