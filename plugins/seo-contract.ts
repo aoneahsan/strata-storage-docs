@@ -14,7 +14,7 @@
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import { SOURCE_LOCALE, WEBSITE, websiteAddress } from '../src/i18n/locales.ts';
+import { RELEASED_LOCALES, SOURCE_LOCALE, WEBSITE, websiteAddress } from '../src/i18n/locales.ts';
 
 const PAGE_EXCEPTIONS = /^(?:[a-z]{2}(?:-[A-Za-z]+)?\/)?(?:404\.html|search\/index\.html)$/;
 /** The home's sections by the id every language keeps. */
@@ -105,7 +105,7 @@ export function pageProblems(html: string, file: string, siteUrl: string): strin
   if (!projectLink) problems.push('no link to the Strata Storage project page');
   else if (/rel=["']?[^"'>]*(?:nofollow|ugc|sponsored)/.test(projectLink)) problems.push('the project page link is not followed');
   // A reader keeps their language when they cross to the website, which has every page in it. Its files exist once.
-  const locale = /^([a-z]{2}(?:-[A-Za-z]+)?)\//.exec(file)?.[1] ?? SOURCE_LOCALE;
+  const locale = RELEASED_LOCALES.find((code) => file.startsWith(`${code}/`)) ?? SOURCE_LOCALE;
   for (const [, href = ''] of body.matchAll(/<a\s[^>]*href=["']?([^"'\s>]+)/g)) {
     if (websiteAddress(href, locale) !== href && !href.startsWith(`${WEBSITE}/${locale}`)) problems.push(`${href} opens the website in English`);
   }
