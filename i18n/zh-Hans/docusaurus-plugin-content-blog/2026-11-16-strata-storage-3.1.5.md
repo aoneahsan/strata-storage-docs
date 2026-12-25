@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.5"
 description: "Strata Storage 3.1.5 是维护版本：README 写明了你的项目需要的正确 Node 版本，构建工具也已更新。没有 API 变化。"
 date: 2026-11-16
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage 团队
+    title: 包的贡献者
 ---
 
 一个维护版本。API 和你运行的代码都没有变化。

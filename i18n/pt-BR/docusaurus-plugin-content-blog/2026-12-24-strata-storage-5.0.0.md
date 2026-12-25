@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "Cinco correções para casos em que o Strata seguia em silêncio com dados inacessíveis ou sem criptografia. Quatro mudam o que o seu código vê: é uma principal."
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Equipe do Strata Storage
+    title: Colaboradores do pacote
 ---
 
 ## O que mudou no Strata Storage 5.0.0? {#what-changed-in-strata-storage-500}

@@ -105,6 +105,8 @@ interface Page { front: Map<string, string>; prose: string[]; headings: { line: 
 function readPage(source: string): Page {
   const [, frontText = '', body = ''] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source) ?? ['', '', source];
   const front = new Map([...frontText.matchAll(/^(\w+):[ \t]*(.*)$/gm)].map(([, key, value]) => [key, value.replace(/^["']|["']$/g, '')]));
+  // A post's byline sits indented under `authors:`.
+  for (const [, key, value] of frontText.matchAll(/^ +(?:- )?(name|title):[ \t]*(.*)$/gm)) front.set(`author ${key}`, value);
   const page: Page = { front, prose: [], headings: [], code: [], inline: '', links: '', rows: '' };
   const bodyStart = source.slice(0, source.length - body.length).split('\n').length - 1;
   const slugger = createSlugger();
@@ -133,7 +135,7 @@ function readPage(source: string): Page {
 }
 
 /** Front matter a reader sees; every other field is copied as it is. */
-const READ = new Set(['title', 'description', 'sidebar_label', 'pagination_label']);
+const READ = new Set(['title', 'description', 'sidebar_label', 'pagination_label', 'author name', 'author title']);
 
 /** The numbers a reader sees: titles, descriptions and text, without code, link targets, tags and heading ids. */
 const pageNumbers = (page: Page): string =>

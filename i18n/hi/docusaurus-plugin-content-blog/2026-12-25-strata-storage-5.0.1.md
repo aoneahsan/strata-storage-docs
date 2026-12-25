@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.1"
 description: "एन्क्रिप्टेड राइट अब हर बनी हुई कुंजी को मेमोरी में नहीं रखते, और जिन छह विकल्पों से कभी कुछ नहीं होता था, उन पर अब यही लिखा है।"
 date: 2026-12-25
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage टीम
+    title: पैकेज के योगदानकर्ता
 ---
 
 ## Strata Storage 5.0.1 में क्या बदला? {#what-changed-in-strata-storage-501}

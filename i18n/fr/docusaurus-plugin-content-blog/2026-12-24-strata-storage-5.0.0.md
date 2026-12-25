@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "Cinq corrections pour des cas où Strata continuait en silence avec des données inaccessibles ou non chiffrées. Quatre changent ce que voit votre code."
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Équipe Strata Storage
+    title: Contributeurs du paquet
 ---
 
 ## Qu’est-ce qui change dans Strata Storage 5.0.0 ? {#what-changed-in-strata-storage-500}

@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "Cinco arreglos para casos en los que Strata seguía adelante en silencio con datos inaccesibles o sin cifrar. Cuatro cambian lo que ve tu código."
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Equipo de Strata Storage
+    title: Colaboradores del paquete
 ---
 
 ## ¿Qué cambió en Strata Storage 5.0.0? {#what-changed-in-strata-storage-500}

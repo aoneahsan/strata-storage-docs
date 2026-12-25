@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.1"
 description: "Gravações criptografadas não guardam mais cada chave derivada na memória, e seis opções que nunca fizeram nada estão marcadas como obsoletas."
 date: 2026-12-25
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Equipe do Strata Storage
+    title: Colaboradores do pacote
 ---
 
 ## O que mudou no Strata Storage 5.0.1? {#what-changed-in-strata-storage-501}

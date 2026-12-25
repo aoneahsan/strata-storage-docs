@@ -4,8 +4,8 @@ title: "Strata Storage 4.0.0"
 description: "ينقل Strata Storage 4.0.0 الإضافة الأصلية إلى Capacitor 9 ويحتاج إلى Android API 26 أو iOS 16. وآخر إصدار لتطبيقات Capacitor 8 هو 3.1.7."
 date: 2026-12-01
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: فريق Strata Storage
+    title: المساهمون في الحزمة
 ---
 
 تنتقل الإضافة الأصلية إلى [Capacitor 9](/guides/platforms/capacitor). وتحتاج إلى Android API 26 أو أحدث، أو iOS 16 أو أحدث.

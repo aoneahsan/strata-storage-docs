@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.1"
 description: "Зашифрованные записи больше не держат в памяти каждый производный ключ, а шесть параметров, которые никогда ничего не делали, помечены как устаревшие."
 date: 2026-12-25
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Команда Strata Storage
+    title: Участники разработки пакета
 ---
 
 ## Что изменилось в Strata Storage 5.0.1? {#what-changed-in-strata-storage-501}

@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "Пять исправлений: Strata молча продолжала работу, хотя данные были недоступны или не зашифрованы. Четыре меняют то, что видит ваш код, поэтому релиз мажорный."
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Команда Strata Storage
+    title: Участники разработки пакета
 ---
 
 ## Что изменилось в Strata Storage 5.0.0? {#what-changed-in-strata-storage-500}

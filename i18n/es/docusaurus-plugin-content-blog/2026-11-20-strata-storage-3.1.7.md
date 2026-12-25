@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.7"
 description: "Strata Storage 3.1.7 solo cambia la documentación: el README empieza con una tabla de los lugares donde está el paquete. Tu código no necesita cambios."
 date: 2026-11-20
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Equipo de Strata Storage
+    title: Colaboradores del paquete
 ---
 
 Solo documentación. El README empieza con una tabla de [los lugares donde puedes encontrar Strata Storage](/apps): npm, el sitio web y la documentación.

@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "पाँच सुधार उन स्थितियों के लिए, जहाँ डेटा तक पहुँच नहीं थी या वह एन्क्रिप्ट नहीं था और Strata चुपचाप चलता रहता था। चार की वजह से आपके कोड को मिलने वाला नतीजा बदलता है, इसलिए यह मेजर रिलीज़ है।"
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage टीम
+    title: पैकेज के योगदानकर्ता
 ---
 
 ## Strata Storage 5.0.0 में क्या बदला? {#what-changed-in-strata-storage-500}

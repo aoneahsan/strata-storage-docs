@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.6"
 description: "Strata Storage 3.1.6 не кладёт в бандл код шифрования, сжатия и синхронизации, пока вы их не включите: это около 11 kB после минификации. API не изменился."
 date: 2026-11-17
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Команда Strata Storage
+    title: Участники разработки пакета
 ---
 
 Хранилища, в которых выключены [шифрование](/guides/features/encryption), [сжатие](/guides/features/compression) и [синхронизация](/guides/features/sync), больше не несут их код.

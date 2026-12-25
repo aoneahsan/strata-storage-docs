@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "ان صورتوں کی پانچ درستیاں جن میں ڈیٹا تک رسائی نہ ہونے یا اس کے انکرپٹڈ نہ ہونے پر بھی Strata خاموشی سے چلتا رہتا تھا۔ چار سے وہ بدلتا ہے جو آپ کے کوڈ کو نظر آتا ہے، اس لیے یہ میجر ریلیز ہے۔"
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage ٹیم
+    title: پیکیج کے معاونین
 ---
 
 ## Strata Storage 5.0.0 میں کیا بدلا؟ {#what-changed-in-strata-storage-500}

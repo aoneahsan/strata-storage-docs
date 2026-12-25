@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.1"
 description: "انکرپٹڈ رائٹس اب ہر بنی ہوئی کلید کو میموری میں نہیں رکھتیں، اور جن چھ آپشنز سے کبھی کچھ نہیں ہوتا تھا، ان پر اب یہی لکھا ہے۔"
 date: 2026-12-25
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage ٹیم
+    title: پیکیج کے معاونین
 ---
 
 ## Strata Storage 5.0.1 میں کیا بدلا؟ {#what-changed-in-strata-storage-501}

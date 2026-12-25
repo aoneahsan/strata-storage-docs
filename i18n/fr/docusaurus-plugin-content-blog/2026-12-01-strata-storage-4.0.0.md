@@ -4,8 +4,8 @@ title: "Strata Storage 4.0.0"
 description: "Strata Storage 4.0.0 fait passer le plugin natif à Capacitor 9 et demande l’API Android 26 ou iOS 16. La dernière version pour Capacitor 8 est 3.1.7."
 date: 2026-12-01
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Équipe Strata Storage
+    title: Contributeurs du paquet
 ---
 
 Le plugin natif passe à [Capacitor 9](/guides/platforms/capacitor). Il demande l’API Android 26 ou plus récente, ou iOS 16 ou plus récent.

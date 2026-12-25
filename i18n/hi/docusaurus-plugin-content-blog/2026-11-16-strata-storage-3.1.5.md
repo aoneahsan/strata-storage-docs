@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.5"
 description: "Strata Storage 3.1.5 देखभाल वाली रिलीज़ है: README में आपके प्रोजेक्ट के लिए Node का सही वर्शन लिखा है और बिल्ड के टूल ताज़ा हैं। API में कोई बदलाव नहीं।"
 date: 2026-11-16
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage टीम
+    title: पैकेज के योगदानकर्ता
 ---
 
 देखभाल वाली रिलीज़। API और आपके यहाँ चलने वाला कोड पहले जैसा है।

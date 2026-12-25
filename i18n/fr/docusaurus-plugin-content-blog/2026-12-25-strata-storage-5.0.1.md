@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.1"
 description: "Les écritures chiffrées ne gardent plus chaque clé dérivée en mémoire, et six options qui n’ont jamais rien fait sont signalées comme obsolètes."
 date: 2026-12-25
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Équipe Strata Storage
+    title: Contributeurs du paquet
 ---
 
 ## Qu’est-ce qui change dans Strata Storage 5.0.1 ? {#what-changed-in-strata-storage-501}

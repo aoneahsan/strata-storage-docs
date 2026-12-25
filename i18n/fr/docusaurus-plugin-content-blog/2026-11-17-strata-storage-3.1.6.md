@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.6"
 description: "Strata Storage 3.1.6 garde chiffrement, compression et synchronisation hors de votre bundle tant qu’ils sont désactivés : environ 11 ko minifiés en moins."
 date: 2026-11-17
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Équipe Strata Storage
+    title: Contributeurs du paquet
 ---
 
 Les stockages qui laissent le [chiffrement](/guides/features/encryption), la [compression](/guides/features/compression) et la [synchronisation](/guides/features/sync) désactivés n’en portent plus le code.

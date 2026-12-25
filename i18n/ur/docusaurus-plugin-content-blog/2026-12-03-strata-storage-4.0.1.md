@@ -4,8 +4,8 @@ title: "Strata Storage 4.0.1"
 description: "Strata Storage 4.0.1 میں Capacitor 9 ایپس کے لیے ڈویلپمنٹ اور Android ڈیمو کے ٹولز تازہ کیے گئے، جبکہ اسٹوریج API اور ڈیٹا کے فارمیٹس ویسے ہی ہیں۔"
 date: 2026-12-03
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage ٹیم
+    title: پیکیج کے معاونین
 ---
 
 ## Strata Storage 4.0.1 میں کیا بدلا؟ {#what-changed-in-strata-storage-401}

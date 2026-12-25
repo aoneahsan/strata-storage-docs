@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.1"
 description: "Las escrituras cifradas ya no guardan en memoria cada clave derivada, y seis opciones que nunca hicieron nada quedan marcadas como obsoletas."
 date: 2026-12-25
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Equipo de Strata Storage
+    title: Colaboradores del paquete
 ---
 
 ## ¿Qué cambió en Strata Storage 5.0.1? {#what-changed-in-strata-storage-501}

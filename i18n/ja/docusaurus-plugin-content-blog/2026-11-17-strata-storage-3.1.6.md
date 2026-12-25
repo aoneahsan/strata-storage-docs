@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.6"
 description: "Strata Storage 3.1.6 では、オンにするまで、暗号化、圧縮、同期のコードがバンドルに入りません。圧縮（minify）後で約 11 kB の分です。API は変わりません。"
 date: 2026-11-17
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage チーム
+    title: パッケージのコントリビューター
 ---
 
 [暗号化](/guides/features/encryption)、[圧縮](/guides/features/compression)、[同期](/guides/features/sync)をオフにしているストアに、そのコードが入らなくなりました。

@@ -4,8 +4,8 @@ title: "Strata Storage 4.0.1"
 description: "يحدّث Strata Storage 4.0.1 أدوات التطوير وأدوات تطبيق Android التجريبي لتطبيقات Capacitor 9 مع إبقاء واجهة التخزين وصيغ البيانات بلا تغيير."
 date: 2026-12-03
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: فريق Strata Storage
+    title: المساهمون في الحزمة
 ---
 
 ## ما الذي تغيّر في Strata Storage 4.0.1؟ {#what-changed-in-strata-storage-401}

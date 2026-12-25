@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.6"
 description: "Strata Storage 3.1.6 में एन्क्रिप्शन, कम्प्रेशन और सिंक का कोड तब तक आपके बंडल में नहीं आता जब तक आप उन्हें चालू न करें: मिनिफ़ाई करने के बाद क़रीब 11 kB। API वही है।"
 date: 2026-11-17
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage टीम
+    title: पैकेज के योगदानकर्ता
 ---
 
 जिन स्टोर में [एन्क्रिप्शन](/guides/features/encryption), [कम्प्रेशन](/guides/features/compression) और [सिंक](/guides/features/sync) बंद हैं, उनमें अब इनका कोड नहीं आता।

@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.5"
 description: "Strata Storage 3.1.5 は保守のリリースです。README に、プロジェクトに必要な正しい Node のバージョンを書き、ビルドのツールを最新にしました。API の変更はありません。"
 date: 2026-11-16
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage チーム
+    title: パッケージのコントリビューター
 ---
 
 保守のリリースです。API と、実行されるコードは変わりません。

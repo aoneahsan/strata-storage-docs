@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.5"
 description: "‏Strata Storage 3.1.5 إصدار صيانة: يذكر README إصدار Node الصحيح للمشروع، وأدوات البناء محدّثة. لا تغيير في الواجهة."
 date: 2026-11-16
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: فريق Strata Storage
+    title: المساهمون في الحزمة
 ---
 
 إصدار صيانة. الواجهة والشيفرة التي تعمل بلا تغيير.

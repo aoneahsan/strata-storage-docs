@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "データに届かない、または暗号化されていないのに、Strata が何も知らせずに動き続けていた場合への修正が 5 つあります。4 つはコードから見える動作を変えるため、メジャーリリースです。"
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage チーム
+    title: パッケージのコントリビューター
 ---
 
 ## Strata Storage 5.0.0 の変更点 {#what-changed-in-strata-storage-500}

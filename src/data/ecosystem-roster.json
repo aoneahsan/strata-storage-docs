@@ -1,13 +1,13 @@
 {
   "source": "projects-finalization-record/ecosystem/products.json",
-  "sourceCommit": "1ab6a98b",
+  "sourceCommit": "4aa2b35e",
   "vendoredOn": "2026-12-25",
   "products": [
     {
       "id": "rentparty",
       "name": "Rent Party",
-      "url": "https://rentparty.aoneahsan.com",
-      "docsUrl": "https://rentparty-docs.aoneahsan.com",
+      "url": "https://playrentparty.com",
+      "docsUrl": "https://docs.playrentparty.com",
       "platforms": [
         "web",
         "android"

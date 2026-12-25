@@ -4,8 +4,8 @@ title: "Strata Storage 4.0.0"
 description: "Strata Storage 4.0.0 переводит нативный плагин на Capacitor 9 и требует Android API 26 или iOS 16. Последняя версия для приложений на Capacitor 8 — 3.1.7."
 date: 2026-12-01
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Команда Strata Storage
+    title: Участники разработки пакета
 ---
 
 Нативный плагин переходит на [Capacitor 9](/guides/platforms/capacitor). Ему нужны Android API 26 или новее либо iOS 16 или новее.

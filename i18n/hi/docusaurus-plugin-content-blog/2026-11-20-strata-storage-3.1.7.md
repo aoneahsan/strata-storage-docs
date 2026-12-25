@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.7"
 description: "Strata Storage 3.1.7 सिर्फ़ डॉक्स बदलता है: README की शुरुआत में अब उन जगहों की टेबल है जहाँ पैकेज मिलता है। आपके कोड में कुछ नहीं बदलना।"
 date: 2026-11-20
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage टीम
+    title: पैकेज के योगदानकर्ता
 ---
 
 सिर्फ़ डॉक्स। README की शुरुआत अब [Strata Storage कहाँ-कहाँ मिलता है](/apps), इसकी टेबल से होती है: npm, वेबसाइट और डॉक्स।

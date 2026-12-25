@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.1"
 description: "暗号化した書き込みが、派生した鍵をすべてメモリに残すことはなくなりました。何の働きもなかった 6 つのオプションは非推奨になりました。"
 date: 2026-12-25
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage チーム
+    title: パッケージのコントリビューター
 ---
 
 ## Strata Storage 5.0.1 の変更点 {#what-changed-in-strata-storage-501}

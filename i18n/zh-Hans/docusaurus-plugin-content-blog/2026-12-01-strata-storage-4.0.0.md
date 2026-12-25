@@ -4,8 +4,8 @@ title: "Strata Storage 4.0.0"
 description: "Strata Storage 4.0.0 把原生插件升到 Capacitor 9，需要 Android API 26 或 iOS 16。适用于 Capacitor 8 应用的最后一个版本是 3.1.7。"
 date: 2026-12-01
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage 团队
+    title: 包的贡献者
 ---
 
 原生插件升到了 [Capacitor 9](/guides/platforms/capacitor)。它需要 Android API 26 或更高版本，或 iOS 16 或更高版本。

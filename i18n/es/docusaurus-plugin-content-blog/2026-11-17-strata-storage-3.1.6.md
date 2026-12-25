@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.6"
 description: "Strata Storage 3.1.6 deja fuera de tu bundle el código de cifrado, compresión y sincronización hasta que lo actives: unos 11 kB minificados menos."
 date: 2026-11-17
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Equipo de Strata Storage
+    title: Colaboradores del paquete
 ---
 
 Los almacenes que no usan [cifrado](/guides/features/encryption), [compresión](/guides/features/compression) ni [sincronización](/guides/features/sync) ya no llevan ese código.

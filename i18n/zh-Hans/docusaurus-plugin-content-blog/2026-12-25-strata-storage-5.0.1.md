@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.1"
 description: "加密写入不再把每个派生密钥都留在内存里；六个从来不起作用的选项已标记为弃用。"
 date: 2026-12-25
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage 团队
+    title: 包的贡献者
 ---
 
 ## Strata Storage 5.0.1 改了什么？ {#what-changed-in-strata-storage-501}

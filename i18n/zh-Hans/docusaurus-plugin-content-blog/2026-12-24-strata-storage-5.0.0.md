@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "五项修复，针对的都是数据无法访问或没有加密时 Strata 却悄悄继续运行的情况。其中四项会改变你的代码看到的结果，所以这是一个主版本。"
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage 团队
+    title: 包的贡献者
 ---
 
 ## Strata Storage 5.0.0 改了什么？ {#what-changed-in-strata-storage-500}

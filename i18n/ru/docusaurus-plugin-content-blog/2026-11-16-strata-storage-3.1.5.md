@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.5"
 description: "Strata Storage 3.1.5 — технический релиз: в README указана верная версия Node для вашего проекта, инструменты сборки обновлены до текущих. API не изменился."
 date: 2026-11-16
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Команда Strata Storage
+    title: Участники разработки пакета
 ---
 
 Технический релиз. API и код, который у вас выполняется, не изменились.

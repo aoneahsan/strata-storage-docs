@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.6"
 description: "Strata Storage 3.1.6 在你开启加密、压缩和同步之前，不会把它们的代码放进打包文件，压缩后约 11 kB。API 没有变化。"
 date: 2026-11-17
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage 团队
+    title: 包的贡献者
 ---
 
 没有开启[加密](/guides/features/encryption)、[压缩](/guides/features/compression)和[同步](/guides/features/sync)的实例，不再携带它们的代码。

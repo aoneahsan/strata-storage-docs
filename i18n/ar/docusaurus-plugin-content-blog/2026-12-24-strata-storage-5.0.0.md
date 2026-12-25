@@ -4,8 +4,8 @@ title: "Strata Storage 5.0.0"
 description: "خمسة إصلاحات لحالات كان Strata يتابع فيها بصمت بينما البيانات غير قابلة للوصول أو غير مشفّرة. وأربعة تغيّر ما تراه شيفرة التطبيق، ولذلك هو إصدار رئيسي."
 date: 2026-12-24
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: فريق Strata Storage
+    title: المساهمون في الحزمة
 ---
 
 ## ما الذي تغيّر في Strata Storage 5.0.0؟ {#what-changed-in-strata-storage-500}

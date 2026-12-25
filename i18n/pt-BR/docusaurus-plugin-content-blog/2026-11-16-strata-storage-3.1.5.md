@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.5"
 description: "O Strata Storage 3.1.5 é uma versão de manutenção: o README indica a versão certa do Node para o seu projeto e as ferramentas de build estão atuais."
 date: 2026-11-16
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Equipe do Strata Storage
+    title: Colaboradores do pacote
 ---
 
 Uma versão de manutenção. A API e o código que você executa não mudam.

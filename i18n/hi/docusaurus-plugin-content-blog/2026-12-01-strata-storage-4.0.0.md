@@ -4,8 +4,8 @@ title: "Strata Storage 4.0.0"
 description: "Strata Storage 4.0.0 नेटिव प्लगइन को Capacitor 9 पर लाता है और इसे Android API 26 या iOS 16 चाहिए। Capacitor 8 वाले ऐप के लिए आख़िरी वर्शन 3.1.7 है।"
 date: 2026-12-01
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage टीम
+    title: पैकेज के योगदानकर्ता
 ---
 
 नेटिव प्लगइन [Capacitor 9](/guides/platforms/capacitor) पर आ गया है। इसे Android API 26 या नया, या iOS 16 या नया चाहिए।

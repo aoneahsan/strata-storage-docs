@@ -4,8 +4,8 @@ title: "Strata Storage 3.1.6"
 description: "يُبقي Strata Storage 3.1.6 شيفرة التشفير والضغط والمزامنة خارج حزمة التطبيق حتى تفعيلها، أي نحو 11 kB بعد التصغير. والواجهة بلا تغيير."
 date: 2026-11-17
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: فريق Strata Storage
+    title: المساهمون في الحزمة
 ---
 
 المخازن التي تترك [التشفير](/guides/features/encryption) و[الضغط](/guides/features/compression) و[المزامنة](/guides/features/sync) متوقفة لم تعد تحمل شيفرتها.

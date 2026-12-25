@@ -4,8 +4,8 @@ title: "Strata Storage 4.0.1"
 description: "Strata Storage 4.0.1 为 Capacitor 9 应用更新了开发工具链和 Android 演示应用的工具链，存储 API 和数据格式保持不变。"
 date: 2026-12-03
 authors:
-  - name: Strata Storage team
-    title: Contributors to the package
+  - name: Strata Storage 团队
+    title: 包的贡献者
 ---
 
 ## Strata Storage 4.0.1 改了什么？ {#what-changed-in-strata-storage-401}
