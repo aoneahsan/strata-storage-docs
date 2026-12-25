@@ -6,8 +6,8 @@
 :root { --ifm-font-family-base: 'Docs Latin', 'Noto Nastaliq Urdu Variable', serif; --ifm-line-height-base: 2.2; --ifm-heading-line-height: 2; --ifm-leading: 1rem; }
 .menu__link { line-height: 2; padding-block: .1rem; }
 
-/* The author's line on a release post cuts off after one line, and this face stands taller than its own size. */
-[class*='authorTitle'] { line-height: 2.2; }
+/* The byline on a release post: the theme sets it tight and cuts it to one line, which clips letters of this face. */
+[class*='authorName'], [class*='authorTitle'] { line-height: 2.2; overflow: visible; }
 
 /* Urdu letters are narrow: more of them fit an em, so a line stops sooner to stay under 80. */
 :root:lang(ur) main p, :root:lang(ur) main li:not([class]), :root:lang(ur) .markdown :is(li, blockquote, dd, td) { max-inline-size: 25em; }

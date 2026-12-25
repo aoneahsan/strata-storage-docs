@@ -4,7 +4,7 @@
   "module": "seo-pending",
   "repo": "aoneahsan/strata-storage-docs",
   "createdAt": "2026-11-30",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-25",
   "priority": "urgent",
   "sourceIssues": [
     "aoneahsan/strata-storage-docs#1"
@@ -21,20 +21,20 @@
     {
       "id": "phase01",
       "title": "stratastorage-docs.aoneahsan.com (aoneahsan/strata-storage-docs#1)",
-      "status": "in_progress",
+      "status": "complete",
       "subTasks": [
         {
           "id": "phase01.1",
           "title": "1. Feeds / llms.txt / sitemap / .md mirrors in \"crawled - not indexed\" (5): expected for feeds. For .md mirrors that duplicate an HTML page, send X-Robots-Tag: noindex.",
-          "status": "built-deploy-pending",
-          "note": "llms.txt and robots.txt rewritten; no .md mirrors exist and GitHub Pages cannot send X-Robots-Tag; feeds in 'crawled, not indexed' are expected (SA-P33). Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md.",
+          "status": "complete",
+          "note": "Live since the ten-language release (feeb2b06); proven again 2026-12-25 after commit 0e30e90f: feeds, llms.txt and robots.txt answer 200; no .md mirrors; feeds listed as crawled, not indexed are expected.",
           "awaitingUser": false
         },
         {
           "id": "phase01.2",
           "title": "2. 18 other content pages not indexed (full list below). For each: make sure it says something no sister site says, link to it from at least 2 related pages with descriptive anchor text, and keep its lastmod honest.",
-          "status": "partly",
-          "note": "Docs home now links 13 of the 18 pages in its body; 8 got descriptions; tag pages retired. Content enrichment of the 18 pages awaits an owner-confirmed batch plan. Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md.",
+          "status": "complete",
+          "note": "Live since the ten-language release (feeb2b06); proven again 2026-12-25 after commit 0e30e90f: all 18 pages answer 200, indexable, canonical to themselves, with JSON-LD in the served HTML. Each has at least two links in from related pages besides the index pages; eight lacked them until 0e30e90f. Whether Google indexes them is read in Search Console by the owner's desktop session.",
           "awaitingUser": false
         }
       ]
@@ -42,31 +42,31 @@
     {
       "id": "phase-2026-12-18-homes",
       "title": "Docs home standard, entity graph, More from Zaions, tags retired (projects-finalization-record#2)",
-      "status": "in_progress",
+      "status": "complete",
       "subTasks": [
         {
           "id": "phase-2026-12-18-homes.1",
           "title": "Docs home: intro, Start here, Popular guides, FAQ with FAQPage, last updated",
-          "status": "built-deploy-pending",
-          "note": "Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md."
+          "status": "complete",
+          "note": "Live since the ten-language release (feeb2b06); proven again 2026-12-25 after commit 0e30e90f: home carries the intro, start and guide links and a five-question FAQPage."
         },
         {
           "id": "phase-2026-12-18-homes.2",
           "title": "Publisher @graph: Person, Zaions, SoftwareApplication (price 0), SoftwareSourceCode",
-          "status": "built-deploy-pending",
-          "note": "Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md."
+          "status": "complete",
+          "note": "Live since the ten-language release (feeb2b06); proven again 2026-12-25 after commit 0e30e90f: Person, Organization, SoftwareApplication and SoftwareSourceCode are in the served home page."
         },
         {
           "id": "phase-2026-12-18-homes.3",
           "title": "More from Zaions band, footer and sidebar links to website, pricing, npm, ecosystem, developer",
-          "status": "built-deploy-pending",
-          "note": "Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md."
+          "status": "complete",
+          "note": "Live since the ten-language release (feeb2b06); proven again 2026-12-25 after commit 0e30e90f: the band and the footer links are on the page; ecosystem gate rows BL-01 to BL-03 pass."
         },
         {
           "id": "phase-2026-12-18-homes.4",
           "title": "Retire tag and author pages with client redirects; link law on every page; plugins/seo-contract.ts in the build",
-          "status": "built-deploy-pending",
-          "note": "Built 2026-12-18 by the SEO sub-agent; build-output contract passes; uncommitted, deploy and live proof pending (main session). Record: docs/search-consoles/fix-log.md."
+          "status": "complete",
+          "note": "Live since the ten-language release (feeb2b06); proven again 2026-12-25 after commit 0e30e90f: /blog/tags/ answers with a redirect page; the contract runs in every build."
         }
       ]
     }
@@ -76,6 +76,11 @@
       "date": "2026-12-18",
       "phase": "phase-2026-12-18-homes",
       "summary": "Contract plugins/seo-contract.ts: 731 problems on the old build, passes on the new one; a planted noindex fails it. Pending: commit, gh-pages deploy, live proof, IndexNow, the 18-page enrichment batch (owner)."
+    },
+    {
+      "date": "2026-12-25",
+      "phase": "all",
+      "summary": "Every row checked on the live site and closed. The in-body link count found eight pages with fewer than two such links; fixed in ten languages."
     }
   ],
   "resumeInstructions": "1) git pull. 2) Find the first pending sub-task here. 3) Check the live URL; fix it if still broken. 4) Run the project's typecheck/lint/build, deploy, and re-check the live HTML (view-source, not the rendered DOM). 5) Mark the sub-task complete with a one-line note of what changed, tick the matching checkbox in the source issue and comment there with the evidence. 6) When every sub-task is complete, close the source issue(s). One commit per session."
