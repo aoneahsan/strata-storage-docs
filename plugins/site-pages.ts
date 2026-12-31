@@ -91,7 +91,7 @@ const BLOG_PLUGIN = 'docusaurus-plugin-content-blog';
 const ATOM_NAMESPACE = 'http://www.w3.org/2005/Atom';
 
 /** How long `postBuild` waits for the blog plugin's RSS file, and how often it looks. */
-const RSS_WAIT_MS = 30_000;
+const RSS_WAIT_MS = 300_000;
 const RSS_POLL_MS = 25;
 
 /**

@@ -24,12 +24,12 @@
     "@docusaurus/preset-classic": "3.10.2",
     "@docusaurus/theme-common": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "patch:@easyops-cn/docusaurus-search-local@npm%3A0.55.3#~/.yarn/patches/@easyops-cn-docusaurus-search-local-npm-0.55.3-1d7dc9e24f.patch",
-    "@fontsource-variable/noto-nastaliq-urdu": "^5.3.1",
-    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
-    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
-    "@fontsource-variable/noto-sans-jp": "^5.3.2",
-    "@fontsource-variable/noto-sans-sc": "^5.3.2",
-    "@mdx-js/react": "^3.1.1",
+    "@fontsource-variable/noto-nastaliq-urdu": "^6.0.1",
+    "@fontsource-variable/noto-sans-arabic": "^6.0.1",
+    "@fontsource-variable/noto-sans-devanagari": "^6.0.1",
+    "@fontsource-variable/noto-sans-jp": "^6.0.2",
+    "@fontsource-variable/noto-sans-sc": "^6.0.2",
+    "@mdx-js/react": "^3.2.0",
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
@@ -62,6 +62,12 @@
   },
   "packageManager": "yarn@4.19.0",
   "resolutions": {
-    "lunr-languages@npm:^1.4.0": "patch:lunr-languages@npm%3A1.24.0#~/.yarn/patches/lunr-languages-npm-1.24.0-1d0cf2df64.patch"
+    "lunr-languages@npm:^1.4.0": "patch:lunr-languages@npm%3A1.24.0#~/.yarn/patches/lunr-languages-npm-1.24.0-1d0cf2df64.patch",
+    "@docusaurus/core/tinypool": "^2.2.0",
+    "copy-webpack-plugin/serialize-javascript": "^7.1.3",
+    "css-minimizer-webpack-plugin/serialize-javascript": "^7.1.3",
+    "sockjs/uuid": "^11.1.1",
+    "sockjs/websocket-driver": "^0.8.3",
+    "rtlcss": "~4.5.0"
   }
 }

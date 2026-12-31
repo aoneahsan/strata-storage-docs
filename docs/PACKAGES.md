@@ -1,6 +1,6 @@
 # Packages — strata-storage-docs
 
-**Last Updated:** 2026-12-24. Node 26.14.0 (`.nvmrc`, `engines.node >=26.14.0`), Yarn 4.19.0 and latest supported direct dependencies. Internal record, excluded from the site (`INTERNAL_FILES` in `docusaurus.config.ts`).
+**Last Updated:** 2026-12-31. Node 26.14.0 (`.nvmrc`, `engines.node >=26.14.0`), Yarn 4.19.0 and latest supported direct dependencies. Internal record, excluded from the site (`INTERNAL_FILES` in `docusaurus.config.ts`).
 TypeScript is on `~7.1.2`: this site uses no typescript-eslint or Capacitor CLI, the two tools the fleet TypeScript 7 pin protects.
 
 | Package | Range | Kind |
@@ -31,6 +31,13 @@ TypeScript is on `~7.1.2`: this site uses no typescript-eslint or Capacitor CLI,
 | `typescript` | ~7.1.2 | devDependencies |
 
 The lockfile resolves `caniuse-lite` 1.0.30001829 across the Docusaurus/Autoprefixer graph; the older browser database emitted a production-build warning. Yarn still reports `YN0086` for missing peers inside Docusaurus 3.10.2 and its transitive Algolia autocomplete packages. The site's own React and MDX peers are installed; recheck upstream peer metadata with the next Docusaurus release rather than adding unused Algolia packages to this site.
+
+## 2026-12-31: every package at its latest
+
+- **`package.json`:** 6 updated; majors: `@fontsource-variable/noto-nastaliq-urdu` ^5.3.1 → ^6.0.1, `@fontsource-variable/noto-sans-arabic` ^5.3.1 → ^6.0.1, `@fontsource-variable/noto-sans-devanagari` ^5.3.2 → ^6.0.1, `@fontsource-variable/noto-sans-jp` ^5.3.2 → ^6.0.2, `@fontsource-variable/noto-sans-sc` ^5.3.2 → ^6.0.2.
+- Node 26.15.1; indirect packages refreshed inside their ranges.
+- `rtlcss` stays at 4.5: 4.6 silently drops the right-to-left layout in Docusaurus 3.10. After changing it, empty `node_modules/.cache`.
+- This section replaces older notes below that say otherwise.
 
 ## Advisories left after the 2026-12-24 refresh
 
